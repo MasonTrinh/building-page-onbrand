@@ -44,10 +44,10 @@ function sendShot(response, pathname) {
 
 // Pages built for a store, kept in the gitignored output/ folder.
 function sendBuiltPage(response, pathname) {
-  const [, id] = pathname.match(/^\/page\/([a-z0-9-]+)$/) || [];
-  const file = `output/${id}/index.html`;
+  const [, id, picture] = pathname.match(/^\/page\/([a-z0-9-]+)(\/picture)?$/) || [];
+  const file = `output/${id}/${picture ? 'page-desktop.jpg' : 'index.html'}`;
   if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No page built yet.'});
-  return sendFile(response, file, 'text/html; charset=utf-8');
+  return sendFile(response, file, picture ? 'image/jpeg' : 'text/html; charset=utf-8');
 }
 
 function sendFile(response, file, type) {

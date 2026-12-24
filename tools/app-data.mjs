@@ -18,20 +18,34 @@ export function getAppData() {
   styles.flatMap(({knowledge}) => knowledge?.rules || []).forEach(({example}) => {
     if (example) sites[example.site] ??= getSite(example.site, library.names, projects);
   });
-  return {version: getDataVersion(), families: library.families, styles, dropped: library.dropped, signs, sites, projects};
+  return {version: getDataVersion(), builtPages: getBuiltPages(projects), families: library.families, styles, dropped: library.dropped, signs, sites, projects};
 }
 
 // Changes when any store, capture, answer or style changes.
 export function getDataVersion() {
   const answerFiles = readdirSync('data/answers', {recursive: true}).filter(name => name.endsWith('.json')).map(name => `data/answers/${name}`);
   const shotFiles = readJson(PROJECTS_FILE).map(({id}) => `data/shots/${id}/measure.json`).filter(file => existsSync(file));
-  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles, ...readdirSync(KNOWLEDGE_DIR).map(name => `${KNOWLEDGE_DIR}/${name}`)];
+  const pageFiles = listBuiltPages().map(id => `output/${id}-loyalty/index.html`);
+  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles, ...pageFiles, ...readdirSync(KNOWLEDGE_DIR).map(name => `${KNOWLEDGE_DIR}/${name}`)];
   return `${files.map(file => statSync(file).mtimeMs).reduce((sum, time) => sum + time, 0)}-${files.length}`;
 }
 
 // Changes when the page itself changes, so the open tab can reload once.
 export function getAppVersion() {
   return ['index.html', 'app.css', 'app.js'].map(name => statSync(`tools/app/${name}`).mtimeMs).join('-');
+}
+
+// Loyalty pages built so far, in the order of the store list.
+function getBuiltPages(projects) {
+  const built = listBuiltPages();
+  return projects.filter(({id}) => built.includes(id)).map(({id, name}) => ({id, name}));
+}
+
+// A page counts once it has been checked, because the check takes its picture.
+function listBuiltPages() {
+  if (!existsSync('output')) return [];
+  return readdirSync('output').filter(name => name.endsWith('-loyalty') && ['index.html', 'page-desktop.jpg'].every(file => existsSync(`output/${name}/${file}`)))
+    .map(name => name.slice(0, -'-loyalty'.length));
 }
 
 function readJson(path) {

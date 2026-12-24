@@ -9,7 +9,7 @@ const TILE_HEIGHT = 1400; // rules and answers point to a place as tile + positi
 const FIRST_SCREEN_HEIGHT = 900;
 const CROP_HEIGHT = 900; // a 1440 x 900 window onto the page
 const main = document.getElementById('main');
-let families, styles, dropped, signs, sites, projects, styleById, projectById, version;
+let builtPages, families, styles, dropped, signs, sites, projects, styleById, projectById, version;
 const openMenus = new Set();
 let appVersion = null;
 let sortBy = null;
@@ -27,7 +27,7 @@ async function start() {
 }
 
 async function loadData() {
-  ({families, styles, dropped, signs, sites, projects, version} = await callApi('/api/data'));
+  ({builtPages, families, styles, dropped, signs, sites, projects, version} = await callApi('/api/data'));
   styleById = Object.fromEntries(styles.map(style => [style.id, style]));
   projectById = Object.fromEntries(projects.map(project => [project.id, project]));
 }
@@ -59,8 +59,14 @@ function route() {
   else if (view === 'styles') showLibrary();
   else if (view === 'scoring') showMethod();
   else if (view === 'match') showTable();
+  else if (view === 'pages') showBuiltPages();
   else showStores();
   showTop(view, id);
+}
+
+function showBuiltPages() {
+  main.innerHTML = `${renderHead('Loyalty pages', `${builtPages.length} trang loyalty đã dựng. Bấm vào ảnh để mở trang thật.`)}
+<div class="wall three">${builtPages.map(({id, name}) => `<a href="/page/${id}-loyalty" target="_blank"><div class="shot"><img src="/page/${id}-loyalty/picture" alt="" loading="lazy"></div><div class="cap"><h2>${escapeHtml(name)}</h2></div></a>`).join('')}</div>`;
 }
 
 function showStores() {
@@ -321,7 +327,7 @@ function showTop(view, id) {
   top.innerHTML = `<a class="brand" href="#/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 11h8v8h-8z"/><path d="M11 1h8v8h-8zM1 11h8v8H1z" opacity=".4"/></svg><span>Style Map<small>Which store fits which style</small></span></a>
 <label class="search"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3 3"/></svg><input type="text" placeholder="Search" aria-label="Search stores and styles"><kbd>/</kbd></label>
 <nav class="menus" aria-label="Stores and styles"></nav>
-<nav class="pages" aria-label="Other pages">${renderPageLink('#/match', 'Match table', 'table', view === 'match')}${renderPageLink('#/scoring', 'Scoring', 'method', view === 'scoring')}</nav>
+<nav class="pages" aria-label="Other pages">${renderPageLink('#/pages', 'Loyalty pages', 'page', view === 'pages', builtPages.length)}${renderPageLink('#/match', 'Match table', 'table', view === 'match')}${renderPageLink('#/scoring', 'Scoring', 'method', view === 'scoring')}</nav>
 <div class="foot"><div class="switch">${[['light', 'Light'], ['dark', 'Dark']].map(([name, text]) => `<button data-theme-name="${name}" aria-pressed="${theme === name}">${text}</button>`).join('')}</div><p class="live"><i></i><span id="clock"></span></p></div>`;
   setUpMenu(view, id);
   top.querySelector('.menus').scrollTop = scrolled;
@@ -375,6 +381,7 @@ function renderPageLink(href, text, iconName, isOn, count = '', attributes = '')
     store: '<path d="M2 6v6.5h10V6M1.5 5 3 1.5h8L12.5 5a1.8 1.8 0 0 1-3.6 0 1.9 1.9 0 0 1-3.8 0 1.8 1.8 0 0 1-3.6 0z"/>',
     style: '<circle cx="5" cy="5" r="3.5"/><path d="M10.5 6.5h2v6h-6v-2"/>',
     table: '<path d="M1.5 1.5h11v11h-11zM1.5 5.2h11M1.5 8.8h11M5.2 1.5v11M8.8 1.5v11"/>',
+    page: '<path d="M2.5 1.5h9v11h-9zM2.5 6h9M5 8.5h4M5 10.5h4"/>',
     method: '<path d="M1.5 3.5h5M9.5 3.5h3M1.5 10.5h3M7.5 10.5h5"/><circle cx="8" cy="3.5" r="1.5"/><circle cx="6" cy="10.5" r="1.5"/>'
   };
   return `<a class="page-link" href="${href}" ${isOn ? 'aria-current="page"' : ''} ${attributes}><svg viewBox="0 0 14 14" aria-hidden="true">${paths[iconName]}</svg>${text}<b>${count}</b></a>`;
