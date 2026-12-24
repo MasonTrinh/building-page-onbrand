@@ -10,6 +10,7 @@ const FIRST_SCREEN_HEIGHT = 900;
 const CROP_HEIGHT = 900; // a 1440 x 900 window onto the page
 const main = document.getElementById('main');
 let families, styles, waiting, signs, sites, projects, styleById, projectById, version;
+const openMenus = new Set();
 let appVersion = null;
 let sortBy = null;
 let onlyLevel = null;
@@ -18,9 +19,10 @@ let changedCells = new Set();
 async function start() {
   document.documentElement.dataset.theme = localStorage.getItem('theme') || 'light';
   await loadData();
-  addEventListener('hashchange', () => { route(); scrollTo(0, 0); });
+  addEventListener('hashchange', () => { openCurrentMenu(); route(); scrollTo(0, 0); });
   addEventListener('keydown', focusSearch);
   setInterval(refresh, REFRESH_MS);
+  openCurrentMenu();
   route();
 }
 
@@ -313,36 +315,76 @@ function showMethod() {
 }
 
 function showTop(view, id) {
-  const isLibrary = ['thu-vien', 'style'].includes(view);
-  const isStores = !view || view === 'store';
-  const page = (href, text, isOn, picture, count = '') => `<a href="${href}" ${isOn ? 'aria-current="page"' : ''}><i>${picture}</i>${text}<b>${count}</b></a>`;
-  const photo = siteId => `<img src="${shotUrl(siteId)}" alt="">`;
   const theme = document.documentElement.dataset.theme;
-  document.getElementById('top').innerHTML = `<a class="brand" href="#/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 11h8v8h-8z"/><path d="M11 1h8v8h-8zM1 11h8v8H1z" opacity=".4"/></svg><span>Style Map<small>Store giống style nào</small></span></a>
+  const top = document.getElementById('top');
+  const scrolled = top.querySelector('.menus')?.scrollTop || 0;
+  top.innerHTML = `<a class="brand" href="#/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 11h8v8h-8z"/><path d="M11 1h8v8h-8zM1 11h8v8H1z" opacity=".4"/></svg><span>Style Map<small>Store giống style nào</small></span></a>
 <label class="search"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3 3"/></svg><input type="text" placeholder="Tìm store, style" aria-label="Tìm store hoặc style"><kbd>/</kbd></label>
-<nav class="pages" aria-label="Trang">${page('#/', 'Store', isStores, photo(projects.find(({state}) => state === 'ready')?.id || styles[0].pages[0]), projects.length)}${page('#/thu-vien', 'Style', isLibrary, photo(styles.find(style => style.id === 'pop').pages[0]), styles.length)}${page('#/bang', 'Bảng khớp', view === 'bang', '<svg viewBox="0 0 14 14"><path d="M1.5 1.5h11v11h-11zM1.5 5.2h11M1.5 8.8h11M5.2 1.5v11M8.8 1.5v11"/></svg>')}${page('#/cach-tinh', 'Cách tính', view === 'cach-tinh', '<svg viewBox="0 0 14 14"><path d="M1.5 3.5h5M9.5 3.5h3M1.5 10.5h3M7.5 10.5h5"/><circle cx="8" cy="3.5" r="1.5"/><circle cx="6" cy="10.5" r="1.5"/></svg>')}</nav>
-<nav class="list" aria-label="${isLibrary ? 'Style' : 'Store'}"></nav>
+<nav class="menus" aria-label="Store và style"></nav>
+<nav class="pages" aria-label="Trang khác">${renderPageLink('#/bang', 'Bảng khớp', 'table', view === 'bang')}${renderPageLink('#/cach-tinh', 'Cách tính', 'method', view === 'cach-tinh')}</nav>
 <div class="foot"><div class="switch">${[['light', 'Sáng'], ['dark', 'Tối']].map(([name, text]) => `<button data-theme-name="${name}" aria-pressed="${theme === name}">${text}</button>`).join('')}</div><p class="live"><i></i><span id="clock"></span></p></div>`;
-  setUpMenu(isLibrary, id);
+  setUpMenu(view, id);
+  top.querySelector('.menus').scrollTop = scrolled;
+  showOpenedLink();
   showClock();
 }
 
-function setUpMenu(isLibrary, openedId) {
-  const menu = document.getElementById('top');
-  const list = menu.querySelector('.list');
-  const input = menu.querySelector('input');
-  const showList = () => {
+function setUpMenu(view, openedId) {
+  const top = document.getElementById('top');
+  const menus = top.querySelector('.menus');
+  const input = top.querySelector('input');
+  const showMenus = () => {
     const query = toPlain(input.value.trim());
-    list.innerHTML = `<div>${query ? renderFound(query) : isLibrary ? renderStyleLinks(styles, openedId) : renderStoreLinks(projects, openedId)}</div>`;
+    menus.innerHTML = query ? `<div class="list">${renderFound(query)}</div>` : renderMenus(view, openedId);
   };
-  input.oninput = showList;
+  const toggle = name => {
+    if (!openMenus.delete(name)) openMenus.add(name);
+    showMenus();
+    menus.querySelector(`[data-toggle=${name}]`).focus();
+  };
+  menus.onclick = event => {
+    const button = event.target.closest('[data-toggle]');
+    const row = event.target.closest('[data-menu]');
+    if (button) toggle(button.dataset.toggle);
+    // The page is already open, so a second click on its name folds the list.
+    else if (row?.getAttribute('aria-current')) {
+      event.preventDefault();
+      toggle(row.dataset.menu);
+    }
+  };
+  input.oninput = showMenus;
   input.onkeydown = event => {
-    if (event.key === 'Enter') list.querySelector('a')?.click();
-    if (event.key === 'Escape') { input.value = ''; showList(); input.blur(); }
+    if (event.key === 'Enter') menus.querySelector('.list a')?.click();
+    if (event.key === 'Escape') { input.value = ''; showMenus(); input.blur(); }
   };
-  menu.querySelectorAll('[data-theme-name]').forEach(button => button.onclick = () => setTheme(button.dataset.themeName));
-  showList();
-  showOpenedLink();
+  top.querySelectorAll('[data-theme-name]').forEach(button => button.onclick = () => setTheme(button.dataset.themeName));
+  showMenus();
+}
+
+function renderMenus(view, openedId) {
+  const menu = (name, href, text, count, isOn, links) => {
+    const isOpen = openMenus.has(name);
+    return `<div class="menu"><div class="row-link">${renderPageLink(href, text, name, isOn, count, `data-menu="${name}"`)}<button data-toggle="${name}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Đóng' : 'Mở'} danh sách ${text}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></button></div>${isOpen ? `<div class="list">${links}</div>` : ''}</div>`;
+  };
+  return menu('store', '#/', 'Store', projects.length, !view, renderStoreLinks(projects, view === 'store' && openedId))
+    + menu('style', '#/thu-vien', 'Style', styles.length, view === 'thu-vien', renderStyleLinks(styles, view === 'style' && openedId));
+}
+
+function renderPageLink(href, text, iconName, isOn, count = '', attributes = '') {
+  const paths = {
+    store: '<path d="M2 6v6.5h10V6M1.5 5 3 1.5h8L12.5 5a1.8 1.8 0 0 1-3.6 0 1.9 1.9 0 0 1-3.8 0 1.8 1.8 0 0 1-3.6 0z"/>',
+    style: '<circle cx="5" cy="5" r="3.5"/><path d="M10.5 6.5h2v6h-6v-2"/>',
+    table: '<path d="M1.5 1.5h11v11h-11zM1.5 5.2h11M1.5 8.8h11M5.2 1.5v11M8.8 1.5v11"/>',
+    method: '<path d="M1.5 3.5h5M9.5 3.5h3M1.5 10.5h3M7.5 10.5h5"/><circle cx="8" cy="3.5" r="1.5"/><circle cx="6" cy="10.5" r="1.5"/>'
+  };
+  return `<a class="page-link" href="${href}" ${isOn ? 'aria-current="page"' : ''} ${attributes}><svg viewBox="0 0 14 14" aria-hidden="true">${paths[iconName]}</svg>${text}<b>${count}</b></a>`;
+}
+
+// Opens the list that holds the current page. Lists the owner opened or closed stay as they are otherwise.
+function openCurrentMenu() {
+  const [view] = location.hash.slice(2).split('/');
+  if (!view || view === 'store') openMenus.add('store');
+  if (['thu-vien', 'style'].includes(view)) openMenus.add('style');
 }
 
 function renderFound(query) {
@@ -378,11 +420,11 @@ function focusSearch(event) {
 
 // The style list is longer than the screen, so bring the opened one into view.
 function showOpenedLink() {
-  const list = document.querySelector('#top .list');
-  const opened = list.querySelector('[aria-current]');
+  const menus = document.querySelector('#top .menus');
+  const opened = menus.querySelector('.list [aria-current]');
   if (!opened?.offsetParent) return;
-  const top = opened.getBoundingClientRect().top - list.getBoundingClientRect().top;
-  if (top > list.clientHeight - 40) list.scrollTop = top - list.clientHeight / 2;
+  const top = opened.getBoundingClientRect().top - menus.getBoundingClientRect().top;
+  if (top < 0 || top > menus.clientHeight - 40) menus.scrollTop += top - menus.clientHeight / 2;
 }
 
 function showClock() {
