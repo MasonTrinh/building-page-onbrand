@@ -1,5 +1,5 @@
 // Collects what a page builder needs from a brand's own site: measured styles, fonts, logo, photos and page text.
-// node tools/extract-brand.mjs <id> [id...]   ids come from data/projects.json
+// node tools/extract-brand.mjs <id> [id...]   ids come from products/products.json
 // Writes data/sources/<id>/: brand.json, text.txt, logo.svg, fonts/, img/, contact.jpg (all gitignored)
 import {existsSync, mkdirSync, readFileSync, writeFileSync} from 'node:fs';
 import {join} from 'node:path';
@@ -16,8 +16,8 @@ const EXTRA_PAGES = {
 };
 
 async function main() {
-  const projects = JSON.parse(readFileSync('data/projects.json', 'utf8'));
-  const brands = process.argv.slice(2).map(id => projects.find(project => project.id === id));
+  const products = JSON.parse(readFileSync('products/products.json', 'utf8'));
+  const brands = process.argv.slice(2).map(id => products.find(product => product.id === id));
   const browser = await launchBrowser();
   await waitForNetwork();
   await runPool(brands, async brand => {

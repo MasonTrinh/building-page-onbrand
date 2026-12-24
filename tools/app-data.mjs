@@ -3,6 +3,7 @@ import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import {scoreSite} from './score.mjs';
 
 const PROJECTS_FILE = 'data/projects.json';
+const PRODUCTS_FILE = 'products/products.json';
 const KNOWLEDGE_DIR = 'knowledge/styles';
 const MAX_SHOT_HEIGHT = 7000;
 const LIBRARY_FILE = 'knowledge/style-list.json';
@@ -18,15 +19,15 @@ export function getAppData() {
   styles.flatMap(({knowledge}) => knowledge?.rules || []).forEach(({example}) => {
     if (example) sites[example.site] ??= getSite(example.site, library.names, projects);
   });
-  return {version: getDataVersion(), builtPages: getBuiltPages(projects), families: library.families, styles, dropped: library.dropped, signs, sites, projects};
+  return {version: getDataVersion(), products: getProducts(), families: library.families, styles, dropped: library.dropped, signs, sites, projects};
 }
 
 // Changes when any store, capture, answer or style changes.
 export function getDataVersion() {
   const answerFiles = readdirSync('data/answers', {recursive: true}).filter(name => name.endsWith('.json')).map(name => `data/answers/${name}`);
   const shotFiles = readJson(PROJECTS_FILE).map(({id}) => `data/shots/${id}/measure.json`).filter(file => existsSync(file));
-  const pageFiles = listBuiltPages().map(id => `output/${id}-loyalty/index.html`);
-  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles, ...pageFiles, ...readdirSync(KNOWLEDGE_DIR).map(name => `${KNOWLEDGE_DIR}/${name}`)];
+  const productFiles = readProducts().filter(({id, type}) => isMade(id, type)).map(({id, type}) => `products/${id}/${type}/page-desktop.jpg`);
+  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles, ...productFiles, ...[PRODUCTS_FILE].filter(file => existsSync(file)), ...readdirSync(KNOWLEDGE_DIR).map(name => `${KNOWLEDGE_DIR}/${name}`)];
   return `${files.map(file => statSync(file).mtimeMs).reduce((sum, time) => sum + time, 0)}-${files.length}`;
 }
 
@@ -35,17 +36,18 @@ export function getAppVersion() {
   return ['index.html', 'app.css', 'app.js'].map(name => statSync(`tools/app/${name}`).mtimeMs).join('-');
 }
 
-// Loyalty pages built so far, in the order of the store list.
-function getBuiltPages(projects) {
-  const built = listBuiltPages();
-  return projects.filter(({id}) => built.includes(id)).map(({id, name}) => ({id, name}));
+// What the workshop has made or will make. These brands are kept apart from the stores being scored.
+function getProducts() {
+  return readProducts().map(({id, name, type}) => ({id, name, type, isMade: isMade(id, type)}));
 }
 
-// A page counts once it has been checked, because the check takes its picture.
-function listBuiltPages() {
-  if (!existsSync('output')) return [];
-  return readdirSync('output').filter(name => name.endsWith('-loyalty') && ['index.html', 'page-desktop.jpg'].every(file => existsSync(`output/${name}/${file}`)))
-    .map(name => name.slice(0, -'-loyalty'.length));
+function readProducts() {
+  return existsSync(PRODUCTS_FILE) ? readJson(PRODUCTS_FILE).map(product => ({type: 'loyalty-page', ...product})) : [];
+}
+
+// A page counts as made once it has been checked, because the check takes its picture.
+function isMade(id, type) {
+  return ['index.html', 'page-desktop.jpg'].every(file => existsSync(`products/${id}/${type}/${file}`));
 }
 
 function readJson(path) {

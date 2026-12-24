@@ -7,7 +7,7 @@ dist/
 
 # Private or third-party material: the repo is public
 /data/
-/output/
+/products/
 /private/
 *.png
 *.jpg

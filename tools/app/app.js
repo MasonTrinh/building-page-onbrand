@@ -4,12 +4,13 @@ const LEVEL_ICON = {
   leaning: '<circle class="part" cx="7" cy="7" r="6" fill="none" stroke-width="1.6"/><path class="half" d="M7 3.4a3.6 3.6 0 0 1 0 7.2z"/>',
   none: '<circle class="none" cx="7" cy="7" r="6" fill="none" stroke-width="1.6" stroke-dasharray="2 1.77"/>'
 };
+const PRODUCT_TYPES = {'loyalty-page': 'Loyalty page'};
 const REFRESH_MS = 3000;
 const TILE_HEIGHT = 1400; // rules and answers point to a place as tile + position
 const FIRST_SCREEN_HEIGHT = 900;
 const CROP_HEIGHT = 900; // a 1440 x 900 window onto the page
 const main = document.getElementById('main');
-let builtPages, families, styles, dropped, signs, sites, projects, styleById, projectById, version;
+let products, families, styles, dropped, signs, sites, projects, styleById, projectById, version;
 const openMenus = new Set();
 let appVersion = null;
 let sortBy = null;
@@ -27,7 +28,7 @@ async function start() {
 }
 
 async function loadData() {
-  ({builtPages, families, styles, dropped, signs, sites, projects, version} = await callApi('/api/data'));
+  ({products, families, styles, dropped, signs, sites, projects, version} = await callApi('/api/data'));
   styleById = Object.fromEntries(styles.map(style => [style.id, style]));
   projectById = Object.fromEntries(projects.map(project => [project.id, project]));
 }
@@ -59,14 +60,17 @@ function route() {
   else if (view === 'styles') showLibrary();
   else if (view === 'scoring') showMethod();
   else if (view === 'match') showTable();
-  else if (view === 'pages') showBuiltPages();
+  else if (view === 'products') showProducts();
   else showStores();
   showTop(view, id);
 }
 
-function showBuiltPages() {
-  main.innerHTML = `${renderHead('Loyalty pages', `${builtPages.length} trang loyalty đã dựng. Bấm vào ảnh để mở trang thật.`)}
-<div class="wall three">${builtPages.map(({id, name}) => `<a href="/page/${id}-loyalty" target="_blank"><div class="shot"><img src="/page/${id}-loyalty/picture" alt="" loading="lazy"></div><div class="cap"><h2>${escapeHtml(name)}</h2></div></a>`).join('')}</div>`;
+function showProducts() {
+  const made = products.filter(({isMade}) => isMade);
+  const waiting = products.filter(({isMade}) => !isMade);
+  main.innerHTML = `${renderHead('Products', `${made.length} sản phẩm đã làm xong${waiting.length ? `, ${waiting.length} đang chờ làm` : ''}. Bấm vào ảnh để mở trang thật.`)}
+<div class="wall three">${made.map(product => `<a href="${productUrl(product)}" target="_blank"><div class="shot"><img src="${productUrl(product)}/picture" alt="" loading="lazy"></div><div class="cap"><h2>${escapeHtml(product.name)}</h2><span class="level">${PRODUCT_TYPES[product.type]}</span></div></a>`).join('')}</div>
+${waiting.length ? `<section class="split"><h2>Đang chờ làm</h2><p class="lead">${waiting.map(({name}) => escapeHtml(name)).join(', ')}</p></section>` : ''}`;
 }
 
 function showStores() {
@@ -325,9 +329,9 @@ function showTop(view, id) {
   const top = document.getElementById('top');
   const scrolled = top.querySelector('.menus')?.scrollTop || 0;
   top.innerHTML = `<a class="brand" href="#/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 11h8v8h-8z"/><path d="M11 1h8v8h-8zM1 11h8v8H1z" opacity=".4"/></svg><span>Style Map<small>Which store fits which style</small></span></a>
-<label class="search"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3 3"/></svg><input type="text" placeholder="Search" aria-label="Search stores and styles"><kbd>/</kbd></label>
-<nav class="menus" aria-label="Stores and styles"></nav>
-<nav class="pages" aria-label="Other pages">${renderPageLink('#/pages', 'Loyalty pages', 'page', view === 'pages', builtPages.length)}${renderPageLink('#/match', 'Match table', 'table', view === 'match')}${renderPageLink('#/scoring', 'Scoring', 'method', view === 'scoring')}</nav>
+<label class="search"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3 3"/></svg><input type="text" placeholder="Search" aria-label="Search products, stores and styles"><kbd>/</kbd></label>
+<nav class="menus" aria-label="Products, stores and styles"></nav>
+<nav class="pages" aria-label="Other pages">${renderPageLink('#/match', 'Match table', 'table', view === 'match')}${renderPageLink('#/scoring', 'Scoring', 'method', view === 'scoring')}</nav>
 <div class="foot"><div class="switch">${[['light', 'Light'], ['dark', 'Dark']].map(([name, text]) => `<button data-theme-name="${name}" aria-pressed="${theme === name}">${text}</button>`).join('')}</div><p class="live"><i></i><span id="clock"></span></p></div>`;
   setUpMenu(view, id);
   top.querySelector('.menus').scrollTop = scrolled;
@@ -372,7 +376,8 @@ function renderMenus(view, openedId) {
     const isOpen = openMenus.has(name);
     return `<div class="menu"><div class="row-link">${renderPageLink(href, text, name, isOn, count, `data-menu="${name}"`)}<button data-toggle="${name}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Close' : 'Open'} the ${text} list"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></button></div>${isOpen ? `<div class="list">${links}</div>` : ''}</div>`;
   };
-  return menu('store', '#/', 'Stores', projects.length, !view, renderStoreLinks(projects, view === 'store' && openedId))
+  return menu('product', '#/products', 'Products', products.filter(({isMade}) => isMade).length, view === 'products', renderProductLinks(products))
+    + menu('store', '#/', 'Stores', projects.length, !view, renderStoreLinks(projects, view === 'store' && openedId))
     + menu('style', '#/styles', 'Styles', styles.length, view === 'styles', renderStyleLinks(styles, view === 'style' && openedId));
 }
 
@@ -381,7 +386,7 @@ function renderPageLink(href, text, iconName, isOn, count = '', attributes = '')
     store: '<path d="M2 6v6.5h10V6M1.5 5 3 1.5h8L12.5 5a1.8 1.8 0 0 1-3.6 0 1.9 1.9 0 0 1-3.8 0 1.8 1.8 0 0 1-3.6 0z"/>',
     style: '<circle cx="5" cy="5" r="3.5"/><path d="M10.5 6.5h2v6h-6v-2"/>',
     table: '<path d="M1.5 1.5h11v11h-11zM1.5 5.2h11M1.5 8.8h11M5.2 1.5v11M8.8 1.5v11"/>',
-    page: '<path d="M2.5 1.5h9v11h-9zM2.5 6h9M5 8.5h4M5 10.5h4"/>',
+    product: '<path d="M7 1.2 12.5 4v6L7 12.8 1.500 10V4zM1.5 4 7 6.8 12.5 4M7 6.8v6"/>',
     method: '<path d="M1.5 3.5h5M9.5 3.5h3M1.5 10.5h3M7.5 10.5h5"/><circle cx="8" cy="3.5" r="1.5"/><circle cx="6" cy="10.5" r="1.5"/>'
   };
   return `<a class="page-link" href="${href}" ${isOn ? 'aria-current="page"' : ''} ${attributes}><svg viewBox="0 0 14 14" aria-hidden="true">${paths[iconName]}</svg>${text}<b>${count}</b></a>`;
@@ -392,13 +397,19 @@ function openCurrentMenu() {
   const [view] = location.hash.slice(2).split('/');
   if (!view || view === 'store') openMenus.add('store');
   if (['styles', 'style'].includes(view)) openMenus.add('style');
+  if (view === 'products') openMenus.add('product');
 }
 
 function renderFound(query) {
   const stores = projects.filter(({id}) => toPlain(sites[id].name).includes(query));
   const found = styles.filter(({name, aliases}) => toPlain(`${name} ${aliases}`).includes(query));
-  if (!stores.length && !found.length) return '<p>Nothing found.</p>';
-  return `${stores.length ? `<h2>Stores</h2>${renderStoreLinks(stores)}` : ''}${found.length ? `<h2>Styles</h2>${found.map(style => renderLink(`#/style/${style.id}`, style.name)).join('')}` : ''}`;
+  const made = products.filter(({isMade, name}) => isMade && toPlain(name).includes(query));
+  if (!stores.length && !found.length && !made.length) return '<p>Nothing found.</p>';
+  return `${made.length ? `<h2>Products</h2>${renderProductLinks(made)}` : ''}${stores.length ? `<h2>Stores</h2>${renderStoreLinks(stores)}` : ''}${found.length ? `<h2>Styles</h2>${found.map(style => renderLink(`#/style/${style.id}`, style.name)).join('')}` : ''}`;
+}
+
+function renderProductLinks(list) {
+  return list.filter(({isMade}) => isMade).map(product => `<a href="${productUrl(product)}" target="_blank">${escapeHtml(product.name)}<b>${PRODUCT_TYPES[product.type]}</b></a>`).join('');
 }
 
 function renderStoreLinks(list, openedId) {
@@ -507,6 +518,10 @@ function format(number) {
 
 function escapeHtml(text) {
   return String(text).replace(/[&<>"]/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[char]);
+}
+
+function productUrl({id, type}) {
+  return `/product/${id}/${type}`;
 }
 
 function shotUrl(id, kind = 'desktop-top') {

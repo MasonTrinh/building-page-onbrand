@@ -1,6 +1,6 @@
 // Checks a built loyalty page in a real browser and takes the screenshots used to review it.
 // node tools/check-page.mjs <brand-id> [id...]     needs `node tools/server.mjs` running
-// Writes output/<id>-loyalty/: page-desktop.jpg, page-mobile.jpg, desktop-1..n.jpg and mobile-1..n.jpg (slices for reading)
+// Writes products/<id>/loyalty-page/: page-desktop.jpg, page-mobile.jpg, desktop-1..n.jpg and mobile-1..n.jpg (slices for reading)
 import {join} from 'node:path';
 import {launchBrowser, runPool} from './browser.mjs';
 
@@ -31,7 +31,7 @@ async function checkPage(browser, id, width) {
   page.on('request', request => {
     if (!/^(data:|blob:|http:\/\/localhost:4100\/)/.test(request.url())) problems.push(`loads from outside: ${request.url().slice(0, 100)}`);
   });
-  await page.goto(`http://localhost:4100/page/${id}-loyalty`);
+  await page.goto(`http://localhost:4100/product/${id}/loyalty-page`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
   problems.push(...await page.evaluate(findLayoutProblems));
@@ -122,7 +122,7 @@ async function findUnreadableText(page) {
 }
 
 async function savePictures(page, id, width) {
-  const dir = `output/${id}-loyalty`;
+  const dir = `products/${id}/loyalty-page`;
   const name = PICTURE_NAME[width];
   await page.screenshot({path: join(dir, `page-${name}.jpg`), type: 'jpeg', quality: 80, fullPage: true});
   const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);

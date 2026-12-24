@@ -24,7 +24,7 @@ function handle(request, response) {
   try {
     if (PAGE_FILES[pathname]) return sendFile(response, ...PAGE_FILES[pathname]);
     if (pathname.startsWith('/img/')) return sendShot(response, pathname);
-    if (pathname.startsWith('/page/')) return sendBuiltPage(response, pathname);
+    if (pathname.startsWith('/product/')) return sendProduct(response, pathname);
     if (pathname === '/api/data') return sendJson(response, 200, getAppData());
     if (pathname === '/api/version') return sendJson(response, 200, {version: getDataVersion(), appVersion: getAppVersion()});
     return sendJson(response, 404, {error: 'No such address.'});
@@ -42,11 +42,11 @@ function sendShot(response, pathname) {
   return sendFile(response, file, 'image/jpeg');
 }
 
-// Pages built for a store, kept in the gitignored output/ folder.
-function sendBuiltPage(response, pathname) {
-  const [, id, picture] = pathname.match(/^\/page\/([a-z0-9-]+)(\/picture)?$/) || [];
-  const file = `output/${id}/${picture ? 'page-desktop.jpg' : 'index.html'}`;
-  if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No page built yet.'});
+// Things made for a brand, kept in the gitignored products/ folder.
+function sendProduct(response, pathname) {
+  const [, id, type, picture] = pathname.match(/^\/product\/([a-z0-9-]+)\/([a-z-]+?)(\/picture)?$/) || [];
+  const file = `products/${id}/${type}/${picture ? 'page-desktop.jpg' : 'index.html'}`;
+  if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'Not made yet.'});
   return sendFile(response, file, picture ? 'image/jpeg' : 'text/html; charset=utf-8');
 }
 
