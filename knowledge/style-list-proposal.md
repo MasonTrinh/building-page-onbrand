@@ -1,39 +1,46 @@
-# Style list proposal, round 1
+# Style list proposal, round 2
 
-Status: 2026-12-24, not approved by the owner. Evidence: 93 usable home pages in `data/shots/<id>/` (screenshots and
-`measure.json`, viewed 2026-12-24). Sources and the four sieve questions: `style-sources.md`.
+Status: 2026-12-24, reviewed by the critic once, not approved by the owner. Evidence: home pages in `data/shots/<id>/`
+(screenshots and `measure.json`, viewed 2026-12-24). Sources and the four sieve questions: `style-sources.md`.
+Settled arguments: `disputes.md`.
 
-Limits: home pages only, many wearing a holiday campaign. Site groups were chosen by the maker, so shared traits inside a
-group are partly expected. Numbers are desktop values.
+Limits: home pages only, desktop only, many wearing a holiday campaign. The maker chose the groups, so shared traits inside a
+group are partly expected. Signs below are for recognising a style by eye. They are not scoring criteria yet.
 
-## Keep
+## Keep (8)
 
-| # | Style | Example ids | Signs to recognise it | Nearest neighbour and the difference |
-|---|---|---|---|---|
-| 1 | Minimal, including luxury | frama, norseprojects, therow, apc | Photos fill the screen, small plain type, square corners, hardly any color outside photos, no shadows | Editorial: that one is built from articles and headlines |
-| 2 | Editorial | kinfolk, cereal, fantasticman, vogue, gentlewoman | Issue and article structure, captions, columns, type with a voice, images of mixed sizes | Minimal: that one is built from products |
-| 3 | Swiss | larsmueller, klim | Sans serif only, strict columns, left aligned, type carries the hierarchy, little decoration | Minimal: photos lead there, type leads here |
-| 4 | Raw brutalism | drudge, yaleart, mschf, counterforms | Default or monospace type, bare links, no finishing, layout looks unstyled on purpose | Neobrutalism: that one is tidy and colorful |
-| 5 | Neobrutalism | neobrutalismdev, oatly, gumroad | Black outlines, hard offset shadows without blur, flat bright color, orderly grid | Playful pop: no outlines or hard shadows as a system there |
-| 6 | Clean online brand (DTC) | ritual, casper, getphils, nestig, allbirds | Lifestyle hero, product row, benefit icons, reviews, split image and text, pill buttons, one or two brand colors on white | Playful pop: color blocks cover the page there |
-| 7 | Playful pop | olipop, poppi, starface, magicspoon, feastables, tonys | Saturated color blocks as section backgrounds, fat characterful headlines, stickers and mascots | Clean online brand |
-| 8 | Product software | linear, attio, notion, resend, raycast, supabase | Large short headline, two buttons, big screenshot of the product, thin borders, feature grid; light or dark | Clean online brand: photos of people and goods there |
-| 9 | Dense utility | mcmaster, rockauto, uline, rakuten | Category lists and many small items on the first screen, small type, search on top | Raw brutalism: density there is a statement, here it serves finding things |
+| # | Style | Clear examples | Partial examples | Signs to look for | Nearest neighbour and the visible difference |
+|---|---|---|---|---|---|
+| 1 | Minimal, including luxury | frama, norseprojects | therow, apc (thin captures) | Few elements per screen, large empty areas, very few words, small plain type, square corners. Interface black, white or neutral; color comes from photos | Photo-led shop: many repeated product rows and banners. Editorial: headlines with captions and rules |
+| 2 | Editorial | kinfolk, vogue, fantasticman | cereal (archive grid), 032c, apartamento | Clear order of headline, short intro, caption or byline; thin rules between blocks; images of mixed sizes set in columns; a distinctive serif or display face | Minimal: no captions, bylines or rules. All examples are magazines; no store confirmed yet |
+| 3 | Raw brutalism | drudge, mschf | | System or monospace type, bare text lists and links, almost no spacing or decoration | Dense utility: that has a search box plus a category tree or item grid. Only two examples, so evidence is thin |
+| 4 | Neobrutalism | oatly | neobrutalismdev (component library, one screen), gumroad (mostly in its drawings) | Hard offset shadow without blur, together with boxes in an orderly grid. Black outlines are common but do not decide | Playful pop: may have outlines (feastables, poppi, yellowbird) but no hard shadow |
+| 5 | Clean online brand (DTC) | ritual, casper, getphils | nestig, allbirds | Lifestyle hero, product row, benefit icons, reviews, split image and text; one or two brand colors on a light page. Pill buttons are only supporting evidence | Playful pop: saturated blocks cover the page. Photo-led shop: lacks benefit icons and split explanations |
+| 6 | Playful pop | olipop, poppi, starface, feastables, tonys, magicspoon | yellowbird | Saturated color blocks as backgrounds. Often: fat characterful headlines, stickers, mascots | Clean online brand: light page, color as accent. Measured saturated share 0.23 to 0.81 here, 0.02 to 0.13 there |
+| 7 | Product software | linear, attio, notion, raycast | resend, supabase (no interface image in the first screen) | Large short headline, one or two buttons, product interface or code shown large, thin borders, feature grid; light or dark | Clean online brand: photos of people and goods |
+| 8 | Dense utility | mcmaster, rockauto, rakuten, craigslist | | Search on top plus a category tree or grid of many small items on the first screen; small type | Raw brutalism: no search or category structure. Measured 157 to 660 words per screen |
 
-## Not enough evidence yet
+## Waiting: not enough evidence
 
-| Candidate | Why it is waiting |
-|---|---|
-| Cinematic dark | ossawine fits; the other sites Ecwid labels this way (haistergin, symbolaudio, malaproject) are light or colorful today |
-| Heritage | filson is distinct; stetson and redwing look like ordinary photo-led stores |
-| Product showcase | appleairpods, dji: one product fills the stage. No source we read names it as a style |
-| Old-web nostalgia | poolsuite and spacejam; no ordinary commercial site found |
+| Candidate | What we have | What is missing |
+|---|---|---|
+| Crafted and illustrated | fishwife, graza, haistergin, springmulberry, dinnerladies share tinted backgrounds, characterful display type and drawings or ornament | No source read so far names this exact mix; Tilda "hand-drawn" and Siteinspire "illustrative" are close |
+| Swiss | larsmueller, partial | klim contradicted it. Needs sites with a visible column grid, flush-left text and strong size contrast |
+| Cinematic dark | ossawine, jackdaniels | More commercial sites |
+| Heritage | filson | stetson and redwing look like ordinary photo-led shops |
+| Expressive, experimental | txtbooks, malaproject | More sites; near what NN/g calls antidesign |
+| Product showcase | appleairpods, dji | A source that names it |
+| Old-web nostalgia | poolsuite, spacejam | An ordinary commercial site |
 
-## Merged or dropped after looking
+## Allowed result: "no distinct style"
 
-- Luxury into minimal: the only luxury house captured (therow) cannot be told from norseprojects by layout, type or color.
-  Celine, Cartier, Bottega Veneta and Balenciaga refused the capture tool, so this is weakly tested.
-- Soft lifestyle into clean online brand: nestig has the same section order and components as ritual; only the photos are warmer.
-- Dark product software into product software: linear and attio share the same structure; darkness is a trait.
-- Hand-drawn becomes a trait: graza, fishwife, yellowbird and gumroad use drawings inside different styles.
-- Corporate: ibm, govuk and accenture share no look. It names a kind of organisation.
+nike, gymshark, everlane, away, on, redwing, stetson and theordinary are photo-led shops: banner, repeated product rows, neutral
+interface. That is a common way to arrange a shop, not a recognisable style. The scorer must be able to say this plainly.
+
+## Merged or dropped
+
+- Luxury into minimal: provisional. Only therow was captured. Other luxury houses refused the tool, and the replacement batch
+  was stopped to save the owner's mobile data. Ecwid merges the two as well.
+- Soft lifestyle into clean online brand: nestig shares components with ritual, though not the section order or the page color.
+- Dark product software into product software: linear and attio share the same structure.
+- Corporate: ibm, govuk and accenture share no look.
