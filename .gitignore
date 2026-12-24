@@ -4,3 +4,12 @@ dist/
 .env.*
 !.env.example
 .DS_Store
+
+# Private or third-party material: the repo is public
+/data/
+/output/
+/private/
+*.png
+*.jpg
+*.jpeg
+*.webp
