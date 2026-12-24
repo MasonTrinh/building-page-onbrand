@@ -56,7 +56,7 @@ function findLayoutProblems() {
   const visible = [...document.querySelectorAll('body *')].filter(element => element.getBoundingClientRect().width > 1 && element.checkVisibility({visibilityProperty: true}));
   if (document.documentElement.scrollWidth > pageWidth) problems.push(`page is ${document.documentElement.scrollWidth - pageWidth}px too wide`);
   visible.filter(element => element.getBoundingClientRect().right > pageWidth + 1 && !isInScroller(element)).slice(0, 4).forEach(element => problems.push(`sticks out on the right: ${name(element)}`));
-  visible.filter(element => element.children.length === 0 && element.textContent.trim() && !/inline$/.test(getComputedStyle(element).display) && element.scrollWidth > element.clientWidth + 2)
+  visible.filter(element => element instanceof HTMLElement && element.children.length === 0 && element.textContent.trim() && !/inline$/.test(getComputedStyle(element).display) && element.scrollWidth > element.clientWidth + 2)
     .slice(0, 4).forEach(element => problems.push(`text wider than its box: ${name(element)}`));
   [...document.images].filter(image => !image.naturalWidth).forEach(image => problems.push(`broken picture: ${image.alt}`));
   [...document.images].filter(image => !image.hasAttribute('alt')).forEach(image => problems.push('picture without alt'));
