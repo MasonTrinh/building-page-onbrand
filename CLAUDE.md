@@ -1,4 +1,4 @@
-# onbrand-lab
+# building-page-onbrand
 
 Read `BRIEF.md` first. Section 1 (the owner's main prompt) wins over the rest of the brief.
 

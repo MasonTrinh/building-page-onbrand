@@ -1,4 +1,4 @@
-# onbrand-lab: starting brief
+# building-page-onbrand: starting brief
 
 Status: draft, 2026-12-24. No code yet. The owner's main prompt goes in section 1 and wins over everything below it.
 
