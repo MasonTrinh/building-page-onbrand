@@ -1,5 +1,6 @@
 // Everything the report app shows, read fresh from disk on each request.
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
+import {parse} from 'node:path';
 import {scoreSite} from './score.mjs';
 
 const PROJECTS_FILE = 'data/projects.json';
@@ -19,26 +20,44 @@ export function getAppData() {
   styles.flatMap(({knowledge}) => knowledge?.rules || []).forEach(({example}) => {
     if (example) sites[example.site] ??= getSite(example.site, library.names, projects);
   });
-  return {version: getDataVersion(), products: getProducts(), families: library.families, styles, dropped: library.dropped, signs, sites, projects};
+  const products = getProducts(library.keep, signs);
+  products.forEach(({id, name, url}) => { sites[id] ??= getSite(id, library.names, [{id, name, url}]); });
+  return {version: getDataVersion(), products, families: library.families, styles, dropped: library.dropped, signs, sites, projects};
 }
 
 // Changes when any store, capture, answer or style changes.
 export function getDataVersion() {
   const answerFiles = readdirSync('data/answers', {recursive: true}).filter(name => name.endsWith('.json')).map(name => `data/answers/${name}`);
   const shotFiles = readJson(PROJECTS_FILE).map(({id}) => `data/shots/${id}/measure.json`).filter(file => existsSync(file));
-  const productFiles = readProducts().filter(({id, type}) => isMade(id, type)).map(({id, type}) => `products/${id}/${type}/page-desktop.jpg`);
+  const productFiles = readProducts().flatMap(({id, type}) => [`products/${id}/${type}/page-desktop.jpg`, `products/${id}/${type}/report.json`, `data/shots/${id}/measure.json`]).filter(file => existsSync(file));
   const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles, ...productFiles, ...[PRODUCTS_FILE].filter(file => existsSync(file)), ...readdirSync(KNOWLEDGE_DIR).map(name => `${KNOWLEDGE_DIR}/${name}`)];
   return `${files.map(file => statSync(file).mtimeMs).reduce((sum, time) => sum + time, 0)}-${files.length}`;
 }
 
 // Changes when the page itself changes, so the open tab can reload once.
 export function getAppVersion() {
-  return ['index.html', 'app.css', 'app.js'].map(name => statSync(`tools/app/${name}`).mtimeMs).join('-');
+  return ['index.html', 'app.css', 'app.js', 'product.js'].map(name => statSync(`tools/app/${name}`).mtimeMs).join('-');
 }
 
 // What the workshop has made or will make. These brands are kept apart from the stores being scored.
-function getProducts() {
-  return readProducts().map(({id, name, type}) => ({id, name, type, isMade: isMade(id, type)}));
+function getProducts(styles, signs) {
+  return readProducts().map(({id, name, type, url}) => ({
+    ...getProject({id, name, type, url}, styles, signs),
+    isMade: isMade(id, type),
+    report: readIfThere(`products/${id}/${type}/report.json`),
+    design: readIfThere(`data/answers/${id}/design.json`),
+    pictures: getPictures(id)
+  }));
+}
+
+// Pictures taken from the brand's site, with the page each one was found on.
+function getPictures(id) {
+  const folder = `data/sources/${id}`;
+  if (!existsSync(`${folder}/thumbs`)) return [];
+  const listed = readIfThere(`${folder}/brand.json`)?.images.map(({file, page}) => [parse(file).name, page])
+    || readIfThere(`${folder}/img.json`)?.map(({k, page}) => [String(k).padStart(2, '0'), page]) || [];
+  const pages = Object.fromEntries(listed);
+  return readdirSync(`${folder}/thumbs`).map(name => parse(name).name).sort().map(name => ({name, page: pages[name] || 'home'}));
 }
 
 function readProducts() {
@@ -52,6 +71,10 @@ function isMade(id, type) {
 
 function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
+}
+
+function readIfThere(path) {
+  return existsSync(path) ? readJson(path) : null;
 }
 
 function getProject(project, styles, signs) {

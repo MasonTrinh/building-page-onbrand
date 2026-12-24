@@ -9,6 +9,7 @@ const ALLOWED_HOSTS = [`localhost:${PORT}`, `127.0.0.1:${PORT}`];
 const PAGE_FILES = {
   '/': ['tools/app/index.html', 'text/html; charset=utf-8'],
   '/app.css': ['tools/app/app.css', 'text/css; charset=utf-8'],
+  '/product.js': ['tools/app/product.js', 'text/javascript; charset=utf-8'],
   '/app.js': ['tools/app/app.js', 'text/javascript; charset=utf-8']
 };
 
@@ -24,6 +25,7 @@ function handle(request, response) {
   try {
     if (PAGE_FILES[pathname]) return sendFile(response, ...PAGE_FILES[pathname]);
     if (pathname.startsWith('/img/')) return sendShot(response, pathname);
+    if (pathname.startsWith('/source/')) return sendSource(response, pathname);
     if (pathname.startsWith('/product/')) return sendProduct(response, pathname);
     if (pathname === '/api/data') return sendJson(response, 200, getAppData());
     if (pathname === '/api/version') return sendJson(response, 200, {version: getDataVersion(), appVersion: getAppVersion()});
@@ -36,16 +38,24 @@ function handle(request, response) {
 }
 
 function sendShot(response, pathname) {
-  const [, id, kind] = pathname.match(/^\/img\/([a-z0-9-]+)\/(desktop-top|desktop-full|mobile-top)\.jpg$/) || [];
+  const [, id, kind] = pathname.match(/^\/img\/([a-z0-9-]+)\/(desktop-top|desktop-full|mobile-top|mobile-full)\.jpg$/) || [];
   const file = `data/shots/${id}/${kind}.jpg`;
+  if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No image.'});
+  return sendFile(response, file, 'image/jpeg');
+}
+
+// Small copies of the pictures found on a brand's site.
+function sendSource(response, pathname) {
+  const [, id, name] = pathname.match(/^\/source\/([a-z0-9-]+)\/([\w-]+)\.jpg$/) || [];
+  const file = `data/sources/${id}/thumbs/${name}.jpg`;
   if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No image.'});
   return sendFile(response, file, 'image/jpeg');
 }
 
 // Things made for a brand, kept in the gitignored products/ folder.
 function sendProduct(response, pathname) {
-  const [, id, type, picture] = pathname.match(/^\/product\/([a-z0-9-]+)\/([a-z-]+?)(\/picture)?$/) || [];
-  const file = `products/${id}/${type}/${picture ? 'page-desktop.jpg' : 'index.html'}`;
+  const [, id, type, picture] = pathname.match(/^\/product\/([a-z0-9-]+)\/([a-z-]+?)(\/picture|\/picture-mobile)?$/) || [];
+  const file = `products/${id}/${type}/${{'/picture': 'page-desktop.jpg', '/picture-mobile': 'page-mobile.jpg'}[picture] || 'index.html'}`;
   if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'Not made yet.'});
   return sendFile(response, file, picture ? 'image/jpeg' : 'text/html; charset=utf-8');
 }

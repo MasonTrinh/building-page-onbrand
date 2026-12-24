@@ -4,13 +4,12 @@ const LEVEL_ICON = {
   leaning: '<circle class="part" cx="7" cy="7" r="6" fill="none" stroke-width="1.6"/><path class="half" d="M7 3.4a3.6 3.6 0 0 1 0 7.2z"/>',
   none: '<circle class="none" cx="7" cy="7" r="6" fill="none" stroke-width="1.6" stroke-dasharray="2 1.77"/>'
 };
-const PRODUCT_TYPES = {'loyalty-page': 'Loyalty page'};
 const REFRESH_MS = 3000;
 const TILE_HEIGHT = 1400; // rules and answers point to a place as tile + position
 const FIRST_SCREEN_HEIGHT = 900;
 const CROP_HEIGHT = 900; // a 1440 x 900 window onto the page
 const main = document.getElementById('main');
-let products, families, styles, dropped, signs, sites, projects, styleById, projectById, version;
+let products, families, styles, dropped, signs, sites, projects, styleById, projectById, productById, version;
 const openMenus = new Set();
 let appVersion = null;
 let sortBy = null;
@@ -30,6 +29,7 @@ async function start() {
 async function loadData() {
   ({products, families, styles, dropped, signs, sites, projects, version} = await callApi('/api/data'));
   styleById = Object.fromEntries(styles.map(style => [style.id, style]));
+  productById = Object.fromEntries(products.map(product => [product.id, product]));
   projectById = Object.fromEntries(projects.map(project => [project.id, project]));
 }
 
@@ -55,22 +55,15 @@ async function refresh() {
 function route() {
   const [view, id, styleId] = location.hash.slice(2).split('/');
   const project = projectById[id];
-  if (view === 'store' && project?.state === 'ready') showProject(project, styleId);
+  if (view === 'product' && productById[id]?.isMade) showProduct(productById[id], styleId);
+  else if (view === 'store' && project?.state === 'ready') showProject(project, styleId);
   else if (view === 'style' && styleById[id]) showStyle(styleById[id]);
   else if (view === 'styles') showLibrary();
   else if (view === 'scoring') showMethod();
   else if (view === 'match') showTable();
   else if (view === 'products') showProducts();
   else showStores();
-  showTop(view, id);
-}
-
-function showProducts() {
-  const made = products.filter(({isMade}) => isMade);
-  const waiting = products.filter(({isMade}) => !isMade);
-  main.innerHTML = `${renderHead('Products', `${made.length} sản phẩm đã làm xong${waiting.length ? `, ${waiting.length} đang chờ làm` : ''}. Bấm vào ảnh để mở trang thật.`)}
-<div class="wall three">${made.map(product => `<a href="${productUrl(product)}" target="_blank"><div class="shot"><img src="${productUrl(product)}/picture" alt="" loading="lazy"></div><div class="cap"><h2>${escapeHtml(product.name)}</h2><span class="level">${PRODUCT_TYPES[product.type]}</span></div></a>`).join('')}</div>
-${waiting.length ? `<section class="split"><h2>Đang chờ làm</h2><p class="lead">${waiting.map(({name}) => escapeHtml(name)).join(', ')}</p></section>` : ''}`;
+  showTop(view, id, styleId);
 }
 
 function showStores() {
@@ -150,16 +143,23 @@ function setUpTable() {
 function showProject(project, styleId) {
   const site = sites[project.id];
   const best = getBest(project);
+  main.innerHTML = `${renderHead(escapeHtml(site.name), getVerdictText(project, best, styleById[best.style]))}
+${renderMatch(project, styleId)}
+<section><h2>Số đo trên trang.</h2>${renderFacts(project)}</section>${renderDisagreements(project)}`;
+  setUpViewer(project);
+}
+
+// The capture beside every score, the reasons, and the sample sites of the closest style. Stores and products share it.
+function renderMatch(project, styleId) {
+  const site = sites[project.id];
+  const best = getBest(project);
   const style = styleById[best.style];
   const opened = styleById[styleId] ? styleId : best.style;
-  main.innerHTML = `${renderHead(escapeHtml(site.name), getVerdictText(project, best, style))}
-<div class="bar"><div class="tabs"><button aria-pressed="true" data-shot="desktop-full">Máy tính</button><button aria-pressed="false" data-shot="mobile-top">Điện thoại</button></div><output class="soft"></output><p><a href="${site.url}" target="_blank" rel="noopener noreferrer">Mở web thật</a></p></div>
+  return `<div class="bar"><div class="tabs"><button aria-pressed="true" data-shot="desktop-full">Máy tính</button><button aria-pressed="false" data-shot="mobile-top">Điện thoại</button></div><output class="soft"></output><p><a href="${site.url}" target="_blank" rel="noopener noreferrer">Mở web thật</a></p></div>
 <div class="panes"><div class="page" tabindex="0" aria-label="Ảnh chụp store"><div><img src="${shotUrl(project.id, 'desktop-full')}" alt="Trang chủ ${escapeHtml(site.name)}"></div></div>
 <div class="results">${project.results.map(result => renderResult(project, result, result.style === opened)).join('')}</div></div>
 <section class="split"><div><h2>Vì sao ra kết luận này.</h2><p class="lead">Dựa trên ảnh trang chủ ngày ${site.day}.</p></div><div>${getReasons(project, best, style)}${getHigherNote(project, best)}${style.knowledge?.stands === 'yes' ? '' : `<p><strong>Style ${style.name} còn ít web mẫu</strong>, nên kết luận này yếu hơn các style khác.</p>`}</div></section>
-<section><h2>Đặt cạnh web mẫu.</h2><p class="lead">Style ${style.name}.</p><div class="wall ${style.pages.length > 2 ? 'four' : 'three'}"><figure>${renderShot(project.id)}<figcaption class="cap"><h2>${escapeHtml(site.name)}</h2></figcaption></figure>${style.pages.filter(id => id !== project.id).slice(0, 3).map(id => figure(id)).join('')}</div></section>
-<section><h2>Số đo trên trang.</h2>${renderFacts(project)}</section>${renderDisagreements(project)}`;
-  setUpViewer(project);
+<section><h2>Đặt cạnh web mẫu.</h2><p class="lead">Style ${style.name}.</p><div class="wall ${style.pages.length > 2 ? 'four' : 'three'}"><figure>${renderShot(project.id)}<figcaption class="cap"><h2>${escapeHtml(site.name)}</h2></figcaption></figure>${style.pages.filter(id => id !== project.id).slice(0, 3).map(id => figure(id)).join('')}</div></section>`;
 }
 
 function getVerdictText(project, best, style) {
@@ -210,7 +210,7 @@ function getHigherNote(project, best) {
 }
 
 function renderFacts({facts}) {
-  return `<div class="facts"><div><h3>Màu chiếm nhiều nhất</h3><div class="swatches">${facts.colors.map(({color, share}) => `<i style="flex:${share};background:rgb(${color})" title="${Math.round(share * 100)}%"></i>`).join('')}</div><p class="soft">Tính cả màu trong ảnh, nên chưa phải màu thương hiệu.</p></div>
+  return `<div class="facts"><div><h3>Màu chiếm nhiều nhất</h3><div class="swatches">${facts.colors.map(({color, share}) => `<i style="flex:${share * 100};background:rgb(${color})" title="${Math.round(share * 100)}%"></i>`).join('')}</div><p class="soft">Tính cả màu trong ảnh, nên chưa phải màu thương hiệu.</p></div>
 <div><h3>Phông chữ</h3><p>${facts.fonts.map(({name, share}) => `${escapeHtml(name)} ${Math.round(share * 100)}%`).join('<br>')}</p></div>
 <div><h3>Độ dày và độ rực</h3><p>${facts.wordsPerScreen} từ mỗi màn hình<br>${Math.round(facts.saturated * 100)}% trang là màu rực</p></div></div>`;
 }
@@ -280,13 +280,13 @@ function renderRule({part, rule, why, example, basis, sources}, knowledge) {
 }
 
 // Shows the part of the page the rule talks about, centred in the picture.
-function renderCrop({site, tile, at, note}) {
+function renderCrop({site, tile, at, note}, withName = true) {
   const {shotHeight, name} = sites[site];
   const top = Number(tile) ? (tile - 1) * TILE_HEIGHT : 0;
   const spot = top + at * (Number(tile) ? Math.min(TILE_HEIGHT, shotHeight - top) : FIRST_SCREEN_HEIGHT);
   const hidden = shotHeight - CROP_HEIGHT;
   const position = hidden > 0 ? Math.min(1, Math.max(0, (spot - CROP_HEIGHT / 2) / hidden)) * 100 : 0;
-  return `<figure><div class="shot"><img src="${shotUrl(site, 'desktop-full')}" style="object-position:0 ${position.toFixed(2)}%" alt="${escapeHtml(note)}" loading="lazy"></div><figcaption>${name}: ${escapeHtml(note)}</figcaption></figure>`;
+  return `<figure><div class="shot"><img src="${shotUrl(site, 'desktop-full')}" style="object-position:0 ${position.toFixed(2)}%" alt="${escapeHtml(note)}" loading="lazy"></div><figcaption>${withName ? `${name}: ` : ''}${escapeHtml(note)}</figcaption></figure>`;
 }
 
 function renderSources({sources}) {
@@ -324,7 +324,7 @@ function showMethod() {
 <section class="split"><h2>Thêm một store</h2><div><p>Anh gửi link cho em trong Claude Code. Em chụp và đọc ảnh, bảng tự hiện từng bước rồi ra số.</p></div></section>`;
 }
 
-function showTop(view, id) {
+function showTop(view, id, part) {
   const theme = document.documentElement.dataset.theme;
   const top = document.getElementById('top');
   const scrolled = top.querySelector('.menus')?.scrollTop || 0;
@@ -333,19 +333,19 @@ function showTop(view, id) {
 <nav class="menus" aria-label="Products, stores and styles"></nav>
 <nav class="pages" aria-label="Other pages">${renderPageLink('#/match', 'Match table', 'table', view === 'match')}${renderPageLink('#/scoring', 'Scoring', 'method', view === 'scoring')}</nav>
 <div class="foot"><div class="switch">${[['light', 'Light'], ['dark', 'Dark']].map(([name, text]) => `<button data-theme-name="${name}" aria-pressed="${theme === name}">${text}</button>`).join('')}</div><p class="live"><i></i><span id="clock"></span></p></div>`;
-  setUpMenu(view, id);
+  setUpMenu(view, id, part);
   top.querySelector('.menus').scrollTop = scrolled;
   showOpenedLink();
   showClock();
 }
 
-function setUpMenu(view, openedId) {
+function setUpMenu(view, openedId, part) {
   const top = document.getElementById('top');
   const menus = top.querySelector('.menus');
   const input = top.querySelector('input');
   const showMenus = () => {
     const query = toPlain(input.value.trim());
-    menus.innerHTML = query ? `<div class="list">${renderFound(query)}</div>` : renderMenus(view, openedId);
+    menus.innerHTML = query ? `<div class="list">${renderFound(query)}</div>` : renderMenus(view, openedId, part);
   };
   const toggle = name => {
     if (!openMenus.delete(name)) openMenus.add(name);
@@ -371,12 +371,12 @@ function setUpMenu(view, openedId) {
   showMenus();
 }
 
-function renderMenus(view, openedId) {
+function renderMenus(view, openedId, part) {
   const menu = (name, href, text, count, isOn, links) => {
     const isOpen = openMenus.has(name);
     return `<div class="menu"><div class="row-link">${renderPageLink(href, text, name, isOn, count, `data-menu="${name}"`)}<button data-toggle="${name}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Close' : 'Open'} the ${text} list"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></button></div>${isOpen ? `<div class="list">${links}</div>` : ''}</div>`;
   };
-  return menu('product', '#/products', 'Products', products.filter(({isMade}) => isMade).length, view === 'products', renderProductLinks(products))
+  return menu('product', '#/products', 'Products', products.filter(({isMade}) => isMade).length, view === 'products', renderProductLinks(products, view === 'product' && openedId, part))
     + menu('store', '#/', 'Stores', projects.length, !view, renderStoreLinks(projects, view === 'store' && openedId))
     + menu('style', '#/styles', 'Styles', styles.length, view === 'styles', renderStyleLinks(styles, view === 'style' && openedId));
 }
@@ -397,7 +397,7 @@ function openCurrentMenu() {
   const [view] = location.hash.slice(2).split('/');
   if (!view || view === 'store') openMenus.add('store');
   if (['styles', 'style'].includes(view)) openMenus.add('style');
-  if (view === 'products') openMenus.add('product');
+  if (['products', 'product'].includes(view)) openMenus.add('product');
 }
 
 function renderFound(query) {
@@ -406,10 +406,6 @@ function renderFound(query) {
   const made = products.filter(({isMade, name}) => isMade && toPlain(name).includes(query));
   if (!stores.length && !found.length && !made.length) return '<p>Nothing found.</p>';
   return `${made.length ? `<h2>Products</h2>${renderProductLinks(made)}` : ''}${stores.length ? `<h2>Stores</h2>${renderStoreLinks(stores)}` : ''}${found.length ? `<h2>Styles</h2>${found.map(style => renderLink(`#/style/${style.id}`, style.name)).join('')}` : ''}`;
-}
-
-function renderProductLinks(list) {
-  return list.filter(({isMade}) => isMade).map(product => `<a href="${productUrl(product)}" target="_blank">${escapeHtml(product.name)}<b>${PRODUCT_TYPES[product.type]}</b></a>`).join('');
 }
 
 function renderStoreLinks(list, openedId) {
@@ -518,10 +514,6 @@ function format(number) {
 
 function escapeHtml(text) {
   return String(text).replace(/[&<>"]/g, char => ({'&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;'})[char]);
-}
-
-function productUrl({id, type}) {
-  return `/product/${id}/${type}`;
 }
 
 function shotUrl(id, kind = 'desktop-top') {
