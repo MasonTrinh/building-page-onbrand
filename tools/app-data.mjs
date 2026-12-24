@@ -39,10 +39,11 @@ export function getAppVersion() {
   return ['index.html', 'app.css', 'app.js', 'product.js'].map(name => statSync(`tools/app/${name}`).mtimeMs).join('-');
 }
 
-// What the workshop has made or will make. These brands are kept apart from the stores being scored.
+// What the workshop has made or is making. `number` never changes, so a product can be called by it. These brands are kept apart from the stores being scored.
 function getProducts(styles, signs) {
-  return readProducts().map(({id, name, type, url}) => ({
+  return readProducts().map(({id, number, name, type, url}) => ({
     ...getProject({id, name, type, url}, styles, signs),
+    number,
     isMade: isMade(id, type),
     report: readIfThere(`products/${id}/${type}/report.json`),
     design: readIfThere(`data/answers/${id}/design.json`),

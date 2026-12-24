@@ -5,14 +5,15 @@ const SITE_PAGES = {home: 'Ảnh trên trang chủ', collection: 'Ảnh ở tran
 
 function showProducts() {
   const made = products.filter(({isMade}) => isMade);
-  main.innerHTML = `${renderHead('Products', `${made.length} brand đã làm trang loyalty. Bấm vào một brand để xem báo cáo.`)}
-<div class="wall three">${made.map(product => `<a href="${partUrl(product)}"><div class="shot"><img src="${productUrl(product)}/picture" alt="" loading="lazy"></div><div class="cap"><h2>${escapeHtml(product.name)}</h2><p>${getMatchText(product)}</p></div></a>`).join('')}</div>`;
+  const making = products.filter(({isMade}) => !isMade);
+  main.innerHTML = `${renderHead('Products', `${making.length ? `Đang làm ${making.map(getNumberedName).join(', ')}. ` : ''}${made.length} brand đã làm xong, mới nhất ở trên.`)}
+<div class="wall three">${made.map(product => `<a href="${partUrl(product)}"><div class="shot"><img src="${productUrl(product)}/picture" alt="" loading="lazy"></div><div class="cap"><h2>${getNumberedName(product)}</h2><p>${getMatchText(product)}</p></div></a>`).join('')}</div>`;
 }
 
 function showProduct(product, opened) {
   const part = PRODUCT_PARTS[opened] ? opened : 'overview';
   const render = {overview: renderOverview, match: renderMatchPart, design: renderDesign, pictures: renderPictures, page: renderPagePart}[part];
-  main.innerHTML = `<header class="report"><h1>${escapeHtml(product.name)}</h1><a class="open" href="${productUrl(product)}" target="_blank">Mở trang loyalty</a></header>
+  main.innerHTML = `<header class="report"><h1><span class="number">${product.number}</span>${escapeHtml(product.name)}</h1><a class="open" href="${productUrl(product)}" target="_blank">Mở trang loyalty</a></header>
 <nav class="parts" aria-label="Các phần của báo cáo">${Object.entries(PRODUCT_PARTS).map(([key, text]) => `<a href="${partUrl(product, key)}" ${key === part ? 'aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
 ${render(product)}`;
   if (part === 'match' && product.state === 'ready') setUpViewer(product);
@@ -71,13 +72,19 @@ function setUpPictures() {
   viewer.onclick = () => viewer.close();
 }
 
-// One line per brand. The opened brand shows the parts of its report below its name.
+// One line per brand, newest first. A brand whose page is not finished says so. The opened brand shows the parts of its report below its name.
 function renderProductLinks(list, openedId, part = 'overview') {
-  return list.filter(({isMade}) => isMade).map(product => {
+  return list.map(product => {
+    const name = `<span class="number">${product.number}</span>${escapeHtml(product.name)}`;
+    if (!product.isMade) return `<p class="making">${name}<b>đang làm</b></p>`;
     const isOpened = product.id === openedId;
     const parts = isOpened ? `<div class="sub">${Object.entries(PRODUCT_PARTS).map(([key, text]) => renderLink(partUrl(product, key), text, key === part)).join('')}</div>` : '';
-    return `<a href="${partUrl(product)}" class="${isOpened ? 'opened' : ''}">${escapeHtml(product.name)}</a>${parts}`;
+    return `<a href="${partUrl(product)}" class="${isOpened ? 'opened' : ''}">${name}</a>${parts}`;
   }).join('');
+}
+
+function getNumberedName({number, name}) {
+  return `${number}. ${escapeHtml(name)}`;
 }
 
 function getMatchText(product, count = 1) {

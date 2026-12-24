@@ -29,6 +29,7 @@ async function start() {
 async function loadData() {
   ({products, families, styles, dropped, signs, sites, projects, version} = await callApi('/api/data'));
   styleById = Object.fromEntries(styles.map(style => [style.id, style]));
+  products.sort((one, other) => other.number - one.number);
   productById = Object.fromEntries(products.map(product => [product.id, product]));
   projectById = Object.fromEntries(projects.map(project => [project.id, project]));
 }
@@ -376,7 +377,7 @@ function renderMenus(view, openedId, part) {
     const isOpen = openMenus.has(name);
     return `<div class="menu"><div class="row-link">${renderPageLink(href, text, name, isOn, count, `data-menu="${name}"`)}<button data-toggle="${name}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Close' : 'Open'} the ${text} list"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></button></div>${isOpen ? `<div class="list">${links}</div>` : ''}</div>`;
   };
-  return menu('product', '#/products', 'Products', products.filter(({isMade}) => isMade).length, view === 'products', renderProductLinks(products, view === 'product' && openedId, part))
+  return menu('product', '#/products', 'Products', products.length, view === 'products', renderProductLinks(products, view === 'product' && openedId, part))
     + menu('store', '#/', 'Stores', projects.length, !view, renderStoreLinks(projects, view === 'store' && openedId))
     + menu('style', '#/styles', 'Styles', styles.length, view === 'styles', renderStyleLinks(styles, view === 'style' && openedId));
 }
@@ -403,7 +404,7 @@ function openCurrentMenu() {
 function renderFound(query) {
   const stores = projects.filter(({id}) => toPlain(sites[id].name).includes(query));
   const found = styles.filter(({name, aliases}) => toPlain(`${name} ${aliases}`).includes(query));
-  const made = products.filter(({isMade, name}) => isMade && toPlain(name).includes(query));
+  const made = products.filter(({isMade, name, number}) => isMade && (toPlain(name).includes(query) || String(number) === query));
   if (!stores.length && !found.length && !made.length) return '<p>Nothing found.</p>';
   return `${made.length ? `<h2>Products</h2>${renderProductLinks(made)}` : ''}${stores.length ? `<h2>Stores</h2>${renderStoreLinks(stores)}` : ''}${found.length ? `<h2>Styles</h2>${found.map(style => renderLink(`#/style/${style.id}`, style.name)).join('')}` : ''}`;
 }
