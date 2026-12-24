@@ -13,7 +13,8 @@ export function getReview(id, styles, signs) {
   const rounds = readdirSync(folder).filter(name => /^\d+$/.test(name)).sort((one, other) => one - other)
     .map(round => getRound({id, round, rules, realBest, answers: answers[round] || []}, styles, signs));
   const latest = rounds.at(-1);
-  return {rules, rounds, planted: readIfThere(`${folder}/keys/planted.json`), state: getState(latest, rounds.length)};
+  const decision = getDecision(folder, latest);
+  return {rules, rounds, decision, planted: readIfThere(`${folder}/keys/planted.json`), state: decision ? 'decided' : getState(latest, rounds.length)};
 }
 
 function getRound({id, round, rules, realBest, answers}, styles, signs) {
@@ -39,6 +40,13 @@ function getRound({id, round, rules, realBest, answers}, styles, signs) {
     missing: rules.filter(rule => !checked.some(({id: ruleId}) => ruleId === rule.id)).map(({id: ruleId}) => ruleId),
     isPassed: isDone && !failed && !openFacts && sameStyle
   };
+}
+
+// Settles a disagreement left after the last round. It never hides that the reviewers did not pass the page, and it cannot wave through a wrong or missing fact.
+function getDecision(folder, latest) {
+  const decision = readIfThere(`${folder}/decision.json`);
+  if (!decision || !latest?.isDone || latest.isPassed || latest.openFacts || String(decision.round) !== latest.round) return null;
+  return decision.reviewers && decision.maker && decision.why ? decision : null;
 }
 
 function getState(latest, count) {

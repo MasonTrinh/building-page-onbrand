@@ -20,3 +20,4 @@ Read before reviewing styles, so the same point is not argued twice.
 | 2026-12-24 | Luxury, Swiss, heritage, natural, clinical back in the list | Owner asked for more styles | Accepted, shown as "few samples" | One clear sample each in `data/shots` |
 | 2026-12-24 | 214 style rules checked by three critics who did not write them | Critics | 41 fixes by the critics, 8 more here, no rule deleted | `knowledge/styles/`; sources were spot-checked, about 2 per style |
 | 2026-12-24 | luxury, clinical, heritage, natural, characters, experimental may describe one shop | Critics | Accepted, stays "few samples" until more sites are captured | One clear sample each |
+| 2026-12-24 | A built page shows the brand's own logo in the same place, yet scores only "partial" on `letterspaced_caps` while the real site scored "yes" | Style scorers | Owner approved the page | Same logo file on both; the sign's wording lets two readers judge one logo differently |

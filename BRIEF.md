@@ -82,6 +82,8 @@ Recorded verbatim on 2026-12-24.
 > 5. Dựng thử 1 trang cho 1 web thật. Đưa 3 ảnh cạnh nhau: web thật, trang AI tự làm, trang làm bằng harness.
 > 6. Harness thắng rõ thì mới viết nốt kiến thức và làm web app đầy đủ.
 
+**Changed by the owner, 2026-12-24:** disagreements left after the last review round are now decided by the maker, not the owner ("nếu sau tranh cãi bạn sẽ là người quyết định"). This replaces the last sentence of step 5 above. How: `knowledge/review.md`, "Settling a disagreement".
+
 ## 2. Goal
 
 A clickable web app that builds page prototypes for a customer. The customer gives their website and says what page

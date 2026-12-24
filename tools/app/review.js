@@ -1,6 +1,6 @@
 // Who says a page is on brand: the review part of a product, and the page that explains the process. Shares its helpers with app.js.
-const REVIEW_STATE = {none: 'Chưa kiểm duyệt', reviewing: 'Đang kiểm duyệt', fixing: 'Chưa đạt, đang sửa', failed: 'Chưa đạt', passed: 'Đạt kiểm duyệt'};
-const REVIEW_LEVEL = {none: 'none', reviewing: 'none', fixing: 'leaning', failed: 'leaning', passed: 'clear'};
+const REVIEW_STATE = {decided: 'Duyệt sau tranh cãi', none: 'Chưa kiểm duyệt', reviewing: 'Đang kiểm duyệt', fixing: 'Chưa đạt, đang sửa', failed: 'Chưa đạt', passed: 'Đạt kiểm duyệt'};
+const REVIEW_LEVEL = {decided: 'clear', none: 'none', reviewing: 'none', fixing: 'leaning', failed: 'leaning', passed: 'clear'};
 const CONFIRMED = ['Đã sửa, người xác nhận đồng ý', 'clear'];
 const RULE_RESULT = {fail: ['Trượt', 'none'], partial: ['Đạt một phần', 'leaning'], pass: ['Đạt', 'clear']};
 const FACT_KIND = {'wrong-number': 'Sai số', invented: 'Tự bịa', missing: 'Thiếu', contradiction: 'Mâu thuẫn'};
@@ -30,6 +30,7 @@ function renderReview(product) {
   const passed = byResult('pass');
   return `<p class="answer">${getReviewAnswer(review)}</p>
 ${renderRoundResults(product)}
+${renderDecision(review.decision)}
 ${bad.length ? `<section><h2>Luật chưa đạt</h2>${bad.map(item => renderRulePair(product, latest, item)).join('')}</section>` : ''}
 ${cleared.length ? `<section><h2>Chê ở vòng cuối, nay đã hết</h2><p class="lead">Ảnh bên phải là lúc bị chê. Người xác nhận đã xem lại trang mới.</p>${cleared.map(item => renderRulePair(product, latest, item)).join('')}</section>` : ''}
 ${renderFactFaults(latest)}
@@ -40,12 +41,19 @@ ${passed.length ? `<section><h2>Luật đã đạt <span class="soft">${passed.l
 <p class="lead"><a href="#/review">Các vai kiểm duyệt làm việc thế nào</a></p>`;
 }
 
-function getReviewAnswer({state, rounds}) {
+function getReviewAnswer({state, rounds, decision}) {
   const {failed, openFacts, sameStyle, checked} = rounds.at(-1);
   const partial = checked.filter(({result}) => result === 'partial').length;
   if (state === 'passed') return `Đạt sau ${rounds.length} vòng. ${partial ? `Còn ${partial} luật mới đạt một phần, xem bên dưới.` : 'Không còn luật nào trượt.'}`;
+  if (state === 'decided') return `Người chấm chưa cho đạt. ${decision.by === 'owner' ? 'Anh đã duyệt' : 'Em đã quyết cho qua'} sau khi nghe hai bên.`;
   const reasons = [failed && `${failed} luật trượt`, openFacts && `${openFacts} chỗ sai hoặc thiếu thông tin`, !sameStyle && 'khác style với web thật'].filter(Boolean).join(', ');
   return `Chưa đạt ở vòng ${rounds.length}: ${reasons}.`;
+}
+
+function renderDecision(decision) {
+  if (!decision) return '';
+  const rows = [['Tranh cãi về', decision.about], ['Người chấm nói', decision.reviewers], ['Người dựng nói', decision.maker], ['Vì sao cho qua', decision.why], ['Ai quyết', `${decision.by === 'owner' ? 'Anh' : 'Em'}, ngày ${decision.date}`]];
+  return `<section><h2>Tranh cãi đã xử</h2><table><tbody>${rows.map(([name, text]) => `<tr><td>${name}</td><td>${escapeHtml(text)}</td></tr>`).join('')}</tbody></table></section>`;
 }
 
 function renderRoundResults({review}) {
@@ -85,7 +93,7 @@ function showReviewMethod() {
   main.innerHTML = `${renderHead('Review', 'Người dựng không được tự khen. Trang chỉ “đạt” khi các vai khác đã soi và không còn lỗi.')}
 <section><h2>Sáu vai, mỗi vai một agent riêng</h2><table><thead><tr><th>Vai</th><th>Được xem</th><th>Không được xem</th><th>Phải trả về</th></tr></thead><tbody>${ROLES.map(row => `<tr>${row.map((text, index) => `<td>${index ? text : `<strong>${text}</strong>`}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
 <section class="split"><h2>Khi nào thì đạt</h2><div><ol><li>Không luật nào của hãng bị trượt. Luật đạt một phần vẫn liệt kê cho anh xem.</li><li>Không còn số sai hay thông tin tự bịa.</li><li>Trang dựng ra cùng style với web thật khi chấm bằng cùng bộ câu hỏi.</li></ol><p>Bài thử trộn ảnh chỉ để tìm chỗ lộ, không tính đạt hay trượt. Chữ “points” trên trang loyalty đã đủ lộ nguồn, nên em chỉ đếm khi họ nhận ra nhờ hình thức.</p></div></section>
-<section class="split"><h2>Một vòng chạy thế nào</h2><div><ol><li>Máy soát lỗi kỹ thuật: tràn chữ, chữ khó đọc, nút quá nhỏ. Qua bước này chưa nói gì về đúng brand.</li><li>Máy chụp trang dựng y như chụp web thật, rồi so phông, màu, góc và bóng.</li><li>Các vai chấm làm cùng lúc và không thấy bài của nhau.</li><li>Người dựng sửa, hoặc giữ nguyên nhưng phải đưa ảnh hay số đo.</li><li>Tối đa 3 vòng. Vẫn trượt thì ghi “Chưa đạt”, anh là người quyết.</li></ol></div></section>
+<section class="split"><h2>Một vòng chạy thế nào</h2><div><ol><li>Máy soát lỗi kỹ thuật: tràn chữ, chữ khó đọc, nút quá nhỏ. Qua bước này chưa nói gì về đúng brand.</li><li>Máy chụp trang dựng y như chụp web thật, rồi so phông, màu, góc và bóng.</li><li>Các vai chấm làm cùng lúc và không thấy bài của nhau.</li><li>Người dựng sửa, hoặc giữ nguyên nhưng phải đưa ảnh hay số đo.</li><li>Tối đa 3 vòng. Còn cãi nhau thì em quyết, ghi lại ý hai bên và lý do. Trang đó hiện “Duyệt sau tranh cãi”, không hiện “Đạt”. Số sai hay thông tin tự bịa thì phải sửa, không được cho qua.</li></ol></div></section>
 ${tested.map(renderPlanted).join('')}
 <section><h2>Kết quả từng trang</h2><table><thead><tr><th>Trang</th><th>Kết quả</th><th>Số vòng</th></tr></thead><tbody>${products.filter(({isMade}) => isMade).map(product => `<tr><td><a href="${partUrl(product, 'review')}">${getNumberedName(product)}</a></td><td>${getReviewTag(product)}</td><td>${product.review?.rounds.length || 0}</td></tr>`).join('')}</tbody></table></section>
 <section class="split"><h2>Điểm yếu còn lại</h2><div><ul><li>Mọi vai đều là AI cùng loại, có thể cùng mù một chỗ. Mắt anh vẫn là bước cuối.</li><li>Bộ luật chủ yếu viết từ trang chủ bản máy tính.</li><li>Con số 12 đến 16 luật và 3 vòng là lựa chọn trong quy trình, không có nghiên cứu đứng sau.</li></ul></div></section>`;

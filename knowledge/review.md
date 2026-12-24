@@ -25,8 +25,16 @@ The blind result is reported, not a pass mark: words about points give a loyalty
 1. `node tools/check-page.mjs <id>` is clean, then `node tools/review.mjs <id> <round>`.
 2. The four reviewing agents work at the same time.
 3. The maker fixes or answers with evidence in `data/review/<id>/review.json`. An answer without a picture or number does not count.
-4. A new round gets fresh material. After round 3 a page that still fails is shown as "not passed" with both sides.
-5. Points fixed after the last round go to a fresh agent (brief: `knowledge/review/confirm.md`) that writes `data/review/<id>/confirm.json`. A failed rule is cleared only this way or by the owner; a point the maker kept on purpose also needs this agent to check the reason.
+4. A new round gets fresh material. After round 3 a page that still fails is shown as "not passed" with both sides, until the disagreement is settled (below).
+5. Points fixed after the last round go to a fresh agent (brief: `knowledge/review/confirm.md`) that writes `data/review/<id>/confirm.json`. A failed rule is cleared only this way or by a recorded decision; a point the maker kept on purpose also needs this agent to check the reason.
+
+## Settling a disagreement
+Since 2026-12-24 the owner lets the maker decide what is still argued after the last round and the confirm step. The owner can overrule any decision.
+1. First try to fix the page. A decision is for a real disagreement, not for work left undone.
+2. A wrong number, an invented fact or a missing condition is never decided away. It is fixed.
+3. Look at the real site and the page side by side again. When the evidence does not clearly support the page, the reviewers win and the page is changed.
+4. Write `data/review/<id>/decision.json`: `{"round", "by": "maker|owner", "date", "about", "reviewers", "maker", "why"}`. All three views are required, and `why` names a picture or a number.
+5. The report shows "Duyệt sau tranh cãi" and who decided. It never shows such a page as passed by the reviewers.
 
 ## Testing the reviewers
 A reviewer that finds nothing may be blind. Plant known faults in a copy, give it as an ordinary page, and count what each role finds. Do it for a new role, and after any change to a brief. The list of planted faults stays in `keys/`, which no brief mentions.
