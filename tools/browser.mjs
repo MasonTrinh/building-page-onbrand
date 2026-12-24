@@ -4,14 +4,23 @@ import {existsSync} from 'node:fs';
 import {createRequire} from 'node:module';
 import {connect} from 'node:net';
 import {join} from 'node:path';
+import {interfaceAddress, startInterfaceProxy} from './interface-proxy.mjs';
 
 export const VIEWPORTS = {
   desktop: {width: 1440, height: 900},
   mobile: {width: 390, height: 844, isMobile: true, hasTouch: true}
 };
 
+const localAddress = process.env.NETWORK_INTERFACE ? interfaceAddress(process.env.NETWORK_INTERFACE) : undefined;
+
 export async function launchBrowser() {
-  return loadPlaywright().chromium.launch({channel: 'chrome', headless: true});
+  const options = {channel: 'chrome', headless: true};
+  if (localAddress) {
+    const proxy = await startInterfaceProxy(localAddress);
+    options.proxy = {server: proxy.url};
+    process.on('exit', () => console.log(`downloaded ${Math.round(proxy.traffic.bytesReceived / 1e6)} MB over ${process.env.NETWORK_INTERFACE}`));
+  }
+  return loadPlaywright().chromium.launch(options);
 }
 
 export async function openPage(browser, url, viewportName = 'desktop') {
@@ -39,7 +48,8 @@ export async function runPool(items, worker, size = 4) {
 export async function waitForNetwork(maxMinutes = 20) {
   const deadline = Date.now() + maxMinutes * 60000;
   // Either address family is enough: a line can lose IPv4 and keep IPv6.
-  while (!(await Promise.all(['1.1.1.1', '2606:4700:4700::1111'].map(canConnect))).includes(true)) {
+  const hosts = localAddress ? ['1.1.1.1'] : ['1.1.1.1', '2606:4700:4700::1111'];
+  while (!(await Promise.all(hosts.map(canConnect))).includes(true)) {
     if (Date.now() > deadline) throw new Error(`machine offline for ${maxMinutes} minutes`);
     await new Promise(resolve => setTimeout(resolve, 3000));
   }
@@ -47,7 +57,7 @@ export async function waitForNetwork(maxMinutes = 20) {
 
 function canConnect(host) {
   return new Promise(resolve => {
-    const socket = connect({host, port: 443, timeout: 3000});
+    const socket = connect({host, port: 443, timeout: 3000, localAddress});
     const finish = online => { socket.destroy(); resolve(online); };
     socket.on('connect', () => finish(true));
     socket.on('error', () => finish(false));
