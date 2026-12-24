@@ -1,55 +1,55 @@
 {
  "id": "technical",
  "stands": "no",
- "standsWhy": "Hai trang mẫu không cùng một style: nickfouquet là xưởng mũ thủ công dùng chữ máy đánh chữ như một cuốn sổ lưu trữ, còn nothing là hãng điện tử dùng chữ chấm và ảnh lớn. Chúng chỉ chung lớp chữ nhỏ kiểu nhãn máy, và không trang nào có bảng thông số trong phần đã chụp. Nên hạ xuống thành một 'lớp chi tiết' ghép được vào style khác.",
- "intro": "Đây là một lớp chi tiết: nhãn chữ đều nét, đánh số, mã, ngày giờ và lưới lộ rõ, gợi cảm giác tài liệu kỹ thuật hoặc sổ kho. Người xem thấy chính xác, có hệ thống, hơi lạnh hoặc hơi hoài niệm tùy kiểu chữ.",
- "origin": "Chữ đều nét (mọi ký tự rộng bằng nhau) sinh ra vì máy đánh chữ, sau này được dân lập trình dùng tiếp, nên nó vừa gợi giấy tờ cũ vừa gợi mã máy [1]. Có thể thấy hai sắc thái đó ở hai trang mẫu: nickfouquet nghiêng về giấy tờ cũ, nothing nghiêng về máy móc. Trong bán hàng, ecomm.design mô tả hãng túi DSPTCH dùng đen trắng, chữ đều nét và để lộ mã hàng, xem đó là cách gợi bảng thông số [2]. Adobe gọi một kiểu gần đó là 'Hyper Industrial' năm 2026, lấy cảm hứng từ bản vẽ kỹ thuật [3]. Chưa tìm được nguồn lịch sử thiết kế độc lập nào coi đây là một style web riêng.",
+ "standsWhy": "The two samples do not share one style: nickfouquet is a handmade hat workshop that uses typewriter type like an archive ledger, while nothing is an electronics company that uses dot-matrix type and large images. They share only a layer of small text in the style of machine labels, and neither page has a spec table in the captured part. It should be downgraded to a 'detail layer' that can be combined with another style.",
+ "intro": "This is a detail layer: monospaced labels, numbering, codes, dates and times, and a visible grid, suggesting technical documents or a stock ledger. Viewers find it precise, systematic, and slightly cold or slightly nostalgic depending on the typeface.",
+ "origin": "Monospaced type (every character has the same width) was born because of the typewriter and was later taken up by programmers, so it suggests both old paperwork and computer code [1]. Both shades can be seen in the two samples: nickfouquet leans toward old paperwork, nothing leans toward machines. In retail, ecomm.design describes the bag brand DSPTCH as using black and white, monospaced type and exposed product codes, and sees that as a way to suggest a spec sheet [2]. Adobe calls a nearby look 'Hyper Industrial' in 2026, inspired by technical drawings [3]. No independent design history source has been found that treats this as a separate web style.",
  "fits": [
-  "Đồ có thông số thật đáng khoe: túi kỹ thuật, dụng cụ, thiết bị điện tử; mã và chất liệu ở đây là thông tin, không phải trang trí.",
-  "Thương hiệu kể chuyện quy trình hoặc bộ sưu tập có đánh số, như nickfouquet.",
-  "Khách sành, thích xem kỹ chi tiết."
+  "Items with real specs worth showing: technical bags, tools, electronic devices; codes and materials here are information, not decoration.",
+  "Brands that tell the story of a process or of numbered collections, like nickfouquet.",
+  "Discerning customers who like to look closely at details."
  ],
  "avoid": [
-  "Trang có nhiều đoạn văn dài: chữ đều nét đọc chậm hơn chữ thường [4].",
-  "Đồ cho trẻ em, chăm sóc sức khỏe, đồ ăn: dễ tạo cảm giác lạnh.",
-  "Hãng không có mã, số liệu hay quy trình thật: nhãn sẽ thành đồ giả."
+  "Pages with many long passages: monospaced type reads more slowly than regular type [4].",
+  "Children's products, health care, food: it easily feels cold.",
+  "Brands with no real codes, figures or process: the labels become fake."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Căn chữ và ảnh theo một lưới cột thấy được, cho phép để trống hẳn một cột. Thấy rõ ở nickfouquet (1 trên 2 mẫu): ba cột ảnh sát nhau, chữ bám mép cột.",
-   "why": "Lưới lộ rõ tạo cảm giác tài liệu được sắp có hệ thống.",
+   "part": "Layout",
+   "rule": "Align text and images to a visible column grid, and allow one column to be left completely empty. Seen clearly on nickfouquet (1 of 2 samples): three columns of images set tight together, text held to the column edges.",
+   "why": "A visible grid gives the feeling of documents arranged systematically.",
    "example": {
     "site": "nickfouquet",
     "tile": 1,
     "at": 0.6,
-    "note": "Chữ ở cột một, ảnh ở cột hai, cột ba để trống"
+    "note": "Text in column one, image in column two, column three left empty"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Mở mỗi phần bằng một nhãn ngắn cùng một khuôn, ví dụ '--FEATURED COLLECTION', hoặc đánh số các bước. Nickfouquet làm đều cả trang; nothing dùng dòng nhãn chữ chấm trên tiêu đề ở vài phần.",
-   "why": "Nhãn lặp lại giúp người xem biết đang ở mục nào, như tra sổ.",
+   "part": "Page rhythm",
+   "rule": "Open each section with a short label in one fixed format, for example '--FEATURED COLLECTION', or number the steps. Nickfouquet does this consistently across the page; nothing uses a dot-matrix label line above the heading in a few sections.",
+   "why": "Repeated labels help viewers know which section they are in, like looking something up in a ledger.",
    "example": {
     "site": "nickfouquet",
     "tile": 3,
     "at": 0.08,
-    "note": "Nhãn '--SIGNATURE HATS' mở phần, bên dưới là danh sách đánh số"
+    "note": "The label '--SIGNATURE HATS' opens the section, with a numbered list below"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Dùng chữ đều nét, in hoa, cỡ nhỏ cho nhãn, menu, nút và mã; thấy ở 2 trên 2 mẫu. Đoạn đọc dài và tiêu đề nên dùng chữ thường như nothing, vốn chỉ để khoảng 7% chữ là kiểu đều nét.",
-   "why": "Chữ đều nét làm chậm việc đọc, nên hợp với mẩu ngắn hơn đoạn dài.",
+   "part": "Type",
+   "rule": "Use small, uppercase monospaced type for labels, menus, buttons and codes; seen on 2 of 2 samples. Long reading passages and headings should use regular type as nothing does, where only about 7% of the text is monospaced.",
+   "why": "Monospaced type slows reading, so it suits short pieces better than long passages.",
    "example": {
     "site": "nothing",
     "tile": 4,
     "at": 0.3,
-    "note": "Nút 'READ THE INTERVIEW' đều nét, tiêu đề và mô tả thì không"
+    "note": "The 'READ THE INTERVIEW' button is monospaced; the heading and description are not"
    },
    "basis": "both",
    "sources": [
@@ -57,27 +57,27 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Nếu muốn cả trang chỉ một cỡ chữ như nickfouquet (12px, cả tiêu đề), phải bù bằng ảnh lớn và khoảng trống, và kiểm lại độ dễ đọc. Đây là lựa chọn cực đoan, 1 trên 2 mẫu.",
-   "why": "Bỏ chênh lệch cỡ chữ thì thứ tự đọc phải do vị trí và ảnh gánh.",
+   "part": "Type",
+   "rule": "If you want one font size for the whole page like nickfouquet (12px, headings included), you must make up for it with large images and empty space, and check readability again. This is an extreme choice, on 1 of 2 samples.",
+   "why": "Without differences in font size, position and images have to carry the reading order.",
    "example": {
     "site": "nickfouquet",
     "tile": 2,
     "at": 0.85,
-    "note": "Tên bộ sưu tập và đoạn mô tả cùng cỡ, ảnh dẫn mắt"
+    "note": "The collection name and description are the same size, and the image leads the eye"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Màu",
-   "rule": "Giữ giao diện đen, trắng, xám; tối đa một màu nhấn cho thông báo hoặc giảm giá. Nothing dùng vàng ở dải thông báo; DSPTCH dùng đỏ cho giá giảm.",
-   "why": "Ít màu gợi giấy tờ kỹ thuật và để màu của sản phẩm nổi lên.",
+   "part": "Color",
+   "rule": "Keep the interface black, white and gray; at most one accent color for announcements or discounts. Nothing uses yellow in its announcement bar; DSPTCH uses red for sale prices.",
+   "why": "Few colors suggest technical paperwork and let the product's color stand out.",
    "example": {
     "site": "nothing",
     "tile": "first-screen",
     "at": 0.03,
-    "note": "Dải vàng là màu duy nhất của giao diện, còn lại đen trắng xám"
+    "note": "The yellow bar is the only color in the interface; the rest is black, white and gray"
    },
    "basis": "both",
    "sources": [
@@ -85,53 +85,53 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Để chữ nhỏ thưa quanh ảnh, không dồn thành khối kín: nothing khoảng 28 từ mỗi màn hình, nickfouquet khoảng 72. Nếu cần bảng thông số dày, đặt nó thành một phần riêng.",
-   "why": "Chữ nhỏ mà dày thì thành khó đọc chứ không thành chính xác.",
+   "part": "Spacing",
+   "rule": "Keep small text sparse around the images; do not pack it into a solid block: nothing has about 28 words per screen, nickfouquet about 72. If you need a dense spec table, make it a separate section.",
+   "why": "Small text packed densely becomes hard to read, not precise.",
    "example": {
     "site": "nickfouquet",
     "tile": 5,
     "at": 0.3,
-    "note": "Bảng tên, mùa và ngày đứng riêng giữa vùng trống"
+    "note": "A table of names, seasons and dates stands alone in an empty area"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Chụp cận chi tiết cấu tạo hoặc quy trình làm: cổng cắm, nút bấm, cuộn chỉ. Thấy ở 2 trên 2 mẫu.",
-   "why": "Lớp chữ kỹ thuật chỉ đáng tin khi ảnh cũng cho thấy cách món đồ được làm ra.",
+   "part": "Images",
+   "rule": "Shoot close-ups of construction details or the making process: ports, buttons, spools of thread. Seen on 2 of 2 samples.",
+   "why": "The technical text layer is credible only when the images also show how the item is made.",
    "example": {
     "site": "nothing",
     "tile": 2,
     "at": 0.45,
-    "note": "Cận cảnh nút TALK, cổng cắm và lưới loa"
+    "note": "Close-up of the TALK button, the port and the speaker grille"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Dùng góc vuông hoặc bo rất nhỏ, không bóng đổ, liên kết gạch chân. Đo được nút bo 4px và khối bo 8px ở nothing, khối góc vuông ở nickfouquet; cả 2 mẫu không có bóng.",
-   "why": "Khối phẳng và liên kết trần gợi biểu mẫu, nhãn máy.",
+   "part": "Blocks and buttons",
+   "rule": "Use square corners or very small rounding, no shadows, and underlined links. Measured: buttons rounded at 4px and blocks rounded at 8px on nothing, square blocks on nickfouquet; both 2 samples have no shadows.",
+   "why": "Flat blocks and bare links suggest forms and machine labels.",
    "example": {
     "site": "nothing",
     "tile": 3,
     "at": 0.4,
-    "note": "Tên sản phẩm gạch chân kèm mũi tên nhỏ, không khung"
+    "note": "Underlined product name with a small arrow, no frame"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Lời văn",
-   "rule": "Viết nhãn như ghi sổ: tên, số, mã, ngày, chất liệu. Mỗi mã hay con số phải là thông tin thật mà khách dùng được, như tên vải và mã hàng ở DSPTCH.",
-   "why": "Chi tiết thật tạo niềm tin; mã bịa thì khách trong nghề nhận ra ngay.",
+   "part": "Copy",
+   "rule": "Write labels like ledger entries: name, number, code, date, material. Every code or number must be real information the customer can use, like the fabric names and product codes at DSPTCH.",
+   "why": "Real details build trust; customers in the trade spot made-up codes right away.",
    "example": {
     "site": "nickfouquet",
     "tile": 5,
     "at": 0.31,
-    "note": "Dòng ghi tên bộ sưu tập, mùa FW26 và ngày"
+    "note": "A line recording the collection name, the season FW26 and the date"
    },
    "basis": "both",
    "sources": [
@@ -140,40 +140,40 @@
   }
  ],
  "mistakes": [
-  "Đặt cả đoạn văn dài bằng chữ đều nét cỡ nhỏ.",
-  "Chữ nhãn xám quá nhạt; ở nickfouquet nhiều dòng rất mờ, không nên chép.",
-  "Rắc tọa độ, mã vạch, dấu cộng ở góc mà không có nghĩa.",
-  "Coi chữ đều nét là đủ để gọi tên style: graza, starface và raycast cũng có nhưng trông khác hẳn nhau."
+  "Setting whole long passages in small monospaced type.",
+  "Gray label text that is too pale; many lines on nickfouquet are very faint and should not be copied.",
+  "Scattering coordinates, barcodes and plus signs in the corners with no meaning.",
+  "Treating monospaced type as enough to name a style: graza, starface and raycast have it too but look completely different from each other."
  ],
- "slop": "Bản lười: nền đen, chữ đều nét xanh lá, tọa độ giả, 'SYS.01', đường kẻ và dấu cộng khắp nơi. Nhìn có vẻ kỹ thuật nhưng không nói gì về sản phẩm. Tránh bằng cách liệt kê trước các thông số thật của khách rồi mới thiết kế nhãn cho chúng; không có thông số thì bỏ lớp này.",
+ "slop": "The lazy version: black background, green monospaced type, fake coordinates, 'SYS.01', lines and plus signs everywhere. It looks technical but says nothing about the product. Avoid it by listing the customer's real specs first and only then designing labels for them; if there are no specs, drop this layer.",
  "sources": [
   {
    "n": 1,
    "title": "Monospaced Fonts Glance in the Rearview Mirror, Then Look Towards the Future (AIGA Eye on Design)",
    "url": "https://eyeondesign.aiga.org/monospaced-fonts-glance-in-the-rearview-mirror-then-look-towards-the-future/",
    "viewed": "2026-12-24",
-   "says": "Angela Riechers, 10/5/2022. Chữ đều nét ra đời do yêu cầu cơ khí của máy đánh chữ, sau được dân lập trình dùng; vừa gợi hoài niệm vừa gợi mã máy."
+   "says": "Angela Riechers, 10 May 2022. Monospaced type came from the mechanical requirements of the typewriter and was later used by programmers; it suggests both nostalgia and computer code."
   },
   {
    "n": 2,
    "title": "DSPTCH (ecomm.design)",
    "url": "https://ecomm.design/site/dsptch/",
    "viewed": "2026-12-24",
-   "says": "Bài phân tích một cửa hàng: đen trắng không màu nhấn, đỏ chỉ cho giá giảm, tiêu đề Trade Gothic Next, chữ thường IBM Plex Mono, để lộ mã hàng trên thẻ; tên vật liệu như Dyneema, X-PAC chỉ đọc qua tóm tắt tìm kiếm. DSPTCH không nằm trong bộ ảnh đã chụp."
+   "says": "Analysis of one store: black and white with no accent color, red only for sale prices, headings in Trade Gothic Next, body text in IBM Plex Mono, product codes exposed on the cards; material names such as Dyneema and X-PAC were read only through a search summary. DSPTCH is not in the captured image set."
   },
   {
    "n": 3,
    "title": "Hyper Industrial (Adobe Express)",
    "url": "https://www.adobe.com/express/learn/blog/microtrends-hyper-industrial",
    "viewed": "2026-12-24",
-   "says": "Blog hãng bán công cụ thiết kế, 29/7/2026, nguồn yếu: lưới, hình học, vạch đo, mũi tên, nhãn, lấy từ bản vẽ kỹ thuật."
+   "says": "Blog of a company selling design tools, 29 July 2026, weak source: grids, geometry, measuring marks, arrows, labels, taken from technical drawings."
   },
   {
    "n": 4,
    "title": "Monospaced Fonts (Communication Arts)",
    "url": "https://www.commarts.com/columns/monospaced-fonts",
    "viewed": "2026-12-24",
-   "says": "Allan Haley, trang không ghi ngày. Bề rộng cố định tạo khoảng cách không đều và cản trở việc đọc; kiểu cứng hơn thì gợi công nghiệp, kiểu máy đánh chữ gợi hoài niệm."
+   "says": "Allan Haley, page shows no date. Fixed width creates uneven spacing and hinders reading; stiffer styles suggest industry, typewriter styles suggest nostalgia."
   }
  ]
 }

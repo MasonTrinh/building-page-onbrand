@@ -1,108 +1,108 @@
 {
  "id": "softlight",
  "stands": "weak",
- "standsWhy": "Nhìn ra ngay là trang giới thiệu phần mềm và nhiều hãng không liên quan cùng dùng, nhưng dấu hiệu mạnh nhất là ảnh giao diện phần mềm, tức là loại hàng chứ không hẳn là style. Khung trang gần như trùng với bản nền tối, nên có thể coi hai bản là hai màu nền của một style 'trang phần mềm'.",
- "intro": "Trang nền trắng hoặc xám rất nhạt, một câu tiêu đề lớn và ngắn, rồi cho xem ngay giao diện phần mềm. Người xem thấy gọn, sáng, đáng tin và hiểu sản phẩm trông ra sao trước khi đăng ký.",
- "origin": "Chưa tìm được nguồn nào ghi rõ ai bắt đầu bản nền sáng. Nhà thiết kế Daryl Ginn cho rằng trang Stripe năm 2020 đã dẫn một đợt xu hướng với mảng màu chéo và dải chuyển màu, trước khi Linear kéo mọi người sang nền tối [1]. Một bài khác giải thích các trang phần mềm giống nhau vì nhiều hãng thử nghiệm rồi giữ lại bố cục quen thuộc mà người dùng đã biết cách đọc [2]. Vì vậy nên hiểu đây là một thói quen chung của ngành phần mềm, không phải một trào lưu có người sáng lập.",
+ "standsWhy": "It is instantly recognizable as a software marketing page, and many unrelated companies use it, but the strongest sign is the image of the software interface, which is the type of product rather than truly a style. The page frame is almost identical to the dark version, so the two can be seen as two background colors of one 'software page' style.",
+ "intro": "A page with a white or very pale gray background, one large short headline, then the software interface shown right away. Viewers find it tidy, bright and trustworthy, and understand what the product looks like before signing up.",
+ "origin": "No source has been found that clearly records who started the light version. Designer Daryl Ginn believes the 2020 Stripe page led a wave of trends with slanted color areas and gradients, before Linear pulled everyone to dark backgrounds [1]. Another article explains that software sites look alike because many companies test and then keep familiar layouts that users already know how to read [2]. So it is best understood as a shared habit of the software industry, not a movement with a founder.",
  "fits": [
-  "Phần mềm bán cho công ty hoặc nhóm làm việc: người mua muốn thấy giao diện trước khi quyết định [3].",
-  "Dịch vụ tài chính, quản lý, dữ liệu: nền sáng và bảng số gọn gàng tạo cảm giác minh bạch (thấy ở ramp).",
-  "Trang giới thiệu tính năng, trang giá, trang đăng ký dùng thử: cần đọc nhanh và có một việc để bấm.",
-  "Khách phổ thông, nhiều lứa tuổi: chữ tối trên nền sáng thường dễ đọc hơn [4]."
+  "Software sold to companies or teams: buyers want to see the interface before deciding [3].",
+  "Finance, management and data services: a light background and tidy tables of numbers give a feeling of transparency (seen on ramp).",
+  "Feature pages, pricing pages, trial signup pages: they need quick reading and one thing to click.",
+  "General audiences of many ages: dark text on a light background is usually easier to read [4]."
  ],
  "avoid": [
-  "Cửa hàng bán đồ vật: không có giao diện để khoe thì trang chỉ còn khối trắng và chữ xám.",
-  "Thương hiệu sống nhờ cảm xúc như thời trang, mỹ phẩm, đồ ăn: cách nói và hình ở đây quá trung tính.",
-  "Hãng cần khác hẳn đối thủ phần mềm: nhiều trang trong ngành đã giống nhau [5]."
+  "Stores selling physical goods: with no interface to show, only white blocks and gray text are left.",
+  "Brands that live on emotion such as fashion, cosmetics, food: the wording and images here are too neutral.",
+  "Companies that need to look clearly different from software competitors: many sites in the industry already look alike [5]."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Màn hình đầu xếp giữa trang theo thứ tự: một câu tiêu đề, tối đa hai dòng giải thích, một cụm nút hoặc ô nhập email, rồi giao diện sản phẩm ló lên ở nửa dưới. Thấy ở 3 trên 3 trang mẫu; riêng ramp thay dòng giải thích bằng một con số nhỏ phía trên.",
-   "why": "Người xem biết sản phẩm là gì, bấm vào đâu và trông thế nào mà chưa cần cuộn.",
+   "part": "Layout",
+   "rule": "Center the first screen in this order: one headline, at most two lines of explanation, one group of buttons or an email field, then the product interface peeking up in the lower half. Seen on 3 of 3 samples; only ramp replaces the explanation with a small number above.",
+   "why": "Viewers know what the product is, where to click and what it looks like without scrolling.",
    "example": {
     "site": "attio",
     "tile": "first-screen",
     "at": 0.5,
-    "note": "Tiêu đề, dòng phụ, hai nút, rồi cửa sổ phần mềm bắt đầu ở khoảng hai phần ba màn hình"
+    "note": "Headline, subline, two buttons, then the software window starts at about two thirds of the screen"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Sau màn hình đầu, lặp lại nhịp: tiêu đề ngắn, một đoạn giải thích ngắn, một mảnh giao diện minh họa đúng ý đó. Từ phần thứ hai có thể chuyển sang canh trái như cả 3 trang mẫu.",
-   "why": "Mỗi phần chỉ chứng minh một ý nên người xem lướt vẫn theo kịp.",
+   "part": "Page rhythm",
+   "rule": "After the first screen, repeat the rhythm: a short heading, a short explanation, a piece of the interface that illustrates exactly that idea. From the second section you can switch to left alignment, as all 3 samples do.",
+   "why": "Each section proves only one idea, so people who skim can still follow.",
    "example": {
     "site": "attio",
     "tile": 4,
     "at": 0.3,
-    "note": "Một ý 'Run every motion', ngay dưới là bảng kéo thả minh họa ý đó"
+    "note": "One idea, 'Run every motion', with a drag-and-drop board illustrating it right below"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Dùng một họ chữ không chân cho gần như cả trang. Trên máy tính, tiêu đề chính 64 đến 80px, dòng sát (chiều cao dòng xấp xỉ cỡ chữ), độ đậm 400 đến 600; chữ thường 14 đến 16px. Trên điện thoại tiêu đề chính còn 40px ở 3 trên 3 trang mẫu.",
-   "why": "Chênh lệch cỡ lớn làm rõ thứ tự đọc mà không cần thêm màu hay khung.",
+   "part": "Type",
+   "rule": "Use one sans serif family for almost the whole page. On desktop, main headline 64 to 80px, tight lines (line height roughly equal to the font size), weight 400 to 600; body text 14 to 16px. On phones the main headline drops to 40px on 3 of 3 samples.",
+   "why": "A large size difference makes the reading order clear without extra color or frames.",
    "example": {
     "site": "notion",
     "tile": "first-screen",
     "at": 0.25,
-    "note": "Tiêu đề 80px, dòng phụ nhỏ hẳn, không có cỡ chữ lưng chừng"
+    "note": "80px headline, much smaller subline, no in-between sizes"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Ở tiêu đề từng phần, viết câu chính bằng màu gần đen và câu giải thích nối tiếp bằng màu xám, cùng cỡ chữ. Thấy ở attio; supabase bản nền sáng cũng dùng hai mức màu nhưng có tiêu đề đặt câu xám trước. notion và ramp không dùng.",
-   "why": "Một khối chữ có hai mức nhấn, mắt đọc câu đậm trước.",
+   "part": "Type",
+   "rule": "In section headings, write the main sentence in near black and the explaining sentence that follows in gray, at the same size. Seen on attio; the light version of supabase also uses two color levels but has headings that put the gray sentence first. notion and ramp do not use it.",
+   "why": "One block of text has two levels of emphasis, and the eye reads the dark sentence first.",
    "example": {
     "site": "attio",
     "tile": 2,
     "at": 0.27,
-    "note": "Câu đầu gần đen, câu sau xám cùng cỡ"
+    "note": "First sentence near black, next sentence gray at the same size"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Màu",
-   "rule": "Để nền trắng hoặc xám rất nhạt chiếm phần lớn trang (điểm ảnh gần trắng: attio 92%, notion 85%, ramp 59%). Chỉ chọn một cách nhấn cho nút chính: đen, hoặc một màu riêng của hãng như vàng chanh của ramp. Ramp đặt thêm nút đen cạnh nút vàng chanh, nên mẫu này không giữ thật chặt.",
-   "why": "Nền yên thì màu trong giao diện và nút chính mới nổi lên.",
+   "part": "Color",
+   "rule": "Let a white or very pale gray background take up most of the page (near-white pixels: attio 92%, notion 85%, ramp 59%). Choose only one way to emphasize the main button: black, or one brand color such as ramp's lime yellow. Ramp also places a black button next to the lime yellow one, so this sample does not hold to it strictly.",
+   "why": "Only when the background is quiet do the colors in the interface and the main button stand out.",
    "example": {
     "site": "ramp",
     "tile": "first-screen",
     "at": 0.39,
-    "note": "Vàng chanh chỉ dành cho nút cần bấm"
+    "note": "Lime yellow is reserved for the button to click"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Chừa vùng trống rõ trước mỗi tiêu đề phần, không lấp bằng hình trang trí. Mức chữ ở mẫu là 90 đến 134 từ mỗi màn hình; nếu vượt xa mức này thì tách phần hoặc cắt chữ.",
-   "why": "Trang nhiều tính năng dễ thành danh sách dài, khoảng trống giúp thấy ranh giới giữa các ý.",
+   "part": "Spacing",
+   "rule": "Leave a clear empty area before each section heading; do not fill it with decorative images. The amount of text in the samples is 90 to 134 words per screen; if you go far beyond this, split the section or cut text.",
+   "why": "A page with many features easily becomes a long list; empty space shows the boundaries between ideas.",
    "example": {
     "site": "notion",
     "tile": 2,
     "at": 0.57,
-    "note": "Khoảng trắng lớn tách phần 'All your context' khỏi phần trên"
+    "note": "A large white gap separates the 'All your context' section from the one above"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Dùng giao diện thật có dữ liệu đọc được làm hình chính, ít nhất 3 hình trên trang chủ và đặt hình đầu tiên gần đầu trang. Có thể cắt lấy một góc giao diện rồi cho mờ dần ở mép.",
-   "why": "Người mua phần mềm muốn thấy thứ mình sẽ dùng; hình trừu tượng dễ làm họ bực.",
+   "part": "Images",
+   "rule": "Use the real interface with readable data as the main image, with at least 3 images on the home page and the first one near the top. You can crop to one corner of the interface and fade it out at the edge.",
+   "why": "Software buyers want to see what they will use; abstract images easily annoy them.",
    "example": {
     "site": "attio",
     "tile": 2,
     "at": 0.8,
-    "note": "Bảng công ty có tên, điểm số và hộp soạn email, không phải các ô xám giả"
+    "note": "A company table with names, scores and an email composer, not fake gray boxes"
    },
    "basis": "both",
    "sources": [
@@ -110,35 +110,35 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Ngăn khối bằng viền 1px nhạt, nền xám nhạt hoặc nền kem; bóng đổ nếu có thì mềm. Không dùng bóng cứng hay viền dày: đo được 0 trên cả 3 trang mẫu.",
-   "why": "Khung nhẹ giữ trật tự mà không tranh chú ý với giao diện bên trong.",
+   "part": "Blocks and buttons",
+   "rule": "Separate blocks with a pale 1px border, a pale gray background or a cream background; if there is a shadow, keep it soft. Do not use hard shadows or thick borders: measured 0 on all 3 samples.",
+   "why": "Light frames keep order without competing for attention with the interface inside.",
    "example": {
     "site": "ramp",
     "tile": 3,
     "at": 0.3,
-    "note": "Ba khối nền kem, bên trong là cửa sổ trắng với bóng rất nhẹ"
+    "note": "Three blocks with cream backgrounds, each holding a white window with a very light shadow"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Chọn một kiểu góc nút rồi giữ gần như cả trang: attio bo 10px, notion bo tròn hai đầu, ramp bo 6 đến 8px. Cạnh nút chính chỉ đặt thêm một nút phụ nhạt hơn.",
-   "why": "Góc nút là dấu nhận diện nhỏ nhưng lặp nhiều; trộn kiểu làm trang như ghép từ nhiều nơi.",
+   "part": "Blocks and buttons",
+   "rule": "Choose one button corner style and keep it across almost the whole page: attio rounds at 10px, notion uses pill shapes, ramp rounds at 6 to 8px. Next to the main button place only one lighter secondary button.",
+   "why": "The button corner is a small identity mark but repeats often; mixing styles makes the page look pieced together from many places.",
    "example": {
     "site": "notion",
     "tile": "first-screen",
     "at": 0.45,
-    "note": "Nút chính đen, nút phụ xám nhạt, cùng dáng tròn hai đầu"
+    "note": "Black main button, pale gray secondary button, both pill-shaped"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chuyển động",
-   "rule": "Nếu cho phần tử hiện dần khi cuộn thì để 100 đến 400 mili giây, không quá 500, chỉ chạy một lần và bỏ trên điện thoại. Muốn cho thấy thao tác thì dùng đoạn hình động ngắn của giao diện thật.",
-   "why": "Hiện chậm làm người xem cuộn qua khi nội dung còn trống.",
+   "part": "Motion",
+   "rule": "If elements fade in on scroll, use 100 to 400 milliseconds, no more than 500, run it only once and drop it on phones. To show an action, use a short animated clip of the real interface.",
+   "why": "A slow fade-in makes viewers scroll past while the content is still empty.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -147,68 +147,68 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Tiêu đề chính 4 đến 8 từ, nút ghi đúng việc sẽ xảy ra như 'dùng miễn phí' hoặc 'xem thử': thấy ở 3 trên 3 trang mẫu. Nên nói kết quả cho người dùng như ramp; tiêu đề của attio chỉ là một lời chào.",
-   "why": "Câu ngắn chịu được cỡ chữ lớn và đọc xong trong một lần nhìn.",
+   "part": "Copy",
+   "rule": "Keep the main headline to 4 to 8 words, and have the button say exactly what will happen, such as use for free or see a demo: seen on 3 of 3 samples. Prefer stating the result for the user, as ramp does; attio's headline is only a greeting.",
+   "why": "A short sentence can take a large size and is read in one look.",
    "example": {
     "site": "ramp",
     "tile": "first-screen",
     "at": 0.29,
-    "note": "'Time is money. Save both.' có 5 từ, nút ghi 'Get started for free'"
+    "note": "'Time is money. Save both.' has 5 words, and the button says 'Get started for free'"
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Dùng khối xám giả hoặc hình 3D trừu tượng thay cho giao diện thật.",
-  "Chữ phụ xám quá nhạt đến mức khó đọc; phải đo tương phản chứ đừng tin mắt.",
-  "Tính năng nào cũng nhét vào lưới ba cột biểu tượng giống nhau, không ý nào được chứng minh.",
-  "Chép y nguyên bố cục của attio hay notion mà không giữ màu, chữ và góc của chính khách."
+  "Using fake gray blocks or abstract 3D images instead of the real interface.",
+  "Gray secondary text so pale that it is hard to read; measure the contrast, do not trust your eyes.",
+  "Forcing every feature into a three-column grid of identical icons, with no idea proven.",
+  "Copying the layout of attio or notion exactly without keeping the customer's own colors, type and corners."
  ],
- "slop": "Bản lười: chữ Inter, tiêu đề có dải màu tím xanh, một nhãn tròn nhỏ phía trên, ba thẻ biểu tượng bo góc và một bảng điều khiển bịa số. Tránh bằng cách bắt đầu từ ảnh giao diện thật của khách, chọn một chi tiết riêng làm dấu nhận diện (như màu vàng chanh và mảng bậc thang của ramp, hay tranh sơn sau cửa sổ của notion), và chỉ viết điều kiểm chứng được. Che logo đi mà trang có thể là của bất kỳ hãng nào thì chưa đạt.",
+ "slop": "The lazy version: Inter, a headline with a purple-blue gradient, a small pill label above it, three rounded icon cards and a dashboard with made-up numbers. Avoid it by starting from the customer's real interface images, choosing one distinctive detail as the identity mark (such as ramp's lime yellow and stepped shapes, or the painting behind notion's windows), and writing only what can be verified. If you cover the logo and the page could belong to any company, it is not good enough.",
  "sources": [
   {
    "n": 1,
-   "title": "The Linear effect (Daryl Ginn, bản tin Rectangle)",
+   "title": "The Linear effect (Daryl Ginn, Rectangle newsletter)",
    "url": "https://rectangle.substack.com/p/the-linear-effect",
    "viewed": "2026-12-24",
-   "says": "Bài ngày 10/1/2023 của một nhà thiết kế. Ba dấu hiệu của web giống Linear: nền tối, dải màu mờ nhẹ sau hình sản phẩm, chi tiết phát sáng có chuyển động. Nói trang Stripe năm 2020 là trang dẫn xu hướng trước đó. Chê rằng nheo mắt lại thì không phân biệt nổi bốn trang mẫu."
+   "says": "Article dated 10 January 2023 by a designer. Three signs of sites that look like Linear: a dark background, a soft blurred gradient behind the product image, glowing details with motion. Says the 2020 Stripe page was the trend leader before that. Complains that if you squint you cannot tell the four example pages apart."
   },
   {
    "n": 2,
    "title": "Why Do SaaS Websites Look So Similar (Demand Myths)",
    "url": "https://demandmyths.substack.com/p/why-do-saas-websites-look-so-similar",
    "viewed": "2026-12-24",
-   "says": "Bản tin tiếp thị, không ghi tên tác giả, 26/2/2024, nguồn yếu. Nói các trang phần mềm cùng có phần mở đầu lớn, chữ canh trái, khối lời khen và tính năng, vì hãng thử nghiệm rồi giữ quy ước quen."
+   "says": "Marketing newsletter, no author named, 26 February 2024, weak source. Says software sites share a large opening section, left-aligned text, and blocks of testimonials and features, because companies test and then keep familiar conventions."
   },
   {
    "n": 3,
-   "title": "Baymard Institute: SaaS sites cần cho thấy giao diện thật",
+   "title": "Baymard Institute: SaaS sites need to show the real interface",
    "url": "https://baymard.com/blog/highlight-saas-ui",
    "viewed": "2026-12-24",
-   "says": "Nghiên cứu với người dùng: 35% trang bán phần mềm không cho xem giao diện đủ; ảnh chụp thật tốt hơn hình trừu tượng; gợi ý ít nhất 3 ảnh giao diện ở trang chủ, đặt gần đầu trang; ảnh động GIF hiệu quả ngang ảnh tĩnh, đôi khi hơn."
+   "says": "Research with users: 35% of sites selling software do not show enough of the interface; real screenshots work better than abstract images; suggests at least 3 interface images on the home page, placed near the top; animated GIFs work as well as still images, sometimes better."
   },
   {
    "n": 4,
    "title": "Dark Mode vs. Light Mode (NN/g)",
    "url": "https://www.nngroup.com/articles/dark-mode/",
    "viewed": "2026-12-24",
-   "says": "Tổng hợp nghiên cứu: người mắt bình thường thường đọc tốt hơn với chữ tối trên nền sáng, chữ càng nhỏ càng rõ; không nên mặc định nền tối cho khách phổ thông; nên cho đổi chế độ."
+   "says": "Summary of research: people with normal vision usually read better with dark text on a light background, and this is clearer the smaller the text; do not make a dark background the default for a general audience; let people switch modes."
   },
   {
    "n": 5,
    "title": "Linear design: The SaaS design trend that's boring and bettering UI (LogRocket)",
    "url": "https://blog.logrocket.com/ux-design/linear-design",
    "viewed": "2026-12-24",
-   "says": "Blog của một hãng phần mềm, tác giả Daniel Schwarz, bản 6/2025. Gọi tên kiểu 'linear design' theo hãng Linear; liệt kê nền tối, chữ đậm, dải chuyển màu phức tạp, kính mờ, ít màu; khuyên đọc một chiều, không xếp so le, ít nút; khuyên không dùng đen 100%; nói gần như mọi web phần mềm đang giống nhau."
+   "says": "Blog of a software company, author Daniel Schwarz, June 2025 version. Names the 'linear design' look after the company Linear; lists dark backgrounds, bold type, complex gradients, frosted glass, few colors; advises one reading direction, no zigzag layout, few buttons; advises against 100% black; says almost all software sites now look alike."
   },
   {
    "n": 6,
    "title": "Scroll Fading 101 (NN/g)",
    "url": "https://www.nngroup.com/articles/scroll-fading-101/",
    "viewed": "2026-12-24",
-   "says": "Hiện dần khi cuộn: thử trong khoảng 100 đến 400 mili giây, không quá 500; mỗi phần chỉ chạy một lần; bỏ trên điện thoại; không kết hợp với việc chiếm quyền cuộn."
+   "says": "Fade-in on scroll: try about 100 to 400 milliseconds, no more than 500; run it only once per section; drop it on phones; do not combine it with taking over the scroll."
   }
  ]
 }

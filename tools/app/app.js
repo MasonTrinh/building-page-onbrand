@@ -9,7 +9,7 @@ const TILE_HEIGHT = 1400; // rules and answers point to a place as tile + positi
 const FIRST_SCREEN_HEIGHT = 900;
 const CROP_HEIGHT = 900; // a 1440 x 900 window onto the page
 const main = document.getElementById('main');
-let families, styles, waiting, signs, sites, projects, styleById, projectById, version;
+let families, styles, dropped, signs, sites, projects, styleById, projectById, version;
 const openMenus = new Set();
 let appVersion = null;
 let sortBy = null;
@@ -27,7 +27,7 @@ async function start() {
 }
 
 async function loadData() {
-  ({families, styles, waiting, signs, sites, projects, version} = await callApi('/api/data'));
+  ({families, styles, dropped, signs, sites, projects, version} = await callApi('/api/data'));
   styleById = Object.fromEntries(styles.map(style => [style.id, style]));
   projectById = Object.fromEntries(projects.map(project => [project.id, project]));
 }
@@ -56,9 +56,9 @@ function route() {
   const project = projectById[id];
   if (view === 'store' && project?.state === 'ready') showProject(project, styleId);
   else if (view === 'style' && styleById[id]) showStyle(styleById[id]);
-  else if (view === 'thu-vien') showLibrary();
-  else if (view === 'cach-tinh') showMethod();
-  else if (view === 'bang') showTable();
+  else if (view === 'styles') showLibrary();
+  else if (view === 'scoring') showMethod();
+  else if (view === 'match') showTable();
   else showStores();
   showTop(view, id);
 }
@@ -66,7 +66,7 @@ function route() {
 function showStores() {
   const ready = projects.filter(project => project.state === 'ready').sort((a, b) => getRank(b) - getRank(a));
   const pending = projects.filter(project => project.state !== 'ready');
-  main.innerHTML = `${renderHead('Store', `${projects.length} store, mỗi store giống style nào và giống bao nhiêu. Khớp nhất đứng đầu.`)}
+  main.innerHTML = `${renderHead('Stores', `${projects.length} store, mỗi store giống style nào và giống bao nhiêu. Khớp nhất đứng đầu.`)}
 <div class="wall">${pending.map(renderPendingCard).join('')}${ready.map((project, index) => renderStoreCard(project, !index && !pending.length)).join('')}</div>`;
 }
 
@@ -98,7 +98,7 @@ function showTable() {
   const shown = ready.filter(project => !onlyLevel || getLevel(project) === onlyLevel);
   if (sortBy) shown.sort((a, b) => getPercent(b, sortBy) - getPercent(a, sortBy));
   const tab = (level, text, count) => `<button data-level="${level || ''}" aria-pressed="${onlyLevel === level}">${level ? icon(level) : ''}${text} <i>${count}</i></button>`;
-  main.innerHTML = `${renderHead('Bảng khớp', `Mỗi hàng là một store, mỗi cột là một style. Bấm một ô để xem lý do.`)}
+  main.innerHTML = `${renderHead('Match table', `Mỗi hàng là một store, mỗi cột là một style. Bấm một ô để xem lý do.`)}
 <div class="bar"><div class="tabs">${tab(null, 'Tất cả', projects.length)}${Object.keys(LEVEL).map(level => tab(level, LEVEL[level], ready.filter(project => getLevel(project) === level).length)).join('')}</div><p>Số là % khớp. <b>89</b> là style được kết luận.</p></div>
 <div class="panel"><div class="scroll" tabindex="0" aria-label="Bảng khớp giữa store và style"><table class="matrix"><thead><tr class="families"><td></td>${families.map(({id, name}) => `<th scope="colgroup" colspan="${styles.filter(style => style.family === id).length}">${name}</th>`).join('')}</tr><tr><th>Store</th>${styles.map((style, index) => `<th class="${isFamilyStart(index) ? 'start' : ''}" aria-sort="${sortBy === style.id ? 'descending' : 'none'}"><button data-sort="${style.id}" title="Xếp store theo ${style.name}">${style.name}</button></th>`).join('')}</tr></thead>
 <tbody>${onlyLevel ? '' : pending.map(renderPendingRow).join('')}${shown.map(renderRow).join('')}</tbody></table></div></div>`;
@@ -236,10 +236,10 @@ function setUpViewer(project) {
 }
 
 function showLibrary() {
-  const card = style => `<a href="#/style/${style.id}">${renderShot(style.pages[0], `Web mẫu ${sites[style.pages[0]].name}`)}<div class="cap"><h2>${style.name}</h2>${style.knowledge?.stands === 'yes' ? '' : '<span class="tag">Còn ít mẫu</span>'}<p>${style.feel}</p></div></a>`;
-  main.innerHTML = `${renderHead('Style', `${styles.length} style, chia ${families.length} nhóm. Mở một style để xem kiến thức và quy tắc thiết kế.`)}
+  const card = style => `<a href="#/style/${style.id}">${renderShot(style.pages[0], `Sample site ${sites[style.pages[0]].name}`)}<div class="cap"><h2>${style.name}</h2>${style.knowledge?.stands === 'yes' ? '' : '<span class="tag">Few samples</span>'}<p>${style.feel}</p></div></a>`;
+  main.innerHTML = `${renderHead('Styles', `${styles.length} styles in ${families.length} families. Open one for its background and design rules.`)}
 ${families.map(family => `<section class="family"><h2>${family.name}.</h2><p class="lead">${family.about}</p><div class="wall ${styles.filter(style => style.family === family.id).length === 3 ? 'three' : ''}">${styles.filter(style => style.family === family.id).map(card).join('')}</div></section>`).join('')}
-${waiting.length ? `<section class="split"><h2>Đã xét, chưa đưa vào.</h2><ul>${waiting.map(style => `<li><strong>${style.name}.</strong> ${style.why}</li>`).join('')}</ul></section>` : ''}`;
+${dropped.length ? `<section class="split"><h2>Considered, not included.</h2><ul>${dropped.map(style => `<li><strong>${style.name}.</strong> ${style.why}</li>`).join('')}</ul></section>` : ''}`;
 }
 
 function showStyle(style) {
@@ -249,22 +249,22 @@ function showStyle(style) {
   main.innerHTML = `${renderHead(style.name, style.feel)}
 <div class="wall">${style.pages.map((id, index) => figure(id, index, style.pages)).join('')}</div>
 ${knowledge ? renderKnowledge(knowledge, style) : ''}
-<section class="split"><div><h2>Dễ nhầm với <a href="#/style/${near.id}">${near.name}</a>.</h2><p class="lead">${style.diff}</p></div><div class="wall pair">${[[style, style.pages[0]], [near, near.pages[0]]].map(([item, id]) => `<figure>${renderShot(id)}<figcaption class="cap"><h2>${item.name}</h2><span class="level">${sites[id].name}</span></figcaption></figure>`).join('')}</div></section>
-<section class="split"><h2>Dấu hiệu dùng để tính %.</h2><div class="lists">${renderList('Phải có, 2 điểm', style.mandatory.map(signName))}${renderList('Hay gặp, 1 điểm', style.common.map(signName))}${renderList('Có thì không phải style này', style.blockers.map(signName))}</div></section>
-<section class="split"><h2>Store khớp nhất.</h2><div class="panel results">${matches.map(project => `<a class="row" href="#/store/${project.id}/${style.id}"><span>${escapeHtml(sites[project.id].name)}</span><span class="meter"><i style="width:${getPercent(project, style.id)}%"></i></span><span class="num">${getPercent(project, style.id)}%</span></a>`).join('')}</div></section>
+<section class="split"><div><h2>Easily confused with <a href="#/style/${near.id}">${near.name}</a>.</h2><p class="lead">${style.diff}</p></div><div class="wall pair">${[[style, style.pages[0]], [near, near.pages[0]]].map(([item, id]) => `<figure>${renderShot(id)}<figcaption class="cap"><h2>${item.name}</h2><span class="level">${sites[id].name}</span></figcaption></figure>`).join('')}</div></section>
+<section class="split"><h2>Signs used for the match.</h2><div class="lists">${renderList('Must have, 2 points', style.mandatory.map(signName))}${renderList('Common, 1 point', style.common.map(signName))}${renderList('Rules this style out', style.blockers.map(signName))}</div></section>
+<section class="split"><h2>Closest stores.</h2><div class="panel results">${matches.map(project => `<a class="row" href="#/store/${project.id}/${style.id}"><span>${escapeHtml(sites[project.id].name)}</span><span class="meter"><i style="width:${getPercent(project, style.id)}%"></i></span><span class="num">${getPercent(project, style.id)}%</span></a>`).join('')}</div></section>
 ${knowledge ? renderSources(knowledge) : ''}`;
 }
 
 function renderKnowledge(knowledge, {checkedOn}) {
-  return `<section class="split"><div><h2>Style này là gì.</h2><p class="lead">${escapeHtml(knowledge.intro)}</p></div><div><h3>Từ đâu ra</h3><p>${linkCitations(knowledge.origin, knowledge)}</p>
-<div class="lists two">${renderList('Hợp với', knowledge.fits)}${renderList('Không hợp với', knowledge.avoid)}</div>${knowledge.stands === 'yes' ? '' : `<h3>Chỗ còn yếu</h3><p>${escapeHtml(knowledge.standsWhy)}</p>`}</div></section>
-<section><h2>Quy tắc thiết kế.</h2><p class="lead">Mỗi quy tắc có ảnh từ web thật. Số kiểu 2/3 mẫu là đếm trên ${checkedOn.map(id => sites[id].name).join(', ')}.</p><div class="wall rules">${knowledge.rules.map(rule => renderRule(rule, knowledge)).join('')}</div></section>
-<section class="split"><h2>Làm sai thường do.</h2>${renderList('', knowledge.mistakes)}</section>
-<section class="split"><h2>Bản AI làm hời hợt.</h2><p>${escapeHtml(knowledge.slop)}</p></section>`;
+  return `<section class="split"><div><h2>What it is.</h2><p class="lead">${escapeHtml(knowledge.intro)}</p></div><div><h3>Where it comes from</h3><p>${linkCitations(knowledge.origin, knowledge)}</p>
+<div class="lists two">${renderList('Fits', knowledge.fits)}${renderList('Avoid for', knowledge.avoid)}</div>${knowledge.stands === 'yes' ? '' : `<h3>Weak points</h3><p>${escapeHtml(knowledge.standsWhy)}</p>`}</div></section>
+<section><h2>Design rules.</h2><p class="lead">Most rules come with a picture from a real site. Counts such as 2 of 3 samples refer to ${checkedOn.map(id => sites[id].name).join(', ')}.</p><div class="wall rules">${knowledge.rules.map(rule => renderRule(rule, knowledge)).join('')}</div></section>
+<section class="split"><h2>Common mistakes.</h2>${renderList('', knowledge.mistakes)}</section>
+<section class="split"><h2>The lazy AI version.</h2><p>${escapeHtml(knowledge.slop)}</p></section>`;
 }
 
 function renderRule({part, rule, why, example, basis, sources}, knowledge) {
-  const from = {source: 'Theo nguồn', samples: 'Thấy trên web mẫu', both: 'Theo nguồn và web mẫu'}[basis];
+  const from = {source: 'From sources', samples: 'Seen on samples', both: 'From sources and samples'}[basis];
   const cites = (sources || []).map(n => `[${n}]`).join(' ');
   return `<article>${example ? renderCrop(example) : ''}<div class="text"><h3>${part}</h3><p><strong>${escapeHtml(rule)}</strong></p><p>${escapeHtml(why)}</p><p class="basis">${from} ${linkCitations(cites, knowledge)}</p></div></article>`;
 }
@@ -280,7 +280,7 @@ function renderCrop({site, tile, at, note}) {
 }
 
 function renderSources({sources}) {
-  return `<section class="split"><div><h2>Nguồn.</h2><p class="lead">Bấm để tự kiểm.</p></div><ol class="sources">${sources.map(({n, title, url, viewed, says}) => `<li id="nguon-${n}" value="${n}"><a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a> <span class="soft">xem ${viewed.split('-').reverse().join('/')}</span><br>${escapeHtml(says)}</li>`).join('')}</ol></section>`;
+  return `<section class="split"><div><h2>Sources.</h2><p class="lead">Open them to check.</p></div><ol class="sources">${sources.map(({n, title, url, viewed, says}) => `<li id="source-${n}" value="${n}"><a href="${safeUrl(url)}" target="_blank" rel="noopener noreferrer">${escapeHtml(title)}</a> <span class="soft">viewed ${viewed.split('-').reverse().join('/')}</span><br>${escapeHtml(says)}</li>`).join('')}</ol></section>`;
 }
 
 function renderList(title, items) {
@@ -304,12 +304,12 @@ function showMethod() {
   const answers = projects.filter(project => project.state === 'ready').flatMap(project => Object.values(project.seen).filter(item => item.answers).map(item => item.answers));
   const total = answers.length;
   const same = answers.filter(([first, second]) => first.answer === second.answer).length;
-  main.innerHTML = `${renderHead('Cách tính', 'Nhìn từng dấu hiệu trên ảnh trước, cộng điểm sau.')}
+  main.innerHTML = `${renderHead('Scoring', 'Nhìn từng dấu hiệu trên ảnh trước, cộng điểm sau.')}
 <section class="split"><h2>Từ ảnh ra điểm</h2><div><ol><li>Hai người chấm độc lập xem ảnh và trả lời ${Object.keys(signs.eye).length} câu hỏi giống nhau, ví dụ “có dãy biểu tượng lợi ích không”. Họ không được biết em đoán web đó thuộc style nào.</li><li>Có được đủ điểm, một phần được nửa điểm, không thì 0. Hai người khác nhau thì lấy trung bình. Trong ${total} câu, họ trả lời giống nhau ${same} câu. Cả hai đều là AI cùng loại, nên giống nhau chưa chắc là đúng.</li><li>${Object.keys(signs.measured).length} dấu hiệu nữa do máy đo.</li><li>% khớp = điểm đạt được chia tổng điểm của những dấu hiệu kiểm được. Dấu hiệu không kiểm được thì bỏ ra ngoài, không tính là sai.</li></ol>
 <p>Dấu hiệu bắt buộc tính 2 điểm, hay gặp tính 1 điểm. Lý do: thiếu dấu hiệu bắt buộc thì không còn ra style đó, nên phải kéo điểm xuống mạnh hơn. Con số 2 là lựa chọn của em, chưa có nghiên cứu nào đứng sau.</p></div></section>
 <section class="split"><h2>Từ điểm ra kết luận</h2><div><ul><li><strong>Khớp rõ:</strong> có đủ dấu hiệu bắt buộc, ít nhất nửa số điểm hay gặp, không có dấu hiệu trái, và không style nào khác cao điểm hơn (trừ style có dấu hiệu trái).</li><li><strong>Nghiêng về:</strong> dấu hiệu bắt buộc nào cũng có, dù chỉ một phần, đạt từ 50%, không có dấu hiệu trái, và là style điểm cao nhất của store đó. Hoặc đủ mức khớp rõ nhưng còn một style khác cao điểm hơn.</li><li><strong>Không có style rõ:</strong> không style nào đạt hai mức trên.</li></ul></div></section>
-<section class="split"><h2>Mốc máy đo</h2><div><table><thead><tr><th>Dấu hiệu</th><th>Vì sao chọn mốc này</th></tr></thead><tbody>${Object.values(signs.measured).map(({vi, why}) => `<tr><td>${vi}</td><td>${why}</td></tr>`).join('')}</tbody></table></div></section>
-<section class="split"><h2>Thử trên web đã biết style: đúng ${right.length}/${known.length}</h2><div><p class="soft">Bài thử này dễ hơn thực tế, vì các web này cũng là mẫu dùng để viết dấu hiệu. Sau lần chấm đầu, em còn sửa quy tắc của ba style: Gọn sạch, Phá cách và Tạp chí. Khi tăng từ 14 lên 21 style, hai người chấm trả lời thêm 12 câu hỏi mới.</p><table><thead><tr><th>Web</th><th>Em đã xếp</th><th>Máy kết luận</th><th>Khớp</th></tr></thead><tbody>${known.map(project => `<tr><td><a href="#/store/${project.id}">${sites[project.id].name}</a></td><td>${styleById[project.expected].name}</td><td>${project.verdict ? styleById[project.verdict.style].name : 'Không có style rõ'}</td><td class="num">${getBest(project).percent}%</td></tr>`).join('')}</tbody></table></div></section>
+<section class="split"><h2>Mốc máy đo</h2><div><table><thead><tr><th>Dấu hiệu</th><th>Vì sao chọn mốc này</th></tr></thead><tbody>${Object.values(signs.measured).map(({label, why}) => `<tr><td>${label}</td><td>${why}</td></tr>`).join('')}</tbody></table></div></section>
+<section class="split"><h2>Thử trên web đã biết style: đúng ${right.length}/${known.length}</h2><div><p class="soft">Bài thử này dễ hơn thực tế, vì các web này cũng là mẫu dùng để viết dấu hiệu. Sau lần chấm đầu, em còn sửa quy tắc của ba style: Clean DTC, Experimental và Editorial. Khi tăng từ 14 lên 21 style, hai người chấm trả lời thêm 12 câu hỏi mới.</p><table><thead><tr><th>Web</th><th>Em đã xếp</th><th>Máy kết luận</th><th>Khớp</th></tr></thead><tbody>${known.map(project => `<tr><td><a href="#/store/${project.id}">${sites[project.id].name}</a></td><td>${styleById[project.expected].name}</td><td>${project.verdict ? styleById[project.verdict.style].name : 'Không có style rõ'}</td><td class="num">${getBest(project).percent}%</td></tr>`).join('')}</tbody></table></div></section>
 <section class="split"><h2>Chưa làm được</h2><div><ul><li>Mới tính trên trang chủ bản máy tính. Bản điện thoại có ảnh nhưng chưa tính, trang sản phẩm chưa chụp.</li><li>Ảnh chụp ngày 24/12, nhiều store đang chạy sale lễ nên màu đầu trang có thể khác ngày thường.</li><li>Điểm cao nghĩa là giống style, không có nghĩa là đẹp.</li></ul></div></section>
 <section class="split"><h2>Thêm một store</h2><div><p>Anh gửi link cho em trong Claude Code. Em chụp và đọc ảnh, bảng tự hiện từng bước rồi ra số.</p></div></section>`;
 }
@@ -318,11 +318,11 @@ function showTop(view, id) {
   const theme = document.documentElement.dataset.theme;
   const top = document.getElementById('top');
   const scrolled = top.querySelector('.menus')?.scrollTop || 0;
-  top.innerHTML = `<a class="brand" href="#/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 11h8v8h-8z"/><path d="M11 1h8v8h-8zM1 11h8v8H1z" opacity=".4"/></svg><span>Style Map<small>Store giống style nào</small></span></a>
-<label class="search"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3 3"/></svg><input type="text" placeholder="Tìm store, style" aria-label="Tìm store hoặc style"><kbd>/</kbd></label>
-<nav class="menus" aria-label="Store và style"></nav>
-<nav class="pages" aria-label="Trang khác">${renderPageLink('#/bang', 'Bảng khớp', 'table', view === 'bang')}${renderPageLink('#/cach-tinh', 'Cách tính', 'method', view === 'cach-tinh')}</nav>
-<div class="foot"><div class="switch">${[['light', 'Sáng'], ['dark', 'Tối']].map(([name, text]) => `<button data-theme-name="${name}" aria-pressed="${theme === name}">${text}</button>`).join('')}</div><p class="live"><i></i><span id="clock"></span></p></div>`;
+  top.innerHTML = `<a class="brand" href="#/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 11h8v8h-8z"/><path d="M11 1h8v8h-8zM1 11h8v8H1z" opacity=".4"/></svg><span>Style Map<small>Which store fits which style</small></span></a>
+<label class="search"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3 3"/></svg><input type="text" placeholder="Search" aria-label="Search stores and styles"><kbd>/</kbd></label>
+<nav class="menus" aria-label="Stores and styles"></nav>
+<nav class="pages" aria-label="Other pages">${renderPageLink('#/match', 'Match table', 'table', view === 'match')}${renderPageLink('#/scoring', 'Scoring', 'method', view === 'scoring')}</nav>
+<div class="foot"><div class="switch">${[['light', 'Light'], ['dark', 'Dark']].map(([name, text]) => `<button data-theme-name="${name}" aria-pressed="${theme === name}">${text}</button>`).join('')}</div><p class="live"><i></i><span id="clock"></span></p></div>`;
   setUpMenu(view, id);
   top.querySelector('.menus').scrollTop = scrolled;
   showOpenedLink();
@@ -364,10 +364,10 @@ function setUpMenu(view, openedId) {
 function renderMenus(view, openedId) {
   const menu = (name, href, text, count, isOn, links) => {
     const isOpen = openMenus.has(name);
-    return `<div class="menu"><div class="row-link">${renderPageLink(href, text, name, isOn, count, `data-menu="${name}"`)}<button data-toggle="${name}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Đóng' : 'Mở'} danh sách ${text}"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></button></div>${isOpen ? `<div class="list">${links}</div>` : ''}</div>`;
+    return `<div class="menu"><div class="row-link">${renderPageLink(href, text, name, isOn, count, `data-menu="${name}"`)}<button data-toggle="${name}" aria-expanded="${isOpen}" aria-label="${isOpen ? 'Close' : 'Open'} the ${text} list"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="m5 3 4 4-4 4"/></svg></button></div>${isOpen ? `<div class="list">${links}</div>` : ''}</div>`;
   };
-  return menu('store', '#/', 'Store', projects.length, !view, renderStoreLinks(projects, view === 'store' && openedId))
-    + menu('style', '#/thu-vien', 'Style', styles.length, view === 'thu-vien', renderStyleLinks(styles, view === 'style' && openedId));
+  return menu('store', '#/', 'Stores', projects.length, !view, renderStoreLinks(projects, view === 'store' && openedId))
+    + menu('style', '#/styles', 'Styles', styles.length, view === 'styles', renderStyleLinks(styles, view === 'style' && openedId));
 }
 
 function renderPageLink(href, text, iconName, isOn, count = '', attributes = '') {
@@ -384,14 +384,14 @@ function renderPageLink(href, text, iconName, isOn, count = '', attributes = '')
 function openCurrentMenu() {
   const [view] = location.hash.slice(2).split('/');
   if (!view || view === 'store') openMenus.add('store');
-  if (['thu-vien', 'style'].includes(view)) openMenus.add('style');
+  if (['styles', 'style'].includes(view)) openMenus.add('style');
 }
 
 function renderFound(query) {
   const stores = projects.filter(({id}) => toPlain(sites[id].name).includes(query));
-  const found = styles.filter(({name, en}) => toPlain(`${name} ${en}`).includes(query));
-  if (!stores.length && !found.length) return '<p>Không thấy tên này.</p>';
-  return `${stores.length ? `<h2>Store</h2>${renderStoreLinks(stores)}` : ''}${found.length ? `<h2>Style</h2>${found.map(style => renderLink(`#/style/${style.id}`, style.name)).join('')}` : ''}`;
+  const found = styles.filter(({name, aliases}) => toPlain(`${name} ${aliases}`).includes(query));
+  if (!stores.length && !found.length) return '<p>Nothing found.</p>';
+  return `${stores.length ? `<h2>Stores</h2>${renderStoreLinks(stores)}` : ''}${found.length ? `<h2>Styles</h2>${found.map(style => renderLink(`#/style/${style.id}`, style.name)).join('')}` : ''}`;
 }
 
 function renderStoreLinks(list, openedId) {
@@ -429,8 +429,8 @@ function showOpenedLink() {
 
 function showClock() {
   document.getElementById('clock').textContent = document.body.classList.contains('offline')
-    ? 'Mất kết nối, số có thể đã cũ'
-    : `Cập nhật ${new Date().toLocaleTimeString('vi-VN')}`;
+    ? 'Disconnected, numbers may be old'
+    : `Updated ${new Date().toLocaleTimeString('vi-VN')}`;
 }
 
 function getAllPercents() {
@@ -455,7 +455,7 @@ function getRank(project) {
   return ['leaning', 'clear'].indexOf(project.verdict?.level) * 1000 + getBest(project).percent;
 }
 
-// Search without Vietnamese accents: "toi gian" finds "Tối giản".
+// Search without Vietnamese accents: "cua hang" finds "Cửa hàng".
 function toPlain(text) {
   return text.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd');
 }
@@ -481,11 +481,11 @@ async function callApi(path) {
 
 function figure(id, index = 1, all = []) {
   const isWide = all.length % 2 === 1 && index === 0;
-  return `<figure class="${isWide ? 'wide' : ''}">${renderShot(id, `Trang chủ ${sites[id].name}`)}<figcaption class="cap"><h2><a href="${sites[id].url}" target="_blank" rel="noopener noreferrer">${sites[id].name}</a></h2><span class="level">xem ${sites[id].day}</span></figcaption></figure>`;
+  return `<figure class="${isWide ? 'wide' : ''}">${renderShot(id, `Home page of ${sites[id].name}`)}<figcaption class="cap"><h2><a href="${sites[id].url}" target="_blank" rel="noopener noreferrer">${sites[id].name}</a></h2><span class="level">viewed ${sites[id].day}</span></figcaption></figure>`;
 }
 
 function signName(sign) {
-  return (signs.eye[sign] || signs.measured[sign]).vi;
+  return (signs.eye[sign] || signs.measured[sign]).label;
 }
 
 function getState(value) {

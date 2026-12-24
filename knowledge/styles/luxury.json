@@ -1,29 +1,29 @@
 {
  "id": "luxury",
  "stands": "weak",
- "standsWhy": "Nhìn bằng mắt thì \"sang trọng kín đáo\" gần như là tối giản cộng thêm logo chữ hoa thưa và một tấm ảnh kín màn hình; phần lớn cảm giác sang đến từ ảnh, tên tuổi và giá. Bộ mẫu chỉ có một trang đúng kiểu (therow), nên đề xuất coi đây là một nhánh của tối giản cho tới khi có thêm mẫu.",
- "intro": "Đây là kiểu trang của hàng giá cao không muốn khoe: gần như không bán hàng ngay ở trang chủ, chỉ một hình ảnh mạnh và chữ rất nhỏ. Người xem thấy khoảng cách, sự tự tin và cảm giác \"ai biết thì biết\". Lưu ý: nghiên cứu về trang chủ hàng xa xỉ lại tả một kiểu khác, nền tối hơn trang thường [1], nên \"sang trọng\" không phải một bộ mặt duy nhất.",
- "origin": "\"Quiet luxury\" là cách ăn mặc và tiêu dùng dùng chất liệu tốt, dáng bền theo thời gian và không lộ logo [3]. Wikipedia lần gốc của nó về giới giàu châu Âu và Mỹ cuối thế kỷ 18, đầu thế kỷ 19, khi họ bỏ lối phô trương cung đình [3]. Jil Sander và Giorgio Armani thập niên 1980–1990 được xem là người đi trước; The Row nằm trong các ví dụ ngày nay [3]. Cụm từ này nổi lên thập niên 2020 cùng phim Succession và mạng xã hội, đến đầu 2024 đã bị xem là hết mốt [3]. Đây là khái niệm thời trang; chưa tìm được nguồn thiết kế nào định nghĩa nó thành một kiểu web với dấu hiệu rõ ràng, ngoài bài của hãng Ecwid [5].",
+ "standsWhy": "To the eye, \"quiet luxury\" is almost Minimal plus a widely spaced uppercase logo and one full-screen image; most of the luxury feeling comes from the photo, the name and the price. The sample set has only one page that truly fits (therow), so the proposal is to treat this as a branch of Minimal until there are more samples.",
+ "intro": "This is the page style of expensive goods that do not want to show off: it sells almost nothing directly on the homepage, with just one strong image and very small text. The viewer senses distance, confidence and a feeling of \"if you know, you know\". Note: research on luxury homepages describes a different look, with darker backgrounds than ordinary pages [1], so \"luxury\" does not have a single face.",
+ "origin": "\"Quiet luxury\" is a way of dressing and consuming that uses good materials and long-lasting shapes and does not show logos [3]. Wikipedia traces its roots to the wealthy of Europe and America in the late 18th and early 19th centuries, when they dropped the showy style of the court [3]. Jil Sander and Giorgio Armani in the 1980s–1990s are seen as forerunners; The Row is among today's examples [3]. The phrase took off in the 2020s with the series Succession and social media, and by early 2024 it was already considered out of fashion [3]. It is a fashion concept; no design source has been found that defines it as a web style with clear signs, apart from the article by the company Ecwid [5].",
  "fits": [
-  "Thời trang, trang sức, nội thất giá rất cao và khách đã biết tên thương hiệu: họ không cần được thuyết phục từ đầu.",
-  "Trang chủ hoặc trang mở bộ sưu tập, nơi mục đích là hình ảnh thương hiệu chứ không phải tìm hàng.",
-  "Thương hiệu bán chủ yếu ở cửa hàng hoặc qua nhân viên riêng: trang web để gợi quan tâm rồi dẫn tới người thật [2]."
+  "Fashion, jewelry and furniture at very high prices, with customers who already know the brand name: they do not need to be persuaded from scratch.",
+  "Homepages or collection opening pages, where the goal is brand image rather than finding products.",
+  "Brands that sell mainly in stores or through personal sales staff: the website raises interest and then leads to a real person [2]."
  ],
  "avoid": [
-  "Thương hiệu mới hoặc giá phổ thông: khách chưa biết bạn là ai thì trang gần như không chữ chỉ gây khó hiểu.",
-  "Trang danh mục và trang sản phẩm: NN/g thấy khách hàng xa xỉ vẫn cần nhiều ảnh, chất liệu, kích thước và ít nhất một khoảng giá [2].",
-  "Trang cần khuyến mãi, đánh giá, so sánh: những thứ đó phá đúng cảm giác mà kiểu này sống nhờ vào."
+  "New brands or mass-market prices: customers do not know who you are yet, so a page with almost no text only confuses them.",
+  "Category pages and product pages: NN/g found that luxury customers still need many photos, materials, dimensions and at least a price range [2].",
+  "Pages that need promotions, reviews or comparisons: those break exactly the feeling this style lives on."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Màn hình đầu là một hình duy nhất, rộng hết màn hình, menu nằm ngang đè lên trên. Ở therow ảnh cao 810 px trên màn hình cao 900 px và là ảnh nội dung duy nhất của trang chủ.",
-   "why": "Nghiên cứu 81 trang chủ hàng xa xỉ cũng thấy khu vực chính lớn hoặc kín màn hình và menu ngang là điểm khác trang thường.",
+   "part": "Layout",
+   "rule": "Make the first screen a single image across the full screen width, with a horizontal menu laid over the top. On therow the image is 810 px high on a 900 px high screen and is the only content image on the homepage.",
+   "why": "A study of 81 luxury homepages also found that a large or full-screen main area and a horizontal menu set them apart from ordinary pages.",
    "example": {
     "site": "therow",
     "tile": "first-screen",
     "at": 0.4,
-    "note": "Một chân dung chiếm gần hết màn hình, không tiêu đề, không nút."
+    "note": "One portrait fills almost the whole screen, with no heading and no button."
    },
    "basis": "both",
    "sources": [
@@ -31,14 +31,14 @@
    ]
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Trang chủ chỉ có rất ít phần. Therow có đúng hai: ảnh và chân trang, cả trang cao 1.090 px (thấy ở 1 trên 1 mẫu đúng kiểu).",
-   "why": "Bớt thành phần rõ rệt là một trong bốn điểm khác biệt của trang chủ hàng xa xỉ; bỏ bớt cũng nói rằng thương hiệu không cần mời chào.",
+   "part": "Page rhythm",
+   "rule": "Give the homepage very few sections. Therow has exactly two: the image and the footer, and the whole page is 1,090 px high (seen on 1 of 1 sample that truly fits).",
+   "why": "Clearly fewer elements is one of the four differences of luxury homepages; leaving things out also says that the brand does not need to solicit.",
    "example": {
     "site": "therow",
     "tile": 1,
     "at": 0.8,
-    "note": "Hết ảnh là tới ngay chân trang."
+    "note": "The footer comes right after the image."
    },
    "basis": "both",
    "sources": [
@@ -46,27 +46,27 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Logo viết hoa, nét mảnh, chữ cách xa nhau, đặt giữa menu. Mọi chữ khác đều nhỏ, cỡ gần bằng nhau: ở therow chữ thường 10 px, chữ lớn nhất trang chỉ 13 px, một họ chữ không chân, độ đậm thường.",
-   "why": "Đây là dấu hiệu nhìn thấy rõ nhất để tách khỏi tối giản, nơi tiêu đề vẫn lên tới 24–47 px. Nhưng nó mới thấy ở một mẫu.",
+   "part": "Type",
+   "rule": "Set the logo in uppercase with thin strokes and wide letter spacing, centered in the menu. Keep all other text small and nearly the same size: on therow normal text is 10 px and the largest text on the page is only 13 px, in one sans-serif typeface at regular weight.",
+   "why": "This is the most visible sign that separates it from Minimal, where headings still reach 24–47 px. But it has been seen on only one sample.",
    "example": {
     "site": "therow",
     "tile": "first-screen",
     "at": 0.07,
-    "note": "Chữ THE ROW thưa và mảnh, menu hai bên cỡ nhỏ bằng nhau."
+    "note": "THE ROW in thin, widely spaced letters, with the menus on both sides in equally small text."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Màu",
-   "rule": "Chọn một trong hai hướng và giữ trọn trang. Hướng kín đáo: trắng, xám, đen, không màu nhấn (therow đo được 0% điểm ảnh màu rực). Hướng cổ điển: nền tối hơn trang bán hàng thường.",
-   "why": "Hai nguồn nói hai kiểu khác nhau: nghiên cứu năm 2013 thấy nền tối, còn mẫu ngày nay và Ecwid nghiêng về trung tính sáng. Trộn cả hai sẽ mất chất.",
+   "part": "Color",
+   "rule": "Choose one of two directions and keep it for the whole page. Quiet direction: white, gray, black, no accent color (therow measured 0% brightly colored pixels). Classic direction: a darker background than ordinary selling pages.",
+   "why": "Two sources describe two different looks: the 2013 study found dark backgrounds, while today's sample and Ecwid lean toward light neutrals. Mixing both loses the character.",
    "example": {
     "site": "therow",
     "tile": 1,
     "at": 0.45,
-    "note": "Cả ảnh lẫn giao diện chỉ có xám, trắng và đen."
+    "note": "Both the photo and the interface have only gray, white and black."
    },
    "basis": "both",
    "sources": [
@@ -75,14 +75,14 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Để khoảng trống nằm cả bên trong ảnh: nền trơn quanh chủ thể, không đặt chữ quảng cáo lên đó.",
-   "why": "Người mua và người làm quảng cáo đều gắn khoảng trống rõ rệt với sự cao cấp, do thói quen văn hóa tạo ra.",
+   "part": "Spacing",
+   "rule": "Let the empty space sit inside the image too: a plain background around the subject, with no advertising text placed on it.",
+   "why": "Both buyers and advertisers associate clearly visible empty space with being high-end, because of habits formed by culture.",
    "example": {
     "site": "therow",
     "tile": "first-screen",
     "at": 0.6,
-    "note": "Hai bên người mẫu là nền xám trơn, để trống hoàn toàn."
+    "note": "On both sides of the model is a plain gray background, left completely empty."
    },
    "basis": "both",
    "sources": [
@@ -90,14 +90,14 @@
    ]
   },
   {
-   "part": "Ảnh",
-   "rule": "Trang chủ dùng ảnh tạo không khí, chụp phòng chụp, ánh sáng có chủ ý. Nhưng trang sản phẩm phải có nhiều ảnh, gồm ảnh bên trong và ảnh đang mặc hoặc dùng.",
-   "why": "NN/g thấy khách mất 12 phút qua ba trang web chỉ để tìm ảnh chiếc túi được đeo trên người.",
+   "part": "Images",
+   "rule": "Use atmospheric images on the homepage, shot in a studio with deliberate lighting. But product pages must have many photos, including photos of the inside and photos of the item being worn or used.",
+   "why": "NN/g saw a customer spend 12 minutes across three websites just to find a photo of the bag being worn by a person.",
    "example": {
     "site": "therow",
     "tile": "first-screen",
     "at": 0.35,
-    "note": "Ảnh đen trắng, một người, nền trơn, ánh sáng mềm."
+    "note": "A black and white photo, one person, plain background, soft light."
    },
    "basis": "both",
    "sources": [
@@ -105,14 +105,14 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Không dùng nút tô màu, khung, bóng đổ ở trang chủ; đường dẫn là chữ trơn. Ở menu, bộ lọc, giỏ hàng thì vẫn làm theo cách quen thuộc.",
-   "why": "Therow có 0 nút và 0 khung đo được, nhưng NN/g nhắc phải giữ phần chức năng dễ dùng, chỉ thử nghiệm ở phần giới thiệu.",
+   "part": "Blocks and buttons",
+   "rule": "Do not use filled buttons, frames or shadows on the homepage; make links plain text. In the menu, filters and cart, still follow familiar conventions.",
+   "why": "Therow has 0 buttons and 0 frames measured, but NN/g reminds us to keep the functional parts easy to use and to experiment only in the introductory parts.",
    "example": {
     "site": "therow",
     "tile": 1,
     "at": 0.86,
-    "note": "Ô nhận thư chỉ có một đường kẻ mảnh và dấu mũi tên."
+    "note": "The email field has only a thin line and an arrow."
    },
    "basis": "both",
    "sources": [
@@ -120,14 +120,14 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Gọi tên và dừng: \"Women\", \"Handbags\", \"Galerie\". Không dùng tính từ khoe sang. Tên dòng hàng riêng thì phải giải thích, và nên cho biết ít nhất một khoảng giá.",
-   "why": "Khách cao cấp vẫn cần hiểu mình đang xem gì; NN/g ghi lại cảnh bộ lọc \"Iconic\" của Louis Vuitton toàn tên dòng hàng không ai giải thích.",
+   "part": "Copy",
+   "rule": "Name it and stop: \"Women\", \"Handbags\", \"Galerie\". Do not use adjectives that boast of luxury. Explain the brand's own product line names, and give at least a price range.",
+   "why": "High-end customers still need to understand what they are looking at; NN/g recorded Louis Vuitton's \"Iconic\" filter, full of product line names that nobody explains.",
    "example": {
     "site": "therow",
     "tile": "first-screen",
     "at": 0.07,
-    "note": "Menu toàn danh từ ngắn, không lời mời gọi."
+    "note": "The menu is all short nouns, with no call to action."
    },
    "basis": "both",
    "sources": [
@@ -135,9 +135,9 @@
    ]
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Không chen cửa sổ bật lên, ô hỏi ý kiến hay khung chat tự mở vào lúc khách đang xem hàng. Rà lỗi chính tả, đường dẫn hỏng và tốc độ tải trước khi đăng.",
-   "why": "Một khách của Cartier nói ô hỏi ý kiến khiến họ bớt coi trọng thương hiệu; lỗi nhỏ làm hỏng cảm giác chăm chút.",
+   "part": "Page rhythm",
+   "rule": "Do not interrupt with popups, survey boxes or chat windows that open by themselves while customers are looking at products. Check spelling, broken links and loading speed before publishing.",
+   "why": "A Cartier customer said a survey box made them respect the brand less; small errors spoil the feeling of care.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -146,48 +146,48 @@
   }
  ],
  "mistakes": [
-  "Tưởng chỉ cần nền đen, chữ vàng và chữ có chân là sang.",
-  "Làm chữ xám nhạt toàn viết hoa cho phần chính sách: NN/g thấy khách của Tom Ford rất khó đọc [2].",
-  "Giấu giá và thông tin để tỏ ra độc quyền. Khách thường tìm hiểu trên mạng trước khi ra cửa hàng [2].",
-  "Dùng kiểu này cho thương hiệu chưa ai biết: thiếu chữ thành thiếu thông tin.",
-  "Dùng ảnh kho cho hình lớn: kiểu này chỉ có một tấm ảnh, ảnh yếu là cả trang yếu."
+  "Thinking a black background, gold text and a serif typeface are enough to be luxurious.",
+  "Setting policy text in light gray, all uppercase: NN/g found that Tom Ford's customers had great difficulty reading it [2].",
+  "Hiding prices and information to seem exclusive. Customers often research online before going to a store [2].",
+  "Using this style for a brand nobody knows yet: missing text becomes missing information.",
+  "Using a stock photo for the large image: this style has only one image, so a weak image makes the whole page weak."
  ],
- "slop": "Bản AI lười là nền đen hoặc kem, chữ có chân thật to, đường kẻ vàng và các câu như \"Timeless elegance\" hay \"Crafted for the few\". Nó nói về sự sang thay vì cho thấy. Cách tránh: bỏ hết tính từ, dùng một ảnh thật có chủ ý, để chữ nhỏ và ít, rồi dồn công vào trang sản phẩm đủ ảnh và thông số. Nếu bỏ logo đi mà trang trông như mọi trang tối giản khác thì nên gọi nó là tối giản.",
+ "slop": "The lazy AI version is a black or cream background, a very large serif typeface, gold lines and phrases like \"Timeless elegance\" or \"Crafted for the few\". It talks about luxury instead of showing it. How to avoid it: remove all the adjectives, use one real, deliberate photo, keep the text small and sparse, then put the effort into a product page with enough photos and specifications. If the page looks like any other Minimal page once the logo is removed, call it Minimal.",
  "sources": [
   {
    "n": 1,
-   "title": "Luxury web atmospherics: an examination of homepage design (Kluge và cộng sự, IJRDM, 2013)",
+   "title": "Luxury web atmospherics: an examination of homepage design (Kluge et al., IJRDM, 2013)",
    "url": "https://www.emerald.com/insight/content/doi/10.1108/IJRDM-01-2013-0013/full/html",
    "viewed": "2026-12-24",
-   "says": "Chỉ đọc được phần tóm tắt, chưa đọc toàn văn. Xem 81 trang chủ hàng xa xỉ và hỏi chuyên gia; khác trang thường ở bốn điểm: nền tối hơn, khu vực chính lớn hơn hoặc kín màn hình, menu nằm ngang, ít thành phần hơn hẳn. Thí nghiệm trong phòng lab cho thấy kiểu trang này làm người xem thấy thương hiệu nổi bật và độc đáo hơn."
+   "says": "Only the abstract could be read, not the full text. Looked at 81 luxury homepages and asked experts; they differ from ordinary pages in four ways: darker background, a larger or full-screen main area, a horizontal menu, far fewer elements. A lab experiment showed that this kind of page makes viewers see the brand as more prominent and more unique."
   },
   {
    "n": 2,
    "title": "NN/g: Applying Luxury Principles to Ecommerce Design (Kate Moran, 2022)",
    "url": "https://www.nngroup.com/articles/luxury-principles-ecommerce-design/",
    "viewed": "2026-12-24",
-   "says": "Quan sát người mua hàng xa xỉ: cần nhiều ảnh, chất liệu, kích thước, khoảng giá; giải thích tên riêng; không làm phiền (chuyện Cartier); chữ xám viết hoa của Tom Ford khó đọc; giữ phần chức năng dễ dùng; để web hỗ trợ quan hệ với nhân viên. Bài không cho danh sách dấu hiệu hình ảnh của \"kiểu sang trọng\"."
+   "says": "Observed luxury shoppers: they need many photos, materials, dimensions, a price range; explain proprietary names; do not disturb (the Cartier story); Tom Ford's gray uppercase text is hard to read; keep functional parts easy to use; let the website support the relationship with sales staff. The article gives no list of visual signs of a \"luxury style\"."
   },
   {
    "n": 3,
    "title": "Wikipedia: Quiet luxury",
    "url": "https://en.wikipedia.org/wiki/Quiet_luxury",
    "viewed": "2026-12-24",
-   "says": "Định nghĩa, gốc thế kỷ 18–19, Jil Sander và Armani là người đi trước, The Row là ví dụ, nổi lên thập niên 2020 và bị xem là hết mốt đầu 2024."
+   "says": "Definition, roots in the 18th–19th centuries, Jil Sander and Armani as forerunners, The Row as an example, took off in the 2020s and was considered out of fashion by early 2024."
   },
   {
    "n": 4,
-   "title": "EurekAlert: thông cáo về nghiên cứu khoảng trắng trong quảng cáo (Pracejus, Olsen, O'Guinn, Journal of Consumer Research, 2006)",
+   "title": "EurekAlert: press release on research into white space in advertising (Pracejus, Olsen, O'Guinn, Journal of Consumer Research, 2006)",
    "url": "https://eurekalert.org/news-releases/802605",
    "viewed": "2026-12-24",
-   "says": "Đọc thông cáo, chưa đọc bài gốc. Người làm quảng cáo và người mua đều gắn khoảng trắng rõ rệt với gu tinh tế và sự cao cấp; ý nghĩa này do lịch sử tạo ra (nghệ thuật tối giản, phong trào nghệ thuật doanh nghiệp cuối thập niên 1950), không phải tự nhiên mà có."
+   "says": "Read the press release, not the original paper. Advertisers and buyers both associate clearly visible white space with refined taste and being high-end; this meaning was created by history (minimalist art, the corporate art movement of the late 1950s) and did not arise naturally."
   },
   {
    "n": 5,
-   "title": "Ecwid: mục Quiet Luxury Minimalism",
+   "title": "Ecwid: Quiet Luxury Minimalism section",
    "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
    "viewed": "2026-12-24",
-   "says": "Bản lưu data/sources/ecwid-spectrum.txt. Blog của hãng phần mềm bán hàng, nguồn yếu. Họ gộp thẳng sang trọng kín đáo vào tối giản: khoảng trống rộng, màu trung tính dịu, chữ kín đáo."
+   "says": "Saved copy: data/sources/ecwid-spectrum.txt. Blog of an e-commerce software company, a weak source. They fold quiet luxury directly into minimalism: generous empty space, soft neutral colors, understated type."
   }
  ]
 }

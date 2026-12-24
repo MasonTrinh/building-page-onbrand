@@ -1,31 +1,31 @@
 {
  "id": "soft",
  "stands": "weak",
- "standsWhy": "Nhìn vào phân biệt được với DTC nhờ nền ấm phủ cả trang và chữ tiêu đề mảnh có nét riêng, nhưng bộ khung bên dưới (hàng sản phẩm, bằng chứng, đánh giá) vẫn là của DTC. Chỉ một tài liệu của nhà cung cấp gọi tên nó cho cửa hàng, và mới có 2 mẫu khá khác nhau, nên hợp lý hơn là coi nó như một nhánh ấm của DTC.",
- "intro": "Kiểu trang ấm và dịu: nền kem, hồng đào thay cho trắng, chữ tiêu đề mảnh có duyên, ảnh đồ vật trong đời sống hằng ngày. Người xem thấy được vỗ về, gần gũi, như bước vào một căn phòng có nắng. Khác DTC ở chỗ DTC thuyết phục bằng độ rõ ràng, còn kiểu này thuyết phục bằng không khí.",
- "origin": "Tên gọi gần nhất là \"Soft Premium Lifestyle\" của Ecwid: màu dịu, ánh sáng ấm, chất liệu tự nhiên, ảnh có hơi người; Ecwid xếp cả nestig và springandmulberry vào đây [1]. Chưa tìm được nguồn lịch sử thiết kế web nào ghi nơi hay người khởi đầu. Hai xu hướng họ hàng có được ghi lại: \"millennial beige\" với các lớp kem, nâu nhạt từ cuối thập niên 2010, được chính nguồn đó gọi là nhãn đặt sau, không có người sáng lập [2]; và \"soft minimalism\" trong nội thất, được Jane Boddy của Pantone tả là bản tối giản ấm và có hơi người hơn [3]. Nối hai xu hướng này với trang web bán hàng là suy luận của hồ sơ này, không phải lời của nguồn.",
+ "standsWhy": "By eye it can be told apart from Clean DTC by the warm background across the whole page and the thin, distinctive heading type, but the frame underneath (product rows, proof, reviews) is still that of Clean DTC. Only one vendor document names it for stores, and there are only 2 samples, which are quite different from each other, so it is more reasonable to treat it as a warm branch of Clean DTC.",
+ "intro": "A warm, gentle page style: cream and peach backgrounds instead of white, thin heading type with charm, photos of objects in everyday life. Viewers feel comforted and close, as if stepping into a sunlit room. It differs from Clean DTC in that Clean DTC persuades with clarity, while this style persuades with atmosphere.",
+ "origin": "The nearest name is Ecwid's \"Soft Premium Lifestyle\": gentle colors, warm light, natural materials, photos with a human presence; Ecwid places both nestig and springandmulberry here [1]. No web design history source has been found that records where or with whom it began. Two related trends are recorded: \"millennial beige\", with layers of cream and light brown from the late 2010s, which that source itself calls a label applied afterwards, with no founder [2]; and \"soft minimalism\" in interiors, described by Jane Boddy of Pantone as a warmer, more human version of minimalism [3]. Linking these two trends to store pages is this profile's inference, not the words of a source.",
  "fits": [
-  "Đồ cho bé, đồ gia dụng, nến, vải: người mua chọn bằng cảm giác về căn nhà; Ecwid nêu các ngành này [1].",
-  "Đồ ăn làm quà, sô-cô-la, chăm sóc bản thân: màu ấm và ảnh cận chất liệu gợi vị, gợi chạm.",
-  "Giá tầm trung đến khá cao: vẻ chăm chút đỡ được mức giá mà không lạnh như hàng xa xỉ.",
-  "Trang chủ, trang câu chuyện hãng, trang quà tặng: có chỗ cho không khí."
+  "Baby goods, homeware, candles, textiles: buyers choose by their feeling about the home; Ecwid names these industries [1].",
+  "Food gifts, chocolate, self-care: warm colors and close-ups of materials suggest taste and touch.",
+  "Mid-range to fairly high prices: the cared-for look supports the price without the coldness of luxury goods.",
+  "Home pages, brand story pages, gift pages: there is room for atmosphere."
  ],
  "avoid": [
-  "Hàng kỹ thuật, phụ tùng, tra cứu nhanh: không khí êm làm chậm việc tìm.",
-  "Khuyến mãi mạnh, giá rẻ: nhãn đỏ và đồng hồ đếm ngược phá vỡ cảm giác dịu.",
-  "Hãng cần vẻ mạnh, tốc độ hoặc chính xác: màu phấn làm nhẹ thông điệp.",
-  "Trang nhiều chữ nhỏ trên nền phấn: chữ nhạt rất dễ khó đọc."
+  "Technical goods, spare parts, quick lookup: the gentle atmosphere slows down finding things.",
+  "Heavy promotions, low prices: red labels and countdown timers break the gentle feeling.",
+  "Brands that need to look strong, fast or precise: pastel colors weaken the message.",
+  "Pages with a lot of small text on a pastel background: pale text easily becomes hard to read."
  ],
  "rules": [
   {
-   "part": "Màu",
-   "rule": "Bỏ nền trắng. Dùng một màu nền ấm nhạt cho gần như cả trang, rồi đổi sang một tông ấm thứ hai ở vài khối. nestig xen #F9F5F2 với #F8ECE5; springmulberry có khoảng 49% điểm ảnh là hồng đào và 0% gần trắng. Thấy ở 2/2 mẫu.",
-   "why": "Đây là dấu hiệu nhìn phát ra ngay so với DTC, nơi nền là trắng hoặc gần trắng.",
+   "part": "Color",
+   "rule": "Drop the white background. Use one light, warm background color for almost the whole page, then switch to a second warm tone in a few blocks. nestig alternates #F9F5F2 with #F8ECE5; springmulberry has about 49% peach pixels and 0% near-white. Seen on 2/2 samples.",
+   "why": "This is the sign you see at first glance compared with Clean DTC, where the background is white or near-white.",
    "example": {
     "site": "springmulberry",
     "tile": 2,
     "at": 0.45,
-    "note": "Cả danh mục, lời khen và khoảng trống đều nằm trên một nền hồng đào."
+    "note": "The categories, praise and empty space all sit on one peach background."
    },
    "basis": "both",
    "sources": [
@@ -33,79 +33,79 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Chữ dùng một màu đậm nhưng không gắt (đen ấm, xanh đá), thêm 1-2 màu phấn làm điểm nhấn cho khối nhỏ. Màu rực chỉ chiếm 6-8% điểm ảnh, đo trên 2/2 mẫu.",
-   "why": "Đủ tương phản để đọc mà không phá sự êm.",
+   "part": "Color",
+   "rule": "Use one text color that is dark but not harsh (warm black, slate blue), plus 1-2 pastel colors as accents for small blocks. Vivid color covers only 6-8% of pixels, measured on 2/2 samples.",
+   "why": "There is enough contrast to read without breaking the gentleness.",
    "example": {
     "site": "springmulberry",
     "tile": 5,
     "at": 0.42,
-    "note": "Khối tím nhạt nằm giữa nền hồng đào, chữ xanh đá."
+    "note": "A light purple block sits in the middle of the peach background, with slate blue text."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Tiêu đề dùng chữ có chân nét mảnh và có nét riêng, độ đậm 200-300, cỡ 32-40px (nestig) hoặc 63px (springmulberry). Có thể cho một từ nghiêng. Thấy ở 2/2 mẫu; DTC thường dùng nét vừa.",
-   "why": "Nét mảnh, cong tạo cảm giác nhẹ và có bàn tay người.",
+   "part": "Type",
+   "rule": "Set headings in a thin, distinctive serif, weight 200-300, size 32-40px (nestig) or 63px (springmulberry). One word may be italic. Seen on 2/2 samples; Clean DTC usually uses medium weight.",
+   "why": "Thin, curved strokes give a feeling of lightness and of a human hand.",
    "example": {
     "site": "springmulberry",
     "tile": 3,
     "at": 0.2,
-    "note": "\"Shop our favorites\" mảnh, riêng \"favorites\" nghiêng."
+    "note": "\"Shop our favorites\" is thin, with only \"favorites\" in italic."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Bố cục",
-   "rule": "Dùng tiêu đề và đoạn giới thiệu ngắn đặt giữa trang, rồi 3-6 món xếp thành hàng ngay dưới. Khoảng 45-60% chữ được căn giữa ở 2/2 mẫu.",
-   "why": "Căn giữa cho nhịp chậm, mỗi khối như một trang thiệp.",
+   "part": "Layout",
+   "rule": "Use a centered heading and short introduction, then 3-6 items in a row directly below. About 45-60% of text is centered on 2/2 samples.",
+   "why": "Centering slows the pace, and each block reads like a page of a card.",
    "example": {
     "site": "nestig",
     "tile": 2,
     "at": 0.66,
-    "note": "Tiêu đề, ba dòng, một nút, rồi ba giai đoạn của chiếc nôi."
+    "note": "A heading, three lines, one button, then the three stages of the crib."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Đổi khối bằng cách đổi tông nền nhẹ, bằng đường cong hoặc bằng ảnh, không dùng đường kẻ đen hay khung. Đổi tông nền thấy ở 2/2 mẫu, đường cong chỉ ở nestig.",
-   "why": "Chuyển êm giữ được một không khí liền mạch từ đầu tới cuối.",
+   "part": "Page rhythm",
+   "rule": "Change blocks with a slight change of background tone, a curve or an image; do not use black rules or frames. The change of background tone is seen on 2/2 samples, the curve only on nestig.",
+   "why": "Gentle transitions keep one continuous atmosphere from start to finish.",
    "example": {
     "site": "nestig",
     "tile": 2,
     "at": 0.74,
-    "note": "Đám mây màu kem lấn sang nền hồng, không có đường kẻ nào."
+    "note": "A cream cloud extends into the pink background, with no rule anywhere."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Mỗi khối chỉ giữ một ý và để nền màu hở rộng quanh tiêu đề. Khối của nestig cao khoảng 600-830px, springmulberry phần lớn 500-1.080px, và cả hai dưới 100 từ mỗi màn hình.",
-   "why": "Nền ấm chỉ có tác dụng khi còn đủ chỗ để thấy nó.",
+   "part": "Spacing",
+   "rule": "Keep only one idea per block and leave the colored background wide open around the heading. nestig's blocks are about 600-830px tall, springmulberry's mostly 500-1,080px, and both have under 100 words per screen.",
+   "why": "A warm background only works when there is enough room to see it.",
    "example": {
     "site": "springmulberry",
     "tile": 2,
     "at": 0.52,
-    "note": "Khoảng hồng đào lớn phía trên và dưới \"What chocolate lovers are saying\"."
+    "note": "A large peach area above and below \"What chocolate lovers are saying\"."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Chụp sản phẩm trong cảnh sống thật, ánh sáng ấm, có chất liệu sờ được: gỗ, vải, mây tre, đồ ăn. Có người thì họ đang sống, không tạo dáng quảng cáo. Nền ảnh cùng họ màu với nền trang.",
-   "why": "Hơi người và chất liệu là điều Ecwid dùng để tách kiểu này khỏi vẻ sang lạnh [1].",
+   "part": "Images",
+   "rule": "Photograph products in real living scenes, in warm light, with materials you can almost touch: wood, fabric, rattan, food. If there are people, they are living, not posing for an ad. Keep the image background in the same color family as the page background.",
+   "why": "Human presence and materials are what Ecwid uses to separate this style from a cold, upscale look [1].",
    "example": {
     "site": "nestig",
     "tile": 2,
     "at": 0.35,
-    "note": "Mẹ đọc sách cho con trên ghế sọc, tường hoa lá."
+    "note": "A mother reads to her child on a striped chair, with a floral wall."
    },
    "basis": "both",
    "sources": [
@@ -113,35 +113,35 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Dùng hai bậc nút: bậc chính màu đậm, bậc phụ màu phấn đặt dưới từng sản phẩm. nestig: xanh đậm và xanh nhạt; springmulberry: xanh đá và tím nhạt. Góc nút chọn một kiểu rồi giữ cả trang: nestig tròn đầu 21/21, springmulberry vuông 24/24, nên góc tròn không phải điều bắt buộc.",
-   "why": "Nút phấn lặp nhiều lần mà trang vẫn êm, nút đậm vẫn nổi lên.",
+   "part": "Blocks and buttons",
+   "rule": "Use two button levels: a primary level in a dark color, and a secondary level in a pastel color below each product. nestig: dark blue and light blue; springmulberry: slate blue and light purple. Choose one button corner style and keep it across the page: nestig has rounded ends on 21/21, springmulberry square corners on 24/24, so rounded corners are not a requirement.",
+   "why": "Pastel buttons can repeat many times while the page stays gentle, and the dark button still stands out.",
    "example": {
     "site": "springmulberry",
     "tile": 3,
     "at": 0.76,
-    "note": "Hàng nút tím nhạt dưới sản phẩm, một nút đậm chốt bên dưới."
+    "note": "A row of light purple buttons below the products, with one dark button closing the block below."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Thêm một ít chi tiết như làm tay (hình cắt giấy, nhãn tròn, ảnh xoay nhẹ) ở vài khối, không rải khắp trang. Thấy ở 2/2 mẫu.",
-   "why": "Một chút không hoàn hảo làm trang bớt giống mẫu có sẵn; quá nhiều thì sang kiểu vui nhộn.",
+   "part": "Blocks and buttons",
+   "rule": "Add a few details that look handmade (paper cutouts, round labels, slightly rotated photos) in a few blocks; do not scatter them across the page. Seen on 2/2 samples.",
+   "why": "A little imperfection makes the page look less like a ready-made template; too much turns it into Playful pop.",
    "example": {
     "site": "nestig",
     "tile": 3,
     "at": 0.35,
-    "note": "Ngôi sao xanh, cầu vồng nét xanh lá, mảnh cam quanh một khối."
+    "note": "A blue star, a rainbow in green lines and an orange patch around one block."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chuyển động",
-   "rule": "Nếu có chuyển động, chỉ cho hiện dần chậm và nhẹ; không nảy, không trôi nhanh theo cuộn, không lặp mãi. Quy tắc này lấy từ mô tả của xu hướng họ hàng \"millennial beige\", chưa kiểm trên hai mẫu.",
-   "why": "Chuyển động gắt phá cảm giác yên.",
+   "part": "Motion",
+   "rule": "If there is motion, use only a slow, light fade-in; no bouncing, no fast drifting with scroll, no endless looping. This rule comes from the description of the related trend \"millennial beige\" and has not been checked on the two samples.",
+   "why": "Harsh motion breaks the feeling of calm.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -149,47 +149,47 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Nói về khoảnh khắc và cảm giác trước, tính năng sau, câu ngắn và ấm: \"A little magic, every day\", \"For the moments worth savoring\". Sau đó vẫn nêu lợi ích cụ thể. Thấy ở 2/2 mẫu.",
-   "why": "Người mua nhóm hàng này hình dung cuộc sống của mình trước khi so sánh.",
+   "part": "Copy",
+   "rule": "Talk about moments and feelings first, features after, in short, warm sentences: \"A little magic, every day\", \"For the moments worth savoring\". Then still state specific benefits. Seen on 2/2 samples.",
+   "why": "Buyers of these goods picture their own life before they compare.",
    "example": {
     "site": "nestig",
     "tile": 3,
     "at": 0.3,
-    "note": "Tiêu đề \"Toy chaos, organized\" gợi cảnh nhà có trẻ; dòng nhỏ bên dưới mới nói sản phẩm làm được gì."
+    "note": "The heading \"Toy chaos, organized\" suggests a home with children; only the small line below says what the product does."
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Chỉ đổi nền trắng của trang DTC sang be: thiếu chữ có nét riêng và ảnh có hơi người thì vẫn là DTC.",
-  "Đặt chữ trắng mảnh lên ảnh nhiều chi tiết: ở nestig dòng \"A little magic, every day\" nằm đè lên con voi và khó đọc.",
-  "Dùng bốn, năm màu phấn ngang nhau khiến trang giống tiệm kẹo.",
-  "Lấy ảnh hộp quà và nền xanh đậm mùa lễ của springmulberry làm quy tắc."
+  "Only changing a Clean DTC page's white background to beige: without distinctive type and photos with a human presence, it is still Clean DTC.",
+  "Placing thin white text over a detailed image: on nestig the line \"A little magic, every day\" lies over the elephant and is hard to read.",
+  "Using four or five pastel colors equally, which makes the page look like a candy shop.",
+  "Taking springmulberry's gift box photos and dark green holiday background as a rule."
  ],
- "slop": "Bản AI lười là nền be, một font có chân quen thuộc, góc bo tròn khắp nơi, vài nhánh lá và câu \"crafted with care\". Mọi thứ nhạt đều nên không có gì đáng nhớ. Cách tránh: chọn nền từ màu thật của sản phẩm hoặc bao bì, giữ một màu chữ đủ đậm, dùng ảnh có người và chất liệu thật, và chỉ một loại chi tiết trang trí.",
+ "slop": "The lazy AI version is a beige background, one familiar serif font, rounded corners everywhere, a few leafy sprigs and the line \"crafted with care\". Everything is evenly pale, so nothing is memorable. How to avoid it: choose the background from a real color of the product or packaging, keep one text color that is dark enough, use photos with people and real materials, and use only one kind of decorative detail.",
  "sources": [
   {
    "n": 1,
-   "title": "Aesthetic Spectrum (Ecwid, tài liệu của nhà cung cấp)",
+   "title": "Aesthetic Spectrum (Ecwid, vendor documentation)",
    "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
    "viewed": "2026-12-24",
-   "says": "Mục Soft Premium Lifestyle: màu dịu, ánh sáng ấm, chất liệu tự nhiên, ảnh đời sống; ấm hơn Quiet Luxury; các ngành hay dùng; xếp nestig.com và springandmulberry.com vào nhóm này."
+   "says": "Soft Premium Lifestyle entry: gentle colors, warm light, natural materials, lifestyle photos; warmer than Quiet Luxury; industries that often use it; places nestig.com and springandmulberry.com in this group."
   },
   {
    "n": 2,
-   "title": "Millennial Beige (daisyUI Trends, danh mục xu hướng của nhà cung cấp)",
+   "title": "Millennial Beige (daisyUI Trends, vendor's trend catalog)",
    "url": "https://trends.daisyui.com/trend/millennial-beige/",
    "viewed": "2026-12-24",
-   "says": "Cuối thập niên 2010 đến 2020s; lớp kem, nâu nhạt; chữ tiêu đề có chân; chuyển động chậm, không nảy; tự gọi là nhãn đặt sau, không có người sáng lập."
+   "says": "Late 2010s to 2020s; layers of cream and light brown; serif headings; slow motion with no bounce; calls itself a label applied afterwards, with no founder."
   },
   {
    "n": 3,
-   "title": "Introducing 'Soft Minimalism' (Livingetc, Olivia Wolfe, 14/12/2025)",
+   "title": "Introducing 'Soft Minimalism' (Livingetc, Olivia Wolfe, 2025-12-14)",
    "url": "https://www.livingetc.com/ideas/soft-minimalism",
    "viewed": "2026-12-24",
-   "says": "Bài về nội thất, không phải web: Jane Boddy tả đây là bản tối giản ấm, có hơi người hơn; màu trung tính ấm, dáng cong, vải và chất liệu tự nhiên."
+   "says": "An article about interiors, not the web: Jane Boddy describes this as a warmer, more human version of minimalism; warm neutral colors, curved shapes, fabric and natural materials."
   }
  ]
 }

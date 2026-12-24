@@ -1,29 +1,29 @@
 {
  "id": "neo",
  "stands": "yes",
- "standsWhy": "Có một dấu hiệu nhìn là thấy: khối có viền đen kèm bóng đặc không nhòe, xếp trong lưới ngăn nắp. NN/g mô tả riêng nó và tách khỏi brutalism. Điểm yếu là mẫu: oatly rõ, neobrutalismdev là thư viện giao diện và chỉ có một màn hình, còn gumroad hiện chỉ giữ bóng đặc trong hình vẽ.",
- "intro": "Thô mộc mới xếp nội dung vào các ô có viền đen và bóng đặc lệch sang một bên, như miếng giấy bìa đặt trên mặt bàn. Người xem thấy vui, thẳng, hơi bướng, nhưng vẫn dễ dùng vì lưới rất ngăn nắp. Dấu hiệu tách nó khỏi ba style gần nhất: thô mộc không có khối nào để đổ bóng, phá cách thì phá lưới, hoài niệm web cũ thì dùng font điểm ảnh và đồ vật máy tính.",
- "origin": "NN/g xem đây là bước phát triển từ brutalism trên web, pha với chất đồ họa thập niên 1990, nhiều màu và ngăn nắp hơn bản gốc [1]. Nó nổi lên như phản ứng với giao diện tối giản bóng bẩy [1]. Danh sách của daisyUI đặt nó vào cuối thập niên 2010 và thập niên 2020, và ghi thêm một tên khác là Neo Memphis [2]. Gumroad và Figma là hai thương hiệu được NN/g nêu làm ví dụ [1]. Chưa tìm được nguồn nào chỉ ra người đầu tiên dùng tên này.",
+ "standsWhy": "There is one sign you can see at a glance: blocks with a black border and a solid, unblurred shadow, arranged in a tidy grid. NN/g describes it separately and sets it apart from brutalism. The weak point is the samples: oatly is clear, neobrutalismdev is a UI library with only one screen, and gumroad now keeps the solid shadow only in its illustrations.",
+ "intro": "Neobrutalism puts content into boxes with a black border and a solid shadow offset to one side, like pieces of cardboard laid on a table. The viewer finds it fun, direct and a bit stubborn, but still easy to use because the grid is very tidy. The sign that separates it from the three closest styles: Raw brutalism has no blocks to cast a shadow, Experimental breaks the grid, and Web 1.0 nostalgia uses pixel fonts and computer objects.",
+ "origin": "NN/g sees it as a development from brutalism on the web, mixed with 1990s graphics, more colorful and tidier than the original [1]. It emerged as a reaction to polished minimalist interfaces [1]. The daisyUI list places it in the late 2010s and the 2020s, and adds another name, Neo Memphis [2]. Gumroad and Figma are the two brands NN/g gives as examples [1]. No source has been found that identifies the first person to use this name.",
  "fits": [
-  "Đồ ăn, đồ uống, đồ trẻ có giọng hài như Oatly: khối vuông và bóng đặc hợp với lời văn cợt nhả.",
-  "Công cụ cho người sáng tạo, thư viện mã nguồn, sản phẩm số: khối rõ ràng, dễ dựng, dễ nhớ.",
-  "Trang có nhiều mẩu nội dung ngang hàng như tin, công thức, chiến dịch: mỗi mẩu một ô."
+  "Food, drinks and youth products with a humorous voice like Oatly: square blocks and solid shadows go with joking copy.",
+  "Tools for creators, code libraries, digital products: clear blocks, easy to build, easy to remember.",
+  "Pages with many pieces of content of equal rank such as news, recipes, campaigns: one box per piece."
  ],
  "avoid": [
-  "Hàng xa xỉ, trang sức, spa: viền đen và bóng đặc ồn hơn hàng.",
-  "Y tế, tài chính cần vẻ điềm tĩnh: giọng bướng dễ làm giảm cảm giác an toàn (suy luận, chưa có số đo).",
-  "Trang dày bảng biểu: mỗi ô một viền một bóng sẽ thành rừng vạch. NN/g cũng cảnh báo style này dễ làm người dùng ngợp nếu thiếu cân bằng [1]."
+  "Luxury goods, jewelry, spas: black borders and solid shadows are louder than the goods.",
+  "Healthcare and finance that need to look calm: a stubborn voice can easily reduce the feeling of safety (inference, no measurements yet).",
+  "Pages dense with tables: a border and a shadow on every cell becomes a forest of lines. NN/g also warns that this style can easily overwhelm users if it lacks balance [1]."
  ],
  "rules": [
   {
-   "part": "Khối và nút",
-   "rule": "Khối dựng nên trang phải có viền đen và bóng đặc cùng màu, lệch xuống dưới sang phải, độ nhòe bằng 0. Đo trên ảnh: oatly viền 1px, bóng 2px; neobrutalismdev viền 2px, bóng 4px. NN/g cũng lấy ví dụ bóng lệch 4px.",
-   "why": "Đây là dấu hiệu quyết định; chỉ có viền đen thì chưa đủ vì nhiều trang vui nhộn cũng có.",
+   "part": "Blocks and buttons",
+   "rule": "Give the blocks that build the page a black border and a solid shadow of the same color, offset down and to the right, with a blur of 0. Measured on the screenshots: oatly border 1px, shadow 2px; neobrutalismdev border 2px, shadow 4px. NN/g also gives an example with a shadow offset of 4px.",
+   "why": "This is the deciding sign; a black border alone is not enough, because many Playful pop pages have one too.",
    "example": {
     "site": "neobrutalismdev",
     "tile": "first-screen",
     "at": 0.68,
-    "note": "Cạnh dưới và cạnh phải của nút xanh dày đen, mép sắc không nhòe"
+    "note": "The bottom and right edges of the blue button are thick and black, with a sharp, unblurred edge"
    },
    "basis": "both",
    "sources": [
@@ -31,14 +31,14 @@
    ]
   },
   {
-   "part": "Bố cục",
-   "rule": "Xếp khối trên lưới thẳng hàng, khe đều nhau, nhưng cho ô to nhỏ khác nhau. oatly chia ô lớn, ô vuông và ô cao trên cùng một lưới, khe khoảng 36px.",
-   "why": "Sự ngăn nắp này tách nó khỏi phá cách; cỡ ô khác nhau giữ cho trang không thành bảng đều tăm tắp.",
+   "part": "Layout",
+   "rule": "Arrange blocks on an aligned grid with even gaps, but give the boxes different sizes. oatly puts large, square and tall boxes on the same grid, with gaps of about 36px.",
+   "why": "This tidiness separates it from Experimental; different box sizes keep the page from becoming a perfectly even table.",
    "example": {
     "site": "oatly",
     "tile": 1,
     "at": 0.45,
-    "note": "Ô lớn bên trái, hai ô vuông ở giữa, ô cao bên phải, mép đều thẳng hàng"
+    "note": "A large box on the left, two square boxes in the middle, a tall box on the right, all edges aligned"
    },
    "basis": "both",
    "sources": [
@@ -46,27 +46,27 @@
    ]
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Để cả trang chạy trên một nền và lưới chung, thay đổi nhịp bằng cỡ ô và khoảng nghỉ, không đổi màu nền theo từng đoạn. oatly dùng một lưới từ đầu đến cuối trang; gumroad xen nhóm ô với câu chữ lớn đứng một mình.",
-   "why": "Nền giữ yên thì viền và bóng mới là thứ nổi lên.",
+   "part": "Page rhythm",
+   "rule": "Let the whole page run on one shared background and grid, and change the rhythm with box sizes and pauses, not by changing the background color section by section. oatly uses one grid from the top to the bottom of the page; gumroad alternates groups of boxes with large text standing alone.",
+   "why": "When the background stays still, the borders and shadows are what stand out.",
    "example": {
     "site": "gumroad",
     "tile": 3,
     "at": 0.55,
-    "note": "Con số rất lớn đứng riêng giữa hai nhóm ô, làm chỗ nghỉ"
+    "note": "A very large number stands alone between two groups of boxes, as a resting point"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Tiêu đề đậm hoặc có cá tính, to ít nhất gấp đôi chữ thường; chữ thân bài trung tính, dễ đọc. neobrutalismdev 60px trên 24px, gumroad 96px trên 20px. oatly là ngoại lệ: câu chính chỉ 30px, cá tính nằm ở font riêng viết hoa và chữ trong ảnh.",
-   "why": "NN/g khuyên giữ thứ bậc bằng cỡ chữ và không dùng font lạ cho đoạn văn.",
+   "part": "Type",
+   "rule": "Make headings bold or full of character, at least twice the size of normal text; keep body type neutral and easy to read. neobrutalismdev 60px over 24px, gumroad 96px over 20px. oatly is the exception: its main line is only 30px, and the character lies in its own uppercase font and the lettering in the images.",
+   "why": "NN/g advises keeping hierarchy through type size and not using unusual fonts for paragraphs.",
    "example": {
     "site": "neobrutalismdev",
     "tile": "first-screen",
     "at": 0.38,
-    "note": "Tiêu đề đậm 60px, câu giải thích bên dưới 24px cùng một font dễ đọc"
+    "note": "A bold 60px heading, with a 24px explanatory line below in the same readable font"
    },
    "basis": "both",
    "sources": [
@@ -74,14 +74,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Chọn 2-3 màu mạnh, phẳng, cộng với đen và một nền nhạt. Không chuyển màu. neobrutalismdev: xanh dương, vàng, xanh lá trên nền xanh nhạt; oatly tiết chế hơn, nền kem, màu chỉ nằm ở nhãn hồng, vàng, xanh.",
-   "why": "Ít màu thì mỗi màu có việc riêng và trang không thành đồ chơi.",
+   "part": "Color",
+   "rule": "Choose 2-3 strong, flat colors, plus black and one pale background. No gradients. neobrutalismdev: blue, yellow and green on a pale blue background; oatly is more restrained, with a cream background and color only in the pink, yellow and blue labels.",
+   "why": "With few colors, each color has its own job and the page does not turn into a toy.",
    "example": {
     "site": "oatly",
     "tile": 1,
     "at": 0.55,
-    "note": "Ngoài ảnh ra, màu chỉ nằm ở các nhãn nhỏ: OTHER xanh, NEWS vàng, HEALTH và TASTEBUDS hồng"
+    "note": "Apart from the photos, color is only in the small labels: OTHER blue, NEWS yellow, HEALTH and TASTEBUDS pink"
    },
    "basis": "both",
    "sources": [
@@ -89,14 +89,14 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Chừa lề rộng quanh khối có viền: NN/g gợi ý 24-32px, oatly để khe khoảng 36px giữa các ô.",
-   "why": "Viền và bóng đã nặng, thiếu khoảng thở thì các vạch đen dính vào nhau.",
+   "part": "Spacing",
+   "rule": "Leave wide margins around bordered blocks: NN/g suggests 24-32px, and oatly leaves gaps of about 36px between boxes.",
+   "why": "Borders and shadows are already heavy; without breathing room the black lines stick together.",
    "example": {
     "site": "oatly",
     "tile": 2,
     "at": 0.55,
-    "note": "Khe đều giữa ô lớn và ô bên phải, bóng của ô này không chạm ô kia"
+    "note": "Even gaps between the large box and the box on the right; the shadow of one does not touch the other"
    },
    "basis": "both",
    "sources": [
@@ -104,27 +104,27 @@
    ]
   },
   {
-   "part": "Ảnh",
-   "rule": "Đặt ảnh trọn trong khung viền, kèm một dải chữ nhỏ bên dưới. Nếu dùng hình vẽ thì nét đen đều, tô màu phẳng. oatly làm cách thứ nhất, gumroad làm cách thứ hai.",
-   "why": "Ảnh bị nhốt trong khung thì cả ảnh chụp lộn xộn cũng ăn nhập với lưới.",
+   "part": "Images",
+   "rule": "Place the whole image inside the bordered frame, with a small strip of text below. If you use illustrations, give them even black outlines and flat fills. oatly does the first, gumroad the second.",
+   "why": "Once images are locked inside a frame, even messy photos fit the grid.",
    "example": {
     "site": "oatly",
     "tile": 2,
     "at": 0.75,
-    "note": "Ảnh ở trên, dải trắng ở dưới ghi tên mục và nhãn NEWS"
+    "note": "Photo on top, a white strip below with the item name and a NEWS label"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Giữ góc vuông hoặc chỉ bo rất ít cho khối chính: oatly 0px, neobrutalismdev 5px. gumroad bo ô 16-24px, viền mảnh và không có bóng, nên phần khung trang của gumroad không phải mẫu để chép.",
-   "why": "Bo tròn nhiều kéo style này về phía vui nhộn mềm mại.",
+   "part": "Blocks and buttons",
+   "rule": "Keep corners square or only very slightly rounded on the main blocks: oatly 0px, neobrutalismdev 5px. gumroad rounds its boxes by 16-24px, with thin borders and no shadow, so gumroad's page frame is not a sample to copy.",
+   "why": "Heavy rounding pulls this style toward soft Playful pop.",
    "example": {
     "site": "gumroad",
     "tile": 1,
     "at": 0.72,
-    "note": "So khung thẻ mảnh, bo tròn, không bóng với hình cửa sổ vẽ bên trong có bóng đen đặc"
+    "note": "Compare the thin, rounded, shadowless card frame with the window drawn inside it, which has a solid black shadow"
    },
    "basis": "both",
    "sources": [
@@ -132,9 +132,9 @@
    ]
   },
   {
-   "part": "Chuyển động",
-   "rule": "Khi rê chuột hoặc bấm, cho nút đổi rõ ràng, ví dụ sáng màu lên hoặc hiện gạch chân, không cần thêm chuyển màu hay bóng mờ.",
-   "why": "Khối nào cũng có viền và bóng nên người xem cần tín hiệu để biết cái nào bấm được.",
+   "part": "Motion",
+   "rule": "On hover or click, make the button change clearly, for example by brightening its color or showing an underline; there is no need to add gradients or blurred shadows.",
+   "why": "Every block has a border and a shadow, so viewers need a signal to know which ones can be clicked.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -142,42 +142,42 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Viết ngắn, nói thẳng, có chút đùa. oatly: \"Pee for the planet\"; gumroad: \"Don't take risks. That's scary!\". Thấy ở 2/3 mẫu; neobrutalismdev viết lời giới thiệu bình thường.",
-   "why": "Hình khối bướng mà lời văn công sở thì trang như mặc đồ mượn.",
+   "part": "Copy",
+   "rule": "Write short, speak plainly, joke a little. oatly: \"Pee for the planet\"; gumroad: \"Don't take risks. That's scary!\". Seen on 2/3 samples; neobrutalismdev writes ordinary introductory copy.",
+   "why": "Stubborn shapes with office copy make the page look like it is wearing borrowed clothes.",
    "example": {
     "site": "gumroad",
     "tile": 5,
     "at": 0.12,
-    "note": "Câu ngắn đặt một mình trong một ô"
+    "note": "A short sentence set alone in one box"
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Chỉ kẻ viền đen rồi coi là xong. Viền đen có ở cả các trang vui nhộn; bóng đặc trên khối dựng trang mới quyết định.",
-  "Dùng bóng mờ hoặc chuyển màu: khối thành thẻ phần mềm thông thường.",
-  "Cho mọi thứ một bóng, kể cả nhãn và dòng chữ, nên không còn biết cái nào bấm được.",
-  "Xoay và chồng khối lung tung: lúc đó là phá cách.",
-  "Dùng font điểm ảnh, thanh tiêu đề cửa sổ làm hình ảnh chính: lúc đó là hoài niệm web cũ. NN/g có cho phép mượn vài món như nút Windows 98 [1], nhưng chỉ nên là món phụ.",
-  "Đặt chữ màu sáng trên nền màu sáng, như vàng với xanh lơ; NN/g nêu cặp này là khó đọc [1]."
+  "Drawing only a black border and calling it done. Black borders also appear on Playful pop pages; the solid shadow on the blocks that build the page is what decides.",
+  "Using blurred shadows or gradients: the blocks become ordinary software cards.",
+  "Giving everything a shadow, including labels and lines of text, so nobody can tell what is clickable.",
+  "Rotating and stacking blocks at random: at that point it is Experimental.",
+  "Using pixel fonts and window title bars as the main imagery: at that point it is Web 1.0 nostalgia. NN/g does allow borrowing a few items such as Windows 98 buttons [1], but they should only be side items.",
+  "Putting light text on a light background, such as yellow with cyan; NN/g names this pair as hard to read [1]."
  ],
- "slop": "Bản AI lười là nền vàng hoặc hồng, ba thẻ bằng nhau có viền 4px và bóng đen, tiêu đề siêu đậm, vài ngôi sao trôi quanh. Nó đúng công thức nhưng thay tên thương hiệu nào vào cũng được. Cách tránh: để ô to nhỏ theo độ quan trọng của nội dung thật, lấy màu và font của chính thương hiệu, và giữ nền yên như oatly thay vì tô màu mọi ô.",
+ "slop": "The lazy AI version is a yellow or pink background, three equal cards with 4px borders and black shadows, an extra-bold heading and a few stars floating around. It follows the formula, but any brand name could be swapped in. How to avoid it: size the boxes by the importance of the real content, take the colors and font from the brand itself, and keep the background still like oatly instead of filling every box with color.",
  "sources": [
   {
    "n": 1,
-   "title": "Neobrutalism: Definition and Best Practices, Hayat Sheikh, NN/g (11/4/2025)",
+   "title": "Neobrutalism: Definition and Best Practices, Hayat Sheikh, NN/g (2025-04-11)",
    "url": "https://www.nngroup.com/articles/neobrutalism/",
    "viewed": "2026-12-24",
-   "says": "Tả neobrutalism: tương phản cao, khối vuông, viền dày, bóng đặc một màu (ví dụ lệch 4px), chữ đậm, nhiều màu và ngăn nắp hơn brutalism. Khuyên 2-3 màu mạnh, lề 24-32px, tiêu đề gấp đôi chữ thường, chữ thân bài trung tính, phản hồi rõ khi rê hoặc bấm. Lấy Drudge Report làm ví dụ brutalism, Gumroad làm ví dụ neobrutalism. Có nói style này đôi khi mượn nút kiểu Windows 98."
+   "says": "Describes neobrutalism: high contrast, square blocks, thick borders, solid single-color shadows (example offset 4px), bold type, more colorful and tidier than brutalism. Advises 2-3 strong colors, 24-32px margins, headings twice the size of normal text, neutral body type, clear feedback on hover or click. Uses Drudge Report as the brutalism example and Gumroad as the neobrutalism example. Does say that this style sometimes borrows Windows 98 style buttons."
   },
   {
    "n": 2,
-   "title": "Danh sách xu hướng thiết kế của daisyUI (hãng làm thư viện giao diện, chỉ dùng phụ)",
+   "title": "daisyUI design trends list (a company that makes a UI library, secondary use only)",
    "url": "https://trends.daisyui.com/",
    "viewed": "2026-12-24",
-   "says": "Tách riêng Brutalism, Neubrutalism, Web 1.0 / Webcore (nền lát, nút vát cạnh, link gạch chân, ảnh GIF, bộ đếm), Retro Computing (font điểm ảnh, khung cửa sổ, ít màu) và Y2K (crôm bóng, nhựa trong, chuyển màu kim loại)."
+   "says": "Lists separately Brutalism, Neubrutalism, Web 1.0 / Webcore (tiled backgrounds, beveled buttons, underlined links, GIF images, counters), Retro Computing (pixel fonts, window frames, few colors) and Y2K (glossy chrome, clear plastic, metallic gradients)."
   }
  ]
 }

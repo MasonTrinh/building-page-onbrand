@@ -1,56 +1,56 @@
 {
  "id": "retail",
  "stands": "no",
- "standsWhy": "Ba mẫu chỉ chung cách xếp: ảnh lớn, các hàng thẻ lặp lại, giao diện đen trắng; chữ, nút và không khí thì khác hẳn nhau. Không tìm được nguồn thiết kế nào gọi đây là một style, nên nên coi là kiểu bố cục cửa hàng và cho phép kết quả \"không có style rõ\".",
- "intro": "Đây là cách bày một cửa hàng nhiều sản phẩm: ảnh chiến dịch thật lớn ở trên, rồi các hàng ảnh và hàng sản phẩm lặp xuống dưới, giao diện đen trắng lùi ra sau. Người xem thấy hãng lớn, gọn, dễ lướt; cá tính đến từ ảnh và chữ riêng của từng hãng, không đến từ cách bày.",
- "origin": "Chưa tìm được nguồn nào ghi nơi sinh, thời điểm hay tên chung của kiểu này; Ecwid chia 7 style cửa hàng và không có mục nào như vậy [1]. Xưởng Instrument kể họ được mời làm lại Nike.com \"hơn một thập kỷ trước\" và gom hệ thống số rời rạc của Nike về một ngôn ngữ hình ảnh chung, nhưng bài không nói gì về ảnh hay chữ [2]. Everlane từng là khách hàng của Emmett Shine, người góp phần tạo ra kiểu DTC [3], nên bản thân mẫu này cũng có gốc khác hai mẫu còn lại. Vì thiếu nguồn, các quy tắc dưới đây chủ yếu là quan sát trên 3 trang.",
+ "standsWhy": "The three samples share only an arrangement: large images, repeated rows of cards, a black and white interface; type, buttons and atmosphere are completely different. No design source was found that calls this a style, so it should be treated as a store layout pattern, and the result \"no clear style\" should be allowed.",
+ "intro": "This is a way of laying out a store with many products: a very large campaign image at the top, then rows of images and rows of products repeating down the page, with a black and white interface that steps back. Viewers see a large, tidy brand that is easy to browse; personality comes from each brand's own images and type, not from the arrangement.",
+ "origin": "No source has been found that records the birthplace, date or common name of this pattern; Ecwid divides stores into 7 styles and has no such entry [1]. The studio Instrument says it was invited to redo Nike.com more than a decade ago and brought Nike's scattered digital system together into one shared visual language, but the article says nothing about images or type [2]. Everlane was once a client of Emmett Shine, who helped create the Clean DTC style [3], so this sample itself also has a different root from the other two. Because sources are lacking, the rules below are mainly observations of 3 pages.",
  "fits": [
-  "Hãng thời trang, giày, đồ thể thao có nhiều nhóm hàng: các hàng lặp lại giúp lướt nhanh nhiều nhóm.",
-  "Hãng đã nổi tiếng và có ảnh chiến dịch riêng: không cần giải thích nhiều, ảnh đủ tạo cảm xúc.",
-  "Trang chủ thay chiến dịch theo mùa: chỉ thay ảnh, khung giữ nguyên."
+  "Fashion, footwear and sportswear brands with many product groups: repeated rows help people browse many groups quickly.",
+  "Brands that are already famous and have their own campaign images: little explanation is needed, the images create enough emotion.",
+  "Home pages that change campaigns by season: only the images change, the frame stays."
  ],
  "avoid": [
-  "Hãng không có ảnh chụp tốt: bỏ ảnh đi thì trang chỉ còn khung trống.",
-  "Hãng mới hoặc sản phẩm cần giải thích: kiểu này gần như không có chỗ cho lý do nên mua.",
-  "Cửa hàng chỉ vài món: các hàng lặp lại sẽ rỗng hoặc trùng nhau.",
-  "Khi khách hỏi \"style của tôi là gì\": đừng trả lời bằng tên này, vì nó không nói được hãng khác ai."
+  "Brands without good photography: take the images away and the page is only an empty frame.",
+  "New brands or products that need explaining: this pattern has almost no room for reasons to buy.",
+  "Stores with only a few items: the repeated rows will be empty or duplicate each other.",
+  "When a customer asks \"what is my style\": do not answer with this name, because it does not say how the brand differs from anyone."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Mở trang bằng một ảnh hoặc video rộng hết màn hình, cao khoảng 680-850px trên màn hình 1440x900, chữ và lời mời mua đặt ngay trên ảnh. Thấy ở 3/3 mẫu.",
-   "why": "Ảnh chiến dịch là thứ duy nhất tạo cảm xúc nên phải được chỗ lớn nhất.",
+   "part": "Layout",
+   "rule": "Open the page with an image or video that fills the screen width, about 680-850px tall on a 1440x900 screen, with the text and the call to buy placed directly on it. Seen on 3/3 samples.",
+   "why": "The campaign image is the only thing that creates emotion, so it must get the largest space.",
    "example": {
     "site": "on",
     "tile": "first-screen",
     "at": 0.5,
-    "note": "Ảnh chạy từ mép này sang mép kia, chữ nằm góc dưới trái."
+    "note": "The image runs from edge to edge, with the text in the lower left corner."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Bên dưới xếp ít nhất hai hàng thẻ cùng một khuôn (danh mục, hàng mới, câu chuyện), mỗi hàng có tên ngắn ở góc trên trái. Thấy ở 3/3 mẫu.",
-   "why": "Khuôn lặp lại giúp mắt lướt mà không phải học lại cách đọc.",
+   "part": "Page rhythm",
+   "rule": "Below it, stack at least two rows of cards in the same template (categories, new arrivals, stories), each with a short name at the top left. Seen on 3/3 samples.",
+   "why": "A repeated template lets the eye skim without relearning how to read it.",
    "example": {
     "site": "nike",
     "tile": 2,
     "at": 0.5,
-    "note": "Hàng \"Trending\" rồi tới \"Holiday Gifts\" dùng đúng một khuôn thẻ."
+    "note": "The \"Trending\" row and then \"Holiday Gifts\" use exactly the same card template."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Cho thấy độ rộng của cửa hàng ngay trên trang chủ: Baymard khuyên có mặt ít nhất 40% số loại hàng, bằng ảnh hoặc hình nhỏ.",
-   "why": "Người mới dựa vào trang chủ để đoán cửa hàng bán gì; thiếu thì họ tưởng không có và bỏ đi [4].",
+   "part": "Page rhythm",
+   "rule": "Show the breadth of the store right on the home page: Baymard advises featuring at least 40% of product types, with photos or thumbnails.",
+   "why": "New visitors rely on the home page to guess what the store sells; if something is missing they assume it is not there and leave [4].",
    "example": {
     "site": "nike",
     "tile": 4,
     "at": 0.63,
-    "note": "Mười sáu hình nhỏ cho các dòng hàng, nằm gọn trong hai hàng."
+    "note": "Sixteen thumbnails for the product lines, fitting neatly into two rows."
    },
    "basis": "source",
    "sources": [
@@ -58,79 +58,79 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Giao diện dùng một họ chữ không chân, tên hàng sản phẩm và giá để nhỏ (thân chữ đo được 14-16px ở 3/3 mẫu). Tiêu đề trên ảnh dùng chữ riêng của hãng: nike 76px rất đậm, on 50px đậm, everlane 40px viết hoa.",
-   "why": "Chữ nhỏ trung tính nhường chỗ cho ảnh, còn chữ tiêu đề là nơi hiếm hoi giữ được cá tính.",
+   "part": "Type",
+   "rule": "Use one sans serif family for the interface, and keep product row names and prices small (body text measured 14-16px on 3/3 samples). Set headings on images in the brand's own type: nike 76px very bold, on 50px bold, everlane 40px all caps.",
+   "why": "Small neutral type makes room for the images, while heading type is one of the few places that keeps personality.",
    "example": {
     "site": "nike",
     "tile": "first-screen",
     "at": 0.66,
-    "note": "Dòng \"NEVER MISS A DAY\" dày và khít, khác hẳn chữ của menu."
+    "note": "The line \"NEVER MISS A DAY\" is heavy and tight, completely different from the menu type."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Màu",
-   "rule": "Giao diện chỉ dùng đen, trắng, xám; màu đến từ ảnh. Màu rực chỉ chiếm 1-3% điểm ảnh ở 3/3 mẫu. Có thể thêm một dải màu hãng như everlane.",
-   "why": "Giao diện trung tính hợp với mọi ảnh chiến dịch.",
+   "part": "Color",
+   "rule": "Use only black, white and gray for the interface; color comes from the images. Vivid color covers only 1-3% of pixels on 3/3 samples. You can add one band in a brand color, as everlane does.",
+   "why": "A neutral interface suits every campaign image.",
    "example": {
     "site": "on",
     "tile": 3,
     "at": 0.5,
-    "note": "Nền trắng, ô xám nhạt, chữ đen; chỉ nhãn \"BESTSELLER\" có màu."
+    "note": "White background, light gray boxes, black text; only the \"BESTSELLER\" label has color."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Đặt các thẻ trong một hàng sát nhau (khe 3-24px) nhưng để khoảng trống lớn hơn hẳn giữa hai hàng. Khe ước lượng trên ảnh; khoảng trống lớn giữa các hàng thấy ở 2/3 mẫu (nike, on), còn everlane xếp sát.",
-   "why": "Khe hẹp gom các thẻ thành một nhóm, khoảng trống lớn báo sang nhóm mới.",
+   "part": "Spacing",
+   "rule": "Place cards in a row close together (gaps of 3-24px) but leave a clearly larger space between two rows. Gaps are estimated from images; the large space between rows is seen on 2/3 samples (nike, on), while everlane stacks them tightly.",
+   "why": "Narrow gaps gather the cards into one group, and a large space signals a new group.",
    "example": {
     "site": "nike",
     "tile": 3,
     "at": 0.75,
-    "note": "So khe giữa hai đôi giày với khoảng trắng phía trên \"Shop by Sport\"."
+    "note": "Compare the gap between two pairs of shoes with the white space above \"Shop by Sport\"."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Tách hai loại ảnh: ảnh người mặc, vận động cho chiến dịch; ảnh sản phẩm trên nền xám nhạt giống hệt nhau cho hàng bán. Trong một hàng, mọi ảnh cùng tỉ lệ và cùng góc chụp. Thấy ở 3/3 mẫu.",
-   "why": "Ảnh chiến dịch gây cảm xúc, ảnh nền đều giúp so sánh món này với món kia.",
+   "part": "Images",
+   "rule": "Separate two kinds of images: people wearing the product or in motion for campaigns; product photos on identical light gray backgrounds for selling rows. Within a row, give all images the same ratio and the same camera angle. Seen on 3/3 samples.",
+   "why": "Campaign images create emotion, and images on a uniform background help compare one item with another.",
    "example": {
     "site": "on",
     "tile": 3,
     "at": 0.52,
-    "note": "Ba đôi giày cùng hướng, cùng cỡ, cùng nền xám."
+    "note": "Three pairs of shoes facing the same way, at the same size, on the same gray background."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Ảnh thẻ góc vuông hoặc bo rất nhẹ (0-4px), dưới thẻ sản phẩm chỉ có tên, một dòng phụ nếu cần và giá; để thẻ cuối lộ một phần để báo còn cuộn ngang. Thấy ở 3/3 mẫu, còn nút thì không thống nhất: nike và on dùng nút tròn đầu, everlane chỉ dùng chữ.",
-   "why": "Ít chi tiết thì ảnh nổi lên; thẻ bị cắt là lời nhắc cuộn tiếp.",
+   "part": "Blocks and buttons",
+   "rule": "Give card images square or very slightly rounded corners (0-4px), and put only the name, one supporting line if needed and the price below a product card; leave the last card partly visible to signal horizontal scrolling. Seen on 3/3 samples, but buttons are not consistent: nike and on use buttons with rounded ends, everlane uses text only.",
+   "why": "With few details the images stand out; the cut-off card is a reminder to keep scrolling.",
    "example": {
     "site": "nike",
     "tile": 3,
     "at": 0.5,
-    "note": "Tên, loại giày, giá; mép phải lộ thẻ thứ tư."
+    "note": "Name, shoe type, price; the fourth card shows at the right edge."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chuyển động",
-   "rule": "Nếu ảnh đầu trang tự chuyển: mỗi ảnh ít chữ đứng 5-7 giây, dừng khi rê chuột, ngừng hẳn khi người dùng tự bấm, và không tự chạy trên điện thoại. Đơn giản hơn thì bỏ tự chuyển, xếp các ảnh thành khối tĩnh.",
-   "why": "Chuyển nhanh quá thì không kịp đọc và dễ bấm nhầm [5].",
+   "part": "Motion",
+   "rule": "If the top image rotates automatically: keep each image with little text for 5-7 seconds, pause on hover, stop completely when the user clicks, and do not auto-rotate on phones. A simpler option is to drop auto-rotation and arrange the images as static blocks.",
+   "why": "If it changes too fast, people cannot finish reading and easily click the wrong thing [5].",
    "example": {
     "site": "nike",
     "tile": "first-screen",
     "at": 0.9,
-    "note": "Có nút tạm dừng, hai mũi tên và chấm báo vị trí."
+    "note": "There is a pause button, two arrows and dots showing the position."
    },
    "basis": "source",
    "sources": [
@@ -138,61 +138,61 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Mỗi ảnh chiến dịch chỉ một câu rất ngắn và một lời mời mua 1-3 từ (\"Shop\", \"Shop women's\"); tên hàng thì gọi thẳng (\"New arrivals\", \"Trending\"). Thấy ở 3/3 mẫu.",
-   "why": "Khách lướt nhanh, chữ chỉ cần chỉ đường.",
+   "part": "Copy",
+   "rule": "Give each campaign image only one very short sentence and a call to buy of 1-3 words (\"Shop\", \"Shop women's\"); name product rows directly (\"New arrivals\", \"Trending\"). Seen on 3/3 samples.",
+   "why": "Customers skim fast, so text only needs to show the way.",
    "example": {
     "site": "on",
     "tile": "first-screen",
     "at": 0.82,
-    "note": "\"Best sellers\", một câu phụ, hai nút."
+    "note": "\"Best sellers\", one supporting line, two buttons."
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Tưởng khung này tự nó là style rồi giao cho AI: kết quả là một cửa hàng không nhận ra của ai.",
-  "Đặt chữ trắng nhỏ lên ảnh sáng: ở nike dòng \"The Propulsive Pegasus 42\" gần như chìm vào nền.",
-  "Trộn ảnh sản phẩm khác nền, khác góc trong cùng một hàng.",
-  "Chỉ trưng một nhóm hàng đang khuyến mãi khiến khách tưởng cửa hàng chỉ bán nhóm đó."
+  "Thinking this frame is a style in itself and handing it to AI: the result is a store nobody can identify.",
+  "Placing small white text on a bright image: on nike the line \"The Propulsive Pegasus 42\" almost sinks into the background.",
+  "Mixing product photos with different backgrounds and angles in the same row.",
+  "Showing only one product group that is on promotion, which makes customers think the store sells only that group."
  ],
- "slop": "Bản AI lười là ảnh mẫu có sẵn, tiêu đề \"New Collection\", bốn thẻ sản phẩm xám và nút đen, giống hệt một giao diện mẫu chưa sửa. Cách tránh: lấy ảnh thật và chữ tiêu đề thật của hãng trước, rồi mới xếp khung. Nếu che logo mà không đoán được hãng thì phải chọn thêm một style thật để dẫn hướng.",
+ "slop": "The lazy AI version is stock photos, the heading \"New Collection\", four gray product cards and a black button, exactly like an unedited template. How to avoid it: get the brand's real photos and real heading type first, then arrange the frame. If you cover the logo and cannot guess the brand, you must choose an additional real style to give direction.",
  "sources": [
   {
    "n": 1,
-   "title": "Aesthetic Spectrum (Ecwid, tài liệu của nhà cung cấp)",
+   "title": "Aesthetic Spectrum (Ecwid, vendor documentation)",
    "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
    "viewed": "2026-12-24",
-   "says": "Liệt kê 7 style cửa hàng; không có mục nào mô tả kiểu ảnh lớn cộng các hàng lặp lại và giao diện trung tính."
+   "says": "Lists 7 store styles; no entry describes the pattern of large images plus repeated rows and a neutral interface."
   },
   {
    "n": 2,
-   "title": "Nike Digital Design System (Instrument, xưởng làm dự án)",
+   "title": "Nike Digital Design System (Instrument, the studio that did the project)",
    "url": "https://www.instrument.com/work/nike-digital-design-system",
    "viewed": "2026-12-24",
-   "says": "Nói xưởng được mời làm lại Nike.com hơn một thập kỷ trước và gom hệ thống số về một ngôn ngữ hình ảnh chung; không nói về ảnh hay chữ."
+   "says": "Says the studio was invited to redo Nike.com more than a decade ago and brought the digital system together into one shared visual language; says nothing about images or type."
   },
   {
    "n": 3,
-   "title": "Is the DTC brand aesthetic bad for business? (Retail Dive, 16/11/2020)",
+   "title": "Is the DTC brand aesthetic bad for business? (Retail Dive, 2020-11-16)",
    "url": "https://www.retaildive.com/news/is-the-dtc-brand-aesthetic-bad-for-business/588062/",
    "viewed": "2026-12-24",
-   "says": "Nêu Everlane trong số các hãng Emmett Shine từng làm việc cùng."
+   "says": "Names Everlane among the brands Emmett Shine has worked with."
   },
   {
    "n": 4,
    "title": "Inferring product catalog from homepage (Baymard)",
    "url": "https://baymard.com/research-articles/inferring-product-catalog-from-homepage",
    "viewed": "2026-12-24",
-   "says": "Khách mới dựa vào trang chủ để đoán loại và độ rộng của cửa hàng; nên trưng ít nhất 40% số loại hàng; nên có ảnh hoặc hình nhỏ."
+   "says": "New visitors rely on the home page to guess the type and breadth of the store; feature at least 40% of product types; use photos or thumbnails."
   },
   {
    "n": 5,
    "title": "Homepage carousel (Baymard)",
    "url": "https://baymard.com/research-articles/homepage-carousel",
    "viewed": "2026-12-24",
-   "says": "Ảnh tự chuyển: 5-7 giây cho ảnh ít chữ, dừng khi rê chuột, ngừng khi người dùng tự bấm, không tự chạy trên điện thoại; khối tĩnh là cách thay thế đơn giản và hiệu quả."
+   "says": "Auto-rotating images: 5-7 seconds for images with little text, pause on hover, stop when the user clicks, no auto-rotation on phones; static blocks are a simple and effective alternative."
   }
  ]
 }

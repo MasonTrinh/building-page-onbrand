@@ -6,7 +6,7 @@ Status: 2026-12-24, second version (21 styles, 12 more questions), not approved 
    with a place on the page and a short note. They are not told the style list or anyone's guess.
 2. A sign is worth the mean of the two answers: yes 1, partial 0.5, no 0. Unknown is left out of the total.
    Signs under `measured` come from `measure.json`.
-3. Each style in `style-list.vi.json` lists mandatory signs (2 points), common signs (1 point) and blockers (no points).
+3. Each style in `style-list.json` lists mandatory signs (2 points), common signs (1 point) and blockers (no points).
    Match = points earned / points of the signs that could be checked. Styles are scored independently.
 4. Result: *clear* = every mandatory sign present (0.75 or more), at least half of the common points, no blocker,
    and no unblocked style scoring higher (then it is only *leaning*).
@@ -22,7 +22,7 @@ Status: 2026-12-24, second version (21 styles, 12 more questions), not approved 
 
 | Style | Problem seen | Change |
 |---|---|---|
-| Clean online brand | everlane matched, though the list says photo-led shops lack benefit icons | Benefit icons mandatory, people photos common |
+| Clean DTC | everlane matched, though the list says photo-led shops lack benefit icons | Benefit icons mandatory, people photos common |
 | Expressive | Its common signs were the same as Playful pop's, so poppi scored higher here | Replaced with display type and mixed image sizes |
 | Editorial | stetson passed on two story blocks at the bottom of the page | Question now asks about most of the main content |
 

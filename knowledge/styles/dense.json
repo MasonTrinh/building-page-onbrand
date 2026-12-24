@@ -1,31 +1,31 @@
 {
  "id": "dense",
  "stands": "yes",
- "standsWhy": "Phụ tùng công nghiệp, phụ tùng ô tô và chợ mạng Nhật không liên quan nhau nhưng nhìn màn hình đầu là nhận ra cùng một kiểu: ô tìm kiếm trên cùng, cột danh mục bên trái, rất nhiều mục nhỏ. Màu và mức quảng cáo thì khác nhau nhiều, nên dấu hiệu là cấu trúc và mật độ chứ không phải bảng màu.",
- "intro": "Kiểu trang coi màn hình như một cuốn danh mục: chữ nhỏ, hình nhỏ, nhiều lựa chọn hiện cùng lúc, tìm kiếm luôn trong tầm tay. Người đã biết mình cần gì thấy nhanh và đáng tin; người chỉ dạo chơi có thể thấy ngợp.",
- "origin": "Một gốc là danh mục hàng in giấy: McMaster-Carr lập năm 1901 và in cuốn danh mục đầu tiên dày 506 trang năm 1908 [1]; trang web của họ ngày nay vẫn bày như danh mục, còn mối nối trực tiếp từ sách sang web là suy luận của hồ sơ này. Một nhánh khác là web Nhật: Gigazine thuật lại việc Sabrina Cruz phân tích 2.671 ảnh trang web phổ biến và thấy phần lớn trang Nhật nằm ở phía mật độ cao [2]. Các lời giải thích được nêu (chữ Hán cô đọng, thói quen cần nhiều thông tin, điện thoại Nhật trước iPhone) là phỏng đoán của người làm video và các blog, chưa phải kết luận khoa học [2]. Trang chân của rockauto ghi bản quyền từ 1999, cho thấy kiểu này còn sống từ thời web đầu.",
+ "standsWhy": "Industrial parts, car parts and a Japanese online marketplace are unrelated, yet the first screen is enough to recognize the same style: search box at the top, category column on the left, a great many small items. Color and the amount of advertising differ a lot, so the sign is structure and density, not the palette.",
+ "intro": "A page style that treats the screen like a catalog: small type, small images, many choices visible at once, search always within reach. People who already know what they need find it fast and trustworthy; people who are only browsing may feel overwhelmed.",
+ "origin": "One root is the printed paper catalog: McMaster-Carr was founded in 1901 and printed its first catalog, 506 pages thick, in 1908 [1]; its website today is still laid out like a catalog, while the direct link from book to web is this profile's inference. Another branch is the Japanese web: Gigazine reports that Sabrina Cruz analyzed 2,671 images of popular web pages and found most Japanese pages on the high-density side [2]. The explanations given (compact kanji, a habit of wanting a lot of information, Japanese phones before the iPhone) are guesses by the video's maker and by blogs, not scientific conclusions [2]. rockauto's footer carries a copyright from 1999, which shows this style has been alive since the early web.",
  "fits": [
-  "Phụ tùng, vật tư, linh kiện có hàng nghìn mã: khách biết thông số và chỉ muốn tới đúng món.",
-  "Khách chuyên nghiệp mua lặp lại: họ quen chỗ, nên nhiều lựa chọn trên một màn hình tiết kiệm lần bấm.",
-  "Chợ nhiều ngành hàng: cột danh mục cho thấy ngay độ rộng.",
-  "Trang danh mục, kết quả tìm kiếm, bảng so sánh: việc chính là quét và đối chiếu."
+  "Spare parts, supplies and components with thousands of SKUs: customers know the specifications and only want to get to the right item.",
+  "Professional customers who buy repeatedly: they know where things are, so many choices on one screen save clicks.",
+  "Marketplaces with many product sectors: the category column shows the breadth at once.",
+  "Category pages, search results, comparison tables: the main job is scanning and cross-checking."
  ],
  "avoid": [
-  "Hãng ít sản phẩm hoặc bán bằng cảm xúc: không có gì để lấp, mà ảnh nhỏ làm mất sức hút.",
-  "Khách mới chưa biết tên món cần tìm: một khách quen rất thích McMaster vẫn thấy hàng chục hình ở trang chủ là ngợp [3].",
-  "Nghĩ rằng khách Nhật tìm nhanh hơn trên trang rối: nghiên cứu CHI 2021 thấy họ mất lâu hơn, và càng rối càng chậm [4].",
-  "Bê nguyên lên điện thoại: hàng cao 19-34px đo trên bản máy tính quá sát để bấm bằng ngón tay."
+  "Brands with few products or that sell on emotion: there is nothing to fill the page, and small images lose their appeal.",
+  "New customers who do not know the name of the item they need: even a regular customer who really likes McMaster finds the dozens of images on the home page overwhelming [3].",
+  "Assuming Japanese customers search faster on cluttered pages: a CHI 2021 study found that they took longer, and the more cluttered the page, the slower they were [4].",
+  "Moving it unchanged to phones: rows 19-34px tall, measured on the desktop version, are too close together to tap with a finger."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Đặt ô tìm kiếm dài ở ngay đầu trang, trong 100px đầu. Thấy ở 3/3 mẫu; ô của mcmaster rộng khoảng 700px, của rakuten khoảng 900px.",
-   "why": "Người biết mình cần gì sẽ gõ thay vì lướt; một người dùng McMaster nói ô tìm kiếm còn nên nổi bật hơn nữa [3].",
+   "part": "Layout",
+   "rule": "Place a long search box at the very top of the page, within the first 100px. Seen on 3/3 samples; mcmaster's box is about 700px wide, rakuten's about 900px.",
+   "why": "People who know what they need will type instead of browse; one McMaster user says the search box should stand out even more [3].",
    "example": {
     "site": "rakuten",
     "tile": "first-screen",
     "at": 0.09,
-    "note": "Ô tìm kiếm chiếm phần lớn chiều ngang, nút đỏ nổi hẳn."
+    "note": "The search box takes up most of the width, and the red button stands out clearly."
    },
    "basis": "both",
    "sources": [
@@ -33,27 +33,27 @@
    ]
   },
   {
-   "part": "Bố cục",
-   "rule": "Dành cột trái hẹp cho cây danh mục, phần rộng còn lại cho hàng hóa, và để cột này hiện sẵn, không giấu sau nút menu. Thấy ở 3/3 mẫu (rockauto dùng danh sách hãng xe).",
-   "why": "Danh mục hiện sẵn cho biết cửa hàng có gì và luôn có đường đi tiếp.",
+   "part": "Layout",
+   "rule": "Reserve a narrow left column for the category tree and the remaining width for the goods, and keep this column visible, not hidden behind a menu button. Seen on 3/3 samples (rockauto uses a list of car makes).",
+   "why": "Visible categories tell people what the store has and always offer a next step.",
    "example": {
     "site": "mcmaster",
     "tile": "first-screen",
     "at": 0.5,
-    "note": "27 nhóm hàng xếp theo bảng chữ cái, không cần bấm mở."
+    "note": "27 product groups in alphabetical order, with no click needed to open them."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Lặp một khuôn duy nhất: tên nhóm, đường kẻ mảnh, rồi lưới mục cùng cỡ; không chen khối kể chuyện. mcmaster lặp khuôn này suốt trang, rakuten lặp các hàng sản phẩm.",
-   "why": "Khi mọi mục cùng khuôn, mắt chỉ cần nhìn phần khác nhau; tài liệu tóm tắt Tufte gọi đó là sức mạnh của sự song song [5].",
+   "part": "Page rhythm",
+   "rule": "Repeat a single template: group name, thin rule, then a grid of items of the same size; do not insert storytelling blocks. mcmaster repeats this template down the whole page, rakuten repeats product rows.",
+   "why": "When every item has the same template, the eye only needs to look at what differs; a document summarizing Tufte calls this the power of parallelism [5].",
    "example": {
     "site": "mcmaster",
     "tile": 1,
     "at": 0.65,
-    "note": "Các nhóm nối nhau bằng cùng một khuôn tiêu đề xanh và lưới hình."
+    "note": "The groups follow one another in the same template of green heading and image grid."
    },
    "basis": "both",
    "sources": [
@@ -61,53 +61,53 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Chữ chính 12px, tiêu đề chỉ lớn nhất 19-20px; phân bậc bằng độ đậm, màu và vị trí thay vì phóng to. Đo trên 3/3 mẫu, tính chữ thật, không tính chữ nằm trong ảnh quảng cáo. Khi làm mới có thể tăng cỡ chữ nhưng giữ chênh lệch nhỏ.",
-   "why": "Tiêu đề nhỏ nhường chỗ cho nội dung mà vẫn đủ để định vị.",
+   "part": "Type",
+   "rule": "Set main text at 12px and the largest headings at only 19-20px; build hierarchy with weight, color and position instead of enlarging. Measured on 3/3 samples, counting real text and not text inside ad images. In a new build you can increase the type size, but keep the difference small.",
+   "why": "Small headings leave room for content and are still enough for orientation.",
    "example": {
     "site": "mcmaster",
     "tile": 1,
     "at": 0.54,
-    "note": "Tên nhóm chỉ lớn hơn chữ thường một chút nhưng có màu xanh và đường kẻ."
+    "note": "Group names are only slightly larger than normal text but have a green color and a rule."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Giữ khoảng cách nhỏ và đều: dòng danh sách cách nhau khoảng 19px ở rockauto, 23px ở mcmaster, 34px ở rakuten. Khe giữa hai nhóm phải lớn hơn khe trong nhóm. Trang có 157-660 từ mỗi màn hình.",
-   "why": "Sát nhau thì so sánh được nhiều; khe lớn hơn giữa nhóm giữ cho trang không thành một mảng chữ.",
+   "part": "Spacing",
+   "rule": "Keep spacing small and even: list rows are about 19px apart on rockauto, 23px on mcmaster, 34px on rakuten. The gap between two groups must be larger than the gaps within a group. The pages have 157-660 words per screen.",
+   "why": "Close spacing lets people compare a lot; the larger gap between groups keeps the page from becoming one mass of text.",
    "example": {
     "site": "rockauto",
     "tile": "first-screen",
     "at": 0.5,
-    "note": "Danh sách hãng xe rất sát, mỗi dòng vẫn có đường mảnh ngăn."
+    "note": "The list of car makes is very tight, yet each row still has a thin dividing line."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Màu",
-   "rule": "Nền trắng, chữ đậm, một màu hãng cho tiêu đề và nút chính, một màu cho liên kết. Màu rực chỉ chiếm 0-7% điểm ảnh ở 3/3 mẫu. Nếu cần nhiều nhãn khuyến mãi như rakuten, chỉ dùng màu gắt cho giá và nhãn.",
-   "why": "Khi nhiều thứ nằm sát nhau, màu phải mang nghĩa, không phải để trang trí.",
+   "part": "Color",
+   "rule": "Use a white background, dark text, one brand color for headings and primary buttons, and one color for links. Vivid color covers only 0-7% of pixels on 3/3 samples. If you need many promotion labels as on rakuten, use harsh colors only for prices and labels.",
+   "why": "When many things sit close together, color must carry meaning, not decorate.",
    "example": {
     "site": "rakuten",
     "tile": 1,
     "at": 0.88,
-    "note": "Tên hàng màu đen, chỉ giá và nhãn điểm thưởng màu đỏ."
+    "note": "Item names are black; only prices and reward point labels are red."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Dùng hình nhỏ cùng cỡ, mỗi hình một vật: mcmaster khoảng 62px, 11 hình một hàng; rakuten khoảng 115px, 7 hình một hàng. Mục nào chọn bằng mắt thì phải có hình; mục chọn bằng tên như hãng xe thì có thể chỉ dùng chữ.",
-   "why": "Hình nhỏ giúp nhận ra vật nhanh hơn đọc tên; Baymard khuyên mục sản phẩm luôn có hình [6].",
+   "part": "Images",
+   "rule": "Use small images of the same size, one object per image: mcmaster about 62px, 11 images per row; rakuten about 115px, 7 images per row. Items chosen by eye must have an image; items chosen by name, such as car makes, can use text only.",
+   "why": "Small images make an object quicker to recognize than reading its name; Baymard advises that product items always have an image [6].",
    "example": {
     "site": "mcmaster",
     "tile": "first-screen",
     "at": 0.3,
-    "note": "Hình xám nét rõ, cùng khung, tên nằm ngay dưới."
+    "note": "Gray images with clear lines, in the same frame, with the name directly below."
    },
    "basis": "both",
    "sources": [
@@ -115,27 +115,27 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Khối vuông góc, ngăn bằng đường kẻ mảnh 1px, gần như không bóng đổ, không thẻ nổi. Góc vuông chiếm đa số khối ở 3/3 mẫu (rakuten 30/30).",
-   "why": "Khung dày, bóng và góc bo ăn mất chỗ và làm trang rối thêm.",
+   "part": "Blocks and buttons",
+   "rule": "Use square-cornered blocks separated by thin 1px rules, with almost no shadows and no floating cards. Square corners are the majority of blocks on 3/3 samples (rakuten 30/30).",
+   "why": "Thick frames, shadows and rounded corners eat up space and make the page more cluttered.",
    "example": {
     "site": "rakuten",
     "tile": 2,
     "at": 0.45,
-    "note": "Các hàng chỉ ngăn nhau bằng một đường xám nhạt."
+    "note": "The rows are separated only by a light gray line."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Mỗi mục sản phẩm phải đủ để quyết định mà không cần mở: tên hoặc loại, giá, hình, điểm đánh giá kèm số lượt, và các biến thể; thêm 1-3 thông số riêng của ngành.",
-   "why": "Baymard thấy thiếu các thông tin này thì khách bỏ qua món hàng, và 50% số trang làm chưa đúng [6].",
+   "part": "Blocks and buttons",
+   "rule": "Give each product item enough to decide without opening it: name or type, price, image, rating with the number of reviews, and variants; add 1-3 specifications particular to the industry.",
+   "why": "Baymard found that when this information is missing customers skip the item, and that 50% of sites do not get it right [6].",
    "example": {
     "site": "rakuten",
     "tile": 2,
     "at": 0.13,
-    "note": "Hạng, tên, giá, sao và số lượt đánh giá trong một ô nhỏ."
+    "note": "Rank, name, price, stars and number of reviews in one small box."
    },
    "basis": "source",
    "sources": [
@@ -143,14 +143,14 @@
    ]
   },
   {
-   "part": "Chuyển động",
-   "rule": "Không dùng hiệu ứng, ảnh tự chạy hay video ở vùng tra cứu. Đây là điều một khách quen khen ở McMaster [3]; rakuten làm khác, có nhiều dải trượt.",
-   "why": "Vật chuyển động kéo mắt khỏi thứ đang tìm.",
+   "part": "Motion",
+   "rule": "Do not use effects, auto-rotating images or video in the lookup area. This is something a regular customer praises about McMaster [3]; rakuten does otherwise, with many sliding carousels.",
+   "why": "Moving objects pull the eye away from what it is looking for.",
    "example": {
     "site": "mcmaster",
     "tile": "first-screen",
     "at": 0.4,
-    "note": "Trang tĩnh, hình xám để không giành sự chú ý."
+    "note": "A static page, with gray images so they do not compete for attention."
    },
    "basis": "source",
    "sources": [
@@ -158,68 +158,68 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Gọi đúng tên món, không khẩu hiệu: \"Screws & Bolts\", \"Part Number Search\". Trong ô tìm kiếm, nói rõ gõ được gì, như rockauto: năm, hãng, đời xe, loại phụ tùng hoặc mã phụ tùng.",
-   "why": "Khách quét theo danh từ họ đã có sẵn trong đầu.",
+   "part": "Copy",
+   "rule": "Call items by their exact names, with no slogans: \"Screws & Bolts\", \"Part Number Search\". In the search box, state clearly what can be typed, as rockauto does: year, make, model, part type or part number.",
+   "why": "Customers scan for the nouns they already have in mind.",
    "example": {
     "site": "rockauto",
     "tile": "first-screen",
     "at": 0.09,
-    "note": "Chữ mờ trong ô tìm kiếm liệt kê các cách tìm."
+    "note": "The placeholder text in the search box lists the ways to search."
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Tưởng dày đặc là được bừa bộn: thiếu nhóm và đường kẻ thì chỉ còn là trang rối. Nghiên cứu CHI 2021 khuyên giữ độ phức tạp thấp và làm rõ các vùng liên quan [4].",
-  "Cho hộp chào mừng che danh mục như rockauto: người vào tìm hàng phải tắt nó trước.",
-  "Giữ chữ 12px và dòng 19px trên điện thoại.",
-  "Nhồi quảng cáo có chữ trong ảnh cạnh nhau: ở rakuten các ô khuyến mãi tranh nhau và khó đọc nhất trang."
+  "Thinking dense means messy is allowed: without groups and rules it is only a cluttered page. The CHI 2021 study advises keeping complexity low and making related areas clear [4].",
+  "Letting a welcome box cover the categories, as on rockauto: people who come to find a product must dismiss it first.",
+  "Keeping 12px type and 19px rows on phones.",
+  "Cramming ads with text inside the images next to each other: on rakuten the promotion boxes compete with each other and are the hardest part of the page to read."
  ],
- "slop": "Bản AI lười là một bảng điều khiển: thẻ bo góc có bóng, biểu tượng nhiều màu, nhiều số liệu giả và khoảng trống lớn, trông bận mà không tra cứu được gì. Cách tránh: bắt đầu từ dữ liệu thật (cây danh mục, tên, giá, thông số), bỏ thẻ và bóng, rồi thử tìm một món cụ thể. Nếu không nhanh hơn trang thoáng thì mật độ đó vô ích.",
+ "slop": "The lazy AI version is a dashboard: rounded cards with shadows, multicolored icons, many fake figures and large empty spaces, looking busy while nothing can be looked up. How to avoid it: start from real data (category tree, names, prices, specifications), remove cards and shadows, then try to find one specific item. If it is not faster than on a spacious page, that density is useless.",
  "sources": [
   {
    "n": 1,
    "title": "McMaster-Carr (Wikipedia)",
    "url": "https://en.wikipedia.org/wiki/McMaster-Carr",
    "viewed": "2026-12-24",
-   "says": "Lập năm 1901; năm 1908 in danh mục đầu tiên dày 506 trang; vẫn ra danh mục hằng năm. Không nói về thiết kế trang web."
+   "says": "Founded in 1901; in 1908 printed its first catalog, 506 pages thick; still publishes a catalog every year. Does not discuss the website's design."
   },
   {
    "n": 2,
-   "title": "Why are Japanese websites ... so 'different'? (Gigazine, 29/11/2022, bản dịch máy một phần)",
+   "title": "Why are Japanese websites ... so 'different'? (Gigazine, 2022-11-29, partly machine translated)",
    "url": "https://gigazine.net/gsc_news/en/20221129-peculiar-case-of-japanese-web-design",
    "viewed": "2026-12-24",
-   "says": "Thuật lại phân tích 2.671 ảnh trang web của Sabrina Cruz: phần lớn trang Nhật có mật độ cao; nêu Rakuten làm ví dụ; các lý do văn hóa là phỏng đoán."
+   "says": "Reports Sabrina Cruz's analysis of 2,671 web page images: most Japanese pages have high density; names Rakuten as an example; the cultural reasons are guesses."
   },
   {
    "n": 3,
-   "title": "The Smartest Website You Haven't Heard of (bedelstein.com, 9/3/2022, bản lưu của gwern.net)",
+   "title": "The Smartest Website You Haven't Heard of (bedelstein.com, 2022-03-09, copy archived by gwern.net)",
    "url": "https://gwern.net/doc/www/www.bedelstein.com/4373bfdaad2d2cf63fcbaf3516ad43528ff1f56f.html",
    "viewed": "2026-12-24",
-   "says": "Bài blog của một khách quen, không phải nghiên cứu: khen McMaster gần như chỉ xám, không hiệu ứng, không ảnh tự chạy, lọc nhanh; chê trang chủ ngợp và ô tìm kiếm chưa đủ nổi bật."
+   "says": "A blog post by a regular customer, not a study: praises McMaster for being almost entirely gray, with no effects, no auto-rotating images and fast filtering; criticizes the home page as overwhelming and the search box as not prominent enough."
   },
   {
    "n": 4,
-   "title": "Do Cross-Cultural Differences in Visual Attention Patterns Affect Search Efficiency on Websites? (Baughan, Oliveira và cộng sự, CHI 2021)",
+   "title": "Do Cross-Cultural Differences in Visual Attention Patterns Affect Search Efficiency on Websites? (Baughan, Oliveira et al., CHI 2021)",
    "url": "https://wildlab.cs.washington.edu/Publications_files/Baughan_Oliveira_CHI2021.pdf",
    "viewed": "2026-12-24",
-   "says": "Đọc phần tóm tắt và mở đầu: 65 người Nhật, 84 người Mỹ; người Nhật tìm lâu hơn, chênh lệch tăng khi trang phức tạp; khuyên làm rõ vùng nội dung liên quan, bố cục nhất quán, độ phức tạp thấp."
+   "says": "Read the abstract and introduction: 65 Japanese and 84 American participants; the Japanese participants took longer to search, and the gap grew as pages became more complex; advises making related content areas clear, a consistent layout and low complexity."
   },
   {
    "n": 5,
-   "title": "Tóm tắt các nguyên tắc của Edward Tufte (ghi chú môn học, Đại học Washington)",
+   "title": "Summary of Edward Tufte's principles (course notes, University of Washington)",
    "url": "https://staff.washington.edu/larryg/Classes/R560/zz-tufte.html",
    "viewed": "2026-12-24",
-   "says": "Không phải nguyên văn Tufte: mật độ thấp trên màn hình buộc người xem đọc lần lượt; các hình nhỏ cùng khuôn mời so sánh; hiểu một phần tử là hiểu các phần tử còn lại."
+   "says": "Not Tufte's own words: low density on screens forces viewers to read sequentially; small images in the same template invite comparison; understanding one element means understanding the rest."
   },
   {
    "n": 6,
    "title": "Product listing information (Baymard)",
    "url": "https://baymard.com/research-articles/product-listing-information",
    "viewed": "2026-12-24",
-   "says": "Năm thông tin cần có ở mỗi mục: giá, tên hoặc loại, hình, điểm đánh giá kèm số lượt, biến thể; thêm 1-3 thông số theo ngành; 50% số trang chưa cân bằng đúng."
+   "says": "Five pieces of information needed on each item: price, name or type, image, rating with the number of reviews, variants; plus 1-3 industry-specific specifications; 50% of sites do not have the right balance."
   }
  ]
 }

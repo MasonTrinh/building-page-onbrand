@@ -1,29 +1,29 @@
 {
  "id": "swiss",
  "stands": "weak",
- "standsWhy": "Trong lịch sử đồ họa in, đây là một phong cách rõ ràng và có tài liệu dày. Nhưng trên web, lưới cột, chữ không chân và canh trái đã thành cách làm chung, và trong ba mẫu chỉ larsmueller đứng vững; pentagram và ibm chỉ mượn vài nét.",
- "intro": "Phong cách Thụy Sĩ xếp mọi thứ thẳng hàng theo một lưới cột, dùng chữ không chân, canh trái, và để cỡ chữ nói cái gì quan trọng. Người xem thấy rõ ràng, chính xác, đáng tin và hơi lạnh. Khác tối giản ở chỗ: tối giản bớt nội dung đi, còn Thụy Sĩ có thể chứa rất nhiều nội dung miễn là có trật tự.",
- "origin": "Gốc của nó là các phong trào ở Nga, Đức và Hà Lan thập niên 1920, rồi các nhà thiết kế Thụy Sĩ làm nó nổi tiếng [1]. Ernst Keller dạy ở Zürich từ 1918 và đào tạo cả một thế hệ, trong đó có Josef Müller-Brockmann, người hoàn thiện hệ lưới [2]. Giai đoạn đỉnh cao là thập niên 1950–1960; chữ Helvetica ra đời năm 1957 và tạp chí Neue Grafik chạy từ 1958 đến 1965 [2]. Sau Thế chiến thứ hai, các tập đoàn lớn ở Mỹ dùng nó làm bộ mặt thương hiệu, nên ngày nay nó dễ bị lẫn với \"trang công ty\" nói chung [2].",
+ "standsWhy": "In the history of print graphics this is a clear, heavily documented style. But on the web, column grids, sans-serif type and left alignment have become common practice, and of the three samples only larsmueller holds up; pentagram and ibm only borrow a few traits.",
+ "intro": "Swiss lines everything up on a column grid, uses sans-serif type, aligns left, and lets type size say what matters. The viewer finds it clear, precise, trustworthy and a little cold. The difference from Minimal: Minimal takes content away, while Swiss can hold a great deal of content as long as it is in order.",
+ "origin": "Its roots are movements in Russia, Germany and the Netherlands in the 1920s, and Swiss designers then made it famous [1]. Ernst Keller taught in Zürich from 1918 and trained a whole generation, including Josef Müller-Brockmann, who perfected the grid system [2]. The peak was the 1950s–1960s; the Helvetica typeface came out in 1957 and the magazine Neue Grafik ran from 1958 to 1965 [2]. After World War II, large American corporations used it as their brand face, so today it is easily confused with \"corporate pages\" in general [2].",
  "fits": [
-  "Nhà xuất bản, bảo tàng, trường học, kho lưu trữ: nhiều mục cùng loại cần tra và so, như larsmueller.",
-  "Kiến trúc, thiết kế, kỹ thuật: khách coi trọng sự chính xác.",
-  "Trang danh mục và trang thông tin nhiều dữ liệu: lưới giữ cho nhiều nội dung vẫn dễ đọc. Tilda cho rằng hợp cả công ty công nghệ và hàng cao cấp [3]."
+  "Publishers, museums, schools, archives: many items of the same kind that need looking up and comparing, like larsmueller.",
+  "Architecture, design, engineering: customers value precision.",
+  "Category pages and information pages with a lot of data: the grid keeps a lot of content readable. Tilda thinks it also suits technology companies and high-end goods [3]."
  ],
  "avoid": [
-  "Thương hiệu ấm áp, vui, cho trẻ em: trật tự và chữ trung tính tạo cảm giác lạnh.",
-  "Trang chỉ có một món hàng và một câu chuyện: không đủ nội dung để lưới có việc làm, kết quả trông như trang chưa xong.",
-  "Khi cần khác biệt với đối thủ công nghệ: chữ không chân và lưới là thứ ai cũng có."
+  "Brands that are warm, fun or for children: order and neutral type create a cold feeling.",
+  "Pages with only one product and one story: there is not enough content to give the grid work, and the result looks unfinished.",
+  "When you need to differ from technology competitors: sans-serif type and a grid are what everyone has."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Chọn một số cột cố định và cho mọi thứ bám theo, kể cả đoạn văn. Larsmueller dùng 4 cột sách, và đoạn văn hai cột bắt đầu đúng ở mép cột 1 và cột 3.",
-   "why": "Thẳng hàng xuyên suốt các phần khác loại mới là lưới thật; bốn thẻ bằng nhau trong một hàng thì trang nào cũng có.",
+   "part": "Layout",
+   "rule": "Choose a fixed number of columns and make everything follow it, including paragraphs. Larsmueller uses 4 columns of books, and the two-column text starts exactly at the edges of column 1 and column 3.",
+   "why": "Alignment that runs through sections of different kinds is what makes a real grid; any page has four equal cards in a row.",
    "example": {
     "site": "larsmueller",
     "tile": 5,
     "at": 0.38,
-    "note": "Mép trái hai cột chữ trùng với mép trái cuốn sách thứ nhất và thứ ba bên dưới."
+    "note": "The left edges of the two text columns match the left edges of the first and third books below."
    },
    "basis": "both",
    "sources": [
@@ -31,14 +31,14 @@
    ]
   },
   {
-   "part": "Bố cục",
-   "rule": "Phá đều bằng cách cho một khối chiếm nhiều cột, vẫn giữ đúng mép lưới. Bố cục lệch, không đối xứng.",
-   "why": "Bất đối xứng là nguyên tắc gốc của trường phái này; lưới cho phép lệch mà không loạn.",
+   "part": "Layout",
+   "rule": "Break the evenness by letting one block span several columns, still on the grid edges. Make the layout offset and asymmetrical.",
+   "why": "Asymmetry is a founding principle of this school; the grid allows offsets without disorder.",
    "example": {
     "site": "pentagram",
     "tile": 2,
     "at": 0.55,
-    "note": "Lưới 3 cột: khối đỏ chiếm một cột, khối xám chiếm hai cột."
+    "note": "A 3-column grid: the red block takes one column, the gray block takes two."
    },
    "basis": "both",
    "sources": [
@@ -46,27 +46,27 @@
    ]
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Mỗi phần bắt đầu cùng một cách: đường kẻ mảnh hết chiều ngang, tên phần canh trái, rồi nội dung trên cùng một lưới (thấy ở 1 trên 3 mẫu, larsmueller).",
-   "why": "Lặp lại đúng một khuôn giúp người xem quét nhanh mà không cần biểu tượng hay hình trang trí.",
+   "part": "Page rhythm",
+   "rule": "Start every section the same way: a thin line across the full width, the section name aligned left, then content on the same grid (seen on 1 of 3 samples, larsmueller).",
+   "why": "Repeating exactly one template helps viewers scan quickly without icons or decorative graphics.",
    "example": {
     "site": "larsmueller",
     "tile": 4,
     "at": 0.69,
-    "note": "Đường kẻ, chữ \"Swiss Design Classics\", rồi hàng bốn cuốn sách."
+    "note": "A line, the text \"Swiss Design Classics\", then a row of four books."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Dùng một họ chữ không chân trung tính cho toàn trang, tối đa hai độ đậm. Chữ có thể lấy kiểu Helvetica, Univers hoặc Akzidenz-Grotesk.",
-   "why": "Chữ là công cụ truyền tin, không phải để diễn cảm xúc; cả ba mẫu đều chỉ dùng một họ chữ không chân cho phần nội dung.",
+   "part": "Type",
+   "rule": "Use one neutral sans-serif typeface for the whole page, with at most two weights. The type can follow Helvetica, Univers or Akzidenz-Grotesk.",
+   "why": "Type is a tool for passing on information, not for expressing emotion; all three samples use only one sans-serif typeface for the content.",
    "example": {
     "site": "larsmueller",
     "tile": 2,
     "at": 0.6,
-    "note": "Tên tác giả nét thường, tên sách nét đậm hơn, cùng họ chữ và gần cùng cỡ."
+    "note": "Author names in regular weight, book titles in a heavier weight, same typeface and nearly the same size."
    },
    "basis": "both",
    "sources": [
@@ -75,14 +75,14 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Canh trái, để mép phải tự do. Tạo thứ bậc bằng chênh lệch cỡ chữ: pentagram 52 px với 16 px, ibm 54 px với 16 px. Larsmueller nhẹ hơn nhiều, 30 px với 20 px.",
-   "why": "Chữ rất lớn là cửa vào nội dung. Chữ canh giữa chỉ chiếm 1–4% ở 3 trên 3 mẫu.",
+   "part": "Type",
+   "rule": "Align left and leave the right edge ragged. Create hierarchy through differences in type size: pentagram 52 px against 16 px, ibm 54 px against 16 px. Larsmueller is much milder, 30 px against 20 px.",
+   "why": "Very large type is the way into the content. Centered text makes up only 1–4% on 3 of 3 samples.",
    "example": {
     "site": "ibm",
     "tile": 1,
     "at": 0.77,
-    "note": "Tiêu đề lớn ở cột trái, đoạn giải thích bắt đầu ở nửa phải, cả hai canh trái."
+    "note": "A large heading in the left column, the explanatory paragraph starting in the right half, both aligned left."
    },
    "basis": "both",
    "sources": [
@@ -91,14 +91,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Nền trắng, chữ đen hoặc xám đậm, và một màu nhấn duy nhất dùng cho mọi thứ bấm được. Thấy ở 1/2 mẫu: larsmueller dùng xanh tím cho nút, đường dẫn và nhãn.",
-   "why": "Một màu lặp lại đúng một vai trò thì tự nó thành chỉ dẫn. Tilda cũng khuyên giữ phần lớn giao diện đơn sắc.",
+   "part": "Color",
+   "rule": "White background, black or dark gray text, and a single accent color used for everything clickable. Seen on 1/2 samples: larsmueller uses violet-blue for buttons, links and labels.",
+   "why": "One color repeated in exactly one role becomes a guide by itself. Tilda also advises keeping most of the interface monochrome.",
    "example": {
     "site": "larsmueller",
     "tile": 5,
     "at": 0.18,
-    "note": "Dải xanh tím \"Buy a gift voucher\" cùng màu với nút Add và đường dẫn."
+    "note": "The violet-blue \"Buy a gift voucher\" band has the same color as the Add buttons and the links."
    },
    "basis": "both",
    "sources": [
@@ -106,14 +106,14 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Bên trong mỗi phần, tách nhóm bằng khoảng trống của lưới, không dùng khung và biểu tượng; đường kẻ chỉ để mở phần mới. Chấp nhận ô trống khi hết nội dung, đừng kéo giãn cho đầy hàng.",
-   "why": "Phong cách này tổ chức bằng cách bớt đi, không bằng cách thêm vật ngăn.",
+   "part": "Spacing",
+   "rule": "Inside each section, separate groups with the empty space of the grid, not with frames and icons; use lines only to open a new section. Accept empty cells when the content runs out, and do not stretch items to fill the row.",
+   "why": "This style organizes by taking away, not by adding dividers.",
    "example": {
     "site": "larsmueller",
     "tile": 4,
     "at": 0.45,
-    "note": "Hàng cuối chỉ có một cuốn sách, ba cột còn lại để trống."
+    "note": "The last row has only one book; the other three columns are left empty."
    },
    "basis": "both",
    "sources": [
@@ -121,14 +121,14 @@
    ]
   },
   {
-   "part": "Ảnh",
-   "rule": "Dùng ảnh chụp thật, khách quan, cắt gọn theo mép cột. Không dùng tranh minh họa trang trí.",
-   "why": "Trường phái này coi ảnh là cách ghi lại thực tế tốt hơn tranh vẽ; tạp chí Neue Grafik dành nhiều trang cho ảnh.",
+   "part": "Images",
+   "rule": "Use real, objective photographs, cropped cleanly to the column edges. Do not use decorative illustrations.",
+   "why": "This school sees photographs as a better way to record reality than drawings; the magazine Neue Grafik gave many pages to photographs.",
    "example": {
     "site": "larsmueller",
     "tile": 2,
     "at": 0.5,
-    "note": "Sách chụp hơi nghiêng, thấy cả gáy, trên nền trắng, đặt đúng mép trái mỗi cột."
+    "note": "Books photographed at a slight angle, spine visible, on white, placed exactly at the left edge of each column."
    },
    "basis": "both",
    "sources": [
@@ -136,27 +136,27 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Không bóng đổ, không khung trang trí; ảnh góc vuông. Nút nhỏ, viền rõ, đặt thẳng hàng với giá hoặc tên. Bo góc nút thấy ở mẫu là 5 px (larsmueller) và 0–4 px (pentagram).",
-   "why": "Khung và bóng tạo thêm lớp, che mất trật tự mà lưới đã cho.",
+   "part": "Blocks and buttons",
+   "rule": "No shadows, no decorative frames; square image corners. Make buttons small, with a clear border, lined up with the price or the name. Button corner radii seen on the samples are 5 px (larsmueller) and 0–4 px (pentagram).",
+   "why": "Frames and shadows add layers that hide the order the grid already gives.",
    "example": {
     "site": "larsmueller",
     "tile": 3,
     "at": 0.47,
-    "note": "Giá và nút Add nằm cùng một dòng, lặp lại y hệt ở mọi cuốn."
+    "note": "The price and the Add button sit on the same line, repeated identically for every book."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Lời văn",
-   "rule": "Ghi thông tin theo thứ tự cố định: ai, cái gì, bao nhiêu. Tiêu đề là tên gọi, không phải lời mời: \"Swiss Design Classics\", \"Louis I. Kahn\" (rõ nhất ở larsmueller).",
-   "why": "Thông tin có cấu trúc giống nhau thì so sánh được bằng mắt; Smashing coi cách xếp thông tin có cấu trúc là phần lớn cái chất của phong cách này, không chỉ riêng lưới.",
+   "part": "Copy",
+   "rule": "Give information in a fixed order: who, what, how much. Make headings names, not invitations: \"Swiss Design Classics\", \"Louis I. Kahn\" (clearest on larsmueller).",
+   "why": "Information with the same structure can be compared by eye; Smashing sees structured information as a large part of this style's character, not just the grid alone.",
    "example": {
     "site": "larsmueller",
     "tile": 3,
     "at": 0.45,
-    "note": "Tác giả, tên sách, giá, nút: thứ tự không đổi."
+    "note": "Author, book title, price, button: the order never changes."
    },
    "basis": "both",
    "sources": [
@@ -165,41 +165,41 @@
   }
  ],
  "mistakes": [
-  "Gọi mọi trang trắng, chữ không chân là Thụy Sĩ. Phải thấy lưới giữ mép xuyên suốt nhiều phần khác loại.",
-  "Canh giữa tiêu đề và đoạn văn: mất ngay trục trái của phong cách.",
-  "Thêm chấm tròn đỏ, dấu cộng, số tọa độ cho \"có chất Thụy Sĩ\" mà nội dung không cần.",
-  "Lấy ibm làm mẫu nguyên trang: chữ chuyển màu, thẻ viền bo góc và khung chat là kiểu trang phần mềm.",
-  "Lấy ảnh lớn đầu trang của pentagram làm mẫu: khối ảnh chồng nhau, có chữ đè lên, không phải bố cục Thụy Sĩ."
+  "Calling every white page with sans-serif type Swiss. You must see a grid that holds its edges through several sections of different kinds.",
+  "Centering headings and paragraphs: the style's left axis is lost at once.",
+  "Adding red dots, plus signs or coordinate numbers to give it \"Swiss character\" when the content does not need them.",
+  "Using ibm as a sample for a whole page: gradient text, outlined cards with rounded corners and a chat box belong to software pages.",
+  "Using pentagram's large image at the top of the page as a sample: overlapping image blocks with text on top are not a Swiss layout."
  ],
- "slop": "Bản AI lười là chữ Helvetica thật to, một ô vuông đỏ, vài đường kẻ và nhãn \"01 / Grid\", nhìn như áp phích giả. Lưới chỉ được vẽ ra để trang trí, còn nội dung không bám vào nó. Cách tránh: đặt số cột trước, đặt nội dung thật vào, rồi bật lưới lên kiểm xem mép trái của tiêu đề, đoạn văn và ảnh ở các phần khác nhau có trùng nhau không.",
+ "slop": "The lazy AI version is very large Helvetica, a red square, a few lines and a \"01 / Grid\" label, looking like a fake poster. The grid is drawn only as decoration, and the content does not follow it. How to avoid it: set the number of columns first, put real content in, then turn the grid on and check whether the left edges of headings, paragraphs and images in different sections match.",
  "sources": [
   {
    "n": 1,
    "title": "Smashing Magazine: Lessons From Swiss Style Graphic Design (Diogo Terror, 2009)",
    "url": "https://www.smashingmagazine.com/2009/07/lessons-from-swiss-style-graphic-design/",
    "viewed": "2026-12-24",
-   "says": "Gốc ở Nga, Đức, Hà Lan thập niên 1920; khoảng trống thay cho vật ngăn; lưới và thông tin có cấu trúc; chữ không chân nhưng không phải luật cứng; chênh lệch cỡ chữ; ảnh chụp có vai trò lớn, nhắc tạp chí Neue Grafik."
+   "says": "Roots in Russia, Germany and the Netherlands in the 1920s; empty space instead of dividers; grids and structured information; sans-serif type, though not a hard rule; differences in type size; photography plays a large role, with a mention of the magazine Neue Grafik."
   },
   {
    "n": 2,
    "title": "Wikipedia: Swiss Style (design)",
    "url": "https://en.wikipedia.org/wiki/Swiss_Style_(design)",
    "viewed": "2026-12-24",
-   "says": "Ernst Keller từ 1918, Müller-Brockmann và lưới, Helvetica 1957, đỉnh cao 1950–1960, Neue Grafik 1958–1965, các tập đoàn Mỹ dùng sau chiến tranh; năm nét chính: lưới, chữ không chân, bất đối xứng, khoảng trống, canh trái."
+   "says": "Ernst Keller from 1918, Müller-Brockmann and the grid, Helvetica 1957, peak 1950–1960, Neue Grafik 1958–1965, used by American corporations after the war; five main traits: grid, sans-serif type, asymmetry, empty space, left alignment."
   },
   {
    "n": 3,
-   "title": "Tilda Education: các phong cách thiết kế web",
+   "title": "Tilda Education: web design styles",
    "url": "https://tilda.education/en/web-design-styles",
    "viewed": "2026-12-24",
-   "says": "Bản lưu data/sources/tilda.txt. Bài của một hãng làm công cụ dựng web, không phải nghiên cứu. Thụy Sĩ: lưới, chữ không chân (Helvetica, Univers, Akzidenz-Grotesk), phần lớn đơn sắc, ảnh màu là điểm nhấn; hợp công ty công nghệ và hàng cao cấp."
+   "says": "Saved copy: data/sources/tilda.txt. An article by a company that makes a website builder, not research. Swiss: grid, sans-serif type (Helvetica, Univers, Akzidenz-Grotesk), mostly monochrome, color photos as the accent; suits technology companies and high-end goods."
   },
   {
    "n": 4,
-   "title": "IBM: Plex, trang Concept",
+   "title": "IBM: Plex, Concept page",
    "url": "https://www.ibm.com/plex/concept",
    "viewed": "2026-12-24",
-   "says": "Đọc để kiểm ibm có thuộc phong cách này không. IBM giới thiệu Plex như lựa chọn thay cho Helvetica, lấy cảm hứng từ chữ Grotesque; trang không nhắc tới Thụy Sĩ."
+   "says": "Read to check whether ibm belongs to this style. IBM presents Plex as an alternative to Helvetica, inspired by Grotesque type; the page does not mention Switzerland."
   }
  ]
 }

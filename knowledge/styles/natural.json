@@ -1,50 +1,50 @@
 {
  "id": "natural",
  "stands": "weak",
- "standsWhy": "Bộ dấu hiệu lá cây, màu xanh, chữ có chân thì nhiều thương hiệu dùng chung thật, có bài phê bình thiết kế nói thẳng là chúng giống nhau. Nhưng trong 2 web mẫu chỉ Traditional Medicinals mang nó ở cả giao diện; Herbivore có giao diện trắng đen, chỉ vài tấm ảnh có lá và hoa, nên che ảnh đi là không còn nhận ra.",
- "intro": "Style dùng cây lá, nguyên liệu thô và màu lấy từ thiên nhiên để nói rằng sản phẩm đến từ cây cỏ. Người xem thấy dịu, lành và dễ tin. Muốn gọi đúng tên style này thì phải có đủ hai thứ: cây lá nhìn thấy được, và màu thiên nhiên nằm ở nền, chữ hoặc nút chứ không chỉ trong ảnh.",
- "origin": "Vẽ cây cỏ gắn với y học từ rất sớm: những sách thuốc cổ mô tả cây và công dụng của chúng, rồi kỹ thuật in khắc gỗ ở thế kỷ 15 giúp hình vẽ được chép lại rộng rãi [1]. Bảo tàng V&A ở London giữ tranh cây cỏ từ thế kỷ 15 đến nay, và ghi rằng các nhà thiết kế như William Morris từng dùng chúng làm sách mẫu hoa văn [2]. Trên bao bì gần đây, Dieline năm 2018 thấy hình thiên nhiên chuyển từ giống thật sang kiểu minh họa [3]. Đến 2026, BP&O chê kiểu này đã thành khuôn: lá nét mảnh, xanh nhạt màu, chữ có chân và nhiều khoảng trắng [4]. Chưa tìm được nguồn nào kể riêng lịch sử của style này trên web.",
+ "standsWhy": "Many brands really do share the same signs (leaves, green, serif type), and one design critique says outright that they look alike. But of the 2 sample sites only Traditional Medicinals carries it in the interface too; Herbivore has a black and white interface with leaves and flowers in just a few photos, so if you cover the photos it is no longer recognizable.",
+ "intro": "A style that uses plants, raw ingredients and colors taken from nature to say the product comes from plants. Viewers find it calm, wholesome and easy to trust. To call a page this style, two things must both be present: plants you can see, and natural color in the background, text or buttons, not only in the photos.",
+ "origin": "Drawing plants has been tied to medicine from very early on: old medical books described plants and their uses, then woodcut printing in the 15th century let the drawings be copied widely [1]. The V&A museum in London holds botanical art from the 15th century to today, and notes that designers such as William Morris used it as pattern books [2]. On more recent packaging, Dieline in 2018 saw nature imagery move from realistic to illustrated [3]. By 2026, BP&O criticized the look as a formula: thin-line leaves, pale green, serif type and lots of white space [4]. No source was found that tells the history of this style on the web specifically.",
  "fits": [
-  "Trà, thảo mộc, thực phẩm hữu cơ: cây chính là nguyên liệu nên đưa cây lên hình là nói thật.",
-  "Mỹ phẩm chiết xuất thực vật: hình cây giải thích ngay sản phẩm làm từ gì.",
-  "Trang giới thiệu nguyên liệu hoặc nguồn trồng: có sẵn cảnh thật để chụp và chuyện thật để kể."
+  "Tea, herbs, organic food: the plant is the ingredient, so showing the plant is telling the truth.",
+  "Cosmetics made from plant extracts: a picture of the plant explains at once what the product is made from.",
+  "Pages about ingredients or growing sources: there are real scenes to photograph and real stories to tell."
  ],
  "avoid": [
-  "Sản phẩm không có gì từ thiên nhiên: lá cây khi đó thành lời hứa sai.",
-  "Hàng cần tỏ ra mạnh và chính xác như thuốc đặc trị, đồ điện tử: cảm giác dịu làm yếu thông điệp.",
-  "Kệ hàng đã đầy đối thủ màu xanh lá: dùng đúng khuôn này thì bị chìm, đây là điều BP&O cảnh báo."
+  "Products with nothing from nature: the leaves then become a false promise.",
+  "Goods that must look strong and precise, such as specialist medicines or electronics: the gentle feeling weakens the message.",
+  "Shelves already full of green competitors: using this exact formula makes you disappear, which is what BP&O warns about."
  ],
  "rules": [
   {
-   "part": "Màu",
-   "rule": "Chọn một màu xanh đậm và giao cho nó cả ba việc: màu tiêu đề, màu nút chính, nền chân trang. Traditional Medicinals dùng xanh rgb(14,84,48), chiếm khoảng 17% diện tích trang. Thấy ở 1/2 mẫu; Herbivore dùng trắng đen.",
-   "why": "Màu nằm trong giao diện thì trang vẫn ra chất thiên nhiên cả khi ảnh chưa tải.",
+   "part": "Color",
+   "rule": "Pick one dark green and give it all three jobs: heading color, main button color, footer background. Traditional Medicinals uses green rgb(14,84,48), about 17% of the page area. Seen on 1 of 2 samples; Herbivore uses black and white.",
+   "why": "When the color is in the interface, the page still feels natural even before the photos load.",
    "example": {
     "site": "traditionalmedicinals",
     "tile": 3,
     "at": 0.75,
-    "note": "Nền chân trang xanh đậm, cùng màu với chữ tiêu đề ở khối phía trên"
+    "note": "Dark green footer background, the same color as the heading text in the block above"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Đặt cây hoặc nguyên liệu thật ngay cạnh sản phẩm, chụp gần, đủ rõ để đọc ra là cây gì. Có ít nhất một ảnh như vậy trong hai màn hình đầu. Thấy ảnh cây ở 2/2 mẫu, nhưng ở Herbivore nó nằm sâu hơn, không ở màn hình đầu.",
-   "why": "Người xem nối được sản phẩm với nguồn gốc mà không cần đọc.",
+   "part": "Images",
+   "rule": "Place the real plant or ingredient right next to the product, shot close, clear enough to tell which plant it is. Have at least one such photo within the first two screens. Plant photos seen on 2 of 2 samples, but on Herbivore they sit further down, not on the first screen.",
+   "why": "Viewers connect the product with its origin without having to read.",
    "example": {
     "site": "traditionalmedicinals",
     "tile": "first-screen",
     "at": 0.45,
-    "note": "Nhánh bạc hà thật đứng cạnh hộp trà và cốc trà"
+    "note": "A real mint sprig stands next to the tea box and the cup of tea"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Nếu dùng hình vẽ cây, hãy vẽ riêng cho đúng loài cây của sản phẩm và cho chữ đi cùng hình. Không lấy cành lá có sẵn rải quanh lề.",
-   "why": "BP&O cho rằng thương hiệu được nhớ nhờ có phiên bản thiên nhiên của riêng mình; dùng cành lá chung thì lẫn vào hàng xóm.",
+   "part": "Images",
+   "rule": "If you use plant drawings, draw them specifically for the product's own plant species and let the type interact with the drawing. Do not scatter stock leaf sprigs around the margins.",
+   "why": "BP&O argues that a brand is remembered for having its own version of nature; with generic sprigs it blends in with its neighbors.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -53,127 +53,127 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Tiêu đề dùng chữ có chân (nét có gạch nhỏ ở đầu), chữ thường dùng loại không chân dễ đọc. Mẫu đo được: tiêu đề 64–81px với chữ thường 18px, và tiêu đề 45–88px với chữ thường 14px. Thấy ở 2/2 mẫu.",
-   "why": "Chữ có chân cho cảm giác mềm và lâu đời, chữ không chân giữ phần thông tin rõ ràng.",
+   "part": "Type",
+   "rule": "Use a serif typeface (small strokes at the ends of letters) for headings and an easy-to-read sans serif for body text. Measured on the samples: 64–81px headings with 18px body text, and 45–88px headings with 14px body text. Seen on 2 of 2 samples.",
+   "why": "Serif type feels soft and long-established; sans serif keeps the information clear.",
    "example": {
     "site": "traditionalmedicinals",
     "tile": 1,
     "at": 0.65,
-    "note": "Tiêu đề có chân màu xanh, đoạn mô tả bên dưới không chân"
+    "note": "Green serif heading, sans serif description below"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Bố cục",
-   "rule": "Dùng khối chia đôi: một nửa là ảnh cây hoặc sản phẩm, nửa kia là tiêu đề, vài dòng chữ và một lối bấm. Thấy ở 2/2 mẫu.",
-   "why": "Ảnh làm chứng cho lời nói ngay bên cạnh nên lời hứa bớt chung chung.",
+   "part": "Layout",
+   "rule": "Use split blocks: one half is a photo of the plant or product, the other half is a heading, a few lines of text and one thing to click. Seen on 2 of 2 samples.",
+   "why": "The photo backs up the words right beside it, so the promise is less generic.",
    "example": {
     "site": "herbivore",
     "tile": 3,
     "at": 0.47,
-    "note": "Nửa trái là ảnh sản phẩm, nửa phải là tiêu đề, đoạn chữ và một đường dẫn"
+    "note": "The left half is a product photo, the right half is a heading, a paragraph and a link"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Xen kẽ khối nền trắng để bán hàng với khối ảnh hoặc màu tràn hết chiều ngang để kể về cây. Không để hai khối ảnh lớn liền nhau. Thấy ở 2/2 mẫu.",
-   "why": "Mắt có chỗ nghỉ, và mỗi lần gặp thiên nhiên lại thành điểm nhấn.",
+   "part": "Page rhythm",
+   "rule": "Alternate white blocks for selling with full-width photo or color blocks that tell the plant's story. Do not put two large photo blocks next to each other. Seen on 2 of 2 samples.",
+   "why": "The eye gets a place to rest, and each return to nature becomes a highlight.",
    "example": {
     "site": "traditionalmedicinals",
     "tile": 2,
     "at": 0.6,
-    "note": "Sau dải sản phẩm nền trắng là ảnh hoa tràn ngang"
+    "note": "After the product strip on white comes a full-width flower photo"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Mỗi khối chỉ một ý: một tiêu đề và một đoạn 3–4 dòng, xung quanh để trống. Thấy ở 2/2 mẫu, trừ khối 'Feel the Rhythm of Change' của Traditional Medicinals dài 8 dòng. Lưu ý: các mảng trắng rất lớn ở Herbivore là do ảnh chưa tải lúc chụp, không phải chủ ý để học theo.",
-   "why": "Cảm giác thư thái đến từ việc không bị nhồi thông tin.",
+   "part": "Spacing",
+   "rule": "Give each block only one idea: one heading and one paragraph of 3–4 lines, with empty space around it. Seen on 2 of 2 samples, except the 'Feel the Rhythm of Change' block on Traditional Medicinals, which runs 8 lines. Note: the very large white areas on Herbivore are there because images had not loaded at capture time, not a deliberate choice to copy.",
+   "why": "The relaxed feeling comes from not being crammed with information.",
    "example": {
     "site": "herbivore",
     "tile": 3,
     "at": 0.45,
-    "note": "Nửa phải: tiêu đề, một đoạn ngắn, một đường dẫn, quanh đó để trống"
+    "note": "Right half: heading, one short paragraph, one link, empty space around them"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Chọn một kiểu góc rồi giữ nguyên cả trang. Traditional Medicinals bo tròn hẳn cả 15 nút; Herbivore để vuông hết. Hai mẫu trái ngược nhau nên góc bo không phải dấu hiệu nhận ra style này.",
-   "why": "Sự nhất quán mới tạo cảm giác chỉn chu; bo tròn chỉ là lựa chọn khi muốn mềm hơn.",
+   "part": "Blocks and buttons",
+   "rule": "Pick one corner style and keep it across the whole page. Traditional Medicinals fully rounds all 15 buttons; Herbivore leaves everything square. The two samples are opposites, so corner radius is not a sign that identifies this style.",
+   "why": "Consistency is what makes it feel polished; rounding is only an option when you want it softer.",
    "example": {
     "site": "traditionalmedicinals",
     "tile": 1,
     "at": 0.79,
-    "note": "Hàng nút bo tròn, một nút tô xanh, còn lại chỉ có viền mảnh"
+    "note": "A row of rounded buttons, one filled green, the rest with only a thin outline"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Lời văn",
-   "rule": "Gọi tên cây và nói nó giúp gì, rồi đặt bằng chứng ở gần: tên chứng nhận hoặc kết quả thử có ghi điều kiện. Traditional Medicinals đặt 5 dấu chứng nhận ở chân trang; Herbivore ghi kết quả kèm chú thích thử trong hai tuần. Thấy ở 2/2 mẫu.",
-   "why": "Chữ 'tự nhiên' đứng một mình thì ai cũng nói được, bằng chứng mới làm người ta tin.",
+   "part": "Copy",
+   "rule": "Name the plant and say what it helps with, then place the proof nearby: the name of a certification, or a test result with its conditions stated. Traditional Medicinals puts 5 certification marks in the footer; Herbivore gives results with a note that they were tested over two weeks. Seen on 2 of 2 samples.",
+   "why": "Anyone can say the word 'natural' on its own; proof is what makes people believe it.",
    "example": {
     "site": "traditionalmedicinals",
     "tile": 3,
     "at": 0.69,
-    "note": "Hàng dấu chứng nhận trên nền xanh"
+    "note": "Row of certification marks on a green background"
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Nhầm với style dược phẩm: hễ con số, tên chất và nền trắng là thứ nổi nhất thì đó là dược phẩm, dù sản phẩm có chiết xuất cây. Khối 100% và 97% của Herbivore đã lấn sang bên đó.",
-  "Nhầm với style ấm mềm đời sống: nền be hay hồng nhạt mà không có cây lá, nguyên liệu thì chưa phải thiên nhiên.",
-  "Nhầm với style thủ công: quả ô liu vẽ tay có mặt cười của Graza là để vui, không phải để chứng minh nguồn gốc cây cỏ.",
-  "Chỉ thả vài ảnh lá vào một giao diện trắng đen rồi gọi là thiên nhiên.",
-  "Nói 'sạch', 'xanh', 'lành' mà không có chứng nhận hay tên nguyên liệu."
+  "Confusing it with Clinical: whenever numbers, ingredient names and a white background are what stand out most, it is Clinical, even if the product contains plant extracts. Herbivore's 100% and 97% block already crosses into that side.",
+  "Confusing it with Soft lifestyle: a beige or pale pink background without plants or ingredients is not Natural yet.",
+  "Confusing it with Crafted: Graza's hand-drawn olives with smiley faces are there for fun, not to prove a plant origin.",
+  "Just dropping a few leaf photos into a black and white interface and calling it Natural.",
+  "Saying 'clean', 'green', 'wholesome' without a certification or an ingredient name."
  ],
- "slop": "Bản làm ẩu là nền be, chữ có chân, vài cành lá nét mảnh có sẵn ở góc, ba biểu tượng chiếc lá kèm chữ 'thuần khiết', 'bền vững', 'tự nhiên'. Thay tên thương hiệu khác vào vẫn đúng. Cách tránh: chọn đúng loài cây của sản phẩm, dùng ảnh thật của cây đó, lấy một màu xanh đủ đậm làm màu chính, và mỗi lời hứa phải kèm một bằng chứng.",
+ "slop": "The careless version is a beige background, serif type, a few stock thin-line leaf sprigs in the corners, and three leaf icons with the words 'pure', 'sustainable', 'natural'. Swap in another brand's name and it still works. How to avoid it: choose the product's actual plant species, use real photos of that plant, take one green that is dark enough as the main color, and attach a proof to every promise.",
  "sources": [
   {
    "n": 1,
    "title": "Royal College of Physicians of Edinburgh: Botanical illustration",
    "url": "https://www.rcpe.ac.uk/heritage/botanical-illustration",
    "viewed": "2026-12-24",
-   "says": "Sách thảo dược nằm trong số văn bản y học sớm nhất; in khắc gỗ ở những năm 1400 giúp hình cây được chép lại và phổ biến."
+   "says": "Herbals were among the earliest medical texts; woodcut printing in the 1400s helped plant images be copied and spread."
   },
   {
    "n": 2,
    "title": "V&A: Collection Selection Boxes, Botanical Illustration",
    "url": "https://www.vam.ac.uk/info/collection-selection-boxes-botanical-illustration",
    "viewed": "2026-12-24",
-   "says": "Bộ sưu tập từ thế kỷ 15 đến nay; tranh cây được các nhà thiết kế như William Morris dùng làm sách mẫu."
+   "says": "Collection from the 15th century to today; designers such as William Morris used botanical art as pattern books."
   },
   {
    "n": 3,
    "title": "Dieline 2018 Trend Report: Nature Goes Next Level (Natalie Mouradian)",
    "url": "https://thedieline.com/nature-goes-next-level/",
    "viewed": "2026-12-24",
-   "says": "Hình thiên nhiên trên bao bì bớt giống thật, nghiêng sang minh họa. Chỉ đọc được phần mở đầu, phần sau phải trả tiền."
+   "says": "Nature imagery on packaging is less realistic and leans toward illustration. Only the opening could be read; the rest is paywalled."
   },
   {
    "n": 4,
    "title": "BP&O: Fibra's Aware packaging grows a botanical identity of its own (Lisa Cain, 2026)",
    "url": "https://bpando.org/2026/02/11/botanical-but-make-it-bold/",
    "viewed": "2026-12-24",
-   "says": "Liệt kê khuôn mẫu đã nhàm: lá nét mảnh, xanh nhạt, chữ có chân, nhiều khoảng trắng; khen hình cây vẽ riêng, màu đậm và chữ cắt ngang hình."
+   "says": "Lists the tired formula: thin-line leaves, pale green, serif type, lots of white space; praises custom-drawn plant imagery, strong color and type that cuts across the image."
   },
   {
    "n": 5,
    "title": "Dieline: Bare Earth botanical skincare (Chloe Cordover, 2026)",
    "url": "https://thedieline.com/bare-earth-botanical-skincare-design-good-spark/",
    "viewed": "2026-12-24",
-   "says": "Ví dụ bao bì có hình cây chi tiết theo lối khắc axit, gợi sách thảo dược xưa."
+   "says": "An example of packaging with detailed, etching-style plant imagery that recalls old herbals."
   }
  ]
 }

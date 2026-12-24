@@ -1,29 +1,29 @@
 {
  "id": "experimental",
  "stands": "weak",
- "standsWhy": "Đây là một thái độ (cố ý phá quy tắc) hơn là một hình dạng chung, nên các trang cùng nhóm ít giống nhau. Vẫn có vài dấu hiệu nhìn thấy như chồng lớp, màu rực phủ kín, chữ làm hình, nhưng thực chất chỉ txtbooks là mẫu rõ; malaproject được chính các bài viết về nó gọi là hoài niệm thập niên 1990.",
- "intro": "Phá cách là trang cố ý làm sai những điều trang bán hàng thường làm đúng: chữ đè lên ảnh, màu chọi nhau, mỗi đoạn một kiểu. Người xem thấy bất ngờ, buồn cười hoặc hơi choáng, và nhớ rằng có người thật đứng sau trang. Dấu hiệu tách nó khỏi ba style gần nhất: các lớp chồng lên nhau và màu rực phủ mảng lớn, trong khi thô mộc thì trần, thô mộc mới thì ngăn nắp, còn web cũ thì có đồ vật máy tính.",
- "origin": "Trước khi có trên web, cách làm này đã gây tranh cãi trong thiết kế in. Năm 1993, Steven Heller viết bài \"Cult of the ugly\" trên tạp chí Eye, tả lối xếp chồng những hình không hòa hợp và lấy ấn phẩm Output (1992) của sinh viên Cranbrook làm ví dụ [2]. Năm 2017, NN/g gọi phiên bản trên web là antidesign và tách nó khỏi brutalism: antidesign cố ý xấu, rối, khó dùng [1]. Nhóm TXTbooks, chủ trang mẫu, tự nói về việc \"cố tình xấu một cách tự tin\" [3]. Danh mục phong cách store của Ecwid gộp phá cách với brutalism làm một và nêu chính txtbooks làm ví dụ [6]; hồ sơ này theo cách tách của NN/g.",
+ "standsWhy": "This is an attitude (breaking rules on purpose) more than a shared shape, so pages in the group look little alike. There are still some visible signs, such as overlapping layers, full areas of vivid color and type used as image, but in practice only txtbooks is a clear sample; the articles written about malaproject itself call it 1990s nostalgia.",
+ "intro": "Experimental is a page that deliberately gets wrong what store pages usually get right: type laid over images, clashing colors, a different look for every section. Viewers feel surprised, amused or slightly dizzy, and remember that there are real people behind the page. The sign that separates it from its three nearest styles: layers that overlap and vivid color over large areas, whereas Raw brutalism is bare, Neobrutalism is tidy, and Web 1.0 nostalgia has computer objects.",
+ "origin": "Before it reached the web, this approach had already caused controversy in print design. In 1993, Steven Heller wrote \"Cult of the ugly\" in Eye magazine, describing the layering of unharmonious forms and using Output (1992), a publication by Cranbrook students, as an example [2]. In 2017, NN/g called the web version antidesign and separated it from brutalism: antidesign is deliberately ugly, messy and hard to use [1]. The TXTbooks group, owner of the sample page, talks about being \"intentionally bad in a confident way\" [3]. Ecwid's catalog of store styles merges experimental and brutalism into one and names txtbooks itself as an example [6]; this profile follows NN/g's separation.",
  "fits": [
-  "Nhà in nhỏ, zine (ấn phẩm tự làm), nghệ sĩ, nhóm nhạc, lễ hội: người xem đến để gặp cá tính.",
-  "Trang sự kiện hoặc chiến dịch ngắn ngày cần được bàn tán: NN/g ghi nhận trang gây sốc kéo được sự chú ý [1].",
-  "Sản phẩm giải trí, nơi lang thang trong trang cũng là một phần của cuộc chơi [1]."
+  "Small presses, zines (self-made publications), artists, bands, festivals: viewers come to meet a personality.",
+  "Short-lived event or campaign pages that need to be talked about: NN/g notes that shocking pages can attract attention [1].",
+  "Entertainment products, where wandering around the page is part of the fun [1]."
  ],
  "avoid": [
-  "Store nhiều mặt hàng, khách cần tìm nhanh: NN/g cảnh báo antidesign sẽ phản tác dụng ngoài nhóm khán giả thiết kế, nghệ thuật và sản phẩm giải trí [1].",
-  "Trang thanh toán, tài khoản, hỗ trợ: sự rối làm người ta bỏ cuộc hoặc bấm nhầm (suy luận từ lời khuyên của NN/g).",
-  "Thương hiệu không có cá tính thật để nói: Heller coi cái xấu không có nội dung chỉ là kiểu cách rỗng [2]."
+  "Stores with many items where customers need to find things fast: NN/g warns that antidesign will backfire outside audiences of design, art and entertainment products [1].",
+  "Checkout, account and support pages: the mess makes people give up or click the wrong thing (inferred from NN/g's advice).",
+  "Brands with no real personality to express: Heller sees ugliness without content as nothing more than empty style [2]."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Cho ít nhất một lớp đè lên lớp khác ở chỗ gây chú ý, như chữ đè ảnh hoặc hình trôi trước chữ. Thấy ở 2/2 mẫu: chữ \"New\" rải và đè lên tên sách của txtbooks, bong bóng trôi trước chữ lớn của malaproject.",
-   "why": "Chồng lớp là dấu hiệu dễ thấy nhất tách style này khỏi thô mộc mới, nơi mọi ô nằm yên trong lưới.",
+   "part": "Layout",
+   "rule": "Let at least one layer overlap another where you want attention, such as type over an image or shapes floating in front of type. Seen on 2/2 samples: the word \"New\" scattered over the book titles on txtbooks, bubbles floating in front of the large lettering on malaproject.",
+   "why": "Overlapping layers are the easiest sign that separates this style from Neobrutalism, where every box sits still in the grid.",
    "example": {
     "site": "txtbooks",
     "tile": 1,
     "at": 0.8,
-    "note": "Các chữ New màu xanh nằm lệch, đè lên nhau và đè lên tiêu đề trắng"
+    "note": "Green \"New\" words sit askew, overlapping each other and the white title"
    },
    "basis": "both",
    "sources": [
@@ -31,14 +31,14 @@
    ]
   },
   {
-   "part": "Bố cục",
-   "rule": "Phá ở phần trình diễn, giữ trật tự ở phần mua hàng. txtbooks xếp sản phẩm thành hàng 4 cột, dưới mỗi món đều có tên, giá và nút giống nhau.",
-   "why": "NN/g khuyên đừng phá thứ bậc và điều hướng; khách vẫn phải mua được.",
+   "part": "Layout",
+   "rule": "Break rules in the display parts, keep order in the buying parts. txtbooks lines products up in rows of 4 columns, and every item has the same name, price and button below it.",
+   "why": "NN/g advises against breaking hierarchy and navigation; customers still have to be able to buy.",
    "example": {
     "site": "txtbooks",
     "tile": 3,
     "at": 0.7,
-    "note": "Bốn cuốn zine thẳng hàng, bốn nút Add to Cart cùng màu cùng chỗ"
+    "note": "Four zines in a straight row, four Add to Cart buttons in the same color and the same place"
    },
    "basis": "both",
    "sources": [
@@ -46,27 +46,27 @@
    ]
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Đổi hẳn không khí ở mỗi đoạn và cho các đoạn chạm thẳng vào nhau, không chừa dải trắng. txtbooks đi từ hồng sang ảnh đen, trời xanh, xanh ô liu, xanh ngọc, hồng tím rồi vàng. Thấy ở 1/2 mẫu, malaproject chỉ có một màn hình.",
-   "why": "Mỗi đoạn như một tờ rơi khác nhau nên người xem muốn cuộn tiếp.",
+   "part": "Page rhythm",
+   "rule": "Change the mood completely in each section and let sections touch directly, with no white band between them. txtbooks goes from pink to a black photo, blue sky, olive green, turquoise, magenta, then yellow. Seen on 1/2 samples; malaproject has only one screen.",
+   "why": "Each section is like a different flyer, so viewers want to keep scrolling.",
    "example": {
     "site": "txtbooks",
     "tile": 4,
     "at": 0.56,
-    "note": "Đường ranh cứng giữa nền xanh ngọc và nền hồng tím"
+    "note": "Hard edge between the turquoise background and the magenta background"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Dùng chữ có hình dáng riêng và phóng thật to để chữ thành hình. txtbooks dùng font tự làm, tiêu đề 100-150px trong khi chữ thường 30px; malaproject vẽ chữ thư pháp chiếm khoảng 3/4 bề ngang màn hình.",
-   "why": "Chữ mang cá tính của trang; dùng font phổ biến thì chỉ còn lại màu mè.",
+   "part": "Type",
+   "rule": "Use type with a distinctive shape and enlarge it until the type becomes an image. txtbooks uses a self-made font, with headings at 100-150px while body text is 30px; malaproject draws calligraphy that takes up about 3/4 of the screen width.",
+   "why": "Type carries the personality of the page; with a common font, only the loud colors are left.",
    "example": {
     "site": "malaproject",
     "tile": "first-screen",
     "at": 0.5,
-    "note": "Bốn chữ thư pháp đỏ là hình ảnh chính, không phải ảnh món ăn"
+    "note": "Four red calligraphic characters are the main image, not a photo of food"
    },
    "basis": "both",
    "sources": [
@@ -74,14 +74,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Phủ màu rực kín mảng lớn và đặt cạnh nhau những màu chọi nhau. Phần điểm ảnh màu rực đo được là 41% ở txtbooks và 61% ở malaproject, trong khi các mẫu của ba style kia đều từ 9% trở xuống.",
-   "why": "Màu ở đây tạo cú sốc và năng lượng, không chỉ để nhấn vài chỗ.",
+   "part": "Color",
+   "rule": "Cover large areas fully with vivid color and place clashing colors side by side. Measured vivid-color pixels are 41% on txtbooks and 61% on malaproject, while the samples of the other three styles are all at 9% or below.",
+   "why": "Color here creates shock and energy; it does not just accent a few spots.",
    "example": {
     "site": "txtbooks",
     "tile": 4,
     "at": 0.53,
-    "note": "Nút đỏ chữ xanh ngọc nằm trên nền xanh ngọc, ngay cạnh nền hồng tím"
+    "note": "Red button with turquoise text on a turquoise background, right next to the magenta background"
    },
    "basis": "both",
    "sources": [
@@ -89,27 +89,27 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Lấp đầy màn hình bằng màu và hình, gần như không để nền trắng. Điểm ảnh gần trắng chỉ 3% ở txtbooks và 0% ở malaproject. Riêng đoạn cần đọc thì chừa lề, như đoạn Web Update của txtbooks.",
-   "why": "Khoảng trắng sạch làm dịu cú sốc; đoạn đọc dài thì vẫn cần yên.",
+   "part": "Spacing",
+   "rule": "Fill the screen with color and images, leaving almost no white background. Near-white pixels are only 3% on txtbooks and 0% on malaproject. Only sections meant for reading get margins, such as the Web Update section on txtbooks.",
+   "why": "Clean white space softens the shock; long reading sections still need calm.",
    "example": {
     "site": "txtbooks",
     "tile": 5,
     "at": 0.85,
-    "note": "Đoạn văn dài nằm giữa nền vàng, hai bên chừa lề rộng"
+    "note": "A long passage sits in the middle of a yellow background with wide margins on both sides"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Dùng ảnh có chất tự làm hoặc bị xử lý: chụp nghiêng trên nền đất, lặp cùng một áp phích, ảnh mờ như băng hình. Tránh ảnh studio sạch. Thấy ở 2/2 mẫu, mỗi trang một cách.",
-   "why": "Ảnh quá sạch làm trang thành cửa hàng bình thường mặc áo màu.",
+   "part": "Images",
+   "rule": "Use images that look homemade or processed: shot at an angle on the ground, the same poster repeated, blurry like video tape. Avoid clean studio photos. Seen on 2/2 samples, each page in its own way.",
+   "why": "Images that are too clean turn the page into an ordinary store in a colorful coat.",
    "example": {
     "site": "txtbooks",
     "tile": 3,
     "at": 0.6,
-    "note": "Zine chụp nghiêng trên nhựa đường, lá cây, sỏi thay vì nền trắng"
+    "note": "Zines shot at an angle on asphalt, leaves and gravel instead of a white background"
    },
    "basis": "both",
    "sources": [
@@ -117,22 +117,22 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Khối và nút được phép lệch tông, nhưng nút mua phải có một màu cố định, nổi hơn mọi thứ quanh nó. txtbooks dùng cùng một xanh lá chói cho cả 9 nút mua.",
-   "why": "Khi xung quanh đã ồn, sự lặp lại là thứ duy nhất chỉ đường.",
+   "part": "Blocks and buttons",
+   "rule": "Blocks and buttons may be off-tone, but the buy button must have one fixed color that stands out more than anything around it. txtbooks uses the same glaring green for all 9 buy buttons.",
+   "why": "When the surroundings are already noisy, repetition is the only thing that shows the way.",
    "example": {
     "site": "txtbooks",
     "tile": 4,
     "at": 0.36,
-    "note": "Nút xanh lá giữ nguyên dù nền đoạn này đã đổi sang xanh ngọc"
+    "note": "The green button stays the same even though this section's background has changed to turquoise"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chuyển động",
-   "rule": "Nếu có hình hoặc chữ tự chạy quá 5 giây cạnh nội dung khác thì phải có nút dừng hoặc ẩn. Chỉ cho một thứ chuyển động nổi bật tại một thời điểm.",
-   "why": "NN/g nêu chuyển động thừa gây phân tâm là đặc điểm xấu của antidesign; W3C yêu cầu cho người xem dừng được. Vế \"một thứ tại một thời điểm\" là cách áp dụng của hồ sơ này, không phải lời của nguồn.",
+   "part": "Motion",
+   "rule": "If images or text move by themselves for more than 5 seconds next to other content, provide a button to stop or hide them. Allow only one prominent motion at a time.",
+   "why": "NN/g names unnecessary, distracting motion as a bad trait of antidesign; W3C requires that viewers can stop it. The \"one at a time\" part is this profile's own application, not the words of a source.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -141,14 +141,14 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Viết như người thật đang nói đùa, sai chính tả có chủ ý ở câu trình diễn, nhưng tên món, giá và nút mua thì viết bình thường. txtbooks: \"Available NOWWWWWW!\" bên cạnh \"Add to Cart\". Thấy ở 1/2 mẫu, malaproject viết lời bình thường bằng hai thứ tiếng.",
-   "why": "Giọng văn chứng minh sự lộn xộn là chủ ý; phần mua hàng vẫn phải rõ.",
+   "part": "Copy",
+   "rule": "Write like a real person joking, with deliberate misspellings in display lines, but write item names, prices and buy buttons normally. txtbooks: \"Available NOWWWWWW!\" next to \"Add to Cart\". Seen on 1/2 samples; malaproject writes normal copy in two languages.",
+   "why": "The voice proves the mess is deliberate; the buying part must still be clear.",
    "example": {
     "site": "txtbooks",
     "tile": 2,
     "at": 0.17,
-    "note": "Nhãn Available NOWWWWWW! đè lên phần dưới của ảnh cuốn sách"
+    "note": "The Available NOWWWWWW! label overlaps the lower part of the book photo"
    },
    "basis": "both",
    "sources": [
@@ -157,55 +157,55 @@
   }
  ],
  "mistakes": [
-  "Rối ở mọi chỗ, kể cả menu và nút mua. txtbooks vui nhưng khu sản phẩm vẫn thẳng hàng.",
-  "Chép dáng vẻ mà không có lý do: đổi tên thương hiệu khác vào mà trang vẫn hợp thì chưa phải cá tính.",
-  "Đổ bóng đặc và xếp ô ngay ngắn: đó là thô mộc mới. Bỏ hết trang trí: đó là thô mộc. Dùng cửa sổ và font điểm ảnh: đó là hoài niệm web cũ.",
-  "Để chữ to tràn ra ngoài trên điện thoại: đo bản điện thoại của txtbooks thấy tràn ngang 890px.",
-  "Đặt chữ màu chói lên ảnh nhiều chi tiết rồi giấu thông tin quan trọng trong đó."
+  "Making a mess everywhere, including the menu and buy buttons. txtbooks is fun, but its product area still lines up.",
+  "Copying the look without a reason: if you can swap in another brand's name and the page still fits, it is not personality yet.",
+  "Solid drop shadows and neatly arranged boxes: that is Neobrutalism. All decoration removed: that is Raw brutalism. Windows and pixel fonts: that is Web 1.0 nostalgia.",
+  "Letting large type overflow on phones: the phone version of txtbooks measured 890px of horizontal overflow.",
+  "Putting glaring type over a detailed image and then hiding important information in it."
  ],
- "slop": "Bản AI lười là nền đen, chữ khổng lồ, chuyển màu tím hồng, vài khối xoay 3 độ và một dòng chữ chạy; nhìn ồn nhưng xếp ngay ngắn và không có câu đùa nào. Cách tránh: bắt đầu từ chất liệu thật của thương hiệu (chữ viết tay, bản in lỗi, câu cửa miệng, ảnh tự chụp), chọn một quy tắc để phá thật mạnh, rồi giữ phần mua hàng bình thường.",
+ "slop": "The lazy AI version is a black background, giant type, a purple-pink gradient, a few blocks rotated 3 degrees and a scrolling line of text; it looks noisy but is neatly arranged and has no joke in it. How to avoid it: start from the brand's real material (handwriting, misprints, catchphrases, self-shot photos), choose one rule to break very hard, then keep the buying part normal.",
  "sources": [
   {
    "n": 1,
-   "title": "Brutalism and Antidesign, Kate Moran, NN/g (5/11/2017)",
+   "title": "Brutalism and Antidesign, Kate Moran, NN/g (2017-11-05)",
    "url": "https://www.nngroup.com/articles/brutalism-antidesign/",
    "viewed": "2026-12-24",
-   "says": "Tách hai thứ hay bị gọi chung là brutalism: brutalism (thô, trần trụi, gợi web đầu thập niên 1990 như Craigslist, Drudge Report, link xanh và chữ đơn cách) và antidesign (cố ý xấu, rối, không có thứ bậc, màu gắt, chuyển động gây phân tâm). Khuyên giữ thứ bậc và điều hướng rõ; antidesign chỉ hợp khán giả làm thiết kế, nghệ thuật hoặc sản phẩm giải trí."
+   "says": "Separates two things that are often both called brutalism: brutalism (raw, bare, recalling the early 1990s web, such as Craigslist and Drudge Report, blue links and monospaced type) and antidesign (deliberately ugly, messy, no hierarchy, harsh colors, distracting motion). Advises keeping hierarchy and navigation clear; antidesign only suits audiences in design, art or entertainment products."
   },
   {
    "n": 2,
-   "title": "Cult of the ugly, Steven Heller, tạp chí Eye số 9 (mùa hè 1993)",
+   "title": "Cult of the ugly, Steven Heller, Eye magazine no. 9 (summer 1993)",
    "url": "https://www.eyemagazine.com/feature/article/cult-of-the-ugly",
    "viewed": "2026-12-24",
-   "says": "Định nghĩa cái xấu là xếp chồng các hình không hòa hợp khiến thông điệp rối; lấy ấn phẩm Output (1992) của sinh viên Cranbrook làm ví dụ; nhắc ảnh chồng lớp, hình độ phân giải thấp, trộn nhiều kiểu chữ; chấp nhận cái xấu khi nó là tiếng nói của một văn hóa khác, phê phán khi nó chỉ là kiểu cách."
+   "says": "Defines ugliness as layering unharmonious forms so that the message becomes confused; uses Output (1992) by Cranbrook students as an example; mentions layered images, low-resolution images and mixed typefaces; accepts ugliness when it is the voice of a different culture, criticizes it when it is only style."
   },
   {
    "n": 3,
-   "title": "'Intentionally Bad in a Confident way': the Work and Play of TXTBooks, Somnath Bhatt, AIGA Eye on Design (14/1/2021)",
+   "title": "'Intentionally Bad in a Confident way': the Work and Play of TXTBooks, Somnath Bhatt, AIGA Eye on Design (2021-01-14)",
    "url": "https://eyeondesign.aiga.org/intentionally-bad-in-a-confident-way-the-work-and-play-of-txtbooks/",
    "viewed": "2026-12-24",
-   "says": "Thành viên nhóm nói họ nghĩ nhiều về việc cố tình xấu một cách tự tin, mục tiêu là làm trò đùa ngớ ngẩn và dự án yêu thích với nhiều người. Bài không nói về thiết kế trang web hay chữ của họ."
+   "says": "Members of the group say they think a lot about being intentionally bad in a confident way, and that the goal is to make silly jokes and passion projects with many people. The article does not discuss the design of their website or their type."
   },
   {
    "n": 4,
-   "title": "Dripping in nostalgia, restaurant MáLà Project's identity by Jingqi Fan, Ritupriya Basu, The Brand Identity (17/11/2023)",
+   "title": "Dripping in nostalgia, restaurant MáLà Project's identity by Jingqi Fan, Ritupriya Basu, The Brand Identity (2023-11-17)",
    "url": "https://the-brandidentity.com/project/jingqi-fans-brand-for-restaurant-m%C3%A1l%C3%A0-project-dripping-in-nostalgia-hurtles-us-back-to-the-90s",
    "viewed": "2026-12-24",
-   "says": "Bộ nhận diện của Jingqi Fan đưa người xem về Trung Quốc thập niên 1990; chữ thư pháp do Guo Ming viết. Dùng để biết chữ lớn là thư pháp đặt riêng, và để thấy trang này là hoài niệm chứ không phải antidesign."
+   "says": "Jingqi Fan's identity takes viewers back to 1990s China; the calligraphy was written by Guo Ming. Used to establish that the large lettering is commissioned calligraphy, and to show that this page is nostalgia, not antidesign."
   },
   {
    "n": 5,
    "title": "Understanding SC 2.2.2: Pause, Stop, Hide, W3C",
    "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
    "viewed": "2026-12-24",
-   "says": "Nội dung tự chuyển động, kéo dài quá 5 giây và nằm cạnh nội dung khác thì phải có cách để người xem dừng hoặc ẩn, trừ khi chuyển động là phần thiết yếu."
+   "says": "Content that moves by itself, lasts more than 5 seconds and sits next to other content must give viewers a way to stop or hide it, unless the motion is essential."
   },
   {
    "n": 6,
-   "title": "Bảng phong cách store của Ecwid by Lightspeed (blog hãng, chỉ dùng phụ)",
+   "title": "Store style table by Ecwid by Lightspeed (vendor blog, secondary use only)",
    "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
    "viewed": "2026-12-24",
-   "says": "Gộp brutalist, art-driven và experimental vào một nhóm: chữ thành vật thể, bố cục như cắt dán, cố ý lệch; nêu txtbooks.us làm ví dụ; hợp thời trang tiên phong và nhóm nghệ thuật."
+   "says": "Merges brutalist, art-driven and experimental into one group: type as object, collage-like layout, deliberately off; names txtbooks.us as an example; suits avant-garde fashion and art groups."
   }
  ]
 }

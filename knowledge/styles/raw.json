@@ -1,29 +1,29 @@
 {
  "id": "raw",
  "stands": "weak",
- "standsWhy": "Nhìn là tách được: trang trần trụi, chỉ có chữ, link và đường kẻ, không có thẻ hay nút được tô vẽ. Nhưng bằng chứng mỏng: chỉ có 2 trang mẫu, một trang (drudge) là web cũ giữ nguyên chứ không phải chọn style, và cả hai đều không phải trang bán hàng thông thường.",
- "intro": "Thô mộc là trang web để lộ phần khung: chữ, link, đường kẻ, gần như không trang trí. Người xem thấy thẳng thắn, hơi lạnh, có khi thách thức, và hiểu ngay rằng nội dung là thứ duy nhất được mời đọc. Dấu hiệu tách nó khỏi ba style gần nhất: bỏ hết màu đi thì trang vẫn y nguyên, vì nó không có bóng đổ, không có lớp chồng, không có đồ vật máy tính cũ.",
- "origin": "Tên gọi mượn từ kiến trúc brutalism thập niên 1950, những tòa nhà nặng nề để lộ vật liệu [1]. Trên web, nó gợi lại các trang đầu thập niên 1990 như Craigslist và Drudge Report; hồi đó trang trơ trụi vì HTML và CSS còn hạn chế, chưa phải lựa chọn nghệ thuật [1]. Trang sưu tập brutalistwebsites.com gọi nó là phản ứng của một thế hệ trẻ trước vẻ nhẹ nhàng, lạc quan và phù phiếm của thiết kế web ngày nay [3]. Người lập trang đó, Pascal Deville, nói ông mượn chữ này từ kiến trúc khi thấy giao diện ngày càng trơn tru và mất cá tính [4].",
+ "standsWhy": "It can be told apart by eye: a bare page with only text, links and lines, and no cards or styled buttons. But the evidence is thin: there are only 2 sample pages, one of them (drudge) is an old website left as it was rather than a chosen style, and neither is an ordinary selling page.",
+ "intro": "Raw brutalism is a web page that shows its frame: text, links, lines, almost no decoration. The viewer finds it blunt, a little cold, sometimes challenging, and understands at once that the content is the only thing on offer to read. The sign that separates it from the three closest styles: take away all the color and the page stays the same, because it has no shadows, no overlapping layers and no old computer objects.",
+ "origin": "The name is borrowed from the brutalist architecture of the 1950s, heavy buildings that leave their materials exposed [1]. On the web it recalls pages of the early 1990s such as Craigslist and Drudge Report; back then pages were bare because HTML and CSS were still limited, not as an artistic choice [1]. The collection site brutalistwebsites.com calls it a younger generation's reaction to the lightness, optimism and frivolity of today's web design [3]. Its founder, Pascal Deville, says he borrowed the word from architecture when he saw interfaces getting ever smoother and losing their personality [4].",
  "fits": [
-  "Trang tin, danh sách link, kho lưu trữ: người đọc đến để quét nhiều dòng chữ, khung trần giúp chữ đứng đầu.",
-  "Nhóm nghệ thuật, studio, thương hiệu khiêu khích đã có tiếng như MSCHF: sự trơ trụi tự nó là lời tuyên bố.",
-  "Trang giới thiệu hoặc mục lục dự án, nơi tên từng món đủ gây tò mò mà không cần ảnh."
+  "News pages, link lists, archives: readers come to scan many lines of text, and a bare frame helps the text come first.",
+  "Art groups, studios and provocative brands that are already known, like MSCHF: the bareness is a statement in itself.",
+  "Introduction pages or project indexes, where each item's name is intriguing enough without an image."
  ],
  "avoid": [
-  "Store bán đồ cần nhìn kỹ như mỹ phẩm, nội thất, quần áo: trang gần như không có ảnh nên khách không đánh giá được hàng.",
-  "Thương hiệu mới cần tạo lòng tin khi thanh toán: trang trần dễ bị hiểu là làm dở hoặc bỏ hoang (đây là suy luận, chưa có số đo).",
-  "Khách phổ thông cần được dẫn từng bước: NN/g khuyên không phá thứ bậc và điều hướng chỉ để lạ mắt [1]."
+  "Stores selling things that need a close look, such as cosmetics, furniture, clothing: the page has almost no images, so customers cannot judge the goods.",
+  "New brands that need to build trust at checkout: a bare page is easily taken as unfinished or abandoned (this is an inference, no measurements yet).",
+  "General customers who need to be led step by step: NN/g advises against breaking hierarchy and navigation just to look unusual [1]."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Xếp nội dung thành danh sách chữ hoặc vài cột ngăn bằng đường kẻ mảnh. Không dùng thẻ, không khung nền, không ảnh lớn mở đầu có nút kêu gọi. drudge dùng 3 cột ngăn bằng vạch đen, mschf dùng 1 danh sách đánh số.",
-   "why": "Cấu trúc trần để lộ ra chính là thứ người ta nhận ra ở style này.",
+   "part": "Layout",
+   "rule": "Arrange content as a text list or a few columns separated by thin lines. No cards, no background panels, no large opening image with a call-to-action button. drudge uses 3 columns separated by black rules, mschf uses 1 numbered list.",
+   "why": "The exposed bare structure is exactly what people recognize in this style.",
    "example": {
     "site": "drudge",
     "tile": 1,
     "at": 0.72,
-    "note": "Ba cột link, giữa các cột chỉ có một vạch đen đứng"
+    "note": "Three columns of links, with only a vertical black rule between the columns"
    },
    "basis": "both",
    "sources": [
@@ -32,27 +32,27 @@
    ]
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Cho danh sách chạy liền từ trên xuống, không chia thành các mảng nền khác màu. Thấy ở 2/2 mẫu; mỗi trang chỉ có một màu nền.",
-   "why": "Chia mảng nền xen kẽ là dấu hiệu của trang bán hàng đóng gói sẵn, đúng thứ style này chống lại.",
+   "part": "Page rhythm",
+   "rule": "Let the list run continuously from top to bottom, without splitting it into bands of different background colors. Seen on 2/2 samples; each page has only one background color.",
+   "why": "Alternating background bands are a sign of a prepackaged selling page, exactly what this style opposes.",
    "example": {
     "site": "mschf",
     "tile": 3,
     "at": 0.5,
-    "note": "Vẫn một danh sách trên nền đen, không có đoạn chuyển nào"
+    "note": "Still one list on a black background, with no transition anywhere"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Dùng một họ chữ làm giọng chính, ưu tiên chữ đơn cách (mọi chữ rộng bằng nhau, như máy đánh chữ) hoặc font có sẵn trong máy, và chỉ 2 cỡ chữ. Cả 2/2 mẫu đo được đúng 2 cỡ; drudge có 83% chữ là đơn cách, mschf 100%.",
-   "why": "Ít cỡ chữ và chữ đơn cách khiến trang trông như văn bản gốc chưa ai trang điểm.",
+   "part": "Type",
+   "rule": "Use one typeface as the main voice, preferably monospaced (every letter the same width, like a typewriter) or a font already on the computer, and only 2 type sizes. Both samples (2/2) measured exactly 2 sizes; 83% of drudge's text is monospaced, 100% of mschf's.",
+   "why": "Few type sizes and monospaced type make the page look like an original document nobody has dressed up.",
    "example": {
     "site": "drudge",
     "tile": 2,
     "at": 0.45,
-    "note": "Chữ đơn cách 13px, đậm, gạch chân, lặp lại suốt trang"
+    "note": "Monospaced 13px type, bold, underlined, repeated through the whole page"
    },
    "basis": "both",
    "sources": [
@@ -61,14 +61,14 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Tạo thứ bậc chỉ bằng cỡ chữ và chữ hoa. Ở drudge tin chính 48px chữ hoa đậm, tin thường 13px, tức gấp khoảng 3,7 lần.",
-   "why": "Không có màu và khung thì cỡ chữ là cách duy nhất chỉ ra điều gì quan trọng nhất.",
+   "part": "Type",
+   "rule": "Create hierarchy only with type size and uppercase. On drudge the main story is 48px bold uppercase and normal stories are 13px, about 3.7 times larger.",
+   "why": "Without color and frames, type size is the only way to show what matters most.",
    "example": {
     "site": "drudge",
     "tile": "first-screen",
     "at": 0.7,
-    "note": "Bốn dòng tin chính to hẳn so với các cột bên dưới"
+    "note": "The four lines of the main story are far larger than the columns below"
    },
    "basis": "both",
    "sources": [
@@ -76,14 +76,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Một màu nền phẳng, một màu chữ, tối đa một màu nhấn dùng rất ít. drudge: nền trắng, chữ đen, vài link đỏ; mschf: nền đen, chữ xám, một ô vàng đỏ. Điểm ảnh màu rực chỉ khoảng 1% ở drudge và 0% ở mschf.",
-   "why": "Màu nhiều lên là trang trượt sang thô mộc mới hoặc phá cách.",
+   "part": "Color",
+   "rule": "One flat background color, one text color, and at most one accent color used very sparingly. drudge: white background, black text, a few red links; mschf: black background, gray text, one yellow-red box. Brightly colored pixels are only about 1% on drudge and 0% on mschf.",
+   "why": "As color increases, the page slides toward Neobrutalism or Experimental.",
    "example": {
     "site": "drudge",
     "tile": 1,
     "at": 0.82,
-    "note": "Một link đỏ giữa các link đen: màu dùng để báo tin nóng, không để trang trí"
+    "note": "One red link among black links: color is used to flag hot news, not to decorate"
    },
    "basis": "both",
    "sources": [
@@ -91,40 +91,40 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Để các dòng sát nhau và nội dung sát mép màn hình. mschf đặt chữ 65px trên dòng cao chỉ 56px; drudge bắt đầu chữ cách mép trái khoảng 13px.",
-   "why": "Khoảng thở rộng làm trang thành tối giản sang trọng, mất vẻ thô.",
+   "part": "Spacing",
+   "rule": "Keep lines close together and content close to the screen edge. mschf sets 65px type on a line height of only 56px; drudge starts its text about 13px from the left edge.",
+   "why": "Generous breathing room turns the page into luxurious Minimal and loses the roughness.",
    "example": {
     "site": "mschf",
     "tile": "first-screen",
     "at": 0.4,
-    "note": "Các dòng gần chạm nhau, chữ bắt đầu ngay cạnh trái"
+    "note": "The lines almost touch, and the text starts right at the left edge"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Không ảnh, hoặc ảnh tư liệu nhỏ đặt thẳng vào dòng chữ, góc vuông, không khung, không bóng. mschf có 0 ảnh; ảnh trong cột của drudge rộng khoảng 200px.",
-   "why": "Ảnh ở đây là bằng chứng đi kèm chữ, không phải thứ bán cảm xúc.",
+   "part": "Images",
+   "rule": "No images, or small documentary images placed directly in the flow of text, with square corners, no frame, no shadow. mschf has 0 images; the images in drudge's columns are about 200px wide.",
+   "why": "Images here are evidence that goes with the text, not something that sells emotion.",
    "example": {
     "site": "drudge",
     "tile": 2,
     "at": 0.2,
-    "note": "Ảnh nhỏ nằm ngay trên dòng tin của nó, không viền không bo góc"
+    "note": "A small image sits right above its own headline, with no border and no rounded corners"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Dùng link chữ thay cho nút. Khi buộc phải có ô nhập và nút thì để dạng mặc định của trình duyệt. Số nút được thiết kế riêng đo được là 0 ở 2/2 mẫu.",
-   "why": "Nút tô màu, bo góc hoặc đổ bóng là dấu hiệu rời khỏi style này.",
+   "part": "Blocks and buttons",
+   "rule": "Use text links instead of buttons. When an input field and a button are unavoidable, leave them in the browser's default form. The number of custom-designed buttons measured is 0 on 2/2 samples.",
+   "why": "Buttons with a fill, rounded corners or a shadow are a sign of leaving this style.",
    "example": {
     "site": "drudge",
     "tile": 2,
     "at": 0.67,
-    "note": "Ô tìm kiếm, nút SEARCH DRUDGE và SUBMIT là kiểu mặc định của trình duyệt"
+    "note": "The search field and the SEARCH DRUDGE and SUBMIT buttons are browser defaults"
    },
    "basis": "both",
    "sources": [
@@ -133,14 +133,14 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Giữ link và điều hướng dễ nhận ra: gạch chân, đánh số, hoặc xếp theo trật tự cố định. drudge gạch chân toàn bộ link; mschf đánh số từng dự án.",
-   "why": "NN/g khuyên chỉ thô ở phần nhìn, đừng phá thứ bậc và cách di chuyển trong trang.",
+   "part": "Blocks and buttons",
+   "rule": "Keep links and navigation easy to recognize: underline them, number them, or arrange them in a fixed order. drudge underlines all links; mschf numbers each project.",
+   "why": "NN/g advises being raw only in the visuals, without breaking the hierarchy and the way people move through the page.",
    "example": {
     "site": "mschf",
     "tile": 1,
     "at": 0.3,
-    "note": "Số # bên trái giúp quét danh sách dù không có gì khác"
+    "note": "The # numbers on the left help people scan the list even though there is nothing else"
    },
    "basis": "both",
    "sources": [
@@ -148,55 +148,55 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Viết như tiêu đề tin hoặc tên mục, không có câu chào mời. drudge kết nhiều dòng bằng ba chấm; mschf chỉ ghi tên dự án, không giải thích.",
-   "why": "Lời quảng cáo mượt mà sẽ lạc giọng trên một trang trần.",
+   "part": "Copy",
+   "rule": "Write like news headlines or item names, with no sales talk. drudge ends many lines with an ellipsis; mschf gives only the project name, with no explanation.",
+   "why": "Smooth advertising copy sounds out of tune on a bare page.",
    "example": {
     "site": "mschf",
     "tile": 2,
     "at": 0.75,
-    "note": "Chỉ có tên như SATAN SHOES, không một câu mô tả"
+    "note": "Only names such as SATAN SHOES, without a single descriptive sentence"
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Thêm bóng đặc, viền dày và màu tươi rồi gọi là thô mộc: đó là thô mộc mới.",
-  "Chồng chữ lên ảnh, dùng màu chói cho rối mắt: đó là phá cách. NN/g tách hẳn hai thứ này [1].",
-  "Thêm font điểm ảnh, khung cửa sổ hoặc nền sao: đó là hoài niệm web cũ. Cùng gợi thập niên 1990, nhưng thô mộc bỏ đồ trang trí còn hoài niệm thì trưng ra.",
-  "Chừa lề rộng, dùng font mảnh đẹp: trang thành tối giản.",
-  "Lấy cớ thô để bỏ thứ bậc, làm link khó nhận ra hoặc chữ quá nhạt."
+  "Adding solid shadows, thick borders and bright colors and calling it Raw brutalism: that is Neobrutalism.",
+  "Stacking text on images and using glaring colors to confuse the eye: that is Experimental. NN/g separates the two completely [1].",
+  "Adding pixel fonts, window frames or starry backgrounds: that is Web 1.0 nostalgia. Both recall the 1990s, but Raw brutalism drops the decoration while nostalgia puts it on display.",
+  "Leaving wide margins and using an elegant thin font: the page becomes Minimal.",
+  "Using rawness as an excuse to drop hierarchy, make links hard to recognize or make text too pale."
  ],
- "slop": "Bản AI lười thường lấy bố cục trang giới thiệu quen thuộc (ảnh mở đầu, ba thẻ, lời khen khách hàng), đổi sang font đơn cách, nền trắng, viền đen rồi gọi là brutalism. Cách tránh: bỏ hẳn thẻ và nút, viết nội dung thành danh sách thật, dài và cụ thể. Thử che màu và font đi: nếu khung còn lại vẫn là trang giới thiệu mẫu thì chưa phải thô mộc.",
+ "slop": "The lazy AI version usually takes the familiar landing page layout (opening image, three cards, customer testimonials), switches to a monospaced font, a white background and black borders, and calls it brutalism. How to avoid it: drop cards and buttons entirely and write the content as a real list, long and specific. Try covering up the color and font: if the frame that remains is still a template landing page, it is not Raw brutalism yet.",
  "sources": [
   {
    "n": 1,
-   "title": "Brutalism and Antidesign, Kate Moran, NN/g (5/11/2017)",
+   "title": "Brutalism and Antidesign, Kate Moran, NN/g (2017-11-05)",
    "url": "https://www.nngroup.com/articles/brutalism-antidesign/",
    "viewed": "2026-12-24",
-   "says": "Tách hai thứ hay bị gọi chung là brutalism: brutalism (thô, trần trụi, gợi web đầu thập niên 1990 như Craigslist, Drudge Report, link xanh và chữ đơn cách) và antidesign (cố ý xấu, rối, không có thứ bậc, màu gắt, chuyển động gây phân tâm). Khuyên giữ thứ bậc và điều hướng rõ; antidesign chỉ hợp khán giả làm thiết kế, nghệ thuật hoặc sản phẩm giải trí."
+   "says": "Separates two things that are often both called brutalism: brutalism (raw, bare, recalling the web of the early 1990s such as Craigslist and Drudge Report, blue links and monospaced type) and antidesign (deliberately ugly, messy, without hierarchy, harsh colors, distracting motion). Advises keeping hierarchy and navigation clear; antidesign only suits audiences in design or art, or entertainment products."
   },
   {
    "n": 2,
-   "title": "Neobrutalism: Definition and Best Practices, Hayat Sheikh, NN/g (11/4/2025)",
+   "title": "Neobrutalism: Definition and Best Practices, Hayat Sheikh, NN/g (2025-04-11)",
    "url": "https://www.nngroup.com/articles/neobrutalism/",
    "viewed": "2026-12-24",
-   "says": "Tả neobrutalism: tương phản cao, khối vuông, viền dày, bóng đặc một màu (ví dụ lệch 4px), chữ đậm, nhiều màu và ngăn nắp hơn brutalism. Khuyên 2-3 màu mạnh, lề 24-32px, tiêu đề gấp đôi chữ thường, chữ thân bài trung tính, phản hồi rõ khi rê hoặc bấm. Lấy Drudge Report làm ví dụ brutalism, Gumroad làm ví dụ neobrutalism. Có nói style này đôi khi mượn nút kiểu Windows 98."
+   "says": "Describes neobrutalism: high contrast, square blocks, thick borders, solid single-color shadows (example offset 4px), bold type, more colorful and tidier than brutalism. Advises 2-3 strong colors, 24-32px margins, headings twice the size of normal text, neutral body type, clear feedback on hover or click. Uses Drudge Report as the brutalism example and Gumroad as the neobrutalism example. Does say that this style sometimes borrows Windows 98 style buttons."
   },
   {
    "n": 3,
-   "title": "Brutalist Websites (trang sưu tập)",
+   "title": "Brutalist Websites (collection site)",
    "url": "https://brutalistwebsites.com/",
    "viewed": "2026-12-24",
-   "says": "Câu mô tả ở đầu trang: brutalism có thể xem là phản ứng của thế hệ trẻ trước sự nhẹ nhàng, lạc quan và phù phiếm của thiết kế web ngày nay. Mới đọc phần đầu trang, chưa đọc hết danh sách."
+   "says": "Description at the top of the page: brutalism can be seen as a younger generation's reaction to the lightness, optimism and frivolity of today's web design. Only the top of the page has been read, not the whole list."
   },
   {
    "n": 4,
-   "title": "Are brutalist sites the web's punk rock moment?, Jim McCauley, Creative Bloq (3/10/2018)",
+   "title": "Are brutalist sites the web's punk rock moment?, Jim McCauley, Creative Bloq (2018-10-03)",
    "url": "https://www.creativebloq.com/features/are-brutalist-sites-the-webs-punk-rock-moment",
    "viewed": "2026-12-24",
-   "says": "Pascal Deville kể vì sao mượn từ brutalism của kiến trúc: giao diện ngày càng trơn tru, trung tính, thiếu cá tính. Bài cũng gộp cả trang hỗn loạn lẫn trang tối giản vào brutalism, tức cách chia rộng hơn NN/g."
+   "says": "Pascal Deville explains why he borrowed from brutalism in architecture: interfaces were getting ever smoother, more neutral and short on personality. The article also puts both chaotic pages and minimalist pages under brutalism, a broader division than NN/g's."
   }
  ]
 }

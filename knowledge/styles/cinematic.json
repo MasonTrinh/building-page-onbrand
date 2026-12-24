@@ -1,68 +1,68 @@
 {
  "id": "cinematic",
  "stands": "weak",
- "standsWhy": "Nhìn ra được: trang gần đen và một món hàng được chiếu sáng như cảnh phim. Nhưng chỉ có 2 mẫu, đều bán rượu, bố cục lại rất khác nhau; haistergin được Ecwid gọi là cinematic mà bản chụp ở đây chỉ có 9% điểm ảnh gần đen.",
- "intro": "Trang chìm trong bóng tối, chỉ món hàng hoặc con người được chiếu sáng. Người xem thấy chậm lại, trang trọng, hơi bí ẩn, như đang xem mở đầu một bộ phim.",
- "origin": "Cách chiếu sáng này trong điện ảnh gọi là low-key: thường dùng một đèn chính, để phần lớn khung hình chìm trong tối [1]. Nó đi từ phim biểu hiện Đức sang phim đen của Mỹ, ví dụ The Big Sleep năm 1946 [1]. Trong thiết kế cửa hàng, Ecwid đặt tên \"Cinematic Mood\": bóng sâu, màu đậm, ánh sáng gợi cảm xúc, ảnh kể chuyện, và nêu ossa.wine làm ví dụ [2]. Chưa tìm được nguồn lịch sử thiết kế web nào coi đây là một phong trào riêng.",
+ "standsWhy": "It is recognizable: a near-black page and a product lit like a film scene. But there are only 2 samples, both selling alcohol, and their layouts are very different; Ecwid calls haistergin cinematic, yet the capture here has only 9% near-black pixels.",
+ "intro": "The page sinks into darkness and only the product or the people are lit. Viewers feel slowed down, in something solemn and slightly mysterious, as if watching the opening of a film.",
+ "origin": "In film this way of lighting is called low-key: it usually uses one main light and leaves most of the frame in the dark [1]. It went from German expressionist film to American film noir, for example The Big Sleep in 1946 [1]. In store design, Ecwid uses the name \"Cinematic Mood\": deep shadows, rich colors, emotive light, storytelling images, and gives ossa.wine as an example [2]. No web design history source has been found that treats this as a separate movement.",
  "fits": [
-  "Rượu, nước hoa, đồ ăn đặc sản, thời trang cao cấp: Ecwid nêu đúng nhóm này [2].",
-  "Món hàng có thủy tinh, kim loại, chất lỏng: ánh sáng viền làm lộ chất liệu, như chai whiskey của jackdaniels.",
-  "Trang chủ hoặc trang kể chuyện hãng: người xem đến để cảm nhận, chưa phải so giá."
+  "Wine and spirits, perfume, specialty food, high-end fashion: Ecwid names this group [2].",
+  "Products with glass, metal or liquid: edge light reveals the material, like the jackdaniels whiskey bottle.",
+  "Home pages or brand story pages: viewers come to feel something, not yet to compare prices."
  ],
  "avoid": [
-  "Trang đọc dài hoặc nhiều chữ nhỏ: người mắt bình thường thường đọc nền sáng tốt hơn, chữ càng nhỏ càng lệch [3].",
-  "Danh mục nhiều hàng cần lọc và so sánh: ảnh tối làm khó thấy khác biệt (suy luận, chưa có nguồn).",
-  "Khách không có ảnh chụp tốt: style này sống nhờ ảnh, thiếu ảnh thì chỉ còn trang đen."
+  "Long reading pages or pages with a lot of small text: people with normal vision usually read better on a light background, and the smaller the text, the bigger the gap [3].",
+  "Catalogs with many products that need filtering and comparing: dark images make differences hard to see (inference, no source yet).",
+  "Customers without good photography: this style lives on its images, and without them only a black page is left."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Cho mỗi màn hình một chủ thể duy nhất: một chai, một người, một phong cảnh. Chữ đứng lệch sang bên hoặc nằm sau chủ thể. Thấy ở các cảnh lớn của 2/2 mẫu; jackdaniels vẫn có hai khối bày nhiều chai và món pha chế.",
-   "why": "Một điểm sáng trong bóng tối dẫn mắt mà không cần mũi tên hay khung.",
+   "part": "Layout",
+   "rule": "Give each screen one single subject: a bottle, a person, a landscape. Set the text off to one side or behind the subject. Seen in the large scenes of 2/2 samples; jackdaniels still has two blocks showing many bottles and mixed drinks.",
+   "why": "One bright spot in the dark leads the eye without arrows or frames.",
    "example": {
     "site": "jackdaniels",
     "tile": 2,
     "at": 0.2,
-    "note": "Chai đứng trước hàng chữ khổng lồ trên nền đen"
+    "note": "The bottle stands in front of a giant line of text on black"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Đi chậm: cảnh lớn, rồi khoảng tối, rồi đoạn chữ nhỏ, rồi cảnh tiếp. Đừng kẻ vạch chia phần, hãy để nền đen chạy liền. Thấy ở 2/2 mẫu.",
-   "why": "Khoảng tối giữa hai cảnh giống lúc phim chuyển cảnh.",
+   "part": "Page rhythm",
+   "rule": "Go slowly: a large scene, then a dark gap, then a small passage of text, then the next scene. Do not draw divider lines between sections; let the black background run on. Seen on 2/2 samples.",
+   "why": "The dark gap between two scenes is like a film changing scenes.",
    "example": {
     "site": "ossawine",
     "tile": 4,
     "at": 0.6,
-    "note": "Đoạn chữ, khoảng đen, rồi ảnh người bên thùng rượu"
+    "note": "A passage of text, a black gap, then a photo of a person beside wine barrels"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Chọn một trong hai cực cho cảnh mở đầu: chữ rất nhỏ, mảnh như ossawine (chữ lớn nhất đo được 26px, độ đậm 300) hoặc chữ hoa khổng lồ như jackdaniels (232px, có chân, đậm). Các phần sau của jackdaniels hạ xuống 32-64px.",
-   "why": "Cả hai đều giống chữ trên phim: phụ đề nhỏ hoặc tên phim phủ màn hình; cỡ lưng chừng ở cảnh mở đầu làm mất chất.",
+   "part": "Type",
+   "rule": "Choose one of two extremes for the opening scene: very small, thin text like ossawine (largest text measured 26px, weight 300) or giant capitals like jackdaniels (232px, serif, bold). Later sections of jackdaniels drop to 32-64px.",
+   "why": "Both resemble text in films: small subtitles or a title filling the screen; an in-between size in the opening scene loses the effect.",
    "example": {
     "site": "jackdaniels",
     "tile": 1,
     "at": 0.88,
-    "note": "Tên hãng bằng chữ có chân khổng lồ như tên phim"
+    "note": "The brand name in giant serif type, like a film title"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Màu",
-   "rule": "Để nền gần đen chiếm phần lớn, màu chỉ đến từ ánh sáng trên món hàng. Phần gần đen đo được là 70% (jackdaniels) và 89% (ossawine), màu rực chỉ 0-6%.",
-   "why": "Màu hiếm thì màu hổ phách của rượu hay đỏ của đá mới nổi.",
+   "part": "Color",
+   "rule": "Let a near-black background take up most of the page, with color coming only from the light on the product. The measured near-black share is 70% (jackdaniels) and 89% (ossawine), and bright color is only 0-6%.",
+   "why": "Only when color is rare do the amber of the whiskey or the red of the stone stand out.",
    "example": {
     "site": "ossawine",
     "tile": "first-screen",
     "at": 0.6,
-    "note": "Chỉ đá nâu đỏ và viền chai bắt sáng, còn lại gần đen"
+    "note": "Only the red-brown stone and the bottle edge catch the light; the rest is near black"
    },
    "basis": "both",
    "sources": [
@@ -70,14 +70,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Chữ thường phải đạt ít nhất 4,5:1 trên nền đen và không quá nhỏ. Đừng chép chữ xám của ossawine: màu xám đo ở tiêu đề, trên nền đen chỉ đạt khoảng 4,2:1, còn chữ thường chỉ 14px.",
-   "why": "Chữ nhỏ trên nền tối vốn đã khó đọc hơn, thêm màu xám là mất người đọc.",
+   "part": "Color",
+   "rule": "Body text must reach at least 4.5:1 on the black background and must not be too small. Do not copy ossawine's gray text: the gray measured in its headings reaches only about 4.2:1 on black, and its body text is only 14px.",
+   "why": "Small text on a dark background is already harder to read; adding gray loses readers.",
    "example": {
     "site": "ossawine",
     "tile": 3,
     "at": 0.5,
-    "note": "Các đoạn giới thiệu xám, nhỏ, phải nheo mắt"
+    "note": "Small gray introduction passages that make you squint"
    },
    "basis": "both",
    "sources": [
@@ -86,27 +86,27 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Chừa vùng đen rộng quanh ảnh và chữ. Giữ lượng chữ thấp: hai mẫu có 37 và 64 từ trên mỗi màn hình.",
-   "why": "Bóng tối là một phần của cảnh; lấp đầy nó thì chỉ còn trang nền tối bình thường.",
+   "part": "Spacing",
+   "rule": "Leave wide black areas around images and text. Keep the amount of text low: the two samples have 37 and 64 words per screen.",
+   "why": "The darkness is part of the scene; fill it and only an ordinary dark page is left.",
    "example": {
     "site": "ossawine",
     "tile": 2,
     "at": 0.5,
-    "note": "Gần cả màn hình đen, chỉ một cột chữ hẹp"
+    "note": "Almost the whole screen is black, with one narrow column of text"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Chụp với một nguồn sáng chính từ bên cạnh, để cạnh món hàng bắt sáng và nền chìm hẳn. Ảnh người và nơi chốn có thể đen trắng (thấy ở 2/2 mẫu).",
-   "why": "Ảnh tạo ra style này, không phải mã màu nền: linear cũng 89% gần đen mà không hề giống phim.",
+   "part": "Images",
+   "rule": "Shoot with one main light source from the side, so the edge of the product catches the light and the background sinks fully into the dark. Photos of people and places can be black and white (seen on 2/2 samples).",
+   "why": "The images make this style, not the background color code: linear is also 89% near black and does not feel like film at all.",
    "example": {
     "site": "ossawine",
     "tile": "first-screen",
     "at": 0.3,
-    "note": "Vệt sáng dọc thân chai, nền sau tối hẳn"
+    "note": "A streak of light down the bottle, with a fully dark background"
    },
    "basis": "both",
    "sources": [
@@ -115,14 +115,14 @@
    ]
   },
   {
-   "part": "Ảnh",
-   "rule": "Khi đặt chữ lên ảnh, chọn vùng tối sẵn có hoặc phủ một lớp tối dần rồi đo lại tương phản với tấm ảnh sáng nhất.",
-   "why": "Ảnh phong cảnh sáng dễ nuốt mất chữ trắng.",
+   "part": "Images",
+   "rule": "When placing text on an image, pick an area that is already dark or add a gradual dark overlay, then measure the contrast again with the brightest image.",
+   "why": "Bright landscape photos easily swallow white text.",
    "example": {
     "site": "jackdaniels",
     "tile": 2,
     "at": 0.8,
-    "note": "Chữ nằm ở phần tối bên trái, chai sáng ở bên phải"
+    "note": "The text sits in the dark area on the left, the lit bottle is on the right"
    },
    "basis": "both",
    "sources": [
@@ -130,22 +130,22 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Dùng nút viền mảnh, không tô màu, không đổ bóng; mỗi cảnh một nút. jackdaniels chủ yếu dùng nút tròn đầu viền 2px (có một nút trắng đặc ở khối bày nhiều chai), ossawine dùng khung chữ nhật rất mảnh.",
-   "why": "Nút màu đặc sẽ thành điểm sáng nhất và cướp vai của món hàng.",
+   "part": "Blocks and buttons",
+   "rule": "Use thin outlined buttons, no fill, no shadow; one button per scene. jackdaniels mostly uses pill buttons with a 2px outline (there is one solid white button in the block showing many bottles), ossawine uses a very thin rectangular frame.",
+   "why": "A solid colored button becomes the brightest spot and steals the product's role.",
    "example": {
     "site": "jackdaniels",
     "tile": 5,
     "at": 0.14,
-    "note": "Nút viền trắng trên nền đen"
+    "note": "White outlined button on black"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chuyển động",
-   "rule": "Nếu có chuyển động, cho hiện mờ dần thay vì trượt nhanh, và không bắt người xem chờ lại mỗi lần. Hai mẫu chỉ có ảnh tĩnh nên chưa kiểm được chúng chuyển động ra sao.",
-   "why": "Hiện dần ít gây phân tâm hơn đổi vị trí, và cảnh lặp lại nhiều lần thành vật cản.",
+   "part": "Motion",
+   "rule": "If there is motion, fade things in instead of sliding them fast, and do not make viewers wait again every time. The two samples are still captures only, so how they move has not been checked.",
+   "why": "A fade distracts less than a change of position, and a scene repeated many times becomes an obstacle.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -153,61 +153,61 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Viết ít, trầm, nói về nơi chốn, con người và cách làm; tránh dấu chấm than và lời giục mua. ossawine giữ giọng này rõ nhất; jackdaniels cũng kể về nơi chốn nhưng có thêm lời mời như 'đặt chuyến thăm', 'tham gia ngay'.",
-   "why": "Giọng rao hàng phá không khí mà ảnh vừa dựng.",
+   "part": "Copy",
+   "rule": "Write little, in a low voice, about places, people and how things are made; avoid exclamation marks and urging people to buy. ossawine keeps this voice most clearly; jackdaniels also talks about places but adds invitations such as booking a visit or joining now.",
+   "why": "A sales-pitch voice breaks the mood the images have just built.",
    "example": {
     "site": "ossawine",
     "tile": 1,
     "at": 0.76,
-    "note": "Một câu ngắn đứng một mình trong khoảng đen"
+    "note": "One short sentence standing alone in the black space"
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Nghĩ rằng đổi nền thành đen là đủ; thiếu ảnh chiếu sáng tốt thì chỉ là chế độ tối.",
-  "Chữ xám nhỏ trên nền đen để trông sang, kết quả là không ai đọc.",
-  "Ảnh sản phẩm nền trắng dán lên trang đen, lộ khung trắng.",
-  "Quá nhiều ảnh cùng sáng nên không còn điểm nhìn chính."
+  "Thinking that turning the background black is enough; without well-lit images it is only dark mode.",
+  "Small gray text on black to look upscale, with the result that nobody reads it.",
+  "Product photos with white backgrounds pasted on a black page, showing the white box.",
+  "Too many images equally bright, so there is no main focal point."
  ],
- "slop": "Bản AI lười là nền đen với vệt sáng tím xanh, chữ chuyển màu và thẻ kính mờ; đó là trang phần mềm nền tối, không phải điện ảnh. Hãy bắt đầu từ ảnh: một món hàng thật, một nguồn sáng, nền chìm. Khách không có ảnh như vậy thì nói thẳng và đề xuất hướng khác, đừng che bằng hiệu ứng.",
+ "slop": "The lazy AI version is a black background with purple-blue streaks of light, gradient text and frosted glass cards; that is a dark software page, not cinema. Start from the image: one real product, one light source, a background sunk in the dark. If the customer has no such images, say so plainly and propose another direction; do not cover it up with effects.",
  "sources": [
   {
    "n": 1,
    "title": "Low-key lighting (Wikipedia)",
    "url": "https://en.wikipedia.org/wiki/Low-key_lighting",
    "viewed": "2026-12-24",
-   "says": "Thường dùng một đèn chính, tạo tương phản sáng tối mạnh; gắn với phim biểu hiện Đức và phim đen, ví dụ The Big Sleep (1946)."
+   "says": "Usually uses one main light and creates strong contrast between light and dark; tied to German expressionist film and film noir, for example The Big Sleep (1946)."
   },
   {
    "n": 2,
-   "title": "Aesthetic Spectrum (Ecwid, tài liệu của bên bán nền tảng)",
+   "title": "Aesthetic Spectrum (Ecwid, material from a platform vendor)",
    "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
    "viewed": "2026-12-24",
-   "says": "Cinematic Mood: bóng sâu, màu đậm, ánh sáng cảm xúc, ảnh kể chuyện; dùng cho rượu, nước hoa, thời trang cao cấp; nêu ossa.wine và haistergin.com làm ví dụ."
+   "says": "Cinematic Mood: deep shadows, rich colors, emotive light, storytelling images; used for wine, perfume, high-end fashion; gives ossa.wine and haistergin.com as examples."
   },
   {
    "n": 3,
    "title": "Dark Mode vs. Light Mode (NN/g)",
    "url": "https://www.nngroup.com/articles/dark-mode/",
    "viewed": "2026-12-24",
-   "says": "Người mắt bình thường nhìn chung đọc nền sáng tốt hơn, lợi thế tăng khi chữ nhỏ; một số người mắt kém lại đọc nền tối tốt hơn."
+   "says": "People with normal vision generally read better on a light background, and the advantage grows when text is small; some people with low vision read better on a dark background."
   },
   {
    "n": 4,
    "title": "Text Over Images (NN/g)",
    "url": "https://www.nngroup.com/articles/text-over-images/",
    "viewed": "2026-12-24",
-   "says": "Chữ trên ảnh cần tương phản ít nhất 4,5:1, chữ lớn 3:1; có thể phủ lớp tối, làm mờ một phần ảnh và phải thử với tấm ảnh xấu nhất."
+   "says": "Text on images needs a contrast of at least 4.5:1, large text 3:1; you can add a dark overlay or blur part of the image, and must test with the worst image."
   },
   {
    "n": 5,
    "title": "Animation for Attention and Comprehension (NN/g)",
    "url": "https://www.nngroup.com/articles/animation-usability/",
    "viewed": "2026-12-24",
-   "says": "Chuyển động phải có mục đích và dùng dè sẻn; thứ động ở rìa mắt kéo sự chú ý; chuyển động gặp lại nhiều lần thành vật cản; hiện mờ dần ít gây phân tâm hơn trượt vị trí."
+   "says": "Motion needs a purpose and should be used sparingly; things moving at the edge of vision pull attention; motion met many times becomes an obstacle; a fade distracts less than a change of position."
   }
  ]
 }

@@ -19,25 +19,25 @@ function main() {
 
 function handle(request, response) {
   const {host} = request.headers;
-  if (!ALLOWED_HOSTS.includes(host) || request.method !== 'GET') return sendJson(response, 403, {error: 'Không được phép.'});
+  if (!ALLOWED_HOSTS.includes(host) || request.method !== 'GET') return sendJson(response, 403, {error: 'Not allowed.'});
   const {pathname} = new URL(request.url, `http://${host}`);
   try {
     if (PAGE_FILES[pathname]) return sendFile(response, ...PAGE_FILES[pathname]);
     if (pathname.startsWith('/img/')) return sendShot(response, pathname);
     if (pathname === '/api/data') return sendJson(response, 200, getAppData());
     if (pathname === '/api/version') return sendJson(response, 200, {version: getDataVersion(), appVersion: getAppVersion()});
-    return sendJson(response, 404, {error: 'Không có địa chỉ này.'});
+    return sendJson(response, 404, {error: 'No such address.'});
   } catch (error) {
     // A file caught half written lands here too; the page asks again a few seconds later.
     console.error(new Date().toISOString(), pathname, error);
-    return sendJson(response, 500, {error: 'Chưa đọc được dữ liệu, xem data/server.log.'});
+    return sendJson(response, 500, {error: 'Could not read the data, see data/server.log.'});
   }
 }
 
 function sendShot(response, pathname) {
   const [, id, kind] = pathname.match(/^\/img\/([a-z0-9-]+)\/(desktop-top|desktop-full|mobile-top)\.jpg$/) || [];
   const file = `data/shots/${id}/${kind}.jpg`;
-  if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'Không có ảnh.'});
+  if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No image.'});
   return sendFile(response, file, 'image/jpeg');
 }
 

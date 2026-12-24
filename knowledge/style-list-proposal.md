@@ -1,6 +1,6 @@
 # Style list proposal, round 2, corrected
 
-**Superseded 2026-12-24:** the owner asked for more, finer styles. The current list is the 21 styles in `style-list.vi.json`,
+**Superseded 2026-12-24:** the owner asked for more, finer styles. The current list is the 21 styles in `style-list.json`,
 scored as described in `scoring.md`. Knowledge and rules per style: `styles/<id>.json`. Researched and dropped: retro, retail, technical
 (their files stay as the reason). This file stays as the evidence behind the first 8.
 

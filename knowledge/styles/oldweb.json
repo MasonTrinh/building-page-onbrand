@@ -1,29 +1,29 @@
 {
  "id": "oldweb",
  "stands": "weak",
- "standsWhy": "Dấu hiệu rất dễ nhận: font điểm ảnh, khung cửa sổ, nền lát họa tiết. Nhưng tên gọi đang gộp ba kiểu khác nhau: trang web thập niên 1990, màn hình máy tính cũ và Y2K bóng loáng; hai mẫu chỉ phủ hai kiểu đầu, và spacejam là trang gốc năm 1996 chứ không phải trang hoài niệm.",
- "intro": "Hoài niệm web cũ dựng lại đồ vật của máy tính và trang web ngày xưa: cửa sổ có nút đóng, biểu tượng điểm ảnh, nền lặp họa tiết. Người xem thấy như mở lại một món đồ chơi cũ, muốn bấm thử từng thứ. Dấu hiệu tách nó khỏi ba style gần nhất: phải chỉ tay được vào ít nhất một đồ vật của máy tính cũ hoặc trang web cũ; chỉ có vẻ trơ trụi hoặc màu chói thì chưa đủ.",
- "origin": "Giữa thập niên 1990, phần lớn web do người dùng tự làm; Olia Lialina gọi đó là \"vernacular web\" và tả nó rực rỡ, giàu có, cá nhân, chậm và luôn đang xây dựng [1]. Nền trời sao lát kín, ảnh GIF báo đang xây dựng và nhạc MIDI là những món bà ghi lại từ thời đó [2]. Ngay trong bài năm 2005, bà đã đoán khung trang và biển đang xây dựng sẽ quay lại như mốt hoài cổ [1]. Poolsuite (trước là Poolside FM) làm lại giao diện kiểu Mac thập niên 1990 vào năm 2019, và nhà thiết kế nói mục tiêu là đi xa hơn hoài niệm đơn thuần [3][4]. Y2K là nhánh khác, với chuyển màu, đồ bóng và thiết bị tròn mềm [5].",
+ "standsWhy": "The signs are very easy to recognize: pixel fonts, window frames, tiled patterned backgrounds. But the name merges three different kinds: 1990s web pages, old computer screens and glossy Y2K; the two samples cover only the first two, and spacejam is an original page from 1996, not a nostalgic one.",
+ "intro": "Web 1.0 nostalgia rebuilds objects from the computers and web pages of the past: windows with close buttons, pixel icons, repeating patterned backgrounds. Viewers feel as if they are reopening an old toy and want to try clicking everything. The sign that separates it from its three nearest styles: you must be able to point at at least one object from an old computer or an old web page; merely looking bare or having glaring colors is not enough.",
+ "origin": "In the mid-1990s, most of the web was made by users themselves; Olia Lialina calls it the \"vernacular web\" and describes it as bright, rich, personal, slow and always under construction [1]. Tiled starry backgrounds, under-construction GIFs and MIDI music are among the items she recorded from that time [2]. In that same 2005 piece, she already predicted that frames and under-construction signs would return as a retro fashion [1]. Poolsuite (formerly Poolside FM) rebuilt a 1990s Mac style interface in 2019, and the designer said the goal was to go further than simple nostalgia [3][4]. Y2K is a different branch, with gradients, glossy objects and soft, rounded devices [5].",
  "fits": [
-  "Nhạc, trò chơi, giải trí, cộng đồng: người xem có thời gian để nghịch, như Poolsuite.",
-  "Hàng thời trang, đồ uống, kem chống nắng nhắm người nhớ thập niên 1990: món đồ cũ kể chuyện thay lời quảng cáo.",
-  "Trang chiến dịch một màn hình, ít nội dung, nơi cả trang là một món đồ để khám phá."
+  "Music, games, entertainment, communities: viewers have time to play around, as on Poolsuite.",
+  "Fashion, drinks or sunscreen aimed at people who remember the 1990s: old objects tell the story in place of advertising copy.",
+  "Single-screen campaign pages with little content, where the whole page is an object to explore."
  ],
  "avoid": [
-  "Store nhiều sản phẩm: cửa sổ và biểu tượng nhỏ tốn chỗ, khó lọc và so sánh hàng (suy luận từ 2 mẫu đều chỉ có một màn hình).",
-  "Khách lớn tuổi hoặc mắt kém: chữ điểm ảnh 10px của Poolsuite rất nhỏ.",
-  "Dịch vụ cần tin cậy như ngân hàng, y tế: vẻ cũ dễ bị hiểu là không ai chăm sóc (suy luận, chưa có số đo)."
+  "Stores with many products: windows and small icons take up space and make it hard to filter and compare items (inferred from the 2 samples, which both have only one screen).",
+  "Older customers or people with poor eyesight: Poolsuite's 10px pixel type is very small.",
+  "Services that need trust, such as banking and healthcare: an old look is easily read as nobody taking care of the site (inference, no measurement yet)."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Dựng trang như một màn hình hoặc một tấm bản đồ, không phải trang cuộn nhiều đoạn. poolsuite đặt một cửa sổ giữa màn hình với hàng biểu tượng ở đáy; spacejam xếp 11 hình quanh logo. Cả 2/2 mẫu chỉ cao đúng một màn hình 900px.",
-   "why": "Cấu trúc kiểu đồ vật mới tạo cảm giác quay về máy cũ; font cũ đặt trên trang cuộn hiện đại chỉ là lớp sơn.",
+   "part": "Layout",
+   "rule": "Build the page like a screen or a map, not a scrolling page with many sections. poolsuite places one window in the middle of the screen with a row of icons at the bottom; spacejam arranges 11 images around the logo. Both samples (2/2) are exactly one 900px screen tall.",
+   "why": "Only an object-like structure gives the feeling of going back to an old machine; an old font on a modern scrolling page is just a coat of paint.",
    "example": {
     "site": "poolsuite",
     "tile": "first-screen",
     "at": 0.5,
-    "note": "Một cửa sổ ở giữa, thanh trên cùng và hàng biểu tượng dưới đáy như màn hình máy tính"
+    "note": "One window in the middle, a bar at the top and a row of icons at the bottom, like a computer screen"
    },
    "basis": "both",
    "sources": [
@@ -31,27 +31,27 @@
    ]
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Giao mỗi nội dung cho một biểu tượng hoặc cửa sổ riêng, thay vì xếp thành các đoạn nối nhau. poolsuite có 9 biểu tượng, spacejam có 11 hình bấm được.",
-   "why": "Người xem khám phá bằng cách mở từng món, giống dùng máy tính cũ.",
+   "part": "Page rhythm",
+   "rule": "Give each piece of content its own icon or window instead of stacking it into consecutive sections. poolsuite has 9 icons, spacejam has 11 clickable images.",
+   "why": "Viewers explore by opening items one at a time, like using an old computer.",
    "example": {
     "site": "spacejam",
     "tile": "first-screen",
     "at": 0.38,
-    "note": "Mỗi hành tinh là một mục của trang, tên mục nằm ngay cạnh hình"
+    "note": "Each planet is a section of the site, with the section name right next to the image"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Phải có ít nhất một đồ vật cũ thấy rõ. Kiểu máy tính cũ (poolsuite): thanh tiêu đề có nút đóng, ô chọn, thanh âm lượng, đồng hồ góc màn hình. Kiểu trang web cũ (spacejam, không có cửa sổ nào): nền sao lát kín, hình vẽ làm nút. Nếu làm kiểu máy tính thì khung viền đen mảnh, góc bo nhỏ (hai khung của poolsuite bo 4px và 6px).",
-   "why": "Đây là dấu hiệu quyết định, tách style này khỏi thô mộc và phá cách.",
+   "part": "Blocks and buttons",
+   "rule": "Include at least one clearly visible old object. Old computer kind (poolsuite): title bar with a close button, checkboxes, volume slider, clock in the corner of the screen. Old web page kind (spacejam, with no windows at all): tiled starry background, drawings used as buttons. For the computer kind, use thin black borders and small corner radii (the two frames on poolsuite have radii of 4px and 6px).",
+   "why": "This is the deciding sign that separates this style from Raw brutalism and Experimental.",
    "example": {
     "site": "poolsuite",
     "tile": "first-screen",
     "at": 0.77,
-    "note": "Các nút phát nhạc, ô chọn kênh và thanh âm lượng vẽ kiểu phần mềm cũ"
+    "note": "Playback buttons, channel selector and volume slider drawn like old software"
    },
    "basis": "both",
    "sources": [
@@ -60,14 +60,14 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Dùng font điểm ảnh ở đúng cỡ nhỏ của nó, hoặc font mặc định đời cũ như Times. poolsuite dùng 4 font kiểu điểm ảnh cỡ 10-16px; spacejam dùng Times 13px. Đoạn cần đọc lâu thì dùng font dễ đọc hơn.",
-   "why": "Chữ là dấu thời gian rõ nhất, nhưng font điểm ảnh rất mệt mắt khi đọc dài.",
+   "part": "Type",
+   "rule": "Use a pixel font at its intended small size, or an old default font such as Times. poolsuite uses 4 pixel-style fonts at 10-16px; spacejam uses Times at 13px. For passages that take time to read, use a more readable font.",
+   "why": "Type is the clearest time marker, but pixel fonts are very tiring for long reading.",
    "example": {
     "site": "poolsuite",
     "tile": "first-screen",
     "at": 0.7,
-    "note": "Chữ Poolsuite: ON AIR có cạnh răng cưa của điểm ảnh"
+    "note": "The text Poolsuite: ON AIR has jagged pixel edges"
    },
    "basis": "both",
    "sources": [
@@ -76,14 +76,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Chọn một bảng màu hẹp theo một cỗ máy hoặc một thời cụ thể rồi giữ chặt. poolsuite: hồng phấn chiếm khoảng 63% màn hình, kem, đen, một nút xanh nhạt; spacejam: nền gần đen 89%, hình màu tươi, chữ vàng và đỏ.",
-   "why": "Máy cũ hiện được ít màu, nên bảng màu hẹp trông thật hơn bảng cầu vồng.",
+   "part": "Color",
+   "rule": "Choose a narrow palette based on one specific machine or period and hold to it strictly. poolsuite: rose pink covers about 63% of the screen, plus cream, black and one light blue button; spacejam: near-black background at 89%, brightly colored images, yellow and red text.",
+   "why": "Old machines could show few colors, so a narrow palette looks more real than a rainbow palette.",
    "example": {
     "site": "poolsuite",
     "tile": "first-screen",
     "at": 0.76,
-    "note": "Chỉ nút phát xanh nhạt và nút thêm nhạc hồng nổi lên giữa các ô kem"
+    "note": "Only the light blue play button and the pink add-music button stand out among the cream boxes"
    },
    "basis": "both",
    "sources": [
@@ -91,14 +91,14 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Để nền lộ nhiều quanh một cụm nội dung nhỏ nằm giữa, và lát nền bằng họa tiết lặp. Trên màn hình rộng 1440px, cụm nội dung chỉ chiếm khoảng 42% bề ngang ở poolsuite và 34% ở spacejam; nền là chấm nhỏ và sao lặp.",
-   "why": "Màn hình xưa nhỏ và nền lát là món đặc trưng của web cũ; nền trơn làm mất ngay cảm giác này.",
+   "part": "Spacing",
+   "rule": "Leave plenty of background visible around a small, centered cluster of content, and tile the background with a repeating pattern. On a 1440px wide screen, the content cluster takes up only about 42% of the width on poolsuite and 34% on spacejam; the backgrounds are small dots and repeating stars.",
+   "why": "Old screens were small and tiled backgrounds are characteristic of the old web; a plain background loses this feeling at once.",
    "example": {
     "site": "spacejam",
     "tile": "first-screen",
     "at": 0.85,
-    "note": "Cùng một mảng sao lặp lại đều khắp nền"
+    "note": "The same patch of stars repeats evenly across the background"
    },
    "basis": "both",
    "sources": [
@@ -107,14 +107,14 @@
    ]
   },
   {
-   "part": "Ảnh",
-   "rule": "Hạ chất lượng hình một cách có chủ ý: hiện ảnh qua lưới chấm, vẽ biểu tượng từng điểm ảnh, và dùng một cỡ biểu tượng cho cả trang. Không trộn ảnh chụp sắc nét hiện đại vào.",
-   "why": "Một tấm ảnh nét căng là đủ làm lộ rằng phần còn lại chỉ là hóa trang.",
+   "part": "Images",
+   "rule": "Lower image quality on purpose: show photos through a dot grid, draw icons pixel by pixel, and use one icon size for the whole page. Do not mix in sharp modern photos.",
+   "why": "One crisp photo is enough to reveal that the rest is only a costume.",
    "example": {
     "site": "poolsuite",
     "tile": "first-screen",
     "at": 0.4,
-    "note": "Video thuyền buồm hiện qua lưới chấm đen, mép hình thô"
+    "note": "Sailboat video shown through a black dot grid, with rough image edges"
    },
    "basis": "both",
    "sources": [
@@ -123,9 +123,9 @@
    ]
   },
   {
-   "part": "Chuyển động",
-   "rule": "Chuyển động nên bắt chước máy cũ, như màn hình khởi động bằng ký tự hoặc độ trễ khi đổi giao diện. Hình tự chạy quá 5 giây cạnh nội dung khác phải dừng được.",
-   "why": "Độ trễ nhỏ làm món đồ cũ có thật hơn; nhấp nháy mãi thì chỉ gây mệt.",
+   "part": "Motion",
+   "rule": "Motion should imitate old machines, such as a boot screen made of text characters or a delay when switching the interface. Images that move by themselves for more than 5 seconds next to other content must be stoppable.",
+   "why": "A small delay makes the old object feel more real; endless blinking is only tiring.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -134,14 +134,14 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Gọi tên mục như đồ vật trong thế giới đó, và giữ vai đến từng chi tiết nhỏ. poolsuite ghi ngày năm 1997, đặt tên tệp St_Maarten.mp4, có Guestbook; spacejam gọi các mục là Jump Station, Lunar Tunes.",
-   "why": "Chi tiết chữ giữ người xem ở lại trong câu chuyện.",
+   "part": "Copy",
+   "rule": "Name sections like objects in that world, and stay in character down to the small details. poolsuite shows a date in 1997, names a file St_Maarten.mp4 and has a Guestbook; spacejam calls its sections Jump Station and Lunar Tunes.",
+   "why": "Text details keep viewers inside the story.",
    "example": {
     "site": "poolsuite",
     "tile": "first-screen",
     "at": 0.02,
-    "note": "Góc phải ghi THU 24 DEC 1997 dù trang được xem năm 2026"
+    "note": "The right corner shows THU 24 DEC 1997 even though the page was viewed in 2026"
    },
    "basis": "both",
    "sources": [
@@ -149,14 +149,14 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Thêm một ý mới của thương hiệu vào món đồ cũ, đừng chép nguyên một hệ điều hành. poolsuite từng thay nút đóng bằng ly martini và dùng bảng màu riêng thay cho màu máy cũ.",
-   "why": "Nhà thiết kế của Poolsuite nói thử thách là đi xa hơn hoài niệm đơn thuần.",
+   "part": "Blocks and buttons",
+   "rule": "Add a new idea from the brand to the old object; do not copy a whole operating system. poolsuite once replaced the close button with a martini glass and used its own palette instead of the old machine's colors.",
+   "why": "Poolsuite's designer says the challenge was to go further than simple nostalgia.",
    "example": {
     "site": "poolsuite",
     "tile": "first-screen",
     "at": 0.95,
-    "note": "Biểu tượng ly cocktail, kem chống nắng: đồ mùa hè vẽ bằng ngôn ngữ máy cũ"
+    "note": "Cocktail glass and sunscreen icons: summer items drawn in the language of old machines"
    },
    "basis": "both",
    "sources": [
@@ -166,70 +166,70 @@
   }
  ],
  "mistakes": [
-  "Chỉ đổi sang font điểm ảnh còn bố cục vẫn là trang giới thiệu hiện đại.",
-  "Trộn ba thời: cửa sổ kiểu Mac, nền sao của trang cá nhân và crôm bóng Y2K trong cùng một màn hình.",
-  "Nhầm với thô mộc: cả hai gợi thập niên 1990, nhưng thô mộc là trang trống trơn (drudge), còn style này đầy đồ trang trí.",
-  "Nhầm với thô mộc mới: viền đen và cạnh dưới dày của nút poolsuite trông gần giống, nhưng font điểm ảnh và đồ vật phần mềm mới là thứ dẫn dắt.",
-  "Nhầm với phá cách: màu chói và chữ chồng nhau không đủ, phải có đồ vật máy tính hoặc web cũ.",
-  "Giữ luôn điểm yếu của đồ cũ: chữ 10px, chữ đỏ 13px trên nền sao như cuối trang spacejam."
+  "Only switching to a pixel font while the layout is still a modern landing page.",
+  "Mixing three periods: Mac-style windows, the starry background of a personal page and glossy Y2K chrome on the same screen.",
+  "Confusing it with Raw brutalism: both recall the 1990s, but Raw brutalism is a bare page (drudge), while this style is full of decoration.",
+  "Confusing it with Neobrutalism: the black borders and thick bottom edge of poolsuite's buttons look similar, but it is the pixel fonts and software objects that lead.",
+  "Confusing it with Experimental: glaring colors and overlapping type are not enough; there must be objects from old computers or the old web.",
+  "Keeping the weaknesses of the old things too: 10px type, or 13px red text on a starry background as at the bottom of the spacejam page."
  ],
- "slop": "Bản AI lười là nền chuyển màu tím hồng, lưới phát sáng, chữ kiểu trò chơi điện tử và một khung cửa sổ giả bọc quanh ba thẻ giới thiệu; nó gộp mọi thập niên thành một món \"retro\" chung chung. Cách tránh: chọn đúng một cỗ máy hoặc một kiểu trang và một năm cụ thể, tra ảnh thật của nó, rồi cho các đồ vật đó làm việc thật (nút đóng phải đóng được, biểu tượng phải mở ra nội dung).",
+ "slop": "The lazy AI version is a purple-pink gradient background, a glowing grid, video-game type and a fake window frame around three feature cards; it merges every decade into one generic \"retro\". How to avoid it: choose exactly one machine or one kind of page and one specific year, look up real images of it, then make those objects really work (the close button must close, the icons must open content).",
  "sources": [
   {
    "n": 1,
-   "title": "A Vernacular Web, Olia Lialina (bài nói tháng 1/2005, bản mở rộng có hình)",
+   "title": "A Vernacular Web, Olia Lialina (talk from 1/2005, expanded version with images)",
    "url": "http://art.teleportacia.org/observation/vernacular/",
    "viewed": "2026-12-24",
-   "says": "Tả web giữa thập niên 1990 là rực rỡ, giàu có, cá nhân, chậm và đang xây dựng; muốn giữ lại nhạc MIDI và ảnh GIF; đoán khung trang và biển đang xây dựng sẽ quay lại như mốt hoài cổ."
+   "says": "Describes the mid-1990s web as bright, rich, personal, slow and under construction; wants to keep MIDI music and GIFs; predicts that frames and under-construction signs will return as a retro fashion."
   },
   {
    "n": 2,
-   "title": "Olia Lialina & Relics of the Lost Web, Teddy Blanks, Design Observer (1/9/2007)",
+   "title": "Olia Lialina & Relics of the Lost Web, Teddy Blanks, Design Observer (2007-09-01)",
    "url": "https://designobserver.com/olia-lialina-relics-of-the-lost-web",
    "viewed": "2026-12-24",
-   "says": "Kể các món của web cũ trong nghiên cứu của Lialina: ảnh vũ trụ lát kín nền, ảnh GIF đang xây dựng, dấu đầu dòng lấp lánh, nhạc nền MIDI."
+   "says": "Lists items of the old web in Lialina's research: tiled outer-space backgrounds, under-construction GIFs, glittering bullets, MIDI background music."
   },
   {
    "n": 3,
    "title": "Poolside FM, Communication Arts Webpicks",
    "url": "https://www.commarts.com/webpicks/poolside-fm",
    "viewed": "2026-12-24",
-   "says": "Nhà thiết kế Niek Dekker nói cảm hứng là hệ điều hành Mac thập niên 1990, thử thách là vượt khỏi hoài niệm đơn thuần; nhắc biểu tượng vẽ tay từng điểm ảnh, họa tiết chấm trong cửa sổ, màn hình khởi động bằng ký tự, độ trễ khi đổi giao diện, nút đóng hình ly martini."
+   "says": "Designer Niek Dekker says the inspiration was the 1990s Mac operating system and the challenge was to get beyond simple nostalgia; mentions icons hand-drawn pixel by pixel, dot patterns in windows, a boot screen made of text characters, a delay when switching the interface and a close button shaped like a martini glass."
   },
   {
    "n": 4,
-   "title": "Get in loser we're going Poolside, Lucy Bourton, It's Nice That (26/7/2019)",
+   "title": "Get in loser we're going Poolside, Lucy Bourton, It's Nice That (2019-07-26)",
    "url": "https://www.itsnicethat.com/articles/poolside-fm-digital-260719",
    "viewed": "2026-12-24",
-   "says": "Bản làm lại năm 2019 lấy từ máy Mac thập niên 1990 thêm chất mùa hè; đề bài là tưởng tượng một hệ điều hành mới ra mắt nhưng vào năm 1999; có bảng màu riêng, sổ lưu bút. Đây là bản 2019, có thể khác bản đang chạy."
+   "says": "The 2019 rebuild draws on 1990s Macs plus a summer feel; the brief was to imagine a new operating system being launched, but in 1999; it has its own palette and a guestbook. This is the 2019 version and may differ from the one now running."
   },
   {
    "n": 5,
    "title": "Y2K Aesthetic, Consumer Aesthetics Research Institute (CARI)",
    "url": "https://cari.institute/aesthetics/y2k-aesthetic",
    "viewed": "2026-12-24",
-   "says": "Một câu mô tả: thời tương lai là quần da bó, phấn mắt bạc, quần áo bóng, chuyển màu và đồ điện tử tròn mềm; trang ghi đầu đến cuối thập niên 1990."
+   "says": "A one-sentence description: a time when the future was tight leather pants, silver eyeshadow, shiny clothing, gradients and soft, rounded electronics; the page dates it from the early to the late 1990s."
   },
   {
    "n": 6,
-   "title": "Danh sách xu hướng thiết kế của daisyUI (hãng làm thư viện giao diện, chỉ dùng phụ)",
+   "title": "List of design trends by daisyUI (maker of a UI library, secondary use only)",
    "url": "https://trends.daisyui.com/",
    "viewed": "2026-12-24",
-   "says": "Tách riêng Brutalism, Neubrutalism, Web 1.0 / Webcore (nền lát, nút vát cạnh, link gạch chân, ảnh GIF, bộ đếm), Retro Computing (font điểm ảnh, khung cửa sổ, ít màu) và Y2K (crôm bóng, nhựa trong, chuyển màu kim loại)."
+   "says": "Lists separately Brutalism, Neubrutalism, Web 1.0 / Webcore (tiled backgrounds, beveled buttons, underlined links, GIFs, counters), Retro Computing (pixel fonts, window frames, few colors) and Y2K (glossy chrome, clear plastic, metallic gradients)."
   },
   {
    "n": 7,
-   "title": "Y2K Aesthetic for Web Design, Webflow (blog hãng, chỉ dùng phụ)",
+   "title": "Y2K Aesthetic for Web Design, Webflow (vendor blog, secondary use only)",
    "url": "https://webflow.com/blog/y2k-aesthetic",
    "viewed": "2026-12-24",
-   "says": "Khuyên chỉ dùng font điểm ảnh cho tiêu đề, chữ đọc dùng font dễ đọc; chọn một kiểu biểu tượng và dùng thống nhất; tả Y2K là crôm, màu neon, nút bóng."
+   "says": "Advises using pixel fonts only for headings and a readable font for reading text; choosing one icon style and using it consistently; describes Y2K as chrome, neon colors and glossy buttons."
   },
   {
    "n": 8,
    "title": "Understanding SC 2.2.2: Pause, Stop, Hide, W3C",
    "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
    "viewed": "2026-12-24",
-   "says": "Nội dung tự chuyển động, kéo dài quá 5 giây và nằm cạnh nội dung khác thì phải có cách để người xem dừng hoặc ẩn, trừ khi chuyển động là phần thiết yếu."
+   "says": "Content that moves by itself, lasts more than 5 seconds and sits next to other content must give viewers a way to stop or hide it, unless the motion is essential."
   }
  ]
 }

@@ -5,7 +5,7 @@ import {scoreSite} from './score.mjs';
 const PROJECTS_FILE = 'data/projects.json';
 const KNOWLEDGE_DIR = 'knowledge/styles';
 const MAX_SHOT_HEIGHT = 7000;
-const LIBRARY_FILE = 'knowledge/style-list.vi.json';
+const LIBRARY_FILE = 'knowledge/style-list.json';
 const SIGNS_FILE = 'knowledge/signs.json';
 
 export function getAppData() {
@@ -18,7 +18,7 @@ export function getAppData() {
   styles.flatMap(({knowledge}) => knowledge?.rules || []).forEach(({example}) => {
     if (example) sites[example.site] ??= getSite(example.site, library.names, projects);
   });
-  return {version: getDataVersion(), families: library.families, styles, waiting: library.waiting, signs, sites, projects};
+  return {version: getDataVersion(), families: library.families, styles, dropped: library.dropped, signs, sites, projects};
 }
 
 // Changes when any store, capture, answer or style changes.

@@ -1,30 +1,30 @@
 {
  "id": "softdark",
  "stands": "yes",
- "standsWhy": "Có tên gọi riêng và nhiều người viết độc lập mô tả cùng một nhóm dấu hiệu: nền gần đen, chữ xám trắng, giao diện phần mềm phát sáng nhẹ. Tuy vậy khung trang giống bản nền sáng, nên thứ làm nên style là ánh sáng trên nền tối chứ không phải bố cục.",
- "intro": "Trang gần như đen, chữ trắng và xám, giao diện phần mềm hiện ra từ bóng tối với viền rất mảnh. Người xem thấy tập trung, chính xác, hơi cao cấp và 'dành cho dân trong nghề'.",
- "origin": "Kiểu này mang tên hãng phần mềm quản lý công việc Linear [1]. Đầu năm 2023, nhà thiết kế Daryl Ginn gọi hiện tượng nhiều web bắt chước trang chủ năm 2022 của Linear là 'the Linear effect', với ba dấu hiệu: nền tối, dải màu mờ, chi tiết phát sáng [2]. LogRocket xem nó là nhánh phát triển từ thiết kế phẳng, thêm nền tối, chữ đậm và kính mờ [1]. Đến 2025, bài cập nhật của họ ghi nhận Linear đã bỏ bớt màu, còn chủ yếu đen trắng [1].",
+ "standsWhy": "It has its own name, and several people writing independently describe the same group of signs: near-black background, gray-white text, softly glowing software interface. However, the page frame is the same as the light version, so what makes the style is the light on a dark background, not the layout.",
+ "intro": "A nearly black page with white and gray text, where the software interface emerges from the dark with very thin borders. Viewers find it focused, precise, slightly premium and 'for people in the trade'.",
+ "origin": "This look is named after Linear, a work management software company [1]. In early 2023, designer Daryl Ginn called the wave of sites imitating Linear's 2022 home page 'the Linear effect', with three signs: dark background, blurred gradients, glowing details [2]. LogRocket sees it as a branch that grew out of flat design, adding dark backgrounds, bold type and frosted glass [1]. By 2025, their updated article notes that Linear had cut back on color and was mostly black and white [1].",
  "fits": [
-  "Công cụ cho lập trình viên, nhà thiết kế, người dùng chuyên sâu: linear và raycast đều nói với nhóm này.",
-  "Phần mềm có giao diện tối sẵn: ảnh sản phẩm hòa vào trang thay vì thành một ô đen lạc lõng.",
-  "Trang ra mắt, trang tính năng ngắn: ít chữ nên nền tối không gây mệt."
+  "Tools for developers, designers and power users: linear and raycast both speak to this group.",
+  "Software whose interface is already dark: product images blend into the page instead of becoming a stray black box.",
+  "Launch pages and short feature pages: there is little text, so the dark background is not tiring."
  ],
  "avoid": [
-  "Trang nhiều chữ nhỏ hoặc khách phổ thông: người mắt bình thường thường đọc tốt hơn trên nền sáng, chữ càng nhỏ càng rõ [3].",
-  "Cửa hàng thời trang, đồ ăn, đồ gia đình: không có giao diện phát sáng để làm nhân vật chính.",
-  "Hãng muốn khác biệt trong ngành phần mềm: chính người viết về trend này đã chê các trang trông như nhau [1][2].",
-  "Sản phẩm có giao diện nền trắng: ảnh chụp sẽ chói trên trang đen."
+  "Pages with a lot of small text or a general audience: people with normal vision usually read better on a light background, and this is clearer the smaller the text [3].",
+  "Fashion, food and home goods stores: there is no glowing interface to play the lead role.",
+  "Companies that want to stand out in the software industry: the very people writing about this trend have complained that the pages look the same [1][2].",
+  "Products with a white interface: screenshots will glare on a black page."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Màn hình đầu chỉ có một câu tiêu đề và cụm 1 đến 2 nút. Canh trái như linear hoặc canh giữa như raycast đều được, nhưng cả nội dung phải bám cùng một mép hoặc một trục.",
-   "why": "Nền tối làm mọi thứ sáng lên đều hút mắt, nên càng ít điểm sáng càng rõ.",
+   "part": "Layout",
+   "rule": "Give the first screen only one headline and a group of 1 to 2 buttons. Left-aligned like linear or centered like raycast both work, but all the content must hold to the same edge or the same axis.",
+   "why": "On a dark background everything lit attracts the eye, so the fewer bright spots, the clearer it is.",
    "example": {
     "site": "linear",
     "tile": "first-screen",
     "at": 0.4,
-    "note": "Tiêu đề, nút và khung nội dung bám cùng mép trái"
+    "note": "Headline, buttons and content frame all hold to the same left edge"
    },
    "basis": "both",
    "sources": [
@@ -32,14 +32,14 @@
    ]
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Đi một chiều từ trên xuống: tiêu đề phần, rồi khung giao diện minh họa, lặp lại. Không xếp chữ và hình so le trái phải. Linear dùng đúng nhịp này; raycast đổi kiểu khối nhiều hơn.",
-   "why": "Mắt chỉ có một đường để đi, hợp với tinh thần thẳng và nhanh.",
+   "part": "Page rhythm",
+   "rule": "Go one way from top to bottom: section heading, then a frame with the illustrating interface, and repeat. Do not zigzag text and images left and right. Linear uses exactly this rhythm; raycast changes block types more.",
+   "why": "The eye has only one path to follow, which suits the direct and fast spirit.",
    "example": {
     "site": "linear",
     "tile": 4,
     "at": 0.5,
-    "note": "Tiêu đề hai dòng, dưới là một khung chia hai ô"
+    "note": "Two-line heading, with one frame split into two cells below"
    },
    "basis": "both",
    "sources": [
@@ -47,40 +47,40 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Dùng một họ chữ không chân, đậm vừa: 500 đến 600 cho phần lớn tiêu đề, chữ thường 15px ở 2 trên 2 trang tối. Cỡ chữ lớn nhất của câu chữ đo được là 72px (linear) và 64px (raycast), tiêu đề phần 24 đến 32px.",
-   "why": "Chữ trắng trên nền đen đã đủ nổi, không cần thật đậm hay thật nhiều cỡ.",
+   "part": "Type",
+   "rule": "Use one sans serif family at medium-bold weight: 500 to 600 for most headings, body text 15px on 2 of 2 dark pages. The largest size measured for sentence text is 72px (linear) and 64px (raycast), with section headings 24 to 32px.",
+   "why": "White text on black already stands out enough; it does not need to be very bold or come in many sizes.",
    "example": {
     "site": "raycast",
     "tile": "first-screen",
     "at": 0.4,
-    "note": "Tiêu đề 64px, đậm 600, chỉ bốn từ"
+    "note": "64px headline, weight 600, only four words"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Viết tiêu đề phần thành hai câu cùng cỡ: câu đầu trắng, câu sau xám. Thấy ở nhiều phần của 2 trên 2 trang tối. Giữ câu xám đủ rõ: xám của linear trên nền gần đen đạt khoảng 6,1:1.",
-   "why": "Tạo hai mức nhấn chỉ bằng độ sáng, không cần thêm màu.",
+   "part": "Type",
+   "rule": "Write section headings as two sentences at the same size: the first white, the second gray. Seen in many sections of 2 of 2 dark pages. Keep the gray sentence clear enough: linear's gray on near black reaches about 6.1:1.",
+   "why": "It creates two levels of emphasis with brightness alone, without extra color.",
    "example": {
     "site": "linear",
     "tile": 2,
     "at": 0.23,
-    "note": "'Build on a shared foundation.' trắng, câu sau xám"
+    "note": "'Build on a shared foundation.' in white, the next sentence in gray"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Màu",
-   "rule": "Để nền gần đen chiếm gần trọn trang (điểm ảnh gần đen: linear 89%, raycast 90%), không dùng đen tuyệt đối. Thử pha màu của hãng với độ sáng 1 đến 10%.",
-   "why": "Gần đen có chút sắc hãng dịu hơn đen tuyệt đối và tạo cảm giác thuộc về thương hiệu.",
+   "part": "Color",
+   "rule": "Let a near-black background take up almost the whole page (near-black pixels: linear 89%, raycast 90%); do not use pure black. Try mixing in the brand color at 1 to 10% lightness.",
+   "why": "Near black with a slight brand tint is softer than pure black and feels like it belongs to the brand.",
    "example": {
     "site": "linear",
     "tile": 2,
     "at": 0.8,
-    "note": "Nền gần đen, khối chỉ khác nền một chút"
+    "note": "Near-black background, with blocks only slightly different from it"
    },
    "basis": "both",
    "sources": [
@@ -88,14 +88,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Trong mỗi màn hình, dành màu rực cho một nơi: một hình mở đầu, biểu tượng nhỏ trong giao diện, hoặc một dãy thẻ như phần tiện ích của raycast. Nút chính là màu xám trắng, không cần màu nhấn; thấy ở 2 trên 2 trang tối.",
-   "why": "Khi phần còn lại tắt màu, một điểm màu đủ làm người xem nhớ.",
+   "part": "Color",
+   "rule": "On each screen, reserve bright color for one place: an opening image, small icons in the interface, or a row of cards like raycast's extensions section. The main button is gray-white and needs no accent color; seen on 2 of 2 dark pages.",
+   "why": "When everything else is muted, one spot of color is enough for viewers to remember.",
    "example": {
     "site": "raycast",
     "tile": "first-screen",
     "at": 0.55,
-    "note": "Dải đỏ là mảng màu lớn duy nhất của màn hình đầu, nút vẫn xám trắng"
+    "note": "The red band is the only large area of color on the first screen, and the button is still gray-white"
    },
    "basis": "both",
    "sources": [
@@ -103,27 +103,27 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Để khoảng tối trống rộng giữa các phần. Linear đặt lề trên và dưới 128px cho các phần tính năng; mức chữ là 63 từ mỗi màn hình ở linear và 105 ở raycast.",
-   "why": "Khoảng tối thay cho đường kẻ và nền xen kẽ để tách các ý.",
+   "part": "Spacing",
+   "rule": "Leave wide empty dark space between sections. Linear sets 128px of padding above and below its feature sections; the amount of text is 63 words per screen on linear and 105 on raycast.",
+   "why": "Dark space replaces lines and alternating backgrounds as the way to separate ideas.",
    "example": {
     "site": "linear",
     "tile": 5,
     "at": 0.6,
-    "note": "Vùng tối trống trước 'A platform you can build on'"
+    "note": "Empty dark area before 'A platform you can build on'"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Lấy giao diện tối thật của sản phẩm làm hình, cho mép mờ dần vào nền thay vì cắt thành ô vuông rõ. Đặt ít nhất một hình gần đầu trang; raycast mở bằng tranh trừu tượng rồi mới đến giao diện.",
-   "why": "Mép mờ làm sản phẩm như hiện ra từ trang, và người mua vẫn thấy đồ thật.",
+   "part": "Images",
+   "rule": "Use the product's real dark interface as the image, and let its edges fade into the background instead of cutting a sharp box. Place at least one image near the top of the page; raycast opens with abstract art before getting to the interface.",
+   "why": "Faded edges make the product seem to emerge from the page, and buyers still see the real thing.",
    "example": {
     "site": "linear",
     "tile": 1,
     "at": 0.7,
-    "note": "Cửa sổ phần mềm tan dần vào nền ở phía dưới"
+    "note": "The software window dissolves into the background at the bottom"
    },
    "basis": "both",
    "sources": [
@@ -131,14 +131,14 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Tách khối bằng viền 1px chỉ sáng hơn nền một chút hoặc nền sáng hơn một bậc. Nếu nheo mắt mà thấy đường kẻ trước nội dung thì viền quá sáng.",
-   "why": "Cấu trúc nên được cảm thấy, không nên đập vào mắt.",
+   "part": "Blocks and buttons",
+   "rule": "Separate blocks with a 1px border only slightly lighter than the background, or with a background one step lighter. If you squint and see the lines before the content, the borders are too bright.",
+   "why": "Structure should be felt, not hit the eye.",
    "example": {
     "site": "linear",
     "tile": 2,
     "at": 0.65,
-    "note": "Khung ba ô, đường kẻ gần như chìm vào nền"
+    "note": "A frame of three cells, with lines that almost sink into the background"
    },
    "basis": "both",
    "sources": [
@@ -147,9 +147,9 @@
    ]
   },
   {
-   "part": "Chuyển động",
-   "rule": "Nếu có chuyển động, chọn một vệt sáng nhẹ chạy theo viền hoặc sau hình sản phẩm, không để mọi khối cùng phát sáng. Phần hiện dần khi cuộn để 100 đến 400 mili giây.",
-   "why": "Ánh sáng chuyển động là dấu hiệu riêng của kiểu này, nhưng nhiều quá thì mất điểm nhìn.",
+   "part": "Motion",
+   "rule": "If there is motion, choose one soft streak of light running along a border or behind the product image; do not let every block glow at once. For fade-in on scroll, use 100 to 400 milliseconds.",
+   "why": "Moving light is a distinctive sign of this look, but too much of it loses the focal point.",
    "example": null,
    "basis": "source",
    "sources": [
@@ -158,83 +158,83 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Viết câu ngắn, chắc, nói việc người dùng làm được, không khoe tính từ. Phần lớn tiêu đề phần kết bằng dấu chấm như một lời khẳng định; thấy ở 2 trên 2 trang tối.",
-   "why": "Giọng gọn khớp với hình ảnh tập trung và chính xác.",
+   "part": "Copy",
+   "rule": "Write short, firm sentences that say what the user can do, without showing off adjectives. Most section headings end with a period, like a statement; seen on 2 of 2 dark pages.",
+   "why": "A concise voice matches the focused and precise visuals.",
    "example": {
     "site": "raycast",
     "tile": 1,
     "at": 0.88,
-    "note": "'Take shortcuts, not detours.' kèm một câu xám"
+    "note": "'Take shortcuts, not detours.' with one gray sentence"
    },
    "basis": "samples",
    "sources": []
   }
  ],
  "mistakes": [
-  "Đảo màu một trang sáng thành đen mà giữ nguyên ảnh giao diện trắng.",
-  "Chữ xám quá tối; chữ mờ dần chỉ hợp với phần trang trí trong ảnh, không hợp với nội dung phải đọc.",
-  "Khối nào cũng có viền phát sáng và dải màu tím.",
-  "Lạm dụng kính mờ (khối trong suốt làm nhòe phía sau) mà không kiểm tương phản chữ; chỉ nên dùng cho vài lớp nổi như thanh menu [7].",
-  "Lấy số đo của Linear làm chuẩn cho mọi hãng, bỏ qua màu và chữ của khách."
+  "Inverting a light page to black while keeping the white interface images.",
+  "Gray text that is too dark; faded text suits only decorative parts inside images, not content that must be read.",
+  "Every block having a glowing border and a purple gradient.",
+  "Overusing frosted glass (translucent blocks that blur what is behind them) without checking text contrast; use it only for a few floating layers such as the menu bar [7].",
+  "Taking Linear's measurements as the standard for every company and ignoring the customer's colors and type."
  ],
- "slop": "Bản lười: nền #000, quầng sáng tím xanh sau tiêu đề, chữ Inter có dải màu, lưới thẻ kính mờ và viền phát sáng khắp nơi. Đó chính là thứ Daryl Ginn chê: nheo mắt thì không phân biệt được các trang [2]. Tránh bằng một hình ảnh riêng của hãng (dải đỏ của raycast), giao diện thật và phần còn lại gần như im lặng. Hỏi trước: khách có lý do gì để dùng nền tối ngoài việc trông 'xịn'?",
+ "slop": "The lazy version: a #000 background, a purple-blue glow behind the headline, Inter with a gradient, a grid of frosted glass cards and glowing borders everywhere. That is exactly what Daryl Ginn complained about: squint and you cannot tell the pages apart [2]. Avoid it with one image that belongs to the brand (raycast's red band), the real interface, and everything else nearly silent. Ask first: does the customer have any reason to use a dark background other than looking 'cool'?",
  "sources": [
   {
    "n": 1,
    "title": "Linear design: The SaaS design trend that's boring and bettering UI (LogRocket)",
    "url": "https://blog.logrocket.com/ux-design/linear-design",
    "viewed": "2026-12-24",
-   "says": "Blog của một hãng phần mềm, tác giả Daniel Schwarz, bản 6/2025. Gọi tên kiểu 'linear design' theo hãng Linear; liệt kê nền tối, chữ đậm, dải chuyển màu phức tạp, kính mờ, ít màu; khuyên đọc một chiều, không xếp so le, ít nút; khuyên không dùng đen 100%; nói gần như mọi web phần mềm đang giống nhau."
+   "says": "Blog of a software company, author Daniel Schwarz, June 2025 version. Names the 'linear design' look after the company Linear; lists dark backgrounds, bold type, complex gradients, frosted glass, few colors; advises one reading direction, no zigzag layout, few buttons; advises against 100% black; says almost all software sites now look alike."
   },
   {
    "n": 2,
-   "title": "The Linear effect (Daryl Ginn, bản tin Rectangle)",
+   "title": "The Linear effect (Daryl Ginn, Rectangle newsletter)",
    "url": "https://rectangle.substack.com/p/the-linear-effect",
    "viewed": "2026-12-24",
-   "says": "Bài ngày 10/1/2023 của một nhà thiết kế. Ba dấu hiệu của web giống Linear: nền tối, dải màu mờ nhẹ sau hình sản phẩm, chi tiết phát sáng có chuyển động. Nói trang Stripe năm 2020 là trang dẫn xu hướng trước đó. Chê rằng nheo mắt lại thì không phân biệt nổi bốn trang mẫu."
+   "says": "Article dated 10 January 2023 by a designer. Three signs of sites that look like Linear: a dark background, a soft blurred gradient behind the product image, glowing details with motion. Says the 2020 Stripe page was the trend leader before that. Complains that if you squint you cannot tell the four example pages apart."
   },
   {
    "n": 3,
    "title": "Dark Mode vs. Light Mode (NN/g)",
    "url": "https://www.nngroup.com/articles/dark-mode/",
    "viewed": "2026-12-24",
-   "says": "Tổng hợp nghiên cứu: người mắt bình thường thường đọc tốt hơn với chữ tối trên nền sáng, chữ càng nhỏ càng rõ; không nên mặc định nền tối cho khách phổ thông; nên cho đổi chế độ."
+   "says": "Summary of research: people with normal vision usually read better with dark text on a light background, and this is clearer the smaller the text; do not make a dark background the default for a general audience; let people switch modes."
   },
   {
    "n": 4,
-   "title": "Baymard Institute: SaaS sites cần cho thấy giao diện thật",
+   "title": "Baymard Institute: SaaS sites need to show the real interface",
    "url": "https://baymard.com/blog/highlight-saas-ui",
    "viewed": "2026-12-24",
-   "says": "Nghiên cứu với người dùng: 35% trang bán phần mềm không cho xem giao diện đủ; ảnh chụp thật tốt hơn hình trừu tượng; gợi ý ít nhất 3 ảnh giao diện ở trang chủ, đặt gần đầu trang; ảnh động GIF hiệu quả ngang ảnh tĩnh, đôi khi hơn."
+   "says": "Research with users: 35% of sites selling software do not show enough of the interface; real screenshots work better than abstract images; suggests at least 3 interface images on the home page, placed near the top; animated GIFs work as well as still images, sometimes better."
   },
   {
    "n": 5,
    "title": "Behind the latest design refresh (Linear)",
    "url": "https://linear.app/now/behind-the-latest-design-refresh",
    "viewed": "2026-12-24",
-   "says": "Bài của chính Linear về giao diện ứng dụng, không phải về trang quảng bá: 'Structure should be felt not seen' (cấu trúc nên cảm thấy chứ không đập vào mắt); làm mờ thanh bên, giảm số biểu tượng, làm dịu đường kẻ; đổi xám ngả xanh sang xám ấm hơn, quá ấm thì trông đục."
+   "says": "Linear's own article about the app interface, not about the marketing page: 'Structure should be felt not seen'; dims the sidebar, reduces the number of icons, softens the lines; moves from a bluish gray to a warmer gray, noting that too warm looks muddy."
   },
   {
    "n": 6,
    "title": "How we redesigned the Linear UI (Linear)",
    "url": "https://linear.app/now/how-we-redesigned-the-linear-ui",
    "viewed": "2026-12-24",
-   "says": "Bài của chính Linear về giao diện ứng dụng: bớt sắc xanh để trung tính hơn; mỗi bộ màu chỉ khai báo màu nền, màu nhấn và độ tương phản; dùng Inter Display cho tiêu đề, Inter cho chữ thường; các tầng nền khác nhau cho nền, khối, hộp thoại."
+   "says": "Linear's own article about the app interface: less blue for a more neutral look; each color theme declares only a background color, an accent color and a contrast level; uses Inter Display for headings and Inter for body text; different background levels for the background, blocks and dialogs."
   },
   {
    "n": 7,
    "title": "Glassmorphism: Definition and Best Practices (NN/g)",
    "url": "https://www.nngroup.com/articles/glassmorphism/",
    "viewed": "2026-12-24",
-   "says": "Bản lưu ở data/sources/nng-glass.txt. Kính mờ là khối bán trong suốt làm nhòe thứ phía sau; phải kiểm tương phản chữ, làm nhòe nhiều hơn khi nền phức tạp, dùng dè sẻn."
+   "says": "Copy saved at data/sources/nng-glass.txt. Frosted glass is a translucent block that blurs what is behind it; check text contrast, blur more when the background is complex, and use it sparingly."
   },
   {
    "n": 8,
    "title": "Scroll Fading 101 (NN/g)",
    "url": "https://www.nngroup.com/articles/scroll-fading-101/",
    "viewed": "2026-12-24",
-   "says": "Hiện dần khi cuộn: thử trong khoảng 100 đến 400 mili giây, không quá 500; mỗi phần chỉ chạy một lần; bỏ trên điện thoại; không kết hợp với việc chiếm quyền cuộn."
+   "says": "Fade-in on scroll: try about 100 to 400 milliseconds, no more than 500; run it only once per section; drop it on phones; do not combine it with taking over the scroll."
   }
  ]
 }

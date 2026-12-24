@@ -2,16 +2,14 @@
  "keep": [
   {
    "id": "minimal",
-   "name": "Tối giản",
-   "en": "Minimalism",
-   "feel": "Yên tĩnh, đắt tiền, để món hàng tự nói.",
+   "name": "Minimal",
+   "feel": "Quiet, expensive, lets the product speak.",
    "pages": [
     "frama",
     "norseprojects"
    ],
    "near": "luxury",
-   "diff": "Tối giản vẫn bày món hàng rõ ràng. Sang trọng gần như chỉ có ảnh và tên hãng.",
-   "doubt": "Em gộp “sang trọng” vào đây nhưng mới chụp được một nhà mốt cao cấp là The Row. Các hãng lớn khác chặn công cụ.",
+   "diff": "Minimal still shows the product clearly. Quiet luxury shows little more than photos and the brand name.",
    "mandatory": [
     "few_elements",
     "neutral_ui"
@@ -30,16 +28,15 @@
     "frama",
     "norseprojects",
     "apc"
-   ]
+   ],
+   "aliases": "minimalism"
   },
   {
    "id": "luxury",
-   "name": "Sang trọng",
-   "en": "Quiet luxury",
-   "feel": "Kín đáo, xa cách, không cần mời mua.",
+   "name": "Quiet luxury",
+   "feel": "Reserved, distant, no need to push a sale.",
    "near": "minimal",
-   "diff": "Sang trọng nói bằng ảnh người mẫu tràn màn hình và chữ hoa mảnh, gần như không có giá. Tối giản vẫn bày món hàng rõ ràng.",
-   "doubt": "",
+   "diff": "Quiet luxury speaks through full-screen model photos and thin capitals, with almost no prices. Minimal still shows the product clearly.",
    "mandatory": [
     "hero_photo",
     "letterspaced_caps",
@@ -63,21 +60,20 @@
    "checkedOn": [
     "therow",
     "apc"
-   ]
+   ],
+   "aliases": "premium high-end"
   },
   {
    "id": "editorial",
-   "name": "Tạp chí",
-   "en": "Editorial",
-   "feel": "Có gu, có chuyện để đọc, như lật một cuốn báo.",
+   "name": "Editorial",
+   "feel": "Has taste and something to read, like turning the pages of a magazine.",
    "pages": [
     "kinfolk",
     "vogue",
     "fantasticman"
    ],
    "near": "minimal",
-   "diff": "Tạp chí dẫn người xem bằng bài và tiêu đề. Tối giản gần như chỉ có ảnh.",
-   "doubt": "Cả ba mẫu đều là tạp chí thật. Em chưa xác nhận được cửa hàng nào theo hẳn style này.",
+   "diff": "Editorial leads with stories and headlines. Minimal is almost only photos.",
    "mandatory": [
     "article_hierarchy",
     "display_face"
@@ -96,16 +92,15 @@
     "kinfolk",
     "vogue",
     "fantasticman"
-   ]
+   ],
+   "aliases": "magazine"
   },
   {
    "id": "swiss",
-   "name": "Thụy Sĩ",
-   "en": "Swiss, International Typographic",
-   "feel": "Rành mạch, khách quan, chính xác.",
+   "name": "Swiss",
+   "feel": "Clear, objective, precise.",
    "near": "minimal",
-   "diff": "Thụy Sĩ có lưới cột thẳng hàng thấy rõ và cỡ chữ chênh nhau mạnh. Tối giản có ít thứ trên màn hình và chừa trống nhiều.",
-   "doubt": "",
+   "diff": "Swiss has a plainly visible column grid and strong jumps in type size. Minimal puts few things on screen and leaves a lot empty.",
    "mandatory": [
     "column_grid"
    ],
@@ -128,20 +123,19 @@
     "larsmueller",
     "pentagram",
     "ibm"
-   ]
+   ],
+   "aliases": "international typographic"
   },
   {
    "id": "raw",
-   "name": "Thô mộc",
-   "en": "Raw brutalism",
-   "feel": "Thẳng, gai góc, như cố tình không trang điểm.",
+   "name": "Raw brutalism",
+   "feel": "Blunt, rough, as if it refused to dress up.",
    "pages": [
     "drudge",
     "mschf"
    ],
    "near": "dense",
-   "diff": "Dày đặc có ô tìm kiếm và cây danh mục để tra. Thô mộc mở đầu bằng danh sách chữ.",
-   "doubt": "Mới có 2 web mẫu rõ, bằng chứng còn mỏng.",
+   "diff": "Dense utility has a search box and a category tree to look things up. Raw brutalism opens with plain text lists.",
    "mandatory": [
     "bare_text_lists",
     "default_type"
@@ -158,20 +152,19 @@
    "checkedOn": [
     "drudge",
     "mschf"
-   ]
+   ],
+   "aliases": "brutalist"
   },
   {
    "id": "neo",
-   "name": "Thô mộc mới",
-   "en": "Neobrutalism",
-   "feel": "Tinh nghịch, tự tin, hơi giống giao diện máy tính cũ.",
+   "name": "Neobrutalism",
+   "feel": "Cheeky, confident, a little like an old computer interface.",
    "pages": [
     "oatly",
     "neobrutalismdev"
    ],
    "near": "pop",
-   "diff": "Vui nhộn cũng có thể viền đậm, hoặc có bóng cứng ở nút. Thô mộc mới dùng bóng cứng cho cả khối dựng nên trang.",
-   "doubt": "Chỉ Oatly là mẫu rõ. Gumroad giữ kiểu này chủ yếu trong hình vẽ, còn mẫu kia là bộ linh kiện chứ không phải thương hiệu.",
+   "diff": "Playful pop can also have thick outlines, or hard shadows on buttons. Neobrutalism puts hard shadows on the blocks that build the page.",
    "mandatory": [
     "hard_shadow",
     "box_grid"
@@ -187,20 +180,19 @@
     "oatly",
     "neobrutalismdev",
     "gumroad"
-   ]
+   ],
+   "aliases": "neo brutalist"
   },
   {
    "id": "experimental",
-   "name": "Phá cách",
-   "en": "Expressive, experimental",
-   "feel": "Lộn xộn có chủ ý, nghệ, không giống ai.",
+   "name": "Experimental",
+   "feel": "Messy on purpose, arty, like nobody else.",
    "pages": [
     "txtbooks",
     "malaproject"
    ],
    "near": "pop",
-   "diff": "Màu chọi nhau, chữ và hình đè lên nhau. Vui nhộn rực nhưng vẫn ngay ngắn.",
-   "doubt": "Mới có 2 web mẫu.",
+   "diff": "Colors clash and type and images overlap. Playful pop is loud but still tidy.",
    "mandatory": [
     "clashing_colors",
     "overlapping"
@@ -216,16 +208,15 @@
    "checkedOn": [
     "txtbooks",
     "malaproject"
-   ]
+   ],
+   "aliases": "expressive anti-design"
   },
   {
    "id": "oldweb",
-   "name": "Hoài niệm web cũ",
-   "en": "Web 1.0 nostalgia",
-   "feel": "Vui, ngô nghê, nhớ thời internet mới có.",
+   "name": "Web 1.0 nostalgia",
+   "feel": "Fun, naive, misses the early internet.",
    "near": "raw",
-   "diff": "Web cũ dựng lại cửa sổ, chữ vỡ hạt, hình động. Thô mộc chỉ bỏ hết trang trí.",
-   "doubt": "",
+   "diff": "Web 1.0 nostalgia rebuilds windows, pixel type and animated graphics. Raw brutalism only strips decoration away.",
    "mandatory": [
     "retro_ui"
    ],
@@ -243,21 +234,20 @@
    "checkedOn": [
     "poolsuite",
     "spacejam"
-   ]
+   ],
+   "aliases": "old web retro computer"
   },
   {
    "id": "dtc",
-   "name": "Bán hàng online gọn sạch",
-   "en": "Clean DTC",
-   "feel": "Thân thiện, đáng tin, dễ mua.",
+   "name": "Clean DTC",
+   "feel": "Friendly, trustworthy, easy to buy from.",
    "pages": [
     "ritual",
     "casper",
     "getphils"
    ],
    "near": "soft",
-   "diff": "Gọn sạch nền trắng, chữ trơn. Ấm mềm phủ màu nhạt và dùng chữ có nét mềm.",
-   "doubt": "Đây cũng là kiểu AI hay làm theo nhất, nên hồ sơ của nó phải ghi kỹ bản AI slop. Nhận xét này là của em, chưa kiểm bằng số liệu.",
+   "diff": "Clean DTC uses white backgrounds and plain type. Soft lifestyle adds pale tints and softer letterforms.",
    "mandatory": [
     "product_rows",
     "benefit_icons",
@@ -277,16 +267,15 @@
     "ritual",
     "casper",
     "getphils"
-   ]
+   ],
+   "aliases": "direct to consumer"
   },
   {
    "id": "soft",
-   "name": "Ấm mềm đời sống",
-   "en": "Soft lifestyle",
-   "feel": "Dịu, gần gũi, như ở nhà.",
+   "name": "Soft lifestyle",
+   "feel": "Gentle, close, feels like home.",
    "near": "dtc",
-   "diff": "Ấm mềm phủ màu nhạt lên nhiều khối và chữ có nét mềm. Gọn sạch nền trắng, chữ trơn.",
-   "doubt": "",
+   "diff": "Soft lifestyle spreads pale tints over many sections and uses softer letterforms. Clean DTC stays white with plain type.",
    "mandatory": [
     "soft_palette",
     "lifestyle_people"
@@ -309,21 +298,20 @@
    "checkedOn": [
     "nestig",
     "springmulberry"
-   ]
+   ],
+   "aliases": "warm"
   },
   {
    "id": "dense",
-   "name": "Dày đặc, tiện tra cứu",
-   "en": "Dense utility",
-   "feel": "Thực dụng, nhiều hàng, vào là tìm.",
+   "name": "Dense utility",
+   "feel": "Practical, lots of goods, search first.",
    "pages": [
     "mcmaster",
     "rockauto",
     "rakuten"
    ],
    "near": "raw",
-   "diff": "Dày đặc có ô tìm và danh mục ngay màn đầu. Thô mộc thì không.",
-   "doubt": "",
+   "diff": "Dense utility has search and categories on the first screen. Raw brutalism does not.",
    "mandatory": [
     "search_category_first",
     "many_links"
@@ -340,16 +328,15 @@
     "mcmaster",
     "rockauto",
     "rakuten"
-   ]
+   ],
+   "aliases": "catalog"
   },
   {
    "id": "natural",
-   "name": "Thiên nhiên",
-   "en": "Natural, botanical",
-   "feel": "Lành, tươi, tin được.",
+   "name": "Natural",
+   "feel": "Wholesome, fresh, believable.",
    "near": "crafted",
-   "diff": "Thiên nhiên dùng cây lá và màu đất. Thủ công dùng nét vẽ và chữ kiểu nhãn hàng.",
-   "doubt": "",
+   "diff": "Natural uses plants and earthy colors. Crafted uses drawings and label-style lettering.",
    "mandatory": [
     "nature_cues",
     "earthy_palette"
@@ -371,16 +358,15 @@
    "checkedOn": [
     "traditionalmedicinals",
     "herbivore"
-   ]
+   ],
+   "aliases": "botanical organic"
   },
   {
    "id": "clinical",
-   "name": "Dược phẩm, khoa học",
-   "en": "Clinical, apothecary",
-   "feel": "Minh bạch, có căn cứ, nghiêm túc.",
+   "name": "Clinical",
+   "feel": "Transparent, evidence-based, serious.",
    "near": "minimal",
-   "diff": "Dược phẩm đưa công thức và số liệu ra trước. Tối giản để ảnh nói.",
-   "doubt": "",
+   "diff": "Clinical puts formulas and figures first. Minimal lets the photo speak.",
    "mandatory": [
     "lab_cues",
     "white_studio"
@@ -401,16 +387,15 @@
    ],
    "checkedOn": [
     "theordinary"
-   ]
+   ],
+   "aliases": "apothecary pharmacy science"
   },
   {
    "id": "heritage",
-   "name": "Cổ điển lâu đời",
-   "en": "Heritage",
-   "feel": "Chắc chắn, có tuổi, đáng tin.",
+   "name": "Heritage",
+   "feel": "Solid, aged, dependable.",
    "near": "crafted",
-   "diff": "Cổ điển kể năm thành lập, nghề và ảnh cũ. Thủ công vẽ mới cho vui mắt.",
-   "doubt": "",
+   "diff": "Heritage tells founding year, trade and old photos. Crafted makes new drawings to please the eye.",
    "mandatory": [
     "heritage_cues"
    ],
@@ -431,21 +416,20 @@
     "filson",
     "stetson",
     "redwing"
-   ]
+   ],
+   "aliases": "vintage classic"
   },
   {
    "id": "crafted",
-   "name": "Thủ công, có hình vẽ",
-   "en": "Crafted and illustrated",
-   "feel": "Ấm, có bàn tay người làm, như nhãn hàng ở tiệm đồ ngon.",
+   "name": "Crafted",
+   "feel": "Warm, handmade, like the labels in a good food shop.",
    "pages": [
     "haistergin",
     "graza",
     "fishwife"
    ],
    "near": "natural",
-   "diff": "Thủ công dùng nét vẽ và chữ kiểu nhãn hàng. Thiên nhiên dùng cây lá và màu đất.",
-   "doubt": "Em chưa tìm được nguồn nào gọi đúng tên kiểu này.",
+   "diff": "Crafted uses drawings and label-style lettering. Natural uses plants and earthy colors.",
    "mandatory": [
     "drawings_ornament",
     "display_face",
@@ -464,21 +448,20 @@
     "haistergin",
     "graza",
     "fishwife"
-   ]
+   ],
+   "aliases": "illustrated handmade"
   },
   {
    "id": "pop",
-   "name": "Vui nhộn",
-   "en": "Playful pop",
-   "feel": "Trẻ, ồn ào, vui mắt.",
+   "name": "Playful pop",
+   "feel": "Young, loud, fun to look at.",
    "pages": [
     "poppi",
     "starface",
     "olipop"
    ],
    "near": "crafted",
-   "diff": "Vui nhộn dựa vào mảng màu rực và chữ to đậm. Thủ công dựa vào nét vẽ và hoa văn.",
-   "doubt": "",
+   "diff": "Playful pop relies on vivid color blocks and big heavy type. Crafted relies on drawings and ornament.",
    "mandatory": [
     "saturated_blocks"
    ],
@@ -496,20 +479,19 @@
     "poppi",
     "starface",
     "feastables"
-   ]
+   ],
+   "aliases": "dopamine fun"
   },
   {
    "id": "characters",
-   "name": "Nhân vật minh họa",
-   "en": "Character illustration",
-   "feel": "Dễ gần, vui, giải thích bằng hình.",
+   "name": "Character illustration",
+   "feel": "Approachable, cheerful, explains with pictures.",
    "pages": [
     "duolingo",
     "headspace"
    ],
    "near": "pop",
-   "diff": "Nền sáng, nhân vật vẽ dẫn chuyện. Vui nhộn thì phủ mảng màu rực và khoe món hàng.",
-   "doubt": "Mới có 2 web mẫu, đều là ứng dụng chứ chưa có cửa hàng.",
+   "diff": "Light page where drawn characters tell the story. Playful pop covers the page in vivid blocks and shows off the product.",
    "mandatory": [
     "illustrated_characters",
     "light_page_accents"
@@ -526,20 +508,19 @@
    "checkedOn": [
     "duolingo",
     "headspace"
-   ]
+   ],
+   "aliases": "mascot"
   },
   {
    "id": "cinematic",
-   "name": "Tối kiểu điện ảnh",
-   "en": "Cinematic dark",
-   "feel": "Kịch tính, đắt tiền, như một đoạn phim quảng cáo.",
+   "name": "Cinematic dark",
+   "feel": "Dramatic, expensive, like a scene from an ad film.",
    "pages": [
     "ossawine",
     "jackdaniels"
    ],
    "near": "softdark",
-   "diff": "Ánh sáng rọi vào món hàng thật. Phần mềm nền tối rọi vào giao diện.",
-   "doubt": "Mới có 2 web mẫu. Ảnh đầu trang Jack Daniel’s bị thông báo cookie che.",
+   "diff": "Light falls on a real product. In Dark software it falls on the interface.",
    "mandatory": [
     "dark_page",
     "spotlit_product"
@@ -557,21 +538,20 @@
    "checkedOn": [
     "ossawine",
     "jackdaniels"
-   ]
+   ],
+   "aliases": "film moody"
   },
   {
    "id": "softlight",
-   "name": "Phần mềm nền sáng",
-   "en": "Light product software",
-   "feel": "Rõ ràng, gọn, đáng tin cho công việc.",
+   "name": "Light software",
+   "feel": "Clear, compact, dependable for work.",
    "pages": [
     "attio",
     "notion",
     "ramp"
    ],
    "near": "softdark",
-   "diff": "Cùng bố cục, nhưng ở đây nền trắng hoặc xám rất nhạt, khung kẻ mảnh, màu dùng dè sẻn.",
-   "doubt": "",
+   "diff": "Same layout as Dark software, but on white or very pale grey, with thin frames and sparing color.",
    "mandatory": [
     "product_ui_large",
     "light_page_accents"
@@ -590,20 +570,19 @@
     "attio",
     "notion",
     "ramp"
-   ]
+   ],
+   "aliases": "saas"
   },
   {
    "id": "softdark",
-   "name": "Phần mềm nền tối",
-   "en": "Dark product software",
-   "feel": "Sắc, kỹ thuật, như màn hình làm việc ban đêm.",
+   "name": "Dark software",
+   "feel": "Sharp, technical, like a work screen at night.",
    "pages": [
     "linear",
     "raycast"
    ],
    "near": "cinematic",
-   "diff": "Nền tối ở đây để làm nổi giao diện phần mềm. Tối kiểu điện ảnh làm nổi món hàng.",
-   "doubt": "",
+   "diff": "The dark page makes the software interface stand out. Cinematic dark makes a product stand out.",
    "mandatory": [
     "dark_page",
     "product_ui_large"
@@ -621,20 +600,19 @@
     "linear",
     "raycast",
     "supabase"
-   ]
+   ],
+   "aliases": "saas linear dark tech"
   },
   {
    "id": "showcase",
-   "name": "Trưng bày sản phẩm",
-   "en": "Product showcase",
-   "feel": "Tự tin, món hàng là ngôi sao.",
+   "name": "Product showcase",
+   "feel": "Confident, the product is the star.",
    "pages": [
     "dji",
     "appleairpods"
    ],
    "near": "minimal",
-   "diff": "Món hàng phóng thật to, mỗi khối một món. Tối giản dùng ảnh đời sống và nhiều chỗ trống.",
-   "doubt": "Chưa thấy nguồn nào coi đây là một style. Mới có 2 web mẫu.",
+   "diff": "The product is shown very large, one per section. Minimal uses lifestyle photos and a lot of empty space.",
    "mandatory": [
     "big_isolated_product",
     "one_product_sections"
@@ -651,21 +629,8 @@
    "checkedOn": [
     "dji",
     "appleairpods"
-   ]
-  }
- ],
- "waiting": [
-  {
-   "name": "Retro thập niên 60-70",
-   "why": "Nhìn mắt không tách được khỏi Vui nhộn: Olipop và Poppi cùng chữ phồng, cùng mảng màu rực. Đã gộp vào Vui nhộn."
-  },
-  {
-   "name": "Bán lẻ hiện đại, ảnh lớn",
-   "why": "Nike, Everlane và On chỉ giống nhau cách xếp trang. Chữ, nút và không khí khác nhau, và chưa tìm được nguồn nào gọi đây là một style."
-  },
-  {
-   "name": "Kỹ thuật, bảng thông số",
-   "why": "Hai web mẫu chỉ chung nhau vài dòng chữ nhỏ kiểu mã số. Đây là chi tiết thêm vào style khác."
+   ],
+   "aliases": "hero product"
   }
  ],
  "names": {
@@ -738,33 +703,47 @@
  "families": [
   {
    "id": "calm",
-   "name": "Tiết chế",
-   "about": "Bỏ bớt để người xem tập trung."
+   "name": "Restrained",
+   "about": "Takes things away so the viewer can focus."
   },
   {
    "id": "rebel",
-   "name": "Phá luật",
-   "about": "Cố tình đi ngược web gọn gàng."
+   "name": "Rule-breaking",
+   "about": "Goes against the tidy web on purpose."
   },
   {
    "id": "shop",
-   "name": "Cửa hàng",
-   "about": "Bày hàng và bán là chính."
+   "name": "Storefront",
+   "about": "Mostly about laying out goods and selling them."
   },
   {
    "id": "material",
-   "name": "Chất liệu",
-   "about": "Kể về nguyên liệu, tay nghề, gốc gác."
+   "name": "Material",
+   "about": "Talks about ingredients, craft and origin."
   },
   {
    "id": "mood",
-   "name": "Cảm xúc",
-   "about": "Dùng màu, chữ, ánh sáng để tạo không khí."
+   "name": "Mood",
+   "about": "Uses color, type and light to set an atmosphere."
   },
   {
    "id": "tech",
-   "name": "Công nghệ",
-   "about": "Khoe sản phẩm, tính năng, thông số."
+   "name": "Technology",
+   "about": "Shows off products, features and specs."
+  }
+ ],
+ "dropped": [
+  {
+   "name": "Retro",
+   "why": "The eye cannot separate it from Playful pop: Olipop and Poppi share the same swollen lettering and vivid color blocks. Folded into Playful pop."
+  },
+  {
+   "name": "Photo-led retail",
+   "why": "Nike, Everlane and On share only a layout. Their type, buttons and mood differ, and no source found so far calls it a style."
+  },
+  {
+   "name": "Technical",
+   "why": "The two samples share only a few lines of small code-like text. It is a detail to add to another style."
   }
  ]
 }

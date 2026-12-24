@@ -1,222 +1,222 @@
 {
  "eye": {
   "hero_photo": {
-   "vi": "Màn đầu là một ảnh lớn",
+   "label": "First screen is one large photo",
    "ask": "The first screen is led by one large photograph (or photo pair) covering most of its width."
   },
   "few_elements": {
-   "vi": "Ít món, nhiều chỗ trống",
+   "label": "Few items, a lot of empty space",
    "ask": "Across most of the page each screen holds only a few elements, with large areas left empty on purpose (not content that failed to load)."
   },
   "product_rows": {
-   "vi": "Hàng sản phẩm có tên hoặc giá",
+   "label": "Product rows with a name or price",
    "ask": "There is at least one row or grid of buyable products, each with a name and usually a price."
   },
   "split_blocks": {
-   "vi": "Khối nửa ảnh nửa chữ",
+   "label": "Blocks half image, half text",
    "ask": "At least one block puts an image on one side and explanatory text on the other."
   },
   "benefit_icons": {
-   "vi": "Dãy biểu tượng lợi ích",
+   "label": "Row of benefit icons",
    "ask": "There is a row of small icons or badges, each explaining a benefit or feature in a few words."
   },
   "reviews": {
-   "vi": "Đánh giá của khách hoặc báo chí",
+   "label": "Customer or press reviews",
    "ask": "Star ratings, customer quotes or press quotes are shown."
   },
   "article_hierarchy": {
-   "vi": "Nội dung chính trình bày như bài viết",
+   "label": "Main content laid out like articles",
    "ask": "Most of the page's main content is presented as stories: a headline with a short intro, caption, byline, issue or category label. Partial = story blocks exist but only as a side part next to selling products."
   },
   "rules_between": {
-   "vi": "Đường kẻ mảnh chia khối",
+   "label": "Thin lines between blocks",
    "ask": "Thin lines separate content blocks or columns in the body of the page (ignore header and footer)."
   },
   "mixed_image_sizes": {
-   "vi": "Ảnh to nhỏ xen kẽ theo cột",
+   "label": "Large and small images mixed in columns",
    "ask": "Images of clearly different sizes are deliberately arranged together in columns, rather than equal cards."
   },
   "search_category_first": {
-   "vi": "Ô tìm kiếm và danh mục ở màn đầu",
+   "label": "Search and categories on the first screen",
    "ask": "The first screen shows a search box plus a category tree or a grid of many small items as its main content."
   },
   "bare_text_lists": {
-   "vi": "Danh sách chữ trần",
+   "label": "Bare text lists",
    "ask": "The main content is bare lists of text or links with almost no styling around them."
   },
   "box_grid": {
-   "vi": "Các hộp có viền xếp lưới",
+   "label": "Outlined boxes in a grid",
    "ask": "Content sits in visibly outlined boxes packed in an orderly grid."
   },
   "small_plain_type": {
-   "vi": "Chữ nhỏ và trơn",
+   "label": "Small, plain type",
    "ask": "Text is small and plain throughout; there is no oversized or decorative headline (ignore the logo)."
   },
   "display_face": {
-   "vi": "Tiêu đề dùng chữ có nét riêng",
+   "label": "Headlines in a typeface with character",
    "ask": "Main headlines use a distinctive serif or characterful display face, not a neutral sans."
   },
   "fat_headline": {
-   "vi": "Tiêu đề chữ mập, tròn",
+   "label": "Fat, rounded headlines",
    "ask": "Headlines are very heavy, rounded or bouncy in shape."
   },
   "default_type": {
-   "vi": "Chữ mặc định hoặc kiểu máy đánh chữ",
+   "label": "Default or typewriter type",
    "ask": "Main content uses type that looks like a browser default (Times, Arial) or monospace."
   },
   "large_short_headline": {
-   "vi": "Câu lớn, ngắn kèm một hai nút",
+   "label": "Large short headline with one or two buttons",
    "ask": "The first screen has one large short sentence with one or two buttons directly under it."
   },
   "neutral_ui": {
-   "vi": "Giao diện chỉ đen, trắng, trung tính",
+   "label": "Interface only black, white and neutral",
    "ask": "Outside photographs, the interface uses only black, white, grey or beige; no brand color on backgrounds, buttons or text."
   },
   "light_page_accents": {
-   "vi": "Nền sáng, màu chỉ để nhấn",
+   "label": "Light page, color only as accent",
    "ask": "Most of the page background is white or near white, and brand color appears only in small areas such as buttons, labels or a few panels."
   },
   "saturated_blocks": {
-   "vi": "Mảng màu rực làm nền",
+   "label": "Vivid color blocks as background",
    "ask": "Several whole sections or cards have strongly saturated flat color as their background (not a photograph)."
   },
   "tinted_background": {
-   "vi": "Nền kem hoặc màu dịu",
+   "label": "Cream or softly tinted background",
    "ask": "The main page background is cream, beige, peach or another soft tint instead of white, grey or black."
   },
   "clashing_colors": {
-   "vi": "Màu chọi nhau",
+   "label": "Clashing colors",
    "ask": "Strongly clashing saturated colors sit right next to each other in a way that looks deliberately jarring."
   },
   "hard_shadow": {
-   "vi": "Bóng cứng ở các khối",
+   "label": "Hard shadows on blocks",
    "ask": "Boxes or cards that build the page (not only buttons) have an offset solid shadow with no blur."
   },
   "black_outlines": {
-   "vi": "Viền đen đậm",
+   "label": "Thick black outlines",
    "ask": "Cards, panels or buttons repeatedly have a clearly visible dark outline of about 2px or more."
   },
   "thin_borders": {
-   "vi": "Khung viền mảnh",
+   "label": "Thin frames",
    "ask": "Panels or feature cards are framed by hairline borders of about 1px."
   },
   "feature_grid": {
-   "vi": "Lưới giới thiệu tính năng",
+   "label": "Grid of features",
    "ask": "A grid of cards explains features of a service or software (not products for sale)."
   },
   "lifestyle_people": {
-   "vi": "Ảnh người dùng sản phẩm",
+   "label": "Photos of people using the product",
    "ask": "Photographs show people wearing or using the product in everyday settings."
   },
   "product_ui_large": {
-   "vi": "Ảnh giao diện phần mềm thật to",
+   "label": "Large pictures of the software interface",
    "ask": "A software interface or code is shown large somewhere on the page."
   },
   "big_isolated_product": {
-   "vi": "Món hàng thật to, đứng riêng",
+   "label": "Very large product on its own",
    "ask": "At least one physical product is shown very large and alone on a plain or studio background, as the main thing on that screen."
   },
   "one_product_sections": {
-   "vi": "Mỗi khối chỉ nói về một món",
+   "label": "Each section covers one product",
    "ask": "Most sections are each devoted to one product, with its name and only a line or two of text."
   },
   "spotlit_product": {
-   "vi": "Hàng rọi sáng trên nền tối",
+   "label": "Lit product on a dark background",
    "ask": "Products are photographed or rendered glowing out of a dark or black background, more than once or as the main image."
   },
   "illustrated_characters": {
-   "vi": "Nhân vật minh họa",
+   "label": "Illustrated characters",
    "ask": "Drawn or 3D cartoon characters appear repeatedly as main imagery (not only on packaging or as the logo)."
   },
   "drawings_ornament": {
-   "vi": "Hình vẽ, con dấu, họa tiết",
+   "label": "Drawings, stamps or ornament",
    "ask": "Hand-drawn illustrations, stamps, decorative frames or ornament appear in the page itself, not only on packaging."
   },
   "stickers_mascot": {
-   "vi": "Nhãn dán hoặc linh vật",
+   "label": "Stickers or a mascot",
    "ask": "Sticker-like badges, starbursts or a brand mascot decorate the page."
   },
   "overlapping": {
-   "vi": "Chữ và hình đè lên nhau",
+   "label": "Type and images overlap",
    "ask": "Text or images deliberately collide or overlap in a disorderly way (normal text over a photo does not count)."
   },
   "letterspaced_caps": {
-   "vi": "Chữ hoa thưa, mảnh",
+   "label": "Thin, widely spaced capitals",
    "ask": "The logo, menu or headlines use thin or widely letter-spaced capitals (or a very restrained fine serif) as the main voice."
   },
   "column_grid": {
-   "vi": "Lưới cột thẳng hàng thấy rõ",
+   "label": "Clearly visible column grid",
    "ask": "Text and images line up to a clearly visible strict column grid, with text flush left and clear size contrast between levels."
   },
   "soft_palette": {
-   "vi": "Màu dịu, ấm",
+   "label": "Soft, warm colors",
    "ask": "Several sections use soft pale or pastel warm colors (peach, blush, sage, butter) as background."
   },
   "nature_cues": {
-   "vi": "Hình cây lá, nguyên liệu thô",
+   "label": "Plants or raw ingredients",
    "ask": "Plants, leaves, raw ingredients or landscapes are used in the page's photos or drawings to say the product comes from nature."
   },
   "earthy_palette": {
-   "vi": "Màu đất, xanh rêu, be",
+   "label": "Earth, moss green or beige colors",
    "ask": "The interface itself (backgrounds, buttons, text) uses muted green, clay, brown, sand or beige as its main colors."
   },
   "lab_cues": {
-   "vi": "Công thức, số liệu, nhà khoa học",
+   "label": "Formulas, figures or scientists",
    "ask": "Ingredient percentages, formula names, scientists, test results or lab glass are shown prominently."
   },
   "white_studio": {
-   "vi": "Hàng chụp trên nền trắng trơn",
+   "label": "Products shot on plain white",
    "ask": "Products are mostly shown on plain white or pale grey with little or no styling."
   },
   "heritage_cues": {
-   "vi": "Dấu vết lâu đời",
+   "label": "Signs of long history",
    "ask": "The page shows age or tradition: founding year, 'since 18xx', crest or seal, old photographs, vintage lettering or craft history."
   },
   "retro_lettering": {
-   "vi": "Chữ kiểu thập niên 60-70",
+   "label": "1960s-70s lettering",
    "ask": "Headlines or wordmarks set by the page use 1960s-70s style lettering: swollen, groovy or soft fat serif (not counting packaging)."
   },
   "retro_ui": {
-   "vi": "Giao diện máy tính, web đời cũ",
+   "label": "Old computer or old web interface",
    "ask": "Early web or old computer elements are used: pixel type, window frames, tiled backgrounds, blinking or low-resolution graphics."
   },
   "repeated_shelves": {
-   "vi": "Nhiều hàng sản phẩm lặp lại",
+   "label": "Repeated product rows",
    "ask": "Two or more product or category rows repeat down the page with the same card layout."
   },
   "spec_text": {
-   "vi": "Chữ kiểu thông số kỹ thuật",
+   "label": "Technical spec text",
    "ask": "Small technical text is a visible part of the design: monospace labels, codes, numbering, coordinates, specs or an index."
   }
  },
  "measured": {
   "dark_page": {
-   "vi": "Hơn nửa trang gần như đen",
+   "label": "More than half the page is near black",
    "path": "pixels.nearBlack",
    "min": 0.5,
    "format": "percent",
-   "why": "Hơn nửa nghĩa là màu đen chiếm phần lớn trang."
+   "why": "More than half means black covers most of the page."
   },
   "dense_words": {
-   "vi": "Rất nhiều chữ mỗi màn hình",
+   "label": "Very many words per screen",
    "path": "dom.wordsPerScreen",
    "min": 112.5,
-   "format": "từ/màn",
-   "why": "Mốc này là một phần tư số web nhiều chữ nhất trong 94 web đã đo."
+   "format": "words/screen",
+   "why": "The limit is the wordiest quarter of the 94 sites measured."
   },
   "many_links": {
-   "vi": "Rất nhiều đường link ở màn đầu",
+   "label": "Very many links on the first screen",
    "path": "dom.linksOnFirstScreen",
    "min": 18.25,
    "format": "link",
-   "why": "Mốc này là một phần tư số web nhiều link nhất trong 94 web đã đo."
+   "why": "The limit is the quarter with the most links among the 94 sites measured."
   },
   "square_buttons": {
-   "vi": "Nút góc vuông",
+   "label": "Square-cornered buttons",
    "path": "squareButtonShare",
    "min": 0.5,
    "format": "percent",
-   "why": "Hơn nửa số nút có góc bo không quá 2px."
+   "why": "More than half of the buttons have corners of 2px or less."
   }
  }
 }

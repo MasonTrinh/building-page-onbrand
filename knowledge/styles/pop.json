@@ -1,56 +1,56 @@
 {
  "id": "pop",
  "stands": "yes",
- "standsWhy": "Có: ba mẫu bán nước ngọt, miếng dán mụn và sô-cô-la nhưng cùng phủ trang bằng mảng màu rực, chữ dày và nhãn dán, nhìn là nhận ra. Ranh giới với retro thì không có, nên gộp olipop, magicspoon và yellowbird vào đây.",
- "intro": "Trang được ghép từ những mảng màu rực, chữ dày và hình ngộ nghĩnh, như một kệ kẹo. Người xem thấy vui, nhiều năng lượng và muốn bấm thử. Sản phẩm là nhân vật chính, lời văn nói như bạn bè.",
- "origin": "Cái tên \"dopamine design\" (thiết kế gây hưng phấn) xuất hiện quanh bao bì sau đại dịch: màu rực, họa tiết mạnh, chữ đậm, gắn với khách trẻ và mạng xã hội [1]. Bài đó do người của một công ty thiết kế bao bì viết và không dẫn nghiên cứu, nên chuyện màu \"kích thích não\" chưa được chứng minh. Ecwid gọi kiểu gần giống là \"Playful Post-Internet\": màu tươi, hình vui, nhãn dán, chữ thoải mái [2]. Với Starface, người sáng lập kể rằng bao bì chăm sóc da khi đó phần lớn trắng và xám, nên màu vàng với mặt cười nổi bật lên [3]. Đến 2027, Dieline ghi nhận cả chiều ngược lại: có người trong nghề muốn bỏ kiểu nhận diện tươi rói, nhiều màu [4].",
+ "standsWhy": "Yes: the three samples sell soda, pimple patches and chocolate, but all cover the page with bright color areas, thick type and stickers, and are recognizable at a glance. There is no boundary with Retro, though, so olipop, magicspoon and yellowbird are merged in here.",
+ "intro": "The page is assembled from bright color areas, thick type and whimsical images, like a candy shelf. Viewers find it fun and energetic and want to click around. The product is the main character, and the copy talks like a friend.",
+ "origin": "The name \"dopamine design\" appeared around packaging after the pandemic: bright colors, strong patterns, bold type, tied to young customers and social media [1]. That article was written by someone from a packaging design company and cites no research, so the claim that color stimulates the brain is unproven. Ecwid calls a similar look \"Playful Post-Internet\": bright colors, fun images, stickers, relaxed type [2]. For Starface, the founder says skincare packaging at the time was mostly white and gray, so yellow with a smiley face stood out [3]. By 2027, Dieline also recorded the opposite direction: some people in the trade want to drop bright, multicolored identities [4].",
  "fits": [
-  "Đồ ăn vặt, nước uống: màu có thể nói thay hương vị, mỗi vị một màu.",
-  "Mỹ phẩm và đồ dùng cho khách trẻ: Ecwid xếp đồ chơi, chăm sóc da có cá tính, thời trang dễ mua vào nhóm này [2].",
-  "Ngành mà đối thủ đều trắng xám: khác biệt thấy ngay, như Starface [3].",
-  "Trang chủ, trang ra mắt sản phẩm: ít chữ, cần gây chú ý nhanh."
+  "Snacks, drinks: color can stand in for flavor, one color per flavor.",
+  "Cosmetics and goods for young customers: Ecwid puts toys, skincare with personality and easy-to-buy fashion in this group [2].",
+  "Categories where every competitor is white and gray: the difference shows at once, as with Starface [3].",
+  "Home pages and product launch pages: few words, and a need to get attention fast."
  ],
  "avoid": [
-  "Hàng đắt tiền bán bằng sự kín đáo: màu rực và nhãn dán làm món hàng trông rẻ (suy luận, chưa có nguồn).",
-  "Trang nhiều thông tin cần đọc kỹ: ba mẫu chỉ có 30-63 từ mỗi màn hình, nhồi thêm chữ sẽ rối.",
-  "Chuyện buồn hoặc nhạy cảm: giọng đùa phải đổi theo tâm trạng người đọc [5]."
+  "Expensive goods sold on discretion: bright colors and stickers make the item look cheap (inference, no source yet).",
+  "Pages with a lot of information that needs careful reading: the three samples have only 30-63 words per screen, and cramming in more text will make a mess.",
+  "Sad or sensitive subjects: the joking tone has to change with the reader's mood [5]."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Ghép trang từ các ô lớn, mỗi ô một ý và một màu, khe giữa các ô nhỏ và đều. Thấy ở 3/3 mẫu; poppi và starface chia 3 cột trên máy tính, feastables xếp khối ngang rộng.",
-   "why": "Ô rõ ràng giữ trật tự khi màu rất ồn.",
+   "part": "Layout",
+   "rule": "Assemble the page from large tiles, each with one idea and one color, with small, even gaps between tiles. Seen on 3 of 3 samples; poppi and starface use 3 columns on desktop, feastables stacks wide horizontal blocks.",
+   "why": "Clear tiles keep order when the colors are very loud.",
    "example": {
     "site": "poppi",
     "tile": 2,
     "at": 0.5,
-    "note": "Các ô sát nhau, mỗi ô một màu, một việc"
+    "note": "Tiles close together, each with one color and one job"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Xen ô ảnh sản phẩm với ô chỉ có chữ lớn hoặc hình vẽ; đừng để nhiều ô cùng kiểu đứng liền nhau. Thấy ở 2/3 mẫu (poppi, starface).",
-   "why": "Mắt có chỗ nghỉ và trang không thành danh sách hàng đều đều.",
+   "part": "Page rhythm",
+   "rule": "Alternate product photo tiles with tiles that hold only large type or a drawing; do not put many tiles of the same kind next to each other. Seen on 2 of 3 samples (poppi, starface).",
+   "why": "The eye gets a place to rest and the page does not turn into a monotonous product list.",
    "example": {
     "site": "poppi",
     "tile": 1,
     "at": 0.8,
-    "note": "Ô chơi, ô lon, ô khẩu hiệu nghiêng đứng cạnh nhau"
+    "note": "A game tile, a can tile and a tilted slogan tile stand side by side"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chữ",
-   "rule": "Dùng một font tiêu đề rất dày hoặc có dáng riêng, chữ thường đi kèm font đơn giản. feastables dùng Kanit độ đậm 900, có chữ tới 300px; starface dùng font tròn dày cỡ 28-36px; poppi dùng chữ có chân mập 60px.",
-   "why": "Chữ gánh một nửa phần cá tính, nên đổi font mặc định vào là trang mất chất.",
+   "part": "Type",
+   "rule": "Use one heading font that is very thick or has a distinct shape, with a simple font for body text. feastables uses Kanit at weight 900, with type up to 300px; starface uses a thick rounded font at 28-36px; poppi uses a fat 60px serif.",
+   "why": "Type carries half of the personality, so with a default font the page loses its character.",
    "example": {
     "site": "feastables",
     "tile": 4,
     "at": 0.2,
-    "note": "Chữ nghiêng, rất dày, có viền, đè lên dòng bơ đậu phộng"
+    "note": "Slanted, very thick, outlined type over the peanut butter drip"
    },
    "basis": "both",
    "sources": [
@@ -58,14 +58,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Lấy màu rực làm nền khối, không chỉ làm nút. Phần điểm ảnh màu rực đo được là 46% (starface), 58% (feastables), 81% (poppi).",
-   "why": "Diện tích màu là thứ tách style này khỏi trang bán hàng sáng chỉ có một màu nhấn.",
+   "part": "Color",
+   "rule": "Use bright color as the block background, not only for buttons. The measured share of brightly colored pixels is 46% (starface), 58% (feastables), 81% (poppi).",
+   "why": "The area of color is what separates this style from a bright store page with a single accent color.",
    "example": {
     "site": "starface",
     "tile": 1,
     "at": 0.4,
-    "note": "Vàng, xanh lá, hồng, xanh ngọc đều là nền ô"
+    "note": "Yellow, green, pink and turquoise are all tile backgrounds"
    },
    "basis": "both",
    "sources": [
@@ -74,14 +74,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Kiểm tương phản từng cặp chữ và nền: chữ thường ít nhất 4,5:1, chữ lớn ít nhất 3:1. Đừng chép chữ vàng nhỏ trên nền hồng ở chân trang poppi, cặp này tính ra chỉ khoảng 3,6:1.",
-   "why": "Hai màu cùng rực đặt cạnh nhau thường khó đọc dù nhìn rất nổi.",
+   "part": "Color",
+   "rule": "Check the contrast of every text and background pair: at least 4.5:1 for body text, at least 3:1 for large text. Do not copy the small yellow text on pink in poppi's footer; that pair works out to only about 3.6:1.",
+   "why": "Two bright colors side by side are often hard to read even though they stand out a lot.",
    "example": {
     "site": "poppi",
     "tile": 4,
     "at": 0.4,
-    "note": "Danh sách liên kết chữ vàng nhỏ trên nền hồng"
+    "note": "List of links in small yellow text on a pink background"
    },
    "basis": "both",
    "sources": [
@@ -89,53 +89,53 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Giữ mỗi ô một ý và chừa nền màu trống quanh nó. Các mẫu có 30 đến 63 từ trên mỗi màn hình.",
-   "why": "Khoảng trống ở đây là màu chứ không phải trắng, nhưng vẫn cần có.",
+   "part": "Spacing",
+   "rule": "Keep one idea per tile and leave empty background color around it. The samples have 30 to 63 words per screen.",
+   "why": "The empty space here is color, not white, but it is still needed.",
    "example": {
     "site": "poppi",
     "tile": 2,
     "at": 0.55,
-    "note": "Ô xanh cao chỉ có một câu, dãy logo và một nút"
+    "note": "The tall blue tile has only one sentence, a row of logos and one button"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Chụp sản phẩm to, sáng, trên nền màu rực; thêm đạo cụ như trái cây, ngôi sao. Thấy ở 3/3 mẫu. Chọn màu nền theo một cách: cùng họ màu với vị như poppi, hoặc tương phản mạnh với vỏ hộp như nhiều ô của starface.",
-   "why": "Nền rực làm món hàng nổi; khi màu nền đi theo vị, khách nhận ra từng loại mà chưa cần đọc.",
+   "part": "Images",
+   "rule": "Shoot the product large and bright on a brightly colored background; add props such as fruit or stars. Seen on 3 of 3 samples. Choose the background color in one way: the same color family as the flavor, like poppi, or strong contrast with the package, like many starface tiles.",
+   "why": "A bright background makes the item stand out; when the background color follows the flavor, customers recognize each variety before reading.",
    "example": {
     "site": "poppi",
     "tile": 2,
     "at": 0.8,
-    "note": "Lon hồng trên nền hồng với chanh và dâu"
+    "note": "Pink can on a pink background with lemon and strawberries"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Khối và nút",
-   "rule": "Bo góc ô và cho nút một nét riêng, rồi dùng nút đó trên cả trang. starface bo ô 24-26px, nút trắng vuông viền 1px; poppi dùng nút tròn đầu viền 2px; feastables dùng nút bo 8px viền 4px.",
-   "why": "Mỗi hãng một kiểu nút, nhưng trong một trang thì phải thống nhất.",
+   "part": "Blocks and buttons",
+   "rule": "Round the tile corners and give the button one distinct trait, then use that button across the whole page. starface rounds tiles at 24-26px, with square white buttons and a 1px border; poppi uses round-ended buttons with a 2px border; feastables uses buttons with an 8px radius and a 4px border.",
+   "why": "Each company has its own button style, but within one page it must be consistent.",
    "example": {
     "site": "starface",
     "tile": 1,
     "at": 0.53,
-    "note": "Nút trắng gắn liền giá, lặp lại ở các ô sản phẩm"
+    "note": "White button attached to the price, repeated across the product tiles"
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Chuyển động",
-   "rule": "Chỉ cho một thứ chạy trong một màn hình, ví dụ dải chữ. Dải chữ chạy đo thấy ở 2/3 mẫu (poppi, feastables).",
-   "why": "Vật động kéo mắt khỏi nút mua, và gặp lại nhiều lần sẽ thành vật cản.",
+   "part": "Motion",
+   "rule": "Let only one thing move per screen, for example a text ticker. Moving text tickers measured on 2 of 3 samples (poppi, feastables).",
+   "why": "Moving things pull the eye away from the buy button, and when met repeatedly they become an obstacle.",
    "example": {
     "site": "feastables",
     "tile": 2,
     "at": 0.8,
-    "note": "Dải tên cửa hàng chạy ngang; ảnh tĩnh chỉ cho thấy vị trí"
+    "note": "Ticker of store names running across; the still image only shows its position"
    },
    "basis": "both",
    "sources": [
@@ -143,14 +143,14 @@
    ]
   },
   {
-   "part": "Lời văn",
-   "rule": "Viết câu rất ngắn, thân mật, có chút đùa, rồi vẫn nói rõ món hàng là gì. starface và phần lớn poppi viết bằng chữ thường, feastables viết phần lớn chữ hoa (83%).",
-   "why": "Giọng nói phải khớp với hình; câu quảng cáo chung chung làm trang trông giả.",
+   "part": "Copy",
+   "rule": "Write very short, friendly sentences with a bit of humor, and still say clearly what the item is. starface and most of poppi write in lowercase, feastables writes mostly in uppercase (83%).",
+   "why": "The voice must match the visuals; generic advertising lines make the page look fake.",
    "example": {
     "site": "starface",
     "tile": 2,
     "at": 0.38,
-    "note": "Nhân vật Big Yellow tự giới thiệu như nhắn tin"
+    "note": "The character Big Yellow introduces itself as if texting"
    },
    "basis": "both",
    "sources": [
@@ -160,69 +160,69 @@
   }
  ],
  "mistakes": [
-  "Giữ trang trắng rồi chỉ tô màu cho nút.",
-  "Dùng quá nhiều màu mà không gắn màu nào với sản phẩm nào.",
-  "Rải nhãn dán khắp nơi, che cả tên và giá.",
-  "Lấy đồ Giáng sinh trên poppi và feastables làm quy tắc.",
-  "Đùa ở chỗ khách cần thông tin nghiêm túc như thành phần, đổi trả."
+  "Keeping the page white and only coloring the buttons.",
+  "Using too many colors without tying any of them to a product.",
+  "Scattering stickers everywhere, covering even the name and price.",
+  "Taking the Christmas items on poppi and feastables as a rule.",
+  "Joking where customers need serious information such as ingredients or returns."
  ],
- "slop": "Bản AI lười hay dùng nền chuyển tím sang hồng, thẻ trắng bo tròn, biểu tượng cảm xúc và câu kiểu \"Unleash the fun\". Thứ thiếu là lý do: màu không đến từ sản phẩm, hình không phải của hãng. Hãy lấy màu từ từng loại hàng, vẽ hoặc dùng một hình riêng của khách và viết câu mà chỉ hãng đó mới nói.",
+ "slop": "The lazy AI version tends to use a purple-to-pink gradient background, white rounded cards, emoji and lines like \"Unleash the fun\". What is missing is a reason: the colors do not come from the product, and the images are not the company's own. Take the colors from each product variety, draw or use an image that belongs to the client, and write lines only that company would say.",
  "sources": [
   {
    "n": 1,
-   "title": "Dopamine Design: The Psychology of Vibrant Packaging (Plastics Engineering, 2025; tác giả thuộc công ty thiết kế bao bì)",
+   "title": "Dopamine Design: The Psychology of Vibrant Packaging (Plastics Engineering, 2025; author works for a packaging design company)",
    "url": "https://www.plasticsengineering.org/2025/08/dopamine-design-the-psychology-of-vibrant-packaging-008679/",
    "viewed": "2026-12-24",
-   "says": "Màu rực, họa tiết mạnh, chữ đậm, gắn với sau đại dịch và Gen Z; có nói màu nâng tâm trạng nhưng không dẫn nghiên cứu nào."
+   "says": "Bright colors, strong patterns, bold type, tied to the post-pandemic period and Gen Z; says color lifts mood but cites no research."
   },
   {
    "n": 2,
-   "title": "Aesthetic Spectrum (Ecwid, tài liệu của bên bán nền tảng)",
+   "title": "Aesthetic Spectrum (Ecwid, documentation from a platform vendor)",
    "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
    "viewed": "2026-12-24",
-   "says": "Playful Post-Internet: màu tươi, hình vui, chữ thoải mái, tranh, nhãn dán; dùng cho đồ chơi, chăm sóc da có cá tính, hãng trẻ."
+   "says": "Playful Post-Internet: bright colors, fun images, relaxed type, drawings, stickers; used for toys, skincare with personality, young brands."
   },
   {
    "n": 3,
    "title": "Starface founder interview (MECCA)",
    "url": "https://www.mecca.com/en-au/mecca-memo/skin/starface-founder-interview/",
    "viewed": "2026-12-24",
-   "says": "Lúc mới ra, bao bì chăm sóc da phần lớn trắng và xám; Starface là điểm sáng vàng có mặt cười giữa thế giới kiểu y tế."
+   "says": "At launch, skincare packaging was mostly white and gray; Starface was a bright yellow spot with a smiley face in a medical-looking world."
   },
   {
    "n": 4,
    "title": "The 2027 DIELINE Trend Report",
    "url": "https://thedieline.com/dielines-2027-trend-report/",
    "viewed": "2026-12-24",
-   "says": "Xu hướng 10 dẫn lời Alex Center muốn đi qua thời nhận diện tươi, nhiều màu; xu hướng 5 nói về hình ngộ nghĩnh. Phần cuối bài chưa đọc."
+   "says": "Trend 10 quotes Alex Center wanting to move past the era of bright, multicolored identities; trend 5 is about whimsical imagery. The end of the article has not been read."
   },
   {
    "n": 5,
    "title": "The Four Dimensions of Tone of Voice (NN/g)",
    "url": "https://www.nngroup.com/articles/tone-of-voice-dimensions/",
    "viewed": "2026-12-24",
-   "says": "Giữ cá tính hãng ổn định nhưng đổi giọng theo tâm trạng người đọc và chủ đề. Đọc bản lưu data/sources/nng-tone.txt."
+   "says": "Keep the brand personality stable but change the tone with the reader's mood and the topic. Read from the saved copy data/sources/nng-tone.txt."
   },
   {
    "n": 6,
    "title": "Text Over Images (NN/g)",
    "url": "https://www.nngroup.com/articles/text-over-images/",
    "viewed": "2026-12-24",
-   "says": "Chữ trên ảnh cần tương phản ít nhất 4,5:1, chữ lớn 3:1; có thể phủ lớp tối, làm mờ một phần ảnh và phải thử với tấm ảnh xấu nhất."
+   "says": "Text on images needs contrast of at least 4.5:1, large text 3:1; you can add a dark overlay or blur part of the image, and must test with the worst image."
   },
   {
    "n": 7,
    "title": "Animation for Attention and Comprehension (NN/g)",
    "url": "https://www.nngroup.com/articles/animation-usability/",
    "viewed": "2026-12-24",
-   "says": "Chuyển động phải có mục đích và dùng dè sẻn; thứ động ở rìa mắt kéo sự chú ý; chuyển động gặp lại nhiều lần thành vật cản; hiện mờ dần ít gây phân tâm hơn trượt vị trí."
+   "says": "Motion must have a purpose and be used sparingly; things moving at the edge of vision pull attention; motion met repeatedly becomes an obstacle; fading in distracts less than sliding."
   },
   {
    "n": 8,
-   "title": "Starface brand worldbuilding (Wix Studio, blog của bên bán công cụ làm web)",
+   "title": "Starface brand worldbuilding (Wix Studio, blog of a website builder vendor)",
    "url": "https://www.wix.com/studio/blog/futurewise-starface-brand-worldbuilding",
    "viewed": "2026-12-24",
-   "says": "Bảng màu vàng tươi, nét Y2K và nhân vật Big Yellow có giọng nói riêng; bài không mô tả bố cục web."
+   "says": "Bright yellow palette, Y2K touches and the character Big Yellow with its own voice; the article does not describe the web layout."
   }
  ]
 }

@@ -1,69 +1,69 @@
 {
  "id": "dtc",
  "stands": "yes",
- "standsWhy": "Báo ngành và người trong nghề đều nói các hãng này trông giống nhau, và cả 3 mẫu lặp lại cùng một bộ dấu hiệu nhìn thấy được. Điểm yếu: phần giống nhau nằm ở cách xếp khối nhiều hơn ở nét riêng, nên đây cũng là style dễ thành trang na ná nhau nhất.",
- "intro": "Kiểu trang của các hãng bán thẳng cho khách qua mạng (DTC, không qua cửa hàng trung gian): nền sáng, chữ to dễ đọc, ảnh người dùng thật với sản phẩm, rồi lần lượt đưa lý do để tin. Người xem thấy hãng thân thiện, rõ ràng, mua không phải đắn đo nhiều.",
- "origin": "Emmett Shine, người từng dẫn dắt xưởng Gin Lane (giúp ra mắt Harry's và Hims), kể rằng các hãng bán thẳng đời đầu muốn khác cả tập đoàn lớn lẫn kiểu \"hipster\" kẻ ca-rô, ria mép, nên chọn vẻ sạch sẽ và giọng nói dí dỏm [1]. Năm 2020 ông gọi đó là khoảng 10 năm của chữ không chân, hồng millennial, màu tươi, ảnh sáng và \"bàn tay trong mọi bức ảnh\" [1]. Một phần lý do giống nhau là các hãng cùng thuê vài xưởng thiết kế và cùng nhắm khách millennial [1]. Tháng 4/2022, Glossy viết rằng kiểu tối giản na ná nhau của giữa thập niên 2010 (gọi là \"blanding\") đang thoái trào, nhiều hãng chuyển sang màu mè hơn [2]. Ecwid vẫn liệt kê một nhánh mạnh tay hơn, chữ lớn và màu nhấn rực, và xếp getphils vào đó [3].",
+ "standsWhy": "Trade press and people in the industry both say these brands look alike, and all 3 samples repeat the same set of visible signs. The weak point: the similarity lies more in how blocks are arranged than in distinctive traits, so this is also the style that most easily turns into lookalike pages.",
+ "intro": "The page style of brands that sell directly to customers online (DTC, without intermediary stores): light background, large readable type, photos of real people using the product, then reasons to believe given one after another. Viewers find the brand friendly and clear, and can buy without much hesitation.",
+ "origin": "Emmett Shine, who led the Gin Lane studio (which helped launch Harry's and Hims), says the early direct-to-consumer brands wanted to differ from both the large corporations and the \"hipster\" look of plaid and mustaches, so they chose a clean look and a witty voice [1]. In 2020 he described it as about 10 years of sans serif type, millennial pink, bright colors, bright photos and \"hands in all the photographs\" [1]. Part of the reason for the similarity is that the brands hired the same few design studios and targeted the same millennial customers [1]. In April 2022, Glossy wrote that the lookalike minimalism of the mid-2010s (called \"blanding\") was in decline and many brands were moving to something more colorful [2]. Ecwid still lists a bolder branch, with large type and vivid accent colors, and places getphils in it [3].",
  "fits": [
-  "Hãng có ít sản phẩm, cần giải thích vì sao nên mua (vitamin, nệm, đồ chăm sóc cá nhân): trang có chỗ cho lợi ích, bằng chứng và đánh giá.",
-  "Đồ uống, đồ ăn vặt, thực phẩm bổ sung, dịch vụ đặt mua định kỳ: Ecwid nêu đây là các ngành hay dùng [3].",
-  "Khách mới chưa biết hãng: Retail Dive ghi nhận sự quen mắt giúp người mua thấy yên tâm [1].",
-  "Trang chủ và trang giới thiệu một sản phẩm: chuỗi khối ngắn dẫn dần tới nút mua."
+  "Brands with few products that need to explain why to buy (vitamins, mattresses, personal care): the page has room for benefits, proof and reviews.",
+  "Drinks, snacks, supplements, subscription services: Ecwid names these as industries that often use it [3].",
+  "New customers who do not know the brand yet: Retail Dive notes that familiarity helps buyers feel reassured [1].",
+  "Home pages and pages introducing a single product: a chain of short blocks leads step by step to the buy button."
  ],
  "avoid": [
-  "Hãng sống nhờ sự khác biệt mạnh hoặc hàng xa xỉ: dễ bị lẫn với hàng loạt hãng khác.",
-  "Cửa hàng hàng nghìn mã hàng: các khối giải thích đẩy đường tìm hàng xuống dưới.",
-  "Khách trẻ thích sự nổi loạn: Shine nói lớp sau đang cố tình làm ngược vẻ sạch sẽ này [1]."
+  "Brands that live on strong difference, or luxury goods: they are easily lost among many other brands.",
+  "Stores with thousands of SKUs: the explanatory blocks push the ways to find products further down.",
+  "Young customers who like rebellion: Shine says the next generation is deliberately doing the opposite of this clean look [1]."
  ],
  "rules": [
   {
-   "part": "Bố cục",
-   "rule": "Mở trang bằng một ảnh lớn có người, đặt trên ảnh đúng một tiêu đề, tối đa một câu phụ ngắn và một nút hoặc một lời mời chính. Thấy ở 3/3 mẫu, nhưng casper đang chèn một dải khuyến mãi cuối năm phía trên ảnh.",
-   "why": "Khách mới hiểu ngay hãng bán gì và cho ai.",
+   "part": "Layout",
+   "rule": "Open the page with one large image with a person in it, and place on it exactly one heading, at most one short supporting line and one main button or call to action. Seen on 3/3 samples, but casper is currently inserting a year-end promotion band above the image.",
+   "why": "New customers understand at once what the brand sells and for whom.",
    "example": {
     "site": "getphils",
     "tile": "first-screen",
     "at": 0.5,
-    "note": "Một tiêu đề, một nút \"Shop Now\", ảnh da và nắng chiếm hết chiều ngang."
+    "note": "One heading, one \"Shop Now\" button, an image of skin and sunlight filling the full width."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Bố cục",
-   "rule": "Dùng ít nhất một khối chia đôi: một nửa là ảnh, nửa kia là tiêu đề ngắn, 1-3 dòng giải thích và một nút hoặc liên kết. Thấy ở 3/3 mẫu.",
-   "why": "Mỗi khối chỉ giải thích một ý nên đọc lướt vẫn hiểu.",
+   "part": "Layout",
+   "rule": "Use at least one split block: one half is an image, the other half is a short heading, 1-3 lines of explanation and a button or link. Seen on 3/3 samples.",
+   "why": "Each block explains only one idea, so it is understood even when skimmed.",
    "example": {
     "site": "getphils",
     "tile": 3,
     "at": 0.6,
-    "note": "Ảnh lọ serum bên trái, lý do \"ủ được tại nhà\" bên phải."
+    "note": "Photo of the serum bottle on the left, the \"At-home compostable\" reason on the right."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Trong khoảng 2.500px đầu trang phải có một dải bằng chứng gồm 3-6 ý rất ngắn, thường kèm biểu tượng nét mảnh (dùng thử, bảo hành, giao hàng, chứng nhận). Thấy ở 3/3 mẫu.",
-   "why": "Hãng mới chưa có uy tín nên phải trả lời nỗi lo của khách sớm.",
+   "part": "Page rhythm",
+   "rule": "Within about the first 2,500px of the page, include a proof band with 3-6 very short points, usually with thin line icons (trial, warranty, shipping, certification). Seen on 3/3 samples.",
+   "why": "A new brand has no reputation yet, so it must answer customers' worries early.",
    "example": {
     "site": "casper",
     "tile": 1,
     "at": 0.83,
-    "note": "Bốn biểu tượng nét mảnh: 100 đêm dùng thử, bảo hành 10 năm, giao miễn phí, 110.000 đánh giá."
+    "note": "Four thin line icons: 100-night trial, 10-year warranty, free shipping, 110,000 reviews."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Nhịp trang",
-   "rule": "Xen kẽ khối bán hàng với khối tạo lòng tin: ảnh mở đầu, hàng sản phẩm hoặc danh mục, lý do tin, câu chuyện, lời khách khen. Nếu sản phẩm cần hướng dẫn, thêm mục \"cách hoạt động\". Lời khen hoặc số sao có ở 3/3 mẫu.",
-   "why": "Người mua đã quen trình tự này; Retail Dive nói nhiều hãng DTC có mục \"how it works\" [1].",
+   "part": "Page rhythm",
+   "rule": "Alternate selling blocks with trust-building blocks: opening image, row of products or categories, reasons to believe, story, customer praise. If the product needs instructions, add a \"how it works\" section. Praise or star ratings are on 3/3 samples.",
+   "why": "Buyers are already used to this sequence; Retail Dive says many DTC brands have a \"how it works\" section [1].",
    "example": {
     "site": "ritual",
     "tile": 4,
     "at": 0.08,
-    "note": "Lời khen có 5 sao nằm giữa hàng danh mục và phần đội ngũ khoa học."
+    "note": "Praise with 5 stars sits between the category row and the science team section."
    },
    "basis": "both",
    "sources": [
@@ -71,14 +71,14 @@
    ]
   },
   {
-   "part": "Chữ",
-   "rule": "Tiêu đề chữ thường (không viết hoa toàn bộ), nét vừa: lớn nhất 48-56px, tiêu đề các khối sau 36-44px. Chữ nội dung chủ yếu là chữ không chân (nét trơn, không có gạch ở đầu nét); ritual vẫn dùng chữ có chân cho vài đoạn giải thích và casper dùng chữ có chân cho tiêu đề. Cỡ này đo trên 3/3 mẫu; muốn có nét riêng thì chỉ đổi font tiêu đề hoặc vài từ nhấn.",
-   "why": "Chữ to, trơn dễ đọc và thân thiện; Retail Dive coi chữ không chân là dấu hiệu quen thuộc, nhưng Shine cũng nhắc tới kiểu dùng chữ có chân sành điệu [1].",
+   "part": "Type",
+   "rule": "Set headings in normal case (not all caps) at medium weight: largest 48-56px, headings of later blocks 36-44px. Body text is mainly sans serif (plain strokes with no small lines at the ends); ritual still uses serif for a few explanatory passages and casper uses serif for headings. These sizes were measured on 3/3 samples; to get a distinctive touch, change only the heading font or a few emphasized words.",
+   "why": "Large, plain type is readable and friendly; Retail Dive treats sans serif as a familiar sign, but Shine also mentions the use of hip serif type [1].",
    "example": {
     "site": "ritual",
     "tile": 3,
     "at": 0.36,
-    "note": "Chữ không chân màu xanh đậm, riêng từ \"clear\" chuyển sang chữ nghiêng có chân."
+    "note": "Dark blue sans serif, with only the word \"clear\" switching to serif italic."
    },
    "basis": "both",
    "sources": [
@@ -86,14 +86,14 @@
    ]
   },
   {
-   "part": "Màu",
-   "rule": "Nền trắng hoặc gần trắng, chọn một màu đậm của hãng cho cả chữ, nút và dải thông báo, thêm một màu tươi dùng ít. Phần màu rực chỉ chiếm 2-13% điểm ảnh ở 3 mẫu.",
-   "why": "Trang giữ được vẻ sạch mà vẫn nhớ được màu của hãng.",
+   "part": "Color",
+   "rule": "Use a white or near-white background, choose one dark brand color for text, buttons and the announcement bar, and add one bright color used sparingly. Vivid color covers only 2-13% of pixels on the 3 samples.",
+   "why": "The page keeps its clean look while the brand color is still remembered.",
    "example": {
     "site": "ritual",
     "tile": 2,
     "at": 0.35,
-    "note": "Chữ xanh đậm trên nền trắng, vàng chỉ nằm ở nền ảnh sản phẩm và biểu tượng nhỏ."
+    "note": "Dark blue text on a white background; yellow appears only in product photo backgrounds and small icons."
    },
    "basis": "both",
    "sources": [
@@ -101,27 +101,27 @@
    ]
   },
   {
-   "part": "Khoảng trống",
-   "rule": "Chừa lề hai bên 48-120px trên màn hình rộng 1440px và để nền trống rõ giữa hai khối, không kẻ khung quanh từng khối. Lề là số ước lượng trên ảnh của 3/3 mẫu.",
-   "why": "Khoảng thở làm mỗi thông điệp đứng riêng.",
+   "part": "Spacing",
+   "rule": "Leave side margins of 48-120px on a 1440px wide screen and clear empty background between two blocks; do not draw a frame around each block. The margins are estimates from images of 3/3 samples.",
+   "why": "Breathing room lets each message stand on its own.",
    "example": {
     "site": "ritual",
     "tile": 3,
     "at": 0.45,
-    "note": "Khối \"The future of health is clear\" đứng một mình giữa vùng trống lớn."
+    "note": "The \"The future of health is clear\" block stands alone in a large empty area."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Ảnh",
-   "rule": "Chụp người thật hoặc bàn tay đang cầm, dùng sản phẩm, ánh sáng rõ; ảnh sản phẩm trong hàng bán để trên một nền màu phẳng đồng nhất. Bàn tay cầm hoặc dùng hàng xuất hiện ở 3/3 mẫu.",
-   "why": "Khách thấy cỡ và cách dùng; \"bàn tay trong mọi ảnh\" là nét Shine nêu đích danh [1].",
+   "part": "Images",
+   "rule": "Photograph real people or hands holding and using the product, in clear light; place product photos in selling rows on one uniform flat color background. Hands holding or using the product appear on 3/3 samples.",
+   "why": "Customers see the size and how to use it; \"hands in all the photographs\" is a trait Shine names explicitly [1].",
    "example": {
     "site": "getphils",
     "tile": 3,
     "at": 0.18,
-    "note": "Bàn tay cầm bánh xà phòng trên lưng, thấy ngay cách dùng."
+    "note": "A hand holds a bar of soap against a back, so the use is clear at once."
    },
    "basis": "both",
    "sources": [
@@ -129,27 +129,27 @@
    ]
   },
   {
-   "part": "Khối và nút",
-   "rule": "Nút hình viên thuốc (hai đầu tròn hẳn), nền đặc màu hãng hoặc trắng, nút phụ có thể chỉ có viền (getphils), nhãn 1-4 từ. Nút tròn đầu: ritual 9/10, casper 13/13, getphils 9/9. Không cần bóng đổ. Nút kiểu này không đủ để nhận ra style, vì nike cũng dùng.",
-   "why": "Một kiểu nút lặp lại giúp khách luôn biết bấm ở đâu.",
+   "part": "Blocks and buttons",
+   "rule": "Use pill-shaped buttons (both ends fully rounded) with a solid fill in the brand color or white; secondary buttons may be outline only (getphils); labels of 1-4 words. Buttons with rounded ends: ritual 9/10, casper 13/13, getphils 9/9. No drop shadow needed. This kind of button is not enough to identify the style, because nike uses it too.",
+   "why": "One repeated button style helps customers always know where to click.",
    "example": {
     "site": "casper",
     "tile": 3,
     "at": 0.15,
-    "note": "Hai nút viên thuốc cùng cỡ, đậm và nhạt để phân chính phụ."
+    "note": "Two pill buttons of the same size, dark and light to separate primary from secondary."
    },
    "basis": "samples",
    "sources": []
   },
   {
-   "part": "Lời văn",
-   "rule": "Viết tiêu đề như một lời hứa ngắn, giọng nói chuyện, rồi chứng minh bằng con số hoặc sự việc cụ thể. Mẫu: \"Zero waste, zero fuss personal care essentials\", \"Over 110,000+ 5-star reviews\".",
-   "why": "Giọng gần gũi, hơi dí dỏm là gốc của kiểu này [1], còn con số khiến lời hứa đáng tin.",
+   "part": "Copy",
+   "rule": "Write headings as a short promise in a conversational voice, then prove it with a specific number or fact. Samples: \"Zero waste, zero fuss personal care essentials\", \"Over 110,000+ 5-star reviews\".",
+   "why": "A friendly, slightly witty voice is the root of this style [1], and numbers make the promise credible.",
    "example": {
     "site": "casper",
     "tile": 2,
     "at": 0.83,
-    "note": "Con số đánh giá làm tiêu đề, bên cạnh là lời kể của một y tá trực đêm."
+    "note": "The review count is the heading, next to an account from a night-shift nurse."
    },
    "basis": "both",
    "sources": [
@@ -158,33 +158,33 @@
   }
  ],
  "mistakes": [
-  "Chép đủ các khối nhưng lời nào cũng chung chung (\"chất lượng cao\", \"tận tâm\"), không có con số hay chi tiết thật.",
-  "Đặt chữ trắng lên vùng ảnh sáng. Trên casper vài khối chỉ còn lớp phủ xám, có thể do ảnh chưa tải lúc chụp, và tiêu đề trắng gần như mất.",
-  "Dùng quá nhiều màu tươi trên nền lớn: lúc đó trang chuyển sang kiểu vui nhộn (pop).",
-  "Lấy màu khuyến mãi cuối năm làm màu của hãng."
+  "Copying all the blocks while every line stays generic (\"high quality\", \"dedicated\"), with no real numbers or details.",
+  "Placing white text over a bright area of an image. On casper a few blocks show only a gray overlay, possibly because the images had not loaded at capture time, and the white headings almost disappear.",
+  "Using too many bright colors on large backgrounds: the page then shifts to Playful pop.",
+  "Taking year-end promotion colors as the brand's colors."
  ],
- "slop": "Bản AI lười là: ảnh người cười, tiêu đề mơ hồ, ba thẻ biểu tượng giống hệt nhau, nút tròn, một màu tím hoặc xanh ngẫu nhiên. Đổi tên hãng vào vẫn đúng thì là hỏng. Cách tránh: lấy bằng chứng thật của hãng, chọn một nét riêng (kiểu chữ nhấn, cách chụp sản phẩm, con dấu) và lặp lại nó, và để các khối khác nhau về hình dạng.",
+ "slop": "The lazy AI version is: a photo of a smiling person, a vague heading, three identical icon cards, rounded buttons, a random purple or blue. If you can swap in another brand's name and it still holds, it has failed. How to avoid it: take the brand's real proof, choose one distinctive trait (accent type, the way products are photographed, a seal) and repeat it, and let the blocks differ in shape.",
  "sources": [
   {
    "n": 1,
-   "title": "Is the DTC brand aesthetic bad for business? (Retail Dive, 16/11/2020)",
+   "title": "Is the DTC brand aesthetic bad for business? (Retail Dive, 2020-11-16)",
    "url": "https://www.retaildive.com/news/is-the-dtc-brand-aesthetic-bad-for-business/588062/",
    "viewed": "2026-12-24",
-   "says": "Tả nét chung của các hãng DTC: chữ không chân, nền màu tươi, sạch; lời Emmett Shine về gốc gác, giọng dí dỏm, 10 năm millennial pink, bàn tay trong ảnh; mục \"how it works\"; lý do các hãng giống nhau."
+   "says": "Describes the common traits of DTC brands: sans serif type, bright color backgrounds, clean; Emmett Shine's words on the origins, the witty voice, 10 years of millennial pink, hands in photos; the \"how it works\" section; the reasons brands look alike."
   },
   {
    "n": 2,
-   "title": "The fall of 'blanding' (Glossy, Liz Flora, 26/4/2022)",
+   "title": "The fall of 'blanding' (Glossy, Liz Flora, 2022-04-26)",
    "url": "https://www.glossy.co/beauty/the-fall-of-blanding-dtc-labels-rebrand-to-keep-up-with-the-era-of-maximalism/",
    "viewed": "2026-12-24",
-   "says": "Nói kiểu tối giản \"blanding\" của giữa thập niên 2010 đang thoái trào; các hãng tả vẻ cũ là rất tối giản, chữ không chân, trắng đen."
+   "says": "Says the \"blanding\" minimalism of the mid-2010s is in decline; brands describe their old look as very minimal, sans serif, black and white."
   },
   {
    "n": 3,
-   "title": "Aesthetic Spectrum (Ecwid, tài liệu của nhà cung cấp)",
+   "title": "Aesthetic Spectrum (Ecwid, vendor documentation)",
    "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
    "viewed": "2026-12-24",
-   "says": "Mục Confident DTC Modern: chữ lớn, màu nhấn rực, khối ghép, thông điệp thẳng; các ngành hay dùng; xếp getphils.com vào nhóm này. Nguồn này giải nghĩa sai chữ DTC nên chỉ dùng phần mô tả và nhãn site."
+   "says": "Confident DTC Modern entry: large type, vivid accent colors, modular blocks, direct messages; industries that often use it; places getphils.com in this group. This source explains the acronym DTC wrongly, so only its description and site labels are used."
   }
  ]
 }
