@@ -4,7 +4,7 @@ import {execFileSync} from 'node:child_process';
 import {copyFileSync, mkdirSync, readFileSync} from 'node:fs';
 
 const TILE_HEIGHT = 1400; // score.mjs turns tile + position back into a place on the page with the same number
-const MAX_SHOT_HEIGHT = 7000;
+const MAX_SHOT_HEIGHT = Number(process.env.MAX_SHOT_HEIGHT || 7000);
 const MIN_TILE_HEIGHT = 80;
 
 for (const id of process.argv.slice(2)) {

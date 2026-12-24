@@ -7,7 +7,7 @@ import {launchBrowser, openPage, runPool, VIEWPORTS, waitForNetwork} from './bro
 import {measurePage} from './measure-page.mjs';
 import {measurePixels} from './measure-pixels.mjs';
 
-const MAX_SHOT_HEIGHT = 7000; // enough for the section rhythm; very long pages are cut and marked
+const MAX_SHOT_HEIGHT = Number(process.env.MAX_SHOT_HEIGHT || 7000); // enough for the section rhythm; very long pages are cut and marked. A review of our own page raises it
 const SITE_TIMEOUT = 120000;
 const MAX_ATTEMPTS = 3;
 const [sitesFile, outDir, onlyIds] = process.argv.slice(2);

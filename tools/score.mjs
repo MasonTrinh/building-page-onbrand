@@ -10,7 +10,7 @@ const FIRST_SCREEN_HEIGHT = 900;
 export function scoreSite(siteId, styles, signs) {
   const capture = readJson(`data/shots/${siteId}/measure.json`).viewports.desktop;
   const seen = {...readEyeSigns(siteId, signs.eye, capture.pageHeight), ...readMeasuredSigns(signs.measured, capture)};
-  const results = styles.map(style => scoreStyle(style, seen)).sort((a, b) => b.percent - a.percent);
+  const results = styles.map(style => scoreStyle(style, seen)).sort((a, b) => b.percent - a.percent || b.total - a.total); // on a tie, the style that asked for more signs says more
   return {seen, results, verdict: pickVerdict(results)};
 }
 

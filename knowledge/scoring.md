@@ -35,6 +35,7 @@ Status: 2026-12-24, second version (21 styles, 12 more questions), not approved 
 
 - Home page, desktop only. Both scorers are the same AI model, so agreement is not proof.
 - A match says how alike a page is, not how good it looks.
+- When two styles have the same percentage, the one whose signs carry more points in total comes first: it asked for more, so its match says more.
 
 ## When the owner sends a store link
 

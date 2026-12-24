@@ -10,7 +10,8 @@ const MAX_PAGES = 4;
 const products = JSON.parse(readFileSync('products/products.json', 'utf8'));
 for (const id of process.argv.slice(2)) await saveCatalog(products.find(product => product.id === id));
 
-async function saveCatalog({id, url}) {
+async function saveCatalog({id, shopUrl, url: homeUrl}) {
+  const url = shopUrl || homeUrl; // some brands keep the shop on another address
   const items = (await readAllProducts(url)).map(toItem).filter(({price}) => price > 0);
   if (!items.length) return console.log(`${id}\tno public product list`);
   const catalog = {source: `${new URL(url).origin}/products.json`, readAt: new Date().toISOString(), summary: getSummary(items), items};

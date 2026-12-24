@@ -122,7 +122,7 @@ function measureBrand() {
     .find(svg => box(svg).width > 50 && box(svg).y < 300);
   const logo = logoSvg?.cloneNode(true);
   logo?.querySelectorAll('use').forEach(use => {
-    const target = document.querySelector(use.getAttribute('href') || use.getAttribute('xlink:href') || 'none');
+    const target = document.getElementById((use.getAttribute('href') || use.getAttribute('xlink:href') || '').split('#')[1] || '');
     if (target) use.outerHTML = target.innerHTML;
   });
   if (logo && !logo.getAttribute('viewBox')) logo.setAttribute('viewBox', `0 0 ${Math.round(box(logoSvg).width)} ${Math.round(box(logoSvg).height)}`);

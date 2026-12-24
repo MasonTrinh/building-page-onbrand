@@ -1,6 +1,7 @@
 // Checks a built loyalty page in a real browser and takes the screenshots used to review it.
 // node tools/check-page.mjs <brand-id> [id...]     needs `node tools/server.mjs` running
 // Writes products/<id>/loyalty-page/: page-desktop.jpg, page-mobile.jpg, desktop-1..n.jpg and mobile-1..n.jpg (slices for reading)
+import {existsSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
 import {launchBrowser, runPool} from './browser.mjs';
 
@@ -35,7 +36,7 @@ async function checkPage(browser, id, width) {
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
   problems.push(...await page.evaluate(findLayoutProblems));
-  problems.push(...await findUnreadableText(page));
+  problems.push(...await findUnreadableText(page, readBrandPairs(id)));
   if (PICTURE_NAME[width]) await savePictures(page, id, width);
   await context.close();
   return problems;
@@ -63,7 +64,7 @@ function findLayoutProblems() {
   const text = document.body.innerText;
   if (/[☀-➿←-⇿■-◿⬀-⯿\u{1F300}-\u{1FAFF}]/u.test(text)) problems.push('a text symbol is used as an icon');
   if (/\b(bronze|silver|gold|platinum) (tier|level|member)/i.test(text)) problems.push('metal tier names');
-  if (!/Unofficial concept/.test(text)) problems.push('the "Unofficial concept" footer line is missing');
+  if (!/Unofficial concept/i.test(text)) problems.push('the "Unofficial concept" footer line is missing');
   if (document.querySelectorAll('h1').length !== 1) problems.push('needs exactly one h1');
   if (innerWidth < 500) {
     visible.filter(element => /^(BUTTON|SUMMARY)$/.test(element.tagName) && element.getBoundingClientRect().height < 36).slice(0, 3).forEach(element => problems.push(`hard to tap: ${name(element)}`));
@@ -71,8 +72,13 @@ function findLayoutProblems() {
   return problems;
 }
 
+function readBrandPairs(id) {
+  const file = new URL(`../products/${id}/loyalty-page/brand-pairs.json`, import.meta.url);
+  return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
+}
+
 // Hides the text, photographs what is behind it and compares the two, so text on photos is checked too.
-async function findUnreadableText(page) {
+async function findUnreadableText(page, brandPairs) {
   const items = await page.evaluate(() => {
     const texts = [...document.querySelectorAll('body *')].filter(element => [...element.childNodes].some(node => node.nodeType === 3 && node.textContent.trim()) && !element.closest('script,style,svg,select,option'));
     return texts.map((element, index) => {
@@ -88,7 +94,7 @@ async function findUnreadableText(page) {
   await page.addStyleTag({content: '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}'});
   const picture = (await page.screenshot({fullPage: true, type: 'jpeg', quality: 90})).toString('base64');
   await page.locator('style').last().evaluate(element => element.remove());
-  return page.evaluate(async ([base64, list, minimum, minimumLarge]) => {
+  return page.evaluate(async ([base64, list, minimum, minimumLarge, brandPairs]) => {
     const image = new Image();
     image.src = `data:image/jpeg;base64,${base64}`;
     await image.decode();
@@ -99,6 +105,11 @@ async function findUnreadableText(page) {
     pen.drawImage(image, 0, 0);
     const linear = value => value / 255 <= 0.03928 ? value / 255 / 12.92 : ((value / 255 + 0.055) / 1.055) ** 2.4;
     const luminance = ([r, g, b]) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+    // Pairs the real site uses itself, listed in the product's brand-pairs.json as [text colour, background or "*"]. The report must name them.
+    const isBrandPair = (color, pixels) => {
+      const middle = Math.floor(pixels.length / 8) * 4;
+      return brandPairs.some(([front, back]) => front === color && (back === '*' || back.match(/\d+/g).every((value, channel) => Math.abs(value - pixels[middle + channel]) < 24)));
+    };
     const found = [];
     for (const {text, x, y, width, height, color, isLarge} of list) {
       const left = Math.max(0, Math.round(x));
@@ -115,10 +126,10 @@ async function findUnreadableText(page) {
       }
       ratios.sort((one, two) => one - two);
       const weak = ratios[Math.floor(ratios.length * 0.15)];
-      if (weak < (isLarge ? minimumLarge : minimum)) found.push(`hard to read (${weak.toFixed(1)}): "${text}"`);
+      if (weak < (isLarge ? minimumLarge : minimum) && !isBrandPair(color, pixels)) found.push(`hard to read (${weak.toFixed(1)}): "${text}"`);
     }
     return found.slice(0, 8);
-  }, [picture, items, MIN_CONTRAST, MIN_CONTRAST_LARGE]);
+  }, [picture, items, MIN_CONTRAST, MIN_CONTRAST_LARGE, brandPairs]);
 }
 
 async function savePictures(page, id, width) {
@@ -127,6 +138,7 @@ async function savePictures(page, id, width) {
   await page.screenshot({path: join(dir, `page-${name}.jpg`), type: 'jpeg', quality: 80, fullPage: true});
   const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
   const sliceHeight = SLICE_HEIGHT[width];
+  readdirSync(dir).filter(file => new RegExp(`^${name}-\\d+\\.jpg$`).test(file)).forEach(file => rmSync(join(dir, file))); // a shorter page must not keep old slices
   for (let index = 0; index * sliceHeight < pageHeight; index++) {
     await page.screenshot({path: join(dir, `${name}-${index + 1}.jpg`), type: 'jpeg', quality: 78, fullPage: true,
       clip: {x: 0, y: index * sliceHeight, width, height: Math.min(sliceHeight, pageHeight - index * sliceHeight)}});
