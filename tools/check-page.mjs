@@ -52,7 +52,7 @@ function findLayoutProblems() {
     return false;
   };
   const name = element => `${element.tagName.toLowerCase()}.${String(element.className).slice(0, 40)} "${(element.textContent || '').trim().slice(0, 30)}"`;
-  const visible = [...document.querySelectorAll('body *')].filter(element => element.getBoundingClientRect().width > 1 && getComputedStyle(element).visibility !== 'hidden');
+  const visible = [...document.querySelectorAll('body *')].filter(element => element.getBoundingClientRect().width > 1 && element.checkVisibility({visibilityProperty: true}));
   if (document.documentElement.scrollWidth > pageWidth) problems.push(`page is ${document.documentElement.scrollWidth - pageWidth}px too wide`);
   visible.filter(element => element.getBoundingClientRect().right > pageWidth + 1 && !isInScroller(element)).slice(0, 4).forEach(element => problems.push(`sticks out on the right: ${name(element)}`));
   visible.filter(element => element.children.length === 0 && element.textContent.trim() && !/inline$/.test(getComputedStyle(element).display) && element.scrollWidth > element.clientWidth + 2)

@@ -23,15 +23,15 @@ export function openKit(brandId, productType = 'loyalty-page') {
 }
 
 // Returns a data: URL. `width` is the largest width to keep. `crop` is an ffmpeg crop such as "600:600:100:50" (w:h:x:y).
-// Pictures with transparency stay transparent: pass {alpha: true}.
-function embedImage(source, cacheDir, {width = 1100, crop = '', alpha = false, quality = 80} = {}) {
-  const name = `${source.split('/').pop().replace(/\W/g, '-')}-${width}${crop && '-' + crop.replace(/\W/g, '-')}${alpha ? '-a' : ''}.webp`;
+// Pictures with transparency stay transparent: pass {alpha: true}. `quality` is ffmpeg's JPEG scale: 2 is best, 31 is worst.
+function embedImage(source, cacheDir, {width = 1100, crop = '', alpha = false, quality = 3} = {}) {
+  const name = `${source.split('/').pop().replace(/\W/g, '-')}-${width}${crop && '-' + crop.replace(/\W/g, '-')}-q${quality}.${alpha ? 'png' : 'jpg'}`;
   const cached = join(cacheDir, name);
   if (!existsSync(cached)) {
     const filters = [crop && `crop=${crop}`, `scale='min(${width},iw)':-2`].filter(Boolean).join(',');
-    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', source, '-frames:v', '1', '-vf', filters, '-pix_fmt', alpha ? 'yuva420p' : 'yuv420p', '-c:v', 'libwebp', '-quality', String(quality), cached]);
+    execFileSync('ffmpeg', ['-v', 'error', '-y', '-i', source, '-frames:v', '1', '-vf', filters, ...(alpha ? ['-pix_fmt', 'rgba'] : ['-pix_fmt', 'yuvj420p', '-q:v', String(quality)]), cached]);
   }
-  return `data:image/webp;base64,${readFileSync(cached).toString('base64')}`;
+  return `data:image/${alpha ? 'png' : 'jpeg'};base64,${readFileSync(cached).toString('base64')}`;
 }
 
 function embedFont(family, file, {weight = 400, style = 'normal'} = {}) {
