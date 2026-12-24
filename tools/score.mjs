@@ -43,7 +43,11 @@ function getLevel(style, seen, blockedBy, share) {
 }
 
 function pickVerdict(results) {
-  return results.find(result => result.level === 'clear') || (results[0].level === 'leaning' ? results[0] : null);
+  const clear = results.find(result => result.level === 'clear');
+  if (!clear) return results[0].level === 'leaning' ? results[0] : null;
+  // Another style scored higher without being blocked: the match is real but not the only reading.
+  const isTop = results.every(result => result.percent <= clear.percent || result.blockedBy.length);
+  return isTop ? clear : {...clear, level: 'leaning'};
 }
 
 function readEyeSigns(siteId, eyeSigns, pageHeight) {

@@ -1,0 +1,206 @@
+{
+ "id": "showcase",
+ "stands": "weak",
+ "standsWhy": "Đây giống một cách dàn trang để bán một món đồ (sản phẩm chiếm sân khấu, chữ lùi lại) hơn là một style có màu, chữ và giọng riêng. Hai mẫu cũng khác nhau: dji là trang chủ nhiều sản phẩm, appleairpods là trang của một sản phẩm; chưa có nguồn nào đã đọc gọi tên nó như một style. Nên xếp thành 'loại trang' và để style của thương hiệu quyết định lớp ngoài.",
+ "intro": "Mỗi khung hình dành cho một sản phẩm phóng rất lớn trên nền sạch, kèm vài chữ. Người xem có cảm giác đang đứng trước bục trưng bày, nhìn kỹ món đồ trước khi nghĩ đến giá.",
+ "origin": "Nguồn tìm được chủ yếu nói về Apple. Trang chủ Apple đã dựng quanh một ảnh sản phẩm chính từ 1999, đến 2014 ảnh tràn hết bề ngang, và 2017 cả trang dành cho iPhone X [1]. Một bài năm 2011 đã nhận xét trang sản phẩm Apple cho ảnh đứng trước giá và tính năng, kèm khoảng trắng rộng [2]. Trang AirPods Pro có hồ sơ tại giải D&AD 2020, mô tả là một câu chuyện kể bằng một chuyển động liền mạch [3]. Không có nguồn nào ở đây chứng minh dji học từ Apple.",
+ "fits": [
+  "Đồ công nghệ, máy ảnh, xe, đồ gia dụng có hình dáng đẹp: bản thân món đồ đủ sức giữ mắt.",
+  "Hãng ít mẫu hoặc trang ra mắt một mẫu: có đủ chuyện để kể cho từng món.",
+  "Món giá cao, khách cần xem kỹ trước khi mua."
+ ],
+ "avoid": [
+  "Cửa hàng hàng trăm mã hàng: khách cần lọc và so sánh, không cần cuộn qua từng sân khấu.",
+  "Hãng không có ảnh sản phẩm chất lượng cao: phóng lớn chỉ làm lộ ảnh kém.",
+  "Khách vào để làm nhanh một việc: người có mục tiêu ít kiên nhẫn với trang điều khiển việc cuộn [4].",
+  "Dịch vụ hoặc phần mềm: không có vật thể để đặt lên bục."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Mỗi khung chỉ có một sản phẩm hoặc một dòng sản phẩm làm nhân vật chính, để nó là vật lớn nhất trong khung. Thấy ở màn hình đầu của 2 trên 2 trang mẫu.",
+   "why": "Một nhân vật thì không cần mũi tên hay khung để chỉ chỗ nhìn.",
+   "example": {
+    "site": "dji",
+    "tile": "first-screen",
+    "at": 0.55,
+    "note": "Chiếc drone trải gần hai phần ba bề ngang, không có vật nào khác"
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Khi phải bày nhiều sản phẩm, dùng ô lớn hai cột và giữ cùng một khuôn: chữ canh giữa ở trên, sản phẩm ở dưới. Chỉ thấy ở dji (1 trên 2 mẫu), vì đây là trang chủ.",
+   "why": "Khuôn lặp lại giúp so các dòng hàng mà mỗi món vẫn có sân khấu riêng.",
+   "example": {
+    "site": "dji",
+    "tile": 2,
+    "at": 0.6,
+    "note": "Hai ô cạnh nhau cùng khuôn: dòng xám nhỏ, tên, khẩu hiệu, liên kết, rồi sản phẩm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Ở trang của một sản phẩm, kể theo chương: tổng quan, điểm nổi bật, nhìn gần, rồi mỗi tính năng một chương có tiêu đề lớn. Thấy ở appleairpods (1 trên 2 mẫu).",
+   "why": "Người chỉ lướt đọc tiêu đề chương, người quan tâm thì dừng lại đọc sâu.",
+   "example": {
+    "site": "appleairpods",
+    "tile": 5,
+    "at": 0.65,
+    "note": "Chương mới: tên tính năng nhỏ, câu lớn, một đoạn giải thích"
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Xếp chữ thành ba bậc: tên loại hoặc tính năng nhỏ, tên sản phẩm hay câu chính thật lớn, rồi một dòng phụ. Tiêu đề chương ở appleairpods là 96px trên máy tính và 48px trên điện thoại; tiêu đề bằng chữ ở dji là 40px.",
+   "why": "Ba bậc đủ trả lời 'đây là gì, tên gì, hay ở đâu' mà không che sản phẩm.",
+   "example": {
+    "site": "dji",
+    "tile": 1,
+    "at": 0.65,
+    "note": "Dòng xám nhỏ, tên lớn, khẩu hiệu đậm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Nền là trắng, xám nhạt hoặc cảnh chuyển màu êm; màu đến từ sản phẩm và ảnh. Màu nhấn của giao diện chỉ dành cho vài chỗ bấm, trước hết là nút mua: cả 2 mẫu dùng xanh dương.",
+   "why": "Giao diện không màu thì sản phẩm là thứ có màu duy nhất.",
+   "example": {
+    "site": "appleairpods",
+    "tile": "first-screen",
+    "at": 0.95,
+    "note": "Nút Buy xanh là điểm màu duy nhất của màn hình đầu"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Chừa trống quanh sản phẩm và không đặt chữ lên phần quan trọng của nó. Ở trang nhiều chương, giữ lề đều: appleairpods để 160px phía trên ở phần lớn các chương.",
+   "why": "Khoảng trống biến một ảnh hàng hóa thành một vật được trưng bày.",
+   "example": {
+    "site": "appleairpods",
+    "tile": 1,
+    "at": 0.35,
+    "note": "Tai nghe đứng giữa vùng xám trống, chữ nằm hẳn bên dưới"
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Dùng ảnh chụp hoặc dựng sản phẩm thật nét, cùng hướng sáng trong một dãy, có bóng hoặc mặt phản chiếu để món đồ có chỗ đứng. Xen ảnh chụp gần chi tiết và ảnh dùng thật.",
+   "why": "Khách không cầm được món đồ, ảnh phải thay cho việc cầm.",
+   "example": {
+    "site": "dji",
+    "tile": 2,
+    "at": 0.25,
+    "note": "Các món cùng ánh sáng xám lạnh, có bóng đổ dưới sàn"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Giữ nút nhỏ và ít: một cặp 'tìm hiểu' và 'mua', bo tròn hai đầu như ở 2 trên 2 mẫu, hoặc rút thành liên kết chữ có mũi tên trong các ô nhỏ. Khối không bóng đổ: đo được 0 ở cả 2 mẫu.",
+   "why": "Nút to và khung dày sẽ kéo mắt khỏi sản phẩm.",
+   "example": {
+    "site": "dji",
+    "tile": "first-screen",
+    "at": 0.29,
+    "note": "Hai nút viền mảnh nằm gọn dưới tên sản phẩm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Chỉ cho hình chạy theo cuộn khi nó giải thích điều ảnh tĩnh không nói được; không đặt ở màn hình đầu, không kèm đoạn chữ dài, bỏ trên điện thoại, và có ảnh tĩnh thay thế khi mạng chậm.",
+   "why": "Trang tự điều khiển việc cuộn làm phần lớn người thử bị rối, và chuỗi ảnh rất nặng.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    4,
+    5,
+    6
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Câu lớn dưới 10 từ, nói một ý: thấy ở 2 trên 2 trang mẫu. Con số có thể phóng lớn, nhưng điều kiện so sánh phải ghi ở dòng nhỏ ngay dưới như appleairpods.",
+   "why": "Câu ngắn để ảnh nói phần còn lại, còn số liệu giữ cho lời khoe có căn cứ.",
+   "example": {
+    "site": "appleairpods",
+    "tile": 4,
+    "at": 0.66,
+    "note": "'2x more' phóng lớn, bên dưới ghi rõ so với đời nào"
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Đặt chữ lớn đè lên sản phẩm.",
+  "Một khung nhồi ba món và ba nút mua.",
+  "Chép hiệu ứng cuộn của Apple cho một món đồ đơn giản: tốn máy, khó cuộn mà không giải thích thêm gì.",
+  "Chỉ có ảnh đẹp, không có giá, thông số hay đường tới trang mua."
+ ],
+ "slop": "Bản lười: một vật 3D bóng bẩy do máy vẽ, nổi giữa quầng sáng, kèm câu như 'Tương lai trong tay bạn'. Sản phẩm trong hình không giống hàng thật và câu chữ gắn vào món nào cũng được. Tránh bằng ảnh thật của khách, một chi tiết chỉ món này có, và một con số kiểm chứng được. Không có ảnh đủ tốt thì đừng chọn kiểu dàn trang này.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "The history of the Apple homepage (Webflow Blog)",
+   "url": "https://webflow.com/blog/apple-homepage-history",
+   "viewed": "2026-12-24",
+   "says": "Blog của hãng làm web, dùng vì không tìm được nguồn tốt hơn. Ghi mốc: 1999 trang có ảnh chính tập trung vào Power Mac; 2014 ảnh tràn bề ngang; 2017 cả trang dành cho iPhone X."
+  },
+  {
+   "n": 2,
+   "title": "How Apple Has Influenced Web Design Over the Years (Tuts+)",
+   "url": "https://webdesign.tutsplus.com/how-apple-has-influenced-web-design-over-the-years--webdesign-2553a",
+   "viewed": "2026-12-24",
+   "says": "Connor Turnbull, 28/3/2011. Trang sản phẩm Apple cho ảnh đứng giữa sân khấu trước giá và tính năng; khoảng trắng và lề lớn; một ảnh lớn thay vì nhiều ảnh nhỏ."
+  },
+  {
+   "n": 3,
+   "title": "AirPods Pro, D&AD Awards 2020",
+   "url": "https://www.dandad.org/awards/professional/2020/233126/airpods-pro/",
+   "viewed": "2026-12-24",
+   "says": "Trang hồ sơ dự giải, lời của bên nộp bài: muốn người xem cảm thấy đã trải nghiệm AirPods Pro; kể chuyện bằng một chuyển động liền mạch. Không ghi tên công ty thiết kế ngoài Apple."
+  },
+  {
+   "n": 4,
+   "title": "Scrolljacking 101 (NN/g)",
+   "url": "https://www.nngroup.com/articles/scrolljacking-101/",
+   "viewed": "2026-12-24",
+   "says": "Trang tự đổi tốc độ hoặc hướng cuộn làm phần lớn người thử bị rối; nặng nhất khi đoạn đó dài hoặc có chữ phải đọc; tránh trên điện thoại, không đặt ở màn hình đầu."
+  },
+  {
+   "n": 5,
+   "title": "Let's Make One of Those Fancy Scrolling Animations Used on Apple Product Pages (CSS-Tricks)",
+   "url": "https://css-tricks.com/?p=308477",
+   "viewed": "2026-12-24",
+   "says": "Jurn van Wissen, 22/5/2020. Hiệu ứng là một chuỗi ảnh đổi theo vị trí cuộn; ví dụ dùng 148 ảnh; Apple dùng một ảnh tĩnh thay thế khi mạng chậm."
+  },
+  {
+   "n": 6,
+   "title": "Apple's AirPods Pro Web Page: Scrolljacking Hell (Daring Fireball)",
+   "url": "https://daringfireball.net/linked/2019/10/28/airpods-pro-scrolljacking-hell",
+   "viewed": "2026-12-24",
+   "says": "John Gruber chê trang AirPods Pro năm 2019: máy chạy nặng cả khi không cuộn, cuộn ì và khó đi tiếp."
+  }
+ ]
+}

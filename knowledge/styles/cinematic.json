@@ -1,0 +1,213 @@
+{
+ "id": "cinematic",
+ "stands": "weak",
+ "standsWhy": "Nhìn ra được: trang gần đen và một món hàng được chiếu sáng như cảnh phim. Nhưng chỉ có 2 mẫu, đều bán rượu, bố cục lại rất khác nhau; haistergin được Ecwid gọi là cinematic mà bản chụp ở đây chỉ có 9% điểm ảnh gần đen.",
+ "intro": "Trang chìm trong bóng tối, chỉ món hàng hoặc con người được chiếu sáng. Người xem thấy chậm lại, trang trọng, hơi bí ẩn, như đang xem mở đầu một bộ phim.",
+ "origin": "Cách chiếu sáng này trong điện ảnh gọi là low-key: thường dùng một đèn chính, để phần lớn khung hình chìm trong tối [1]. Nó đi từ phim biểu hiện Đức sang phim đen của Mỹ, ví dụ The Big Sleep năm 1946 [1]. Trong thiết kế cửa hàng, Ecwid đặt tên \"Cinematic Mood\": bóng sâu, màu đậm, ánh sáng gợi cảm xúc, ảnh kể chuyện, và nêu ossa.wine làm ví dụ [2]. Chưa tìm được nguồn lịch sử thiết kế web nào coi đây là một phong trào riêng.",
+ "fits": [
+  "Rượu, nước hoa, đồ ăn đặc sản, thời trang cao cấp: Ecwid nêu đúng nhóm này [2].",
+  "Món hàng có thủy tinh, kim loại, chất lỏng: ánh sáng viền làm lộ chất liệu, như chai whiskey của jackdaniels.",
+  "Trang chủ hoặc trang kể chuyện hãng: người xem đến để cảm nhận, chưa phải so giá."
+ ],
+ "avoid": [
+  "Trang đọc dài hoặc nhiều chữ nhỏ: người mắt bình thường thường đọc nền sáng tốt hơn, chữ càng nhỏ càng lệch [3].",
+  "Danh mục nhiều hàng cần lọc và so sánh: ảnh tối làm khó thấy khác biệt (suy luận, chưa có nguồn).",
+  "Khách không có ảnh chụp tốt: style này sống nhờ ảnh, thiếu ảnh thì chỉ còn trang đen."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Cho mỗi màn hình một chủ thể duy nhất: một chai, một người, một phong cảnh. Chữ đứng lệch sang bên hoặc nằm sau chủ thể. Thấy ở các cảnh lớn của 2/2 mẫu; jackdaniels vẫn có hai khối bày nhiều chai và món pha chế.",
+   "why": "Một điểm sáng trong bóng tối dẫn mắt mà không cần mũi tên hay khung.",
+   "example": {
+    "site": "jackdaniels",
+    "tile": 2,
+    "at": 0.2,
+    "note": "Chai đứng trước hàng chữ khổng lồ trên nền đen"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Đi chậm: cảnh lớn, rồi khoảng tối, rồi đoạn chữ nhỏ, rồi cảnh tiếp. Đừng kẻ vạch chia phần, hãy để nền đen chạy liền. Thấy ở 2/2 mẫu.",
+   "why": "Khoảng tối giữa hai cảnh giống lúc phim chuyển cảnh.",
+   "example": {
+    "site": "ossawine",
+    "tile": 4,
+    "at": 0.6,
+    "note": "Đoạn chữ, khoảng đen, rồi ảnh người bên thùng rượu"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Chọn một trong hai cực cho cảnh mở đầu: chữ rất nhỏ, mảnh như ossawine (chữ lớn nhất đo được 26px, độ đậm 300) hoặc chữ hoa khổng lồ như jackdaniels (232px, có chân, đậm). Các phần sau của jackdaniels hạ xuống 32-64px.",
+   "why": "Cả hai đều giống chữ trên phim: phụ đề nhỏ hoặc tên phim phủ màn hình; cỡ lưng chừng ở cảnh mở đầu làm mất chất.",
+   "example": {
+    "site": "jackdaniels",
+    "tile": 1,
+    "at": 0.88,
+    "note": "Tên hãng bằng chữ có chân khổng lồ như tên phim"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Để nền gần đen chiếm phần lớn, màu chỉ đến từ ánh sáng trên món hàng. Phần gần đen đo được là 70% (jackdaniels) và 89% (ossawine), màu rực chỉ 0-6%.",
+   "why": "Màu hiếm thì màu hổ phách của rượu hay đỏ của đá mới nổi.",
+   "example": {
+    "site": "ossawine",
+    "tile": "first-screen",
+    "at": 0.6,
+    "note": "Chỉ đá nâu đỏ và viền chai bắt sáng, còn lại gần đen"
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Chữ thường phải đạt ít nhất 4,5:1 trên nền đen và không quá nhỏ. Đừng chép chữ xám của ossawine: màu xám đo ở tiêu đề, trên nền đen chỉ đạt khoảng 4,2:1, còn chữ thường chỉ 14px.",
+   "why": "Chữ nhỏ trên nền tối vốn đã khó đọc hơn, thêm màu xám là mất người đọc.",
+   "example": {
+    "site": "ossawine",
+    "tile": 3,
+    "at": 0.5,
+    "note": "Các đoạn giới thiệu xám, nhỏ, phải nheo mắt"
+   },
+   "basis": "both",
+   "sources": [
+    3,
+    4
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Chừa vùng đen rộng quanh ảnh và chữ. Giữ lượng chữ thấp: hai mẫu có 37 và 64 từ trên mỗi màn hình.",
+   "why": "Bóng tối là một phần của cảnh; lấp đầy nó thì chỉ còn trang nền tối bình thường.",
+   "example": {
+    "site": "ossawine",
+    "tile": 2,
+    "at": 0.5,
+    "note": "Gần cả màn hình đen, chỉ một cột chữ hẹp"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Chụp với một nguồn sáng chính từ bên cạnh, để cạnh món hàng bắt sáng và nền chìm hẳn. Ảnh người và nơi chốn có thể đen trắng (thấy ở 2/2 mẫu).",
+   "why": "Ảnh tạo ra style này, không phải mã màu nền: linear cũng 89% gần đen mà không hề giống phim.",
+   "example": {
+    "site": "ossawine",
+    "tile": "first-screen",
+    "at": 0.3,
+    "note": "Vệt sáng dọc thân chai, nền sau tối hẳn"
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Khi đặt chữ lên ảnh, chọn vùng tối sẵn có hoặc phủ một lớp tối dần rồi đo lại tương phản với tấm ảnh sáng nhất.",
+   "why": "Ảnh phong cảnh sáng dễ nuốt mất chữ trắng.",
+   "example": {
+    "site": "jackdaniels",
+    "tile": 2,
+    "at": 0.8,
+    "note": "Chữ nằm ở phần tối bên trái, chai sáng ở bên phải"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Dùng nút viền mảnh, không tô màu, không đổ bóng; mỗi cảnh một nút. jackdaniels chủ yếu dùng nút tròn đầu viền 2px (có một nút trắng đặc ở khối bày nhiều chai), ossawine dùng khung chữ nhật rất mảnh.",
+   "why": "Nút màu đặc sẽ thành điểm sáng nhất và cướp vai của món hàng.",
+   "example": {
+    "site": "jackdaniels",
+    "tile": 5,
+    "at": 0.14,
+    "note": "Nút viền trắng trên nền đen"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Nếu có chuyển động, cho hiện mờ dần thay vì trượt nhanh, và không bắt người xem chờ lại mỗi lần. Hai mẫu chỉ có ảnh tĩnh nên chưa kiểm được chúng chuyển động ra sao.",
+   "why": "Hiện dần ít gây phân tâm hơn đổi vị trí, và cảnh lặp lại nhiều lần thành vật cản.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    5
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết ít, trầm, nói về nơi chốn, con người và cách làm; tránh dấu chấm than và lời giục mua. ossawine giữ giọng này rõ nhất; jackdaniels cũng kể về nơi chốn nhưng có thêm lời mời như 'đặt chuyến thăm', 'tham gia ngay'.",
+   "why": "Giọng rao hàng phá không khí mà ảnh vừa dựng.",
+   "example": {
+    "site": "ossawine",
+    "tile": 1,
+    "at": 0.76,
+    "note": "Một câu ngắn đứng một mình trong khoảng đen"
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Nghĩ rằng đổi nền thành đen là đủ; thiếu ảnh chiếu sáng tốt thì chỉ là chế độ tối.",
+  "Chữ xám nhỏ trên nền đen để trông sang, kết quả là không ai đọc.",
+  "Ảnh sản phẩm nền trắng dán lên trang đen, lộ khung trắng.",
+  "Quá nhiều ảnh cùng sáng nên không còn điểm nhìn chính."
+ ],
+ "slop": "Bản AI lười là nền đen với vệt sáng tím xanh, chữ chuyển màu và thẻ kính mờ; đó là trang phần mềm nền tối, không phải điện ảnh. Hãy bắt đầu từ ảnh: một món hàng thật, một nguồn sáng, nền chìm. Khách không có ảnh như vậy thì nói thẳng và đề xuất hướng khác, đừng che bằng hiệu ứng.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Low-key lighting (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Low-key_lighting",
+   "viewed": "2026-12-24",
+   "says": "Thường dùng một đèn chính, tạo tương phản sáng tối mạnh; gắn với phim biểu hiện Đức và phim đen, ví dụ The Big Sleep (1946)."
+  },
+  {
+   "n": 2,
+   "title": "Aesthetic Spectrum (Ecwid, tài liệu của bên bán nền tảng)",
+   "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
+   "viewed": "2026-12-24",
+   "says": "Cinematic Mood: bóng sâu, màu đậm, ánh sáng cảm xúc, ảnh kể chuyện; dùng cho rượu, nước hoa, thời trang cao cấp; nêu ossa.wine và haistergin.com làm ví dụ."
+  },
+  {
+   "n": 3,
+   "title": "Dark Mode vs. Light Mode (NN/g)",
+   "url": "https://www.nngroup.com/articles/dark-mode/",
+   "viewed": "2026-12-24",
+   "says": "Người mắt bình thường nhìn chung đọc nền sáng tốt hơn, lợi thế tăng khi chữ nhỏ; một số người mắt kém lại đọc nền tối tốt hơn."
+  },
+  {
+   "n": 4,
+   "title": "Text Over Images (NN/g)",
+   "url": "https://www.nngroup.com/articles/text-over-images/",
+   "viewed": "2026-12-24",
+   "says": "Chữ trên ảnh cần tương phản ít nhất 4,5:1, chữ lớn 3:1; có thể phủ lớp tối, làm mờ một phần ảnh và phải thử với tấm ảnh xấu nhất."
+  },
+  {
+   "n": 5,
+   "title": "Animation for Attention and Comprehension (NN/g)",
+   "url": "https://www.nngroup.com/articles/animation-usability/",
+   "viewed": "2026-12-24",
+   "says": "Chuyển động phải có mục đích và dùng dè sẻn; thứ động ở rìa mắt kéo sự chú ý; chuyển động gặp lại nhiều lần thành vật cản; hiện mờ dần ít gây phân tâm hơn trượt vị trí."
+  }
+ ]
+}

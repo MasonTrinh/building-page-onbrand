@@ -1,0 +1,221 @@
+{
+ "id": "clinical",
+ "stands": "weak",
+ "standsWhy": "Nguồn trong ngành bao bì mô tả khá thống nhất kiểu này và có thương hiệu khác nhau cùng dùng. Nhưng ở đây chỉ có đúng một web mẫu là The Ordinary, nên mọi con số bên dưới là của riêng một web, chưa đủ để nói đâu là style và đâu là thói quen của thương hiệu đó.",
+ "intro": "Style làm trang bán hàng trông như tủ thuốc hoặc phòng thí nghiệm: nền trắng, chữ gọn, tên chất và nồng độ đứng trước lời hoa mỹ. Người xem thấy sạch, chính xác và đáng tin. Dấu hiệu quyết định là bằng chứng khoa học hiện ra trước mắt; chỉ nền trắng thôi thì mới là tối giản.",
+ "origin": "Clinique ra mắt năm 1968, làm cùng bác sĩ da liễu Norman Orentreich [1], và nhân viên tư vấn mặc áo khoác trắng như trong phòng khám [2]. DECIEM, công ty mẹ của The Ordinary, thành lập năm 2013 [1]; thương hiệu này chọn gọi sản phẩm bằng tên chất dù bên bán lẻ ngại khách không hiểu [3]. Berlin Packaging năm 2026 mô tả bộ dấu hiệu quen thuộc: chữ không chân, nền trắng, thủy tinh màu hổ phách gợi hiệu thuốc xưa, lời chứng minh đưa lên trước [4]. Dieline ghi nhận kiểu này lan sang đồ uống và thực phẩm bổ sung năm 2026 [5], rồi năm sau lại nói trông như phòng khám không còn là cách duy nhất để được tin [6].",
+ "fits": [
+  "Chăm sóc da có hoạt chất: khách chọn theo tên chất và nồng độ nên cần đọc nhanh, so sánh được.",
+  "Thực phẩm bổ sung có thử nghiệm: bằng chứng là lý do mua.",
+  "Giá thấp đến vừa mà muốn được tin: hình thức giản dị giải thích rằng tiền nằm ở công thức.",
+  "Trang danh mục và trang sản phẩm: thông tin lặp lại đều nên rất hợp khung cố định."
+ ],
+ "avoid": [
+  "Không có số liệu, công thức hay chuyên gia thật: hình thức khoa học khi đó là đánh lừa.",
+  "Quà tặng, nước hoa, đồ mua vì cảm xúc: trang dễ lạnh và khô.",
+  "Đồ ăn ngon miệng: cảm giác phòng thí nghiệm làm mất thèm.",
+  "Thuốc kê đơn: Dieline lưu ý thuốc thật cần vẻ nghiêm và đáng tin, khác với mỹ phẩm mượn vẻ khoa học [5]."
+ ],
+ "rules": [
+  {
+   "part": "Màu",
+   "rule": "Nền trắng và xám rất nhạt; màu mạnh gần như chỉ đến từ chai lọ và da người. Ở The Ordinary phần gần trắng chiếm 68% trang, phần màu tươi chỉ 2% (1/1 mẫu).",
+   "why": "Berlin Packaging giải thích nền trắng gợi sự tinh khiết và nghiêm ngặt.",
+   "example": {
+    "site": "theordinary",
+    "tile": "first-screen",
+    "at": 0.5,
+    "note": "Nền trắng xám, màu duy nhất nổi lên là nâu hổ phách của chai"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng một họ chữ không chân cho gần như cả trang, tạo thứ bậc bằng độ đậm chứ không bằng chữ khổng lồ. The Ordinary: một họ chữ chiếm 97%, tiêu đề 36px đậm, chữ thường 16px (1/1 mẫu).",
+   "why": "Chữ đều và gọn đọc giống nhãn thuốc, cho cảm giác nói sự thật chứ không quảng cáo.",
+   "example": {
+    "site": "theordinary",
+    "tile": 3,
+    "at": 0.33,
+    "note": "Tiêu đề đậm cỡ vừa, đoạn chữ thường ngay dưới cùng họ chữ"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Canh trái và cho các khối chính bắt đầu từ cùng một đường dọc. Ở mẫu chỉ khoảng 13% chữ được canh giữa, như khối mời tư vấn; khối thành viên bị lệch ra sát mép trái, đừng học theo (1/1 mẫu).",
+   "why": "Hàng lối thẳng giúp quét nhanh như đọc bảng.",
+   "example": {
+    "site": "theordinary",
+    "tile": 2,
+    "at": 0.12,
+    "note": "Tên, công dụng, giá và nút của bốn sản phẩm nằm thẳng hàng"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Mỗi ô sản phẩm giữ đúng một thứ tự: tên có nồng độ, điểm đánh giá, công dụng, giá và dung tích, nút mua. Không đổi thứ tự giữa các ô (1/1 mẫu).",
+   "why": "Berlin Packaging nói bố cục có tổ chức giúp danh sách chất và lời chứng minh dễ quét.",
+   "example": {
+    "site": "theordinary",
+    "tile": 2,
+    "at": 0.1,
+    "note": "So bốn cột: cùng một dòng là cùng một loại thông tin"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Nút nền trắng hoặc trong suốt, viền 1px, chữ đen; tránh nút tô màu rực. Ở mẫu, 26 trên 29 nút có viền 1px (1/1 mẫu).",
+   "why": "Nút im lặng giữ sự chú ý ở thông tin.",
+   "example": {
+    "site": "theordinary",
+    "tile": 2,
+    "at": 0.215,
+    "note": "Bốn nút mua giống hệt nhau, chỉ có viền mảnh"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Chụp chai lọ thẳng, sáng đều, nền trơn, nhãn đọc được. Thủy tinh hổ phách, ống nhỏ giọt hợp style, nhưng chỉ dùng khi sản phẩm thật có (1/1 mẫu).",
+   "why": "Nhãn chính là phần thiết kế; hổ phách gợi hiệu thuốc xưa.",
+   "example": {
+    "site": "theordinary",
+    "tile": "first-screen",
+    "at": 0.55,
+    "note": "Năm chai xếp cạnh nhau, đọc được tên chất và phần trăm"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Cho thấy người thật đứng sau công thức, kèm tên và chức danh; ảnh da để thấy mụn, đỏ, nếp nhăn (1/1 mẫu).",
+   "why": "Tên và chức danh kiểm tra được thì đáng tin hơn chữ 'chuyên gia khuyên dùng'.",
+   "example": {
+    "site": "theordinary",
+    "tile": 3,
+    "at": 0.74,
+    "note": "Hàng chân dung có tên và chức danh, hai người mặc áo phòng thí nghiệm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Tách khối bằng khoảng trắng và một đường kẻ xám mảnh, không bằng mảng màu. Ở mẫu, từ ảnh đầu trang đến đường kẻ là khoảng 120px (đo trên ảnh chụp, 1/1 mẫu).",
+   "why": "Phân khu rõ mà trang vẫn sạch.",
+   "example": {
+    "site": "theordinary",
+    "tile": 1,
+    "at": 0.68,
+    "note": "Khoảng trắng rồi đường kẻ mảnh trước mục Bestsellers"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Đi theo thứ tự: sản phẩm, chọn theo vấn đề của khách, được tư vấn, người làm ra công thức (1/1 mẫu).",
+   "why": "Khách không rành tên chất vẫn có lối vào bằng vấn đề của mình.",
+   "example": {
+    "site": "theordinary",
+    "tile": 2,
+    "at": 0.45,
+    "note": "Sáu ô chọn theo vấn đề da, ngay sau hàng sản phẩm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Nói tên chất và con số trước, công dụng sau, câu ngắn, không tính từ thổi phồng. Mỗi con số phải có nguồn thật (1/1 mẫu).",
+   "why": "Berlin Packaging ghi rằng lời chứng minh nay dẫn đầu chứ không nằm ở dòng chữ nhỏ.",
+   "example": {
+    "site": "theordinary",
+    "tile": "first-screen",
+    "at": 0.575,
+    "note": "Câu giới thiệu mở đầu bằng nồng độ 0.3%"
+   },
+   "basis": "both",
+   "sources": [
+    3,
+    4
+   ]
+  }
+ ],
+ "mistakes": [
+  "Nhầm với tối giản: bỏ hết tên chất, phần trăm và nhà khoa học đi, nếu trang vẫn y nguyên thì nó là tối giản, không phải dược phẩm.",
+  "Nhầm với bán hàng online gọn sạch: trang đó cũng sáng và gọn, nhưng dẫn bằng lợi ích đời sống chứ không bằng công thức.",
+  "Nhầm với thiên nhiên: hai bên có thể cùng bán chiết xuất cây; xem thứ đứng đầu là chiếc lá hay con số.",
+  "Thêm ống nghiệm, phân tử, chữ thập y tế trong khi thương hiệu không có phòng thí nghiệm nào.",
+  "Xám nhạt trên trắng cho 'sạch' đến mức khó đọc."
+ ],
+ "slop": "Bản làm ẩu là trang trắng trơn, vài chai lọ dựng 3D, các ô '98% hài lòng' và 'được bác sĩ khuyên dùng' không có nguồn. Đó là số bịa và là lỗi nặng nhất của style này. Cách tránh: chỉ đưa con số khách cung cấp kèm điều kiện thử; chưa có thì để chỗ trống và ghi rõ là cần bổ sung. Nếu trang quá lạnh, Dieline gợi ý thêm một điểm ấm như một màu nhẹ hoặc một chữ có chân thân thiện.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "The Estée Lauder Companies: Our Heritage",
+   "url": "https://www.elcompanies.com/en/who-we-are/our-heritage",
+   "viewed": "2026-12-24",
+   "says": "Clinique ra mắt 1968 cùng bác sĩ da liễu Norman Orentreich; DECIEM thành lập 2013, có The Ordinary."
+  },
+  {
+   "n": 2,
+   "title": "Wikipedia: Clinique",
+   "url": "https://en.wikipedia.org/wiki/Clinique",
+   "viewed": "2026-12-24",
+   "says": "Áo khoác trắng là dấu hiệu của nhân viên tư vấn Clinique, Evelyn Lauder là người mặc đầu tiên."
+  },
+  {
+   "n": 3,
+   "title": "Highsnobiety: The Ordinary on ingredients, literacy & trust (2026)",
+   "url": "https://company.highsnobiety.com/insights/the-ordinary-on-ingredients-literacy-and-trust",
+   "viewed": "2026-12-24",
+   "says": "Phỏng vấn Amy Bi của The Ordinary: bao bì cố ý tối giản; dẫn bằng tên chất dù bên bán lẻ nghi ngờ khách sẽ học được."
+  },
+  {
+   "n": 4,
+   "title": "Berlin Packaging: The Science of Beauty (Moira Stein, 2026)",
+   "url": "https://www.berlinpackaging.com/insights/perspectives/the-science-of-beauty",
+   "viewed": "2026-12-24",
+   "says": "Chữ không chân, nền trắng, thủy tinh hổ phách, bố cục dễ quét, lời chứng minh đưa lên trước. Đây là blog của công ty bán bao bì, nguồn hạng thấp."
+  },
+  {
+   "n": 5,
+   "title": "Dieline 2026 Trend Report, mục Clinical With Soul (Chloe Cordover)",
+   "url": "https://thedieline.com/dielines-2026-trend-report/",
+   "viewed": "2026-12-24",
+   "says": "Vẻ khoa học gọn gàng, dẫn bằng thành phần, thêm chút màu nhẹ hoặc chữ có chân thân thiện; lan sang đồ uống và thực phẩm bổ sung; không hẳn là kiểu dược phẩm."
+  },
+  {
+   "n": 6,
+   "title": "Dieline 2027 Trend Report, mục Non-Clinical Function (Chloe Cordover)",
+   "url": "https://thedieline.com/dielines-2027-trend-report/",
+   "viewed": "2026-12-24",
+   "says": "Trông như phòng khám không còn là cách duy nhất để tạo lòng tin."
+  },
+  {
+   "n": 7,
+   "title": "Trend Hunter: Clinical Beauty Branding",
+   "url": "https://www.trendhunter.com/trends/clinical-beauty-branding",
+   "viewed": "2026-12-24",
+   "says": "Trang từ chối truy cập, chỉ đọc qua tóm tắt tìm kiếm: một ý tưởng bao bì pha tối giản với hiệu thuốc xưa. Không dùng làm căn cứ cho quy tắc nào."
+  }
+ ]
+}

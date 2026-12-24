@@ -2,7 +2,7 @@
 // node tools/server.mjs   -> http://localhost:4100   (PORT=... to change)
 import {createReadStream, existsSync} from 'node:fs';
 import {createServer} from 'node:http';
-import {getAppData, getDataVersion} from './app-data.mjs';
+import {getAppData, getAppVersion, getDataVersion} from './app-data.mjs';
 
 const PORT = Number(process.env.PORT) || 4100;
 const ALLOWED_HOSTS = [`localhost:${PORT}`, `127.0.0.1:${PORT}`];
@@ -25,7 +25,7 @@ function handle(request, response) {
     if (PAGE_FILES[pathname]) return sendFile(response, ...PAGE_FILES[pathname]);
     if (pathname.startsWith('/img/')) return sendShot(response, pathname);
     if (pathname === '/api/data') return sendJson(response, 200, getAppData());
-    if (pathname === '/api/version') return sendJson(response, 200, {version: getDataVersion()});
+    if (pathname === '/api/version') return sendJson(response, 200, {version: getDataVersion(), appVersion: getAppVersion()});
     return sendJson(response, 404, {error: 'Không có địa chỉ này.'});
   } catch (error) {
     // A file caught half written lands here too; the page asks again a few seconds later.

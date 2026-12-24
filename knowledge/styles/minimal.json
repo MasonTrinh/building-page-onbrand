@@ -1,0 +1,172 @@
+{
+ "id": "minimal",
+ "stands": "yes",
+ "standsWhy": "Có nghiên cứu trên 112 trang chỉ ra các dấu hiệu chung đếm được, và frama với norseprojects là hai thương hiệu không liên quan nhưng nhìn cùng một kiểu. Điểm yếu: nhiều dấu hiệu (phẳng, ít màu) cũng có ở Thụy Sĩ và sang trọng, nên phải xét cả nhóm dấu hiệu, không xét từng cái một.",
+ "intro": "Tối giản là bỏ mọi thứ không giúp người xem hiểu hoặc làm việc họ cần, rồi để ảnh, chữ và khoảng trống gánh phần còn lại. Người xem thấy yên, dễ nhìn và tin là món hàng được chọn kỹ. Tối giản không có nghĩa là ít chữ hay trang trống: frama vẫn có khoảng 80 chữ mỗi màn hình máy tính.",
+ "origin": "Tối giản bắt đầu là một trào lưu nghệ thuật sau Thế chiến thứ hai, nở rộ thập niên 1960, phản ứng lại tranh trừu tượng nhiều màu và cảm xúc; trường Bauhaus của Đức có ảnh hưởng tới nó [2]. Kiến trúc sư Mies van der Rohe gắn với câu \"Less is more\" (ít hơn là nhiều hơn) [2]. Trên web, nền nhiều khoảng trống và ít màu xuất hiện khoảng giữa thập niên 2000, Google hay được xem là người mở đường [2]. Từ 2010 đến 2015 nó thành phổ thông, nhờ web co giãn theo màn hình, Windows 8, iOS 7 và các mẫu trang làm sẵn [2].",
+ "fits": [
+  "Đồ nội thất, đồ gia dụng, quần áo có thiết kế riêng: món hàng đủ đẹp để tự nói, như frama và norseprojects.",
+  "Trang giới thiệu bộ sưu tập hoặc một món hàng: ít việc phải làm nên bớt thành phần không gây khó.",
+  "Người làm ảnh, kiến trúc, hồ sơ sáng tạo: Tilda cũng xếp nhóm này là hợp [3]."
+ ],
+ "avoid": [
+  "Cửa hàng hàng nghìn món cần lọc và so sánh: ít thông tin trên màn hình làm người mua phải bấm và cuộn nhiều hơn [2].",
+  "Hàng mới lạ cần giải thích: cắt mất phần giải thích thì trang gọn nhưng khách không hiểu [1].",
+  "Thương hiệu không có ảnh tốt: bỏ hết trang trí rồi thì ảnh xấu lộ ra ngay."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Mỗi khối chỉ nói một việc: một ảnh, một tên, một đường dẫn. Trên một hàng đặt nhiều nhất hai khối lớn chia đôi; riêng hàng sản phẩm mới chia ba cột.",
+   "why": "Mắt chỉ có một chỗ để nhìn nên không cần khung hay màu để dẫn.",
+   "example": {
+    "site": "frama",
+    "tile": 2,
+    "at": 0.75,
+    "note": "Nửa trái là ảnh, nửa phải chỉ có một tiêu đề và một nút."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Mở bằng một ảnh lớn (frama, norseprojects; riêng apc mở bằng hai ảnh cạnh nhau), rồi xen khối ảnh với khối nền trắng. Giữ trang ngắn: ba mẫu dài khoảng 2.080, 2.790 và 3.830 px trên máy tính (rộng 1440 px).",
+   "why": "Trang ngắn buộc phải chọn, và chọn chính là phần việc của tối giản.",
+   "example": {
+    "site": "norseprojects",
+    "tile": 1,
+    "at": 0.7,
+    "note": "Ảnh kín màn hình dừng lại, sau đó là khoảng trắng rồi mới tới món hàng."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng một họ chữ không chân (chữ không có nét gạch ở đầu nét), độ đậm thường. Chữ nhỏ 12–13 px, tiêu đề lớn nhất 24–47 px, tổng cộng 3–7 cỡ chữ (thấy ở 3 trên 3 mẫu; riêng apc dùng nét đậm).",
+   "why": "Ít họ chữ và ít cỡ chữ thì thứ bậc phải đến từ vị trí và khoảng trống. NN/g cũng thấy 75% trang tối giản dùng chữ làm điểm nhấn.",
+   "example": {
+    "site": "frama",
+    "tile": 1,
+    "at": 0.7,
+    "note": "Tiêu đề SMALL GESTURES và tên món hàng cùng một họ chữ, chỉ khác cỡ."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Giao diện (nền, chữ, nút) chỉ dùng trắng, đen, xám. Nếu cần màu nhấn thì tối đa một hoặc hai, và chỉ dành cho thứ bấm được hoặc quan trọng nhất. Màu rực để ảnh lo.",
+   "why": "95% trang trong nghiên cứu của NN/g giữ ít màu như vậy, và họ không tính màu trong ảnh.",
+   "example": {
+    "site": "norseprojects",
+    "tile": 1,
+    "at": 0.3,
+    "note": "Màu vàng rực đến từ ảnh chiếc lá, còn menu và chữ chỉ có màu trắng."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Chừa khoảng trống rõ rệt quanh khối cần chú ý, bớt dựa vào đường kẻ và khung (apc vẫn dùng hai đường kẻ). Trên norseprojects có hai dải trống cao 122 và 124 px ngăn các phần.",
+   "why": "84% trang tối giản có nhiều khoảng trống; nó chỉ cho mắt biết cái gì quan trọng.",
+   "example": {
+    "site": "norseprojects",
+    "tile": 2,
+    "at": 0.22,
+    "note": "Dải trắng giữa ảnh áo và cặp ảnh lớn bên dưới, không có đường kẻ nào."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Dùng ít ảnh nhưng thật lớn, góc vuông, một chủ thể mỗi ảnh. Ba mẫu có 5–10 ảnh cả trang và tất cả ảnh đo được đều bo góc 0 px, trừ một ảnh ở norseprojects không đo được kiểu góc.",
+   "why": "Khi giao diện im lặng thì ảnh là thứ duy nhất tạo cảm xúc.",
+   "example": {
+    "site": "frama",
+    "tile": 2,
+    "at": 0.25,
+    "note": "Hai ảnh sát nhau, mỗi ảnh một cảnh, chữ đặt gọn ở góc trên."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Nút là khung mảnh 1 px, góc vuông, hoặc chữ gạch chân. Không bóng đổ, không khung bo tròn (0 bóng đổ ở 3 trên 3 mẫu). Nếu cần nút nổi hơn thì chỉ một nút nền đen, như frama (1/3 mẫu).",
+   "why": "96% trang tối giản là phẳng, nhưng NN/g cảnh báo phẳng quá thì không ai biết chỗ bấm, nên phải giữ khung hoặc gạch chân.",
+   "example": {
+    "site": "frama",
+    "tile": 3,
+    "at": 0.68,
+    "note": "Ô email viền mảnh và nút SUBSCRIBE nền đen là nút đậm duy nhất."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Không tự phát video và không cho nền chạy phía sau chữ. Nếu có video nền thì nó phải giúp hiểu trang, và chữ vẫn đọc được trên mọi khung hình.",
+   "why": "Thứ chuyển động giành sự chú ý, đi ngược mục đích bớt nhiễu.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Tiêu đề là tên gọi hoặc câu ngắn, nút là một hai chữ: \"Explore\", \"Discover\", \"Read story\", \"sign up\". Phần mô tả nếu có thì viết thành một đoạn, không chia gạch đầu dòng khoe tính năng (đoạn mô tả như vậy chỉ thấy ở norseprojects; cả 3 mẫu đều không có gạch đầu dòng).",
+   "why": "Lời văn khoe khoang phá mất sự yên tĩnh mà bố cục tạo ra.",
+   "example": {
+    "site": "norseprojects",
+    "tile": 1,
+    "at": 0.95,
+    "note": "Một đoạn tả nguồn màu của áo len, giọng kể bình thường, chữ 12 px."
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Bỏ luôn thứ khách cần: giá, chất liệu, menu, ô tìm kiếm. NN/g cảnh báo đừng cắt hay giấu nội dung làm việc chính khó hơn [1].",
+  "Dùng chữ xám nhạt cỡ nhỏ trên nền trắng cho \"tinh tế\", khiến nhiều người không đọc được.",
+  "Nút trông y như chữ thường nên không ai biết bấm vào đâu [1].",
+  "Nghĩ tối giản là ít chữ. Mẫu frama có khoảng 80 chữ mỗi màn hình, vẫn là tối giản.",
+  "Khoảng trống đều nhau ở mọi nơi: trống nhưng không dẫn mắt đi đâu."
+ ],
+ "slop": "Bản AI lười là nền trắng, một tiêu đề to ở giữa, ba thẻ bo góc có biểu tượng nét mảnh và rất nhiều khoảng trống vô nghĩa. Nó trống vì không có gì để nói, không phải vì đã chọn lọc. Cách tránh: chọn ảnh thật và món hàng thật trước, cho ảnh chiếm chỗ lớn, bỏ thẻ và biểu tượng, đặt chữ lệch về một góc theo ảnh thay vì canh giữa mọi thứ.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "NN/g: The Characteristics of Minimalism in Web Design (Kate Moran, 2015)",
+   "url": "https://www.nngroup.com/articles/characteristics-minimalism/",
+   "viewed": "2026-12-24",
+   "says": "Phân tích 112 trang tối giản: 96% phẳng, 95% ít màu (49% chỉ một tông, 46% thêm một hoặc hai màu nhấn), 87% không có hình thừa, 84% nhiều khoảng trống, 75% dùng chữ để tạo điểm nhấn, 57% có ảnh hoặc video nền lớn. Khuyên không tự phát video, không giấu thứ người xem cần, và cảnh báo thiết kế phẳng hay làm người xem không biết chỗ nào bấm được."
+  },
+  {
+   "n": 2,
+   "title": "NN/g: The Roots of Minimalism in Web Design",
+   "url": "https://www.nngroup.com/articles/roots-minimalism-web-design/",
+   "viewed": "2026-12-24",
+   "says": "Lịch sử: nghệ thuật sau Thế chiến thứ hai và thập niên 1960, ảnh hưởng Bauhaus, Mies van der Rohe, lên web giữa thập niên 2000 với Google, phổ thông 2010–2015. Cảnh báo tối giản cực đoan làm trang quá ít thông tin và khó tìm."
+  },
+  {
+   "n": 3,
+   "title": "Tilda Education: các phong cách thiết kế web",
+   "url": "https://tilda.education/en/web-design-styles",
+   "viewed": "2026-12-24",
+   "says": "Bản lưu data/sources/tilda.txt. Bài của một hãng làm công cụ dựng web, không phải nghiên cứu. Tối giản: ít thành phần, thường một tông màu, nhiều khoảng trống; hợp thời trang, nhiếp ảnh, kiến trúc, hồ sơ cá nhân."
+  }
+ ]
+}

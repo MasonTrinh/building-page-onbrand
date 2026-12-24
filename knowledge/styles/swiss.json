@@ -1,0 +1,205 @@
+{
+ "id": "swiss",
+ "stands": "weak",
+ "standsWhy": "Trong lịch sử đồ họa in, đây là một phong cách rõ ràng và có tài liệu dày. Nhưng trên web, lưới cột, chữ không chân và canh trái đã thành cách làm chung, và trong ba mẫu chỉ larsmueller đứng vững; pentagram và ibm chỉ mượn vài nét.",
+ "intro": "Phong cách Thụy Sĩ xếp mọi thứ thẳng hàng theo một lưới cột, dùng chữ không chân, canh trái, và để cỡ chữ nói cái gì quan trọng. Người xem thấy rõ ràng, chính xác, đáng tin và hơi lạnh. Khác tối giản ở chỗ: tối giản bớt nội dung đi, còn Thụy Sĩ có thể chứa rất nhiều nội dung miễn là có trật tự.",
+ "origin": "Gốc của nó là các phong trào ở Nga, Đức và Hà Lan thập niên 1920, rồi các nhà thiết kế Thụy Sĩ làm nó nổi tiếng [1]. Ernst Keller dạy ở Zürich từ 1918 và đào tạo cả một thế hệ, trong đó có Josef Müller-Brockmann, người hoàn thiện hệ lưới [2]. Giai đoạn đỉnh cao là thập niên 1950–1960; chữ Helvetica ra đời năm 1957 và tạp chí Neue Grafik chạy từ 1958 đến 1965 [2]. Sau Thế chiến thứ hai, các tập đoàn lớn ở Mỹ dùng nó làm bộ mặt thương hiệu, nên ngày nay nó dễ bị lẫn với \"trang công ty\" nói chung [2].",
+ "fits": [
+  "Nhà xuất bản, bảo tàng, trường học, kho lưu trữ: nhiều mục cùng loại cần tra và so, như larsmueller.",
+  "Kiến trúc, thiết kế, kỹ thuật: khách coi trọng sự chính xác.",
+  "Trang danh mục và trang thông tin nhiều dữ liệu: lưới giữ cho nhiều nội dung vẫn dễ đọc. Tilda cho rằng hợp cả công ty công nghệ và hàng cao cấp [3]."
+ ],
+ "avoid": [
+  "Thương hiệu ấm áp, vui, cho trẻ em: trật tự và chữ trung tính tạo cảm giác lạnh.",
+  "Trang chỉ có một món hàng và một câu chuyện: không đủ nội dung để lưới có việc làm, kết quả trông như trang chưa xong.",
+  "Khi cần khác biệt với đối thủ công nghệ: chữ không chân và lưới là thứ ai cũng có."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Chọn một số cột cố định và cho mọi thứ bám theo, kể cả đoạn văn. Larsmueller dùng 4 cột sách, và đoạn văn hai cột bắt đầu đúng ở mép cột 1 và cột 3.",
+   "why": "Thẳng hàng xuyên suốt các phần khác loại mới là lưới thật; bốn thẻ bằng nhau trong một hàng thì trang nào cũng có.",
+   "example": {
+    "site": "larsmueller",
+    "tile": 5,
+    "at": 0.38,
+    "note": "Mép trái hai cột chữ trùng với mép trái cuốn sách thứ nhất và thứ ba bên dưới."
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Phá đều bằng cách cho một khối chiếm nhiều cột, vẫn giữ đúng mép lưới. Bố cục lệch, không đối xứng.",
+   "why": "Bất đối xứng là nguyên tắc gốc của trường phái này; lưới cho phép lệch mà không loạn.",
+   "example": {
+    "site": "pentagram",
+    "tile": 2,
+    "at": 0.55,
+    "note": "Lưới 3 cột: khối đỏ chiếm một cột, khối xám chiếm hai cột."
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Mỗi phần bắt đầu cùng một cách: đường kẻ mảnh hết chiều ngang, tên phần canh trái, rồi nội dung trên cùng một lưới (thấy ở 1 trên 3 mẫu, larsmueller).",
+   "why": "Lặp lại đúng một khuôn giúp người xem quét nhanh mà không cần biểu tượng hay hình trang trí.",
+   "example": {
+    "site": "larsmueller",
+    "tile": 4,
+    "at": 0.69,
+    "note": "Đường kẻ, chữ \"Swiss Design Classics\", rồi hàng bốn cuốn sách."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng một họ chữ không chân trung tính cho toàn trang, tối đa hai độ đậm. Chữ có thể lấy kiểu Helvetica, Univers hoặc Akzidenz-Grotesk.",
+   "why": "Chữ là công cụ truyền tin, không phải để diễn cảm xúc; cả ba mẫu đều chỉ dùng một họ chữ không chân cho phần nội dung.",
+   "example": {
+    "site": "larsmueller",
+    "tile": 2,
+    "at": 0.6,
+    "note": "Tên tác giả nét thường, tên sách nét đậm hơn, cùng họ chữ và gần cùng cỡ."
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    3
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Canh trái, để mép phải tự do. Tạo thứ bậc bằng chênh lệch cỡ chữ: pentagram 52 px với 16 px, ibm 54 px với 16 px. Larsmueller nhẹ hơn nhiều, 30 px với 20 px.",
+   "why": "Chữ rất lớn là cửa vào nội dung. Chữ canh giữa chỉ chiếm 1–4% ở 3 trên 3 mẫu.",
+   "example": {
+    "site": "ibm",
+    "tile": 1,
+    "at": 0.77,
+    "note": "Tiêu đề lớn ở cột trái, đoạn giải thích bắt đầu ở nửa phải, cả hai canh trái."
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Nền trắng, chữ đen hoặc xám đậm, và một màu nhấn duy nhất dùng cho mọi thứ bấm được. Thấy ở 1/2 mẫu: larsmueller dùng xanh tím cho nút, đường dẫn và nhãn.",
+   "why": "Một màu lặp lại đúng một vai trò thì tự nó thành chỉ dẫn. Tilda cũng khuyên giữ phần lớn giao diện đơn sắc.",
+   "example": {
+    "site": "larsmueller",
+    "tile": 5,
+    "at": 0.18,
+    "note": "Dải xanh tím \"Buy a gift voucher\" cùng màu với nút Add và đường dẫn."
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Bên trong mỗi phần, tách nhóm bằng khoảng trống của lưới, không dùng khung và biểu tượng; đường kẻ chỉ để mở phần mới. Chấp nhận ô trống khi hết nội dung, đừng kéo giãn cho đầy hàng.",
+   "why": "Phong cách này tổ chức bằng cách bớt đi, không bằng cách thêm vật ngăn.",
+   "example": {
+    "site": "larsmueller",
+    "tile": 4,
+    "at": 0.45,
+    "note": "Hàng cuối chỉ có một cuốn sách, ba cột còn lại để trống."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Dùng ảnh chụp thật, khách quan, cắt gọn theo mép cột. Không dùng tranh minh họa trang trí.",
+   "why": "Trường phái này coi ảnh là cách ghi lại thực tế tốt hơn tranh vẽ; tạp chí Neue Grafik dành nhiều trang cho ảnh.",
+   "example": {
+    "site": "larsmueller",
+    "tile": 2,
+    "at": 0.5,
+    "note": "Sách chụp hơi nghiêng, thấy cả gáy, trên nền trắng, đặt đúng mép trái mỗi cột."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Không bóng đổ, không khung trang trí; ảnh góc vuông. Nút nhỏ, viền rõ, đặt thẳng hàng với giá hoặc tên. Bo góc nút thấy ở mẫu là 5 px (larsmueller) và 0–4 px (pentagram).",
+   "why": "Khung và bóng tạo thêm lớp, che mất trật tự mà lưới đã cho.",
+   "example": {
+    "site": "larsmueller",
+    "tile": 3,
+    "at": 0.47,
+    "note": "Giá và nút Add nằm cùng một dòng, lặp lại y hệt ở mọi cuốn."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Ghi thông tin theo thứ tự cố định: ai, cái gì, bao nhiêu. Tiêu đề là tên gọi, không phải lời mời: \"Swiss Design Classics\", \"Louis I. Kahn\" (rõ nhất ở larsmueller).",
+   "why": "Thông tin có cấu trúc giống nhau thì so sánh được bằng mắt; Smashing coi cách xếp thông tin có cấu trúc là phần lớn cái chất của phong cách này, không chỉ riêng lưới.",
+   "example": {
+    "site": "larsmueller",
+    "tile": 3,
+    "at": 0.45,
+    "note": "Tác giả, tên sách, giá, nút: thứ tự không đổi."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  }
+ ],
+ "mistakes": [
+  "Gọi mọi trang trắng, chữ không chân là Thụy Sĩ. Phải thấy lưới giữ mép xuyên suốt nhiều phần khác loại.",
+  "Canh giữa tiêu đề và đoạn văn: mất ngay trục trái của phong cách.",
+  "Thêm chấm tròn đỏ, dấu cộng, số tọa độ cho \"có chất Thụy Sĩ\" mà nội dung không cần.",
+  "Lấy ibm làm mẫu nguyên trang: chữ chuyển màu, thẻ viền bo góc và khung chat là kiểu trang phần mềm.",
+  "Lấy ảnh lớn đầu trang của pentagram làm mẫu: khối ảnh chồng nhau, có chữ đè lên, không phải bố cục Thụy Sĩ."
+ ],
+ "slop": "Bản AI lười là chữ Helvetica thật to, một ô vuông đỏ, vài đường kẻ và nhãn \"01 / Grid\", nhìn như áp phích giả. Lưới chỉ được vẽ ra để trang trí, còn nội dung không bám vào nó. Cách tránh: đặt số cột trước, đặt nội dung thật vào, rồi bật lưới lên kiểm xem mép trái của tiêu đề, đoạn văn và ảnh ở các phần khác nhau có trùng nhau không.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Smashing Magazine: Lessons From Swiss Style Graphic Design (Diogo Terror, 2009)",
+   "url": "https://www.smashingmagazine.com/2009/07/lessons-from-swiss-style-graphic-design/",
+   "viewed": "2026-12-24",
+   "says": "Gốc ở Nga, Đức, Hà Lan thập niên 1920; khoảng trống thay cho vật ngăn; lưới và thông tin có cấu trúc; chữ không chân nhưng không phải luật cứng; chênh lệch cỡ chữ; ảnh chụp có vai trò lớn, nhắc tạp chí Neue Grafik."
+  },
+  {
+   "n": 2,
+   "title": "Wikipedia: Swiss Style (design)",
+   "url": "https://en.wikipedia.org/wiki/Swiss_Style_(design)",
+   "viewed": "2026-12-24",
+   "says": "Ernst Keller từ 1918, Müller-Brockmann và lưới, Helvetica 1957, đỉnh cao 1950–1960, Neue Grafik 1958–1965, các tập đoàn Mỹ dùng sau chiến tranh; năm nét chính: lưới, chữ không chân, bất đối xứng, khoảng trống, canh trái."
+  },
+  {
+   "n": 3,
+   "title": "Tilda Education: các phong cách thiết kế web",
+   "url": "https://tilda.education/en/web-design-styles",
+   "viewed": "2026-12-24",
+   "says": "Bản lưu data/sources/tilda.txt. Bài của một hãng làm công cụ dựng web, không phải nghiên cứu. Thụy Sĩ: lưới, chữ không chân (Helvetica, Univers, Akzidenz-Grotesk), phần lớn đơn sắc, ảnh màu là điểm nhấn; hợp công ty công nghệ và hàng cao cấp."
+  },
+  {
+   "n": 4,
+   "title": "IBM: Plex, trang Concept",
+   "url": "https://www.ibm.com/plex/concept",
+   "viewed": "2026-12-24",
+   "says": "Đọc để kiểm ibm có thuộc phong cách này không. IBM giới thiệu Plex như lựa chọn thay cho Helvetica, lấy cảm hứng từ chữ Grotesque; trang không nhắc tới Thụy Sĩ."
+  }
+ ]
+}

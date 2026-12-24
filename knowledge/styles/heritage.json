@@ -1,0 +1,188 @@
+{
+ "id": "heritage",
+ "stands": "weak",
+ "standsWhy": "Nhìn bằng mắt thì chỉ Filson mang style này ở cả giao diện: nền be, chữ in đậm kiểu áp phích, ảnh tư liệu. Stetson và Red Wing là hãng lâu đời thật nhưng trang của họ là cửa hàng ảnh lớn trên nền trắng, sự lâu đời chủ yếu nằm trong câu chữ.",
+ "intro": "Style cho thấy thương hiệu đã tồn tại lâu và vẫn làm nghề như cũ: năm thành lập, ảnh tư liệu, chữ gợi đồ in xưa, chất liệu thô. Người xem thấy bền, thật và đáng để bỏ tiền dùng nhiều năm. Style này kể thời gian; nếu chỉ thấy đồ da và cánh đồng thì đó mới là đề tài của ảnh.",
+ "origin": "Nhiều hãng thuộc nhóm này khởi đầu bằng việc may đồ cho người lao động tay chân; Filson có từ 1897, Red Wing từ 1905 [1]. Giới nghiên cứu thương hiệu bàn riêng về nó trong bài năm 2007 của Urde, Greyser và Balmer: di sản gồm thành tích, tuổi đời, giá trị cốt lõi, biểu tượng và niềm tin rằng lịch sử của mình quan trọng [2]. Giám đốc sáng tạo của Filson nói kho tư liệu là một phần bản sắc, có món được giữ nguyên như công trình cổ [3]. Dieline nêu một xu hướng gọi là 'hóa trang di sản': hãng mới mượn chữ viết tay, huy hiệu và màu cũ để tạo cảm giác có lịch sử; cách này vẫn có thể hiệu quả nếu có lý do rõ và gắn với câu chuyện của hãng [4].",
+ "fits": [
+  "Đồ da, giày, quần áo lao động, dụng cụ: độ bền là lý do mua và tuổi đời chứng minh cho nó.",
+  "Hãng có kho ảnh, năm thành lập và người thợ thật: có chất liệu thật để dùng.",
+  "Giá cao cần lý do: câu chuyện làm nghề giải thích giá.",
+  "Trang giới thiệu, trang dòng sản phẩm kinh điển: có chỗ để kể."
+ ],
+ "avoid": [
+  "Hãng mới không có lịch sử: dễ thành giả, người mua nhận ra.",
+  "Công nghệ, dịch vụ cần tỏ ra mới: dấu vết cũ gây hiểu là lạc hậu.",
+  "Đồ trẻ em hoặc đồ vui: màu trầm và chữ nặng làm trang nghiêm quá."
+ ],
+ "rules": [
+  {
+   "part": "Màu",
+   "rule": "Nền màu giấy cũ hoặc be thay cho trắng, chữ gần đen, thêm nâu vàng cho chi tiết nhỏ. Filson: nền rgb(230,219,203), chữ rgb(14,14,11), không có mảng trắng tinh nào. Thấy ở 1/3 mẫu; Stetson và Red Wing vẫn nền trắng.",
+   "why": "Đây là thứ làm Filson khác một cửa hàng thường ngay cả khi không có ảnh.",
+   "example": {
+    "site": "filson",
+    "tile": 2,
+    "at": 0.4,
+    "note": "Nền be nối liền cả khối sản phẩm lẫn khối chữ"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Tiêu đề dùng một kiểu chữ gợi đồ in xưa và cho nó thật lớn. Filson: chữ hẹp, đậm, viết hoa, 64–128px, dòng sát nhau. Stetson dùng chữ có chân 56px nên nhẹ dấu hiệu hơn. Kiểu hẹp đậm thấy ở 1/3 mẫu.",
+   "why": "Chữ nặng và sát gợi áp phích, biển hiệu, tem hàng.",
+   "example": {
+    "site": "filson",
+    "tile": 4,
+    "at": 0.43,
+    "note": "Ba dòng chữ hoa rất lớn trên nền be"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Ghi năm thành lập hoặc mốc thời gian có thật ở chỗ thấy sớm: cạnh logo hoặc câu đầu tiên. Thấy ở 3/3 mẫu, nhưng Red Wing để tận giữa trang.",
+   "why": "Con số năm là bằng chứng ngắn nhất về tuổi đời.",
+   "example": {
+    "site": "filson",
+    "tile": "first-screen",
+    "at": 0.1,
+    "note": "Dòng SINCE 1897 nằm ngay dưới logo"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Dùng ít nhất một ảnh tư liệu thật của hãng: ảnh đen trắng, xưởng cũ, người cũ. Thấy ở 2/3 mẫu (Filson, Stetson).",
+   "why": "Ảnh cũ là thứ đối thủ mới không thể có.",
+   "example": {
+    "site": "stetson",
+    "tile": 4,
+    "at": 0.88,
+    "note": "Ảnh đen trắng tòa nhà cũ cạnh đồng tiền vàng, dẫn vào câu chuyện hãng"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Chụp chất liệu gần đến mức thấy sợi len, vân da, đường chỉ; người trong ảnh nên đang làm việc hoặc dùng đồ thật. Cận chất liệu thấy ở 3/3 mẫu.",
+   "why": "Giám đốc sáng tạo Filson nói họ tránh kiểu người mẫu tạo dáng và chụp người làm việc thật.",
+   "example": {
+    "site": "redwing",
+    "tile": 3,
+    "at": 0.15,
+    "note": "Đường chỉ, vết xước và lớp da của đôi giày trên đá"
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Góc vuông hoặc gần vuông, không đổ bóng ở khung. Filson 12/12 nút và Red Wing 15/15 nút góc 0px, Stetson 8/8 nút bo 4px; cả 3/3 mẫu không có khung nào đổ bóng.",
+   "why": "Hình khối cứng và phẳng gần với nhãn vải, thùng gỗ, bản in.",
+   "example": {
+    "site": "filson",
+    "tile": 5,
+    "at": 0.89,
+    "note": "Nút chữ nhật phẳng, chữ hoa đậm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Xếp ảnh khít nhau, khe hẹp, tên nhóm hàng viết lớn đè lên ảnh; đầu trang có đường kẻ mảnh và logo ở giữa. Thấy ở 1/3 mẫu (Filson).",
+   "why": "Ô ảnh khít gợi trang catalogue in, kẻ mảnh gợi đầu báo cũ.",
+   "example": {
+    "site": "filson",
+    "tile": 1,
+    "at": 0.78,
+    "note": "Bốn ô ảnh sát nhau, chữ OUTERWEAR, SHIRTS, PANTS đè lên"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Giữa các khối bán hàng phải có ít nhất một khối kể lịch sử hoặc cách làm. Stetson có hai câu chuyện gần cuối trang, Red Wing có phần chữ về nghề đóng giày, Filson có khối 'Unfailing Goods Since 1897' (đọc được trong số đo, ảnh chụp bị cắt trước đó).",
+   "why": "Không có khối này thì trang chỉ là cửa hàng bán đồ trông cũ.",
+   "example": {
+    "site": "stetson",
+    "tile": 4,
+    "at": 0.68,
+    "note": "Tiêu đề mở đầu phần câu chuyện, ngay dưới các ô phụ kiện"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Để ảnh lớn gánh trang và viết ít: ba mẫu có khoảng 41–66 chữ trên mỗi màn hình. Khe giữa hai dải ảnh giữ hẹp, ở Stetson khoảng 30px. Mảng be trống lớn của Filson một phần do ảnh chưa tải, đừng học theo.",
+   "why": "Ít chữ và ảnh dày cho cảm giác chắc, không loãng.",
+   "example": {
+    "site": "stetson",
+    "tile": 3,
+    "at": 0.345,
+    "note": "Khe trắng hẹp giữa hai dải ảnh lớn"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Chỉ kể lịch sử có thật. Hãng mới thì nói thật tuổi của mình và kể cách làm, đừng tự chế huy hiệu 'từ năm...'.",
+   "why": "Dieline cho rằng hãng mới vẫn có thể mượn vẻ cũ, nhưng nếu không có lý do và không gắn với câu chuyện của hãng thì khách nhìn ra ngay là hóa trang. Không bịa năm tháng là mức chặt hơn do hồ sơ này đặt ra.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    2,
+    4
+   ]
+  }
+ ],
+ "mistakes": [
+  "Nhầm với cửa hàng ảnh lớn: nền trắng, dải ảnh, hàng sản phẩm lặp lại thì vẫn là cửa hàng ảnh lớn dù bán giày trăm năm tuổi. Stetson và Red Wing rơi vào đây.",
+  "Nhầm với retro thập niên 60-70: retro mượn vẻ của một thời cho vui, chữ béo tròn, màu tươi; di sản kể tuổi thật của chính hãng.",
+  "Nhầm với thủ công: cả hai hay dùng nền be, nhưng thủ công dẫn bằng hình vẽ và trang trí, di sản dẫn bằng ảnh tư liệu và năm tháng.",
+  "Dùng giấy ố, vết bẩn, tem sáp khắp nơi cho ra vẻ cũ.",
+  "Làm mới quá tay: Dieline khuyên hãng có di sản mạnh nên chỉnh nhẹ tay."
+ ],
+ "slop": "Bản làm ẩu là nền nâu giấy cũ, huy hiệu tròn ghi 'EST. 1920' tự bịa, hai chiếc rìu bắt chéo và chữ 'thủ công từ trái tim'. Cách tránh: hỏi khách năm thành lập, ảnh cũ, tên người thợ, tên chất liệu rồi mới dựng; thiếu thì bỏ khối đó đi. Dùng một kiểu chữ có cá tính thật lớn thay cho nhiều huy hiệu nhỏ.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Stridewise: What Exactly Is Heritage Fashion? (Troy Barmore)",
+   "url": "https://stridewise.com/what-is-heritage-fashion/",
+   "viewed": "2026-12-24",
+   "says": "Nhiều hãng khởi đầu may đồ cho lao động chân tay; Red Wing 1905, Filson 1897. Đây là blog đánh giá giày, không phải nguồn học thuật."
+  },
+  {
+   "n": 2,
+   "title": "Urde, Greyser, Balmer: Corporate brands with a heritage (2007), trang tóm tắt của Đại học Lund",
+   "url": "https://lup.lub.lu.se/record/1779047",
+   "viewed": "2026-12-24",
+   "says": "Định nghĩa di sản thương hiệu qua thành tích, tuổi đời, giá trị cốt lõi, biểu tượng và niềm tin rằng lịch sử quan trọng. Chỉ đọc phần tóm tắt, không đọc cả bài."
+  },
+  {
+   "n": 3,
+   "title": "Istituto Marangoni: Why heritage workwear is back, and why Filson still leads (2026)",
+   "url": "https://www.istitutomarangoni.com/en/maze35/fashion/why-heritage-workwear-is-backand-why-filson-still-leads",
+   "viewed": "2026-12-24",
+   "says": "Phỏng vấn Alex Carlton của Filson: kho tư liệu là một phần bản sắc, có món giữ nguyên, chụp người làm việc thật thay vì người mẫu tạo dáng."
+  },
+  {
+   "n": 4,
+   "title": "Dieline 2027 Trend Report, mục Heritage Cosplay và Heritage Schmeritage",
+   "url": "https://thedieline.com/dielines-2027-trend-report/",
+   "viewed": "2026-12-24",
+   "says": "Hãng mới mượn chữ viết tay, huy hiệu, màu cũ để tạo ảo giác lịch sử; phải có lý do và gắn với câu chuyện thật. Hãng có di sản mạnh nên cập nhật nhẹ tay."
+  }
+ ]
+}

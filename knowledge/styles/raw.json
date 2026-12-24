@@ -1,0 +1,202 @@
+{
+ "id": "raw",
+ "stands": "weak",
+ "standsWhy": "Nhìn là tách được: trang trần trụi, chỉ có chữ, link và đường kẻ, không có thẻ hay nút được tô vẽ. Nhưng bằng chứng mỏng: chỉ có 2 trang mẫu, một trang (drudge) là web cũ giữ nguyên chứ không phải chọn style, và cả hai đều không phải trang bán hàng thông thường.",
+ "intro": "Thô mộc là trang web để lộ phần khung: chữ, link, đường kẻ, gần như không trang trí. Người xem thấy thẳng thắn, hơi lạnh, có khi thách thức, và hiểu ngay rằng nội dung là thứ duy nhất được mời đọc. Dấu hiệu tách nó khỏi ba style gần nhất: bỏ hết màu đi thì trang vẫn y nguyên, vì nó không có bóng đổ, không có lớp chồng, không có đồ vật máy tính cũ.",
+ "origin": "Tên gọi mượn từ kiến trúc brutalism thập niên 1950, những tòa nhà nặng nề để lộ vật liệu [1]. Trên web, nó gợi lại các trang đầu thập niên 1990 như Craigslist và Drudge Report; hồi đó trang trơ trụi vì HTML và CSS còn hạn chế, chưa phải lựa chọn nghệ thuật [1]. Trang sưu tập brutalistwebsites.com gọi nó là phản ứng của một thế hệ trẻ trước vẻ nhẹ nhàng, lạc quan và phù phiếm của thiết kế web ngày nay [3]. Người lập trang đó, Pascal Deville, nói ông mượn chữ này từ kiến trúc khi thấy giao diện ngày càng trơn tru và mất cá tính [4].",
+ "fits": [
+  "Trang tin, danh sách link, kho lưu trữ: người đọc đến để quét nhiều dòng chữ, khung trần giúp chữ đứng đầu.",
+  "Nhóm nghệ thuật, studio, thương hiệu khiêu khích đã có tiếng như MSCHF: sự trơ trụi tự nó là lời tuyên bố.",
+  "Trang giới thiệu hoặc mục lục dự án, nơi tên từng món đủ gây tò mò mà không cần ảnh."
+ ],
+ "avoid": [
+  "Store bán đồ cần nhìn kỹ như mỹ phẩm, nội thất, quần áo: trang gần như không có ảnh nên khách không đánh giá được hàng.",
+  "Thương hiệu mới cần tạo lòng tin khi thanh toán: trang trần dễ bị hiểu là làm dở hoặc bỏ hoang (đây là suy luận, chưa có số đo).",
+  "Khách phổ thông cần được dẫn từng bước: NN/g khuyên không phá thứ bậc và điều hướng chỉ để lạ mắt [1]."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Xếp nội dung thành danh sách chữ hoặc vài cột ngăn bằng đường kẻ mảnh. Không dùng thẻ, không khung nền, không ảnh lớn mở đầu có nút kêu gọi. drudge dùng 3 cột ngăn bằng vạch đen, mschf dùng 1 danh sách đánh số.",
+   "why": "Cấu trúc trần để lộ ra chính là thứ người ta nhận ra ở style này.",
+   "example": {
+    "site": "drudge",
+    "tile": 1,
+    "at": 0.72,
+    "note": "Ba cột link, giữa các cột chỉ có một vạch đen đứng"
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Cho danh sách chạy liền từ trên xuống, không chia thành các mảng nền khác màu. Thấy ở 2/2 mẫu; mỗi trang chỉ có một màu nền.",
+   "why": "Chia mảng nền xen kẽ là dấu hiệu của trang bán hàng đóng gói sẵn, đúng thứ style này chống lại.",
+   "example": {
+    "site": "mschf",
+    "tile": 3,
+    "at": 0.5,
+    "note": "Vẫn một danh sách trên nền đen, không có đoạn chuyển nào"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng một họ chữ làm giọng chính, ưu tiên chữ đơn cách (mọi chữ rộng bằng nhau, như máy đánh chữ) hoặc font có sẵn trong máy, và chỉ 2 cỡ chữ. Cả 2/2 mẫu đo được đúng 2 cỡ; drudge có 83% chữ là đơn cách, mschf 100%.",
+   "why": "Ít cỡ chữ và chữ đơn cách khiến trang trông như văn bản gốc chưa ai trang điểm.",
+   "example": {
+    "site": "drudge",
+    "tile": 2,
+    "at": 0.45,
+    "note": "Chữ đơn cách 13px, đậm, gạch chân, lặp lại suốt trang"
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Tạo thứ bậc chỉ bằng cỡ chữ và chữ hoa. Ở drudge tin chính 48px chữ hoa đậm, tin thường 13px, tức gấp khoảng 3,7 lần.",
+   "why": "Không có màu và khung thì cỡ chữ là cách duy nhất chỉ ra điều gì quan trọng nhất.",
+   "example": {
+    "site": "drudge",
+    "tile": "first-screen",
+    "at": 0.7,
+    "note": "Bốn dòng tin chính to hẳn so với các cột bên dưới"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Một màu nền phẳng, một màu chữ, tối đa một màu nhấn dùng rất ít. drudge: nền trắng, chữ đen, vài link đỏ; mschf: nền đen, chữ xám, một ô vàng đỏ. Điểm ảnh màu rực chỉ khoảng 1% ở drudge và 0% ở mschf.",
+   "why": "Màu nhiều lên là trang trượt sang thô mộc mới hoặc phá cách.",
+   "example": {
+    "site": "drudge",
+    "tile": 1,
+    "at": 0.82,
+    "note": "Một link đỏ giữa các link đen: màu dùng để báo tin nóng, không để trang trí"
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Để các dòng sát nhau và nội dung sát mép màn hình. mschf đặt chữ 65px trên dòng cao chỉ 56px; drudge bắt đầu chữ cách mép trái khoảng 13px.",
+   "why": "Khoảng thở rộng làm trang thành tối giản sang trọng, mất vẻ thô.",
+   "example": {
+    "site": "mschf",
+    "tile": "first-screen",
+    "at": 0.4,
+    "note": "Các dòng gần chạm nhau, chữ bắt đầu ngay cạnh trái"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Không ảnh, hoặc ảnh tư liệu nhỏ đặt thẳng vào dòng chữ, góc vuông, không khung, không bóng. mschf có 0 ảnh; ảnh trong cột của drudge rộng khoảng 200px.",
+   "why": "Ảnh ở đây là bằng chứng đi kèm chữ, không phải thứ bán cảm xúc.",
+   "example": {
+    "site": "drudge",
+    "tile": 2,
+    "at": 0.2,
+    "note": "Ảnh nhỏ nằm ngay trên dòng tin của nó, không viền không bo góc"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Dùng link chữ thay cho nút. Khi buộc phải có ô nhập và nút thì để dạng mặc định của trình duyệt. Số nút được thiết kế riêng đo được là 0 ở 2/2 mẫu.",
+   "why": "Nút tô màu, bo góc hoặc đổ bóng là dấu hiệu rời khỏi style này.",
+   "example": {
+    "site": "drudge",
+    "tile": 2,
+    "at": 0.67,
+    "note": "Ô tìm kiếm, nút SEARCH DRUDGE và SUBMIT là kiểu mặc định của trình duyệt"
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Giữ link và điều hướng dễ nhận ra: gạch chân, đánh số, hoặc xếp theo trật tự cố định. drudge gạch chân toàn bộ link; mschf đánh số từng dự án.",
+   "why": "NN/g khuyên chỉ thô ở phần nhìn, đừng phá thứ bậc và cách di chuyển trong trang.",
+   "example": {
+    "site": "mschf",
+    "tile": 1,
+    "at": 0.3,
+    "note": "Số # bên trái giúp quét danh sách dù không có gì khác"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết như tiêu đề tin hoặc tên mục, không có câu chào mời. drudge kết nhiều dòng bằng ba chấm; mschf chỉ ghi tên dự án, không giải thích.",
+   "why": "Lời quảng cáo mượt mà sẽ lạc giọng trên một trang trần.",
+   "example": {
+    "site": "mschf",
+    "tile": 2,
+    "at": 0.75,
+    "note": "Chỉ có tên như SATAN SHOES, không một câu mô tả"
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Thêm bóng đặc, viền dày và màu tươi rồi gọi là thô mộc: đó là thô mộc mới.",
+  "Chồng chữ lên ảnh, dùng màu chói cho rối mắt: đó là phá cách. NN/g tách hẳn hai thứ này [1].",
+  "Thêm font điểm ảnh, khung cửa sổ hoặc nền sao: đó là hoài niệm web cũ. Cùng gợi thập niên 1990, nhưng thô mộc bỏ đồ trang trí còn hoài niệm thì trưng ra.",
+  "Chừa lề rộng, dùng font mảnh đẹp: trang thành tối giản.",
+  "Lấy cớ thô để bỏ thứ bậc, làm link khó nhận ra hoặc chữ quá nhạt."
+ ],
+ "slop": "Bản AI lười thường lấy bố cục trang giới thiệu quen thuộc (ảnh mở đầu, ba thẻ, lời khen khách hàng), đổi sang font đơn cách, nền trắng, viền đen rồi gọi là brutalism. Cách tránh: bỏ hẳn thẻ và nút, viết nội dung thành danh sách thật, dài và cụ thể. Thử che màu và font đi: nếu khung còn lại vẫn là trang giới thiệu mẫu thì chưa phải thô mộc.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Brutalism and Antidesign, Kate Moran, NN/g (5/11/2017)",
+   "url": "https://www.nngroup.com/articles/brutalism-antidesign/",
+   "viewed": "2026-12-24",
+   "says": "Tách hai thứ hay bị gọi chung là brutalism: brutalism (thô, trần trụi, gợi web đầu thập niên 1990 như Craigslist, Drudge Report, link xanh và chữ đơn cách) và antidesign (cố ý xấu, rối, không có thứ bậc, màu gắt, chuyển động gây phân tâm). Khuyên giữ thứ bậc và điều hướng rõ; antidesign chỉ hợp khán giả làm thiết kế, nghệ thuật hoặc sản phẩm giải trí."
+  },
+  {
+   "n": 2,
+   "title": "Neobrutalism: Definition and Best Practices, Hayat Sheikh, NN/g (11/4/2025)",
+   "url": "https://www.nngroup.com/articles/neobrutalism/",
+   "viewed": "2026-12-24",
+   "says": "Tả neobrutalism: tương phản cao, khối vuông, viền dày, bóng đặc một màu (ví dụ lệch 4px), chữ đậm, nhiều màu và ngăn nắp hơn brutalism. Khuyên 2-3 màu mạnh, lề 24-32px, tiêu đề gấp đôi chữ thường, chữ thân bài trung tính, phản hồi rõ khi rê hoặc bấm. Lấy Drudge Report làm ví dụ brutalism, Gumroad làm ví dụ neobrutalism. Có nói style này đôi khi mượn nút kiểu Windows 98."
+  },
+  {
+   "n": 3,
+   "title": "Brutalist Websites (trang sưu tập)",
+   "url": "https://brutalistwebsites.com/",
+   "viewed": "2026-12-24",
+   "says": "Câu mô tả ở đầu trang: brutalism có thể xem là phản ứng của thế hệ trẻ trước sự nhẹ nhàng, lạc quan và phù phiếm của thiết kế web ngày nay. Mới đọc phần đầu trang, chưa đọc hết danh sách."
+  },
+  {
+   "n": 4,
+   "title": "Are brutalist sites the web's punk rock moment?, Jim McCauley, Creative Bloq (3/10/2018)",
+   "url": "https://www.creativebloq.com/features/are-brutalist-sites-the-webs-punk-rock-moment",
+   "viewed": "2026-12-24",
+   "says": "Pascal Deville kể vì sao mượn từ brutalism của kiến trúc: giao diện ngày càng trơn tru, trung tính, thiếu cá tính. Bài cũng gộp cả trang hỗn loạn lẫn trang tối giản vào brutalism, tức cách chia rộng hơn NN/g."
+  }
+ ]
+}

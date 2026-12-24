@@ -1,0 +1,214 @@
+{
+ "id": "softlight",
+ "stands": "weak",
+ "standsWhy": "Nhìn ra ngay là trang giới thiệu phần mềm và nhiều hãng không liên quan cùng dùng, nhưng dấu hiệu mạnh nhất là ảnh giao diện phần mềm, tức là loại hàng chứ không hẳn là style. Khung trang gần như trùng với bản nền tối, nên có thể coi hai bản là hai màu nền của một style 'trang phần mềm'.",
+ "intro": "Trang nền trắng hoặc xám rất nhạt, một câu tiêu đề lớn và ngắn, rồi cho xem ngay giao diện phần mềm. Người xem thấy gọn, sáng, đáng tin và hiểu sản phẩm trông ra sao trước khi đăng ký.",
+ "origin": "Chưa tìm được nguồn nào ghi rõ ai bắt đầu bản nền sáng. Nhà thiết kế Daryl Ginn cho rằng trang Stripe năm 2020 đã dẫn một đợt xu hướng với mảng màu chéo và dải chuyển màu, trước khi Linear kéo mọi người sang nền tối [1]. Một bài khác giải thích các trang phần mềm giống nhau vì nhiều hãng thử nghiệm rồi giữ lại bố cục quen thuộc mà người dùng đã biết cách đọc [2]. Vì vậy nên hiểu đây là một thói quen chung của ngành phần mềm, không phải một trào lưu có người sáng lập.",
+ "fits": [
+  "Phần mềm bán cho công ty hoặc nhóm làm việc: người mua muốn thấy giao diện trước khi quyết định [3].",
+  "Dịch vụ tài chính, quản lý, dữ liệu: nền sáng và bảng số gọn gàng tạo cảm giác minh bạch (thấy ở ramp).",
+  "Trang giới thiệu tính năng, trang giá, trang đăng ký dùng thử: cần đọc nhanh và có một việc để bấm.",
+  "Khách phổ thông, nhiều lứa tuổi: chữ tối trên nền sáng thường dễ đọc hơn [4]."
+ ],
+ "avoid": [
+  "Cửa hàng bán đồ vật: không có giao diện để khoe thì trang chỉ còn khối trắng và chữ xám.",
+  "Thương hiệu sống nhờ cảm xúc như thời trang, mỹ phẩm, đồ ăn: cách nói và hình ở đây quá trung tính.",
+  "Hãng cần khác hẳn đối thủ phần mềm: nhiều trang trong ngành đã giống nhau [5]."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Màn hình đầu xếp giữa trang theo thứ tự: một câu tiêu đề, tối đa hai dòng giải thích, một cụm nút hoặc ô nhập email, rồi giao diện sản phẩm ló lên ở nửa dưới. Thấy ở 3 trên 3 trang mẫu; riêng ramp thay dòng giải thích bằng một con số nhỏ phía trên.",
+   "why": "Người xem biết sản phẩm là gì, bấm vào đâu và trông thế nào mà chưa cần cuộn.",
+   "example": {
+    "site": "attio",
+    "tile": "first-screen",
+    "at": 0.5,
+    "note": "Tiêu đề, dòng phụ, hai nút, rồi cửa sổ phần mềm bắt đầu ở khoảng hai phần ba màn hình"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Sau màn hình đầu, lặp lại nhịp: tiêu đề ngắn, một đoạn giải thích ngắn, một mảnh giao diện minh họa đúng ý đó. Từ phần thứ hai có thể chuyển sang canh trái như cả 3 trang mẫu.",
+   "why": "Mỗi phần chỉ chứng minh một ý nên người xem lướt vẫn theo kịp.",
+   "example": {
+    "site": "attio",
+    "tile": 4,
+    "at": 0.3,
+    "note": "Một ý 'Run every motion', ngay dưới là bảng kéo thả minh họa ý đó"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng một họ chữ không chân cho gần như cả trang. Trên máy tính, tiêu đề chính 64 đến 80px, dòng sát (chiều cao dòng xấp xỉ cỡ chữ), độ đậm 400 đến 600; chữ thường 14 đến 16px. Trên điện thoại tiêu đề chính còn 40px ở 3 trên 3 trang mẫu.",
+   "why": "Chênh lệch cỡ lớn làm rõ thứ tự đọc mà không cần thêm màu hay khung.",
+   "example": {
+    "site": "notion",
+    "tile": "first-screen",
+    "at": 0.25,
+    "note": "Tiêu đề 80px, dòng phụ nhỏ hẳn, không có cỡ chữ lưng chừng"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Ở tiêu đề từng phần, viết câu chính bằng màu gần đen và câu giải thích nối tiếp bằng màu xám, cùng cỡ chữ. Thấy ở attio; supabase bản nền sáng cũng dùng hai mức màu nhưng có tiêu đề đặt câu xám trước. notion và ramp không dùng.",
+   "why": "Một khối chữ có hai mức nhấn, mắt đọc câu đậm trước.",
+   "example": {
+    "site": "attio",
+    "tile": 2,
+    "at": 0.27,
+    "note": "Câu đầu gần đen, câu sau xám cùng cỡ"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Để nền trắng hoặc xám rất nhạt chiếm phần lớn trang (điểm ảnh gần trắng: attio 92%, notion 85%, ramp 59%). Chỉ chọn một cách nhấn cho nút chính: đen, hoặc một màu riêng của hãng như vàng chanh của ramp. Ramp đặt thêm nút đen cạnh nút vàng chanh, nên mẫu này không giữ thật chặt.",
+   "why": "Nền yên thì màu trong giao diện và nút chính mới nổi lên.",
+   "example": {
+    "site": "ramp",
+    "tile": "first-screen",
+    "at": 0.39,
+    "note": "Vàng chanh chỉ dành cho nút cần bấm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Chừa vùng trống rõ trước mỗi tiêu đề phần, không lấp bằng hình trang trí. Mức chữ ở mẫu là 90 đến 134 từ mỗi màn hình; nếu vượt xa mức này thì tách phần hoặc cắt chữ.",
+   "why": "Trang nhiều tính năng dễ thành danh sách dài, khoảng trống giúp thấy ranh giới giữa các ý.",
+   "example": {
+    "site": "notion",
+    "tile": 2,
+    "at": 0.57,
+    "note": "Khoảng trắng lớn tách phần 'All your context' khỏi phần trên"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Dùng giao diện thật có dữ liệu đọc được làm hình chính, ít nhất 3 hình trên trang chủ và đặt hình đầu tiên gần đầu trang. Có thể cắt lấy một góc giao diện rồi cho mờ dần ở mép.",
+   "why": "Người mua phần mềm muốn thấy thứ mình sẽ dùng; hình trừu tượng dễ làm họ bực.",
+   "example": {
+    "site": "attio",
+    "tile": 2,
+    "at": 0.8,
+    "note": "Bảng công ty có tên, điểm số và hộp soạn email, không phải các ô xám giả"
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Ngăn khối bằng viền 1px nhạt, nền xám nhạt hoặc nền kem; bóng đổ nếu có thì mềm. Không dùng bóng cứng hay viền dày: đo được 0 trên cả 3 trang mẫu.",
+   "why": "Khung nhẹ giữ trật tự mà không tranh chú ý với giao diện bên trong.",
+   "example": {
+    "site": "ramp",
+    "tile": 3,
+    "at": 0.3,
+    "note": "Ba khối nền kem, bên trong là cửa sổ trắng với bóng rất nhẹ"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Chọn một kiểu góc nút rồi giữ gần như cả trang: attio bo 10px, notion bo tròn hai đầu, ramp bo 6 đến 8px. Cạnh nút chính chỉ đặt thêm một nút phụ nhạt hơn.",
+   "why": "Góc nút là dấu nhận diện nhỏ nhưng lặp nhiều; trộn kiểu làm trang như ghép từ nhiều nơi.",
+   "example": {
+    "site": "notion",
+    "tile": "first-screen",
+    "at": 0.45,
+    "note": "Nút chính đen, nút phụ xám nhạt, cùng dáng tròn hai đầu"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Nếu cho phần tử hiện dần khi cuộn thì để 100 đến 400 mili giây, không quá 500, chỉ chạy một lần và bỏ trên điện thoại. Muốn cho thấy thao tác thì dùng đoạn hình động ngắn của giao diện thật.",
+   "why": "Hiện chậm làm người xem cuộn qua khi nội dung còn trống.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    6,
+    3
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Tiêu đề chính 4 đến 8 từ, nút ghi đúng việc sẽ xảy ra như 'dùng miễn phí' hoặc 'xem thử': thấy ở 3 trên 3 trang mẫu. Nên nói kết quả cho người dùng như ramp; tiêu đề của attio chỉ là một lời chào.",
+   "why": "Câu ngắn chịu được cỡ chữ lớn và đọc xong trong một lần nhìn.",
+   "example": {
+    "site": "ramp",
+    "tile": "first-screen",
+    "at": 0.29,
+    "note": "'Time is money. Save both.' có 5 từ, nút ghi 'Get started for free'"
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Dùng khối xám giả hoặc hình 3D trừu tượng thay cho giao diện thật.",
+  "Chữ phụ xám quá nhạt đến mức khó đọc; phải đo tương phản chứ đừng tin mắt.",
+  "Tính năng nào cũng nhét vào lưới ba cột biểu tượng giống nhau, không ý nào được chứng minh.",
+  "Chép y nguyên bố cục của attio hay notion mà không giữ màu, chữ và góc của chính khách."
+ ],
+ "slop": "Bản lười: chữ Inter, tiêu đề có dải màu tím xanh, một nhãn tròn nhỏ phía trên, ba thẻ biểu tượng bo góc và một bảng điều khiển bịa số. Tránh bằng cách bắt đầu từ ảnh giao diện thật của khách, chọn một chi tiết riêng làm dấu nhận diện (như màu vàng chanh và mảng bậc thang của ramp, hay tranh sơn sau cửa sổ của notion), và chỉ viết điều kiểm chứng được. Che logo đi mà trang có thể là của bất kỳ hãng nào thì chưa đạt.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "The Linear effect (Daryl Ginn, bản tin Rectangle)",
+   "url": "https://rectangle.substack.com/p/the-linear-effect",
+   "viewed": "2026-12-24",
+   "says": "Bài ngày 10/1/2023 của một nhà thiết kế. Ba dấu hiệu của web giống Linear: nền tối, dải màu mờ nhẹ sau hình sản phẩm, chi tiết phát sáng có chuyển động. Nói trang Stripe năm 2020 là trang dẫn xu hướng trước đó. Chê rằng nheo mắt lại thì không phân biệt nổi bốn trang mẫu."
+  },
+  {
+   "n": 2,
+   "title": "Why Do SaaS Websites Look So Similar (Demand Myths)",
+   "url": "https://demandmyths.substack.com/p/why-do-saas-websites-look-so-similar",
+   "viewed": "2026-12-24",
+   "says": "Bản tin tiếp thị, không ghi tên tác giả, 26/2/2024, nguồn yếu. Nói các trang phần mềm cùng có phần mở đầu lớn, chữ canh trái, khối lời khen và tính năng, vì hãng thử nghiệm rồi giữ quy ước quen."
+  },
+  {
+   "n": 3,
+   "title": "Baymard Institute: SaaS sites cần cho thấy giao diện thật",
+   "url": "https://baymard.com/blog/highlight-saas-ui",
+   "viewed": "2026-12-24",
+   "says": "Nghiên cứu với người dùng: 35% trang bán phần mềm không cho xem giao diện đủ; ảnh chụp thật tốt hơn hình trừu tượng; gợi ý ít nhất 3 ảnh giao diện ở trang chủ, đặt gần đầu trang; ảnh động GIF hiệu quả ngang ảnh tĩnh, đôi khi hơn."
+  },
+  {
+   "n": 4,
+   "title": "Dark Mode vs. Light Mode (NN/g)",
+   "url": "https://www.nngroup.com/articles/dark-mode/",
+   "viewed": "2026-12-24",
+   "says": "Tổng hợp nghiên cứu: người mắt bình thường thường đọc tốt hơn với chữ tối trên nền sáng, chữ càng nhỏ càng rõ; không nên mặc định nền tối cho khách phổ thông; nên cho đổi chế độ."
+  },
+  {
+   "n": 5,
+   "title": "Linear design: The SaaS design trend that's boring and bettering UI (LogRocket)",
+   "url": "https://blog.logrocket.com/ux-design/linear-design",
+   "viewed": "2026-12-24",
+   "says": "Blog của một hãng phần mềm, tác giả Daniel Schwarz, bản 6/2025. Gọi tên kiểu 'linear design' theo hãng Linear; liệt kê nền tối, chữ đậm, dải chuyển màu phức tạp, kính mờ, ít màu; khuyên đọc một chiều, không xếp so le, ít nút; khuyên không dùng đen 100%; nói gần như mọi web phần mềm đang giống nhau."
+  },
+  {
+   "n": 6,
+   "title": "Scroll Fading 101 (NN/g)",
+   "url": "https://www.nngroup.com/articles/scroll-fading-101/",
+   "viewed": "2026-12-24",
+   "says": "Hiện dần khi cuộn: thử trong khoảng 100 đến 400 mili giây, không quá 500; mỗi phần chỉ chạy một lần; bỏ trên điện thoại; không kết hợp với việc chiếm quyền cuộn."
+  }
+ ]
+}

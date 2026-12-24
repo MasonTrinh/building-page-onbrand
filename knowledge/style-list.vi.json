@@ -3,18 +3,14 @@
   {
    "id": "minimal",
    "name": "Tối giản",
-   "en": "Minimal, gồm cả sang trọng",
+   "en": "Minimalism",
    "feel": "Yên tĩnh, đắt tiền, để món hàng tự nói.",
    "pages": [
     "frama",
-    "norseprojects",
-    "therow"
+    "norseprojects"
    ],
-   "partial": [
-    "therow"
-   ],
-   "near": "editorial",
-   "diff": "Tối giản không có chú thích, tên tác giả hay đường kẻ chia bài như Tạp chí.",
+   "near": "luxury",
+   "diff": "Tối giản vẫn bày món hàng rõ ràng. Sang trọng gần như chỉ có ảnh và tên hãng.",
    "doubt": "Em gộp “sang trọng” vào đây nhưng mới chụp được một nhà mốt cao cấp là The Row. Các hãng lớn khác chặn công cụ.",
    "mandatory": [
     "few_elements",
@@ -28,6 +24,45 @@
    "blockers": [
     "saturated_blocks",
     "stickers_mascot"
+   ],
+   "family": "calm",
+   "checkedOn": [
+    "frama",
+    "norseprojects",
+    "apc"
+   ]
+  },
+  {
+   "id": "luxury",
+   "name": "Sang trọng",
+   "en": "Quiet luxury",
+   "feel": "Kín đáo, xa cách, không cần mời mua.",
+   "near": "minimal",
+   "diff": "Sang trọng nói bằng ảnh người mẫu tràn màn hình và chữ hoa mảnh, gần như không có giá. Tối giản vẫn bày món hàng rõ ràng.",
+   "doubt": "",
+   "mandatory": [
+    "hero_photo",
+    "letterspaced_caps",
+    "few_elements"
+   ],
+   "common": [
+    "neutral_ui",
+    "small_plain_type"
+   ],
+   "blockers": [
+    "product_rows",
+    "reviews",
+    "benefit_icons",
+    "stickers_mascot",
+    "saturated_blocks"
+   ],
+   "family": "calm",
+   "pages": [
+    "therow"
+   ],
+   "checkedOn": [
+    "therow",
+    "apc"
    ]
   },
   {
@@ -55,6 +90,44 @@
    "blockers": [
     "saturated_blocks",
     "stickers_mascot"
+   ],
+   "family": "calm",
+   "checkedOn": [
+    "kinfolk",
+    "vogue",
+    "fantasticman"
+   ]
+  },
+  {
+   "id": "swiss",
+   "name": "Thụy Sĩ",
+   "en": "Swiss, International Typographic",
+   "feel": "Rành mạch, khách quan, chính xác.",
+   "near": "minimal",
+   "diff": "Thụy Sĩ có lưới cột thẳng hàng thấy rõ và cỡ chữ chênh nhau mạnh. Tối giản có ít thứ trên màn hình và chừa trống nhiều.",
+   "doubt": "",
+   "mandatory": [
+    "column_grid"
+   ],
+   "common": [
+    "neutral_ui",
+    "rules_between",
+    "mixed_image_sizes"
+   ],
+   "blockers": [
+    "display_face",
+    "stickers_mascot",
+    "fat_headline"
+   ],
+   "family": "calm",
+   "pages": [
+    "larsmueller",
+    "pentagram"
+   ],
+   "checkedOn": [
+    "larsmueller",
+    "pentagram",
+    "ibm"
    ]
   },
   {
@@ -80,6 +153,11 @@
    "blockers": [
     "search_category_first",
     "drawings_ornament"
+   ],
+   "family": "rebel",
+   "checkedOn": [
+    "drudge",
+    "mschf"
    ]
   },
   {
@@ -89,12 +167,7 @@
    "feel": "Tinh nghịch, tự tin, hơi giống giao diện máy tính cũ.",
    "pages": [
     "oatly",
-    "neobrutalismdev",
-    "gumroad"
-   ],
-   "partial": [
-    "neobrutalismdev",
-    "gumroad"
+    "neobrutalismdev"
    ],
    "near": "pop",
    "diff": "Vui nhộn cũng có thể viền đậm, hoặc có bóng cứng ở nút. Thô mộc mới dùng bóng cứng cho cả khối dựng nên trang.",
@@ -108,7 +181,69 @@
     "fat_headline",
     "square_buttons"
    ],
-   "blockers": []
+   "blockers": [],
+   "family": "rebel",
+   "checkedOn": [
+    "oatly",
+    "neobrutalismdev",
+    "gumroad"
+   ]
+  },
+  {
+   "id": "experimental",
+   "name": "Phá cách",
+   "en": "Expressive, experimental",
+   "feel": "Lộn xộn có chủ ý, nghệ, không giống ai.",
+   "pages": [
+    "txtbooks",
+    "malaproject"
+   ],
+   "near": "pop",
+   "diff": "Màu chọi nhau, chữ và hình đè lên nhau. Vui nhộn rực nhưng vẫn ngay ngắn.",
+   "doubt": "Mới có 2 web mẫu.",
+   "mandatory": [
+    "clashing_colors",
+    "overlapping"
+   ],
+   "common": [
+    "display_face",
+    "mixed_image_sizes"
+   ],
+   "blockers": [
+    "light_page_accents"
+   ],
+   "family": "rebel",
+   "checkedOn": [
+    "txtbooks",
+    "malaproject"
+   ]
+  },
+  {
+   "id": "oldweb",
+   "name": "Hoài niệm web cũ",
+   "en": "Web 1.0 nostalgia",
+   "feel": "Vui, ngô nghê, nhớ thời internet mới có.",
+   "near": "raw",
+   "diff": "Web cũ dựng lại cửa sổ, chữ vỡ hạt, hình động. Thô mộc chỉ bỏ hết trang trí.",
+   "doubt": "",
+   "mandatory": [
+    "retro_ui"
+   ],
+   "common": [
+    "default_type",
+    "clashing_colors",
+    "box_grid"
+   ],
+   "blockers": [],
+   "family": "rebel",
+   "pages": [
+    "poolsuite",
+    "spacejam"
+   ],
+   "checkedOn": [
+    "poolsuite",
+    "spacejam"
+   ]
   },
   {
    "id": "dtc",
@@ -120,8 +255,8 @@
     "casper",
     "getphils"
    ],
-   "near": "pop",
-   "diff": "Ở đây nền sáng, màu chỉ để nhấn. Vui nhộn phủ màu rực lên cả mảng lớn.",
+   "near": "soft",
+   "diff": "Gọn sạch nền trắng, chữ trơn. Ấm mềm phủ màu nhạt và dùng chữ có nét mềm.",
    "doubt": "Đây cũng là kiểu AI hay làm theo nhất, nên hồ sơ của nó phải ghi kỹ bản AI slop. Nhận xét này là của em, chưa kiểm bằng số liệu.",
    "mandatory": [
     "product_rows",
@@ -136,6 +271,166 @@
    "blockers": [
     "saturated_blocks",
     "dark_page"
+   ],
+   "family": "shop",
+   "checkedOn": [
+    "ritual",
+    "casper",
+    "getphils"
+   ]
+  },
+  {
+   "id": "soft",
+   "name": "Ấm mềm đời sống",
+   "en": "Soft lifestyle",
+   "feel": "Dịu, gần gũi, như ở nhà.",
+   "near": "dtc",
+   "diff": "Ấm mềm phủ màu nhạt lên nhiều khối và chữ có nét mềm. Gọn sạch nền trắng, chữ trơn.",
+   "doubt": "",
+   "mandatory": [
+    "soft_palette",
+    "lifestyle_people"
+   ],
+   "common": [
+    "product_rows",
+    "split_blocks",
+    "display_face",
+    "drawings_ornament"
+   ],
+   "blockers": [
+    "dark_page",
+    "saturated_blocks"
+   ],
+   "family": "shop",
+   "pages": [
+    "nestig",
+    "springmulberry"
+   ],
+   "checkedOn": [
+    "nestig",
+    "springmulberry"
+   ]
+  },
+  {
+   "id": "dense",
+   "name": "Dày đặc, tiện tra cứu",
+   "en": "Dense utility",
+   "feel": "Thực dụng, nhiều hàng, vào là tìm.",
+   "pages": [
+    "mcmaster",
+    "rockauto",
+    "rakuten"
+   ],
+   "near": "raw",
+   "diff": "Dày đặc có ô tìm và danh mục ngay màn đầu. Thô mộc thì không.",
+   "doubt": "",
+   "mandatory": [
+    "search_category_first",
+    "many_links"
+   ],
+   "common": [
+    "dense_words",
+    "small_plain_type"
+   ],
+   "blockers": [
+    "hero_photo"
+   ],
+   "family": "shop",
+   "checkedOn": [
+    "mcmaster",
+    "rockauto",
+    "rakuten"
+   ]
+  },
+  {
+   "id": "natural",
+   "name": "Thiên nhiên",
+   "en": "Natural, botanical",
+   "feel": "Lành, tươi, tin được.",
+   "near": "crafted",
+   "diff": "Thiên nhiên dùng cây lá và màu đất. Thủ công dùng nét vẽ và chữ kiểu nhãn hàng.",
+   "doubt": "",
+   "mandatory": [
+    "nature_cues",
+    "earthy_palette"
+   ],
+   "common": [
+    "display_face",
+    "split_blocks",
+    "product_rows",
+    "benefit_icons"
+   ],
+   "blockers": [
+    "dark_page"
+   ],
+   "family": "material",
+   "pages": [
+    "traditionalmedicinals",
+    "herbivore"
+   ],
+   "checkedOn": [
+    "traditionalmedicinals",
+    "herbivore"
+   ]
+  },
+  {
+   "id": "clinical",
+   "name": "Dược phẩm, khoa học",
+   "en": "Clinical, apothecary",
+   "feel": "Minh bạch, có căn cứ, nghiêm túc.",
+   "near": "minimal",
+   "diff": "Dược phẩm đưa công thức và số liệu ra trước. Tối giản để ảnh nói.",
+   "doubt": "",
+   "mandatory": [
+    "lab_cues",
+    "white_studio"
+   ],
+   "common": [
+    "neutral_ui",
+    "product_rows",
+    "small_plain_type",
+    "benefit_icons"
+   ],
+   "blockers": [
+    "saturated_blocks",
+    "dark_page"
+   ],
+   "family": "material",
+   "pages": [
+    "theordinary"
+   ],
+   "checkedOn": [
+    "theordinary"
+   ]
+  },
+  {
+   "id": "heritage",
+   "name": "Cổ điển lâu đời",
+   "en": "Heritage",
+   "feel": "Chắc chắn, có tuổi, đáng tin.",
+   "near": "crafted",
+   "diff": "Cổ điển kể năm thành lập, nghề và ảnh cũ. Thủ công vẽ mới cho vui mắt.",
+   "doubt": "",
+   "mandatory": [
+    "heritage_cues"
+   ],
+   "common": [
+    "display_face",
+    "earthy_palette",
+    "hero_photo",
+    "drawings_ornament"
+   ],
+   "blockers": [
+    "saturated_blocks"
+   ],
+   "family": "material",
+   "pages": [
+    "filson"
+   ],
+   "checkedOn": [
+    "filson",
+    "stetson",
+    "redwing"
    ]
   },
   {
@@ -148,8 +443,8 @@
     "graza",
     "fishwife"
    ],
-   "near": "dtc",
-   "diff": "Nền kem, tiêu đề có nét riêng, hình vẽ nằm ngay trên trang. Gọn sạch thì nền trắng, chữ trơn.",
+   "near": "natural",
+   "diff": "Thủ công dùng nét vẽ và chữ kiểu nhãn hàng. Thiên nhiên dùng cây lá và màu đất.",
    "doubt": "Em chưa tìm được nguồn nào gọi đúng tên kiểu này.",
    "mandatory": [
     "drawings_ornament",
@@ -163,6 +458,12 @@
    ],
    "blockers": [
     "dark_page"
+   ],
+   "family": "material",
+   "checkedOn": [
+    "haistergin",
+    "graza",
+    "fishwife"
    ]
   },
   {
@@ -171,12 +472,12 @@
    "en": "Playful pop",
    "feel": "Trẻ, ồn ào, vui mắt.",
    "pages": [
-    "olipop",
     "poppi",
-    "starface"
+    "starface",
+    "olipop"
    ],
-   "near": "dtc",
-   "diff": "Phần màu rực đo được chiếm 23–81% trang ở nhóm này, còn nhóm gọn sạch chỉ 2–13%.",
+   "near": "crafted",
+   "diff": "Vui nhộn dựa vào mảng màu rực và chữ to đậm. Thủ công dựa vào nét vẽ và hoa văn.",
    "doubt": "",
    "mandatory": [
     "saturated_blocks"
@@ -189,6 +490,12 @@
    "blockers": [
     "hard_shadow",
     "dark_page"
+   ],
+   "family": "mood",
+   "checkedOn": [
+    "poppi",
+    "starface",
+    "feastables"
    ]
   },
   {
@@ -214,30 +521,42 @@
    ],
    "blockers": [
     "hero_photo"
+   ],
+   "family": "mood",
+   "checkedOn": [
+    "duolingo",
+    "headspace"
    ]
   },
   {
-   "id": "experimental",
-   "name": "Phá cách",
-   "en": "Expressive, experimental",
-   "feel": "Lộn xộn có chủ ý, nghệ, không giống ai.",
+   "id": "cinematic",
+   "name": "Tối kiểu điện ảnh",
+   "en": "Cinematic dark",
+   "feel": "Kịch tính, đắt tiền, như một đoạn phim quảng cáo.",
    "pages": [
-    "txtbooks",
-    "malaproject"
+    "ossawine",
+    "jackdaniels"
    ],
-   "near": "pop",
-   "diff": "Màu chọi nhau, chữ và hình đè lên nhau. Vui nhộn rực nhưng vẫn ngay ngắn.",
-   "doubt": "Mới có 2 web mẫu.",
+   "near": "softdark",
+   "diff": "Ánh sáng rọi vào món hàng thật. Phần mềm nền tối rọi vào giao diện.",
+   "doubt": "Mới có 2 web mẫu. Ảnh đầu trang Jack Daniel’s bị thông báo cookie che.",
    "mandatory": [
-    "clashing_colors",
-    "overlapping"
+    "dark_page",
+    "spotlit_product"
    ],
    "common": [
-    "display_face",
-    "mixed_image_sizes"
+    "few_elements",
+    "hero_photo",
+    "neutral_ui"
    ],
    "blockers": [
-    "light_page_accents"
+    "product_ui_large",
+    "saturated_blocks"
+   ],
+   "family": "mood",
+   "checkedOn": [
+    "ossawine",
+    "jackdaniels"
    ]
   },
   {
@@ -265,6 +584,12 @@
    "blockers": [
     "dark_page",
     "product_rows"
+   ],
+   "family": "tech",
+   "checkedOn": [
+    "attio",
+    "notion",
+    "ramp"
    ]
   },
   {
@@ -274,8 +599,7 @@
    "feel": "Sắc, kỹ thuật, như màn hình làm việc ban đêm.",
    "pages": [
     "linear",
-    "raycast",
-    "supabase"
+    "raycast"
    ],
    "near": "cinematic",
    "diff": "Nền tối ở đây để làm nổi giao diện phần mềm. Tối kiểu điện ảnh làm nổi món hàng.",
@@ -291,32 +615,12 @@
    ],
    "blockers": [
     "product_rows"
-   ]
-  },
-  {
-   "id": "cinematic",
-   "name": "Tối kiểu điện ảnh",
-   "en": "Cinematic dark",
-   "feel": "Kịch tính, đắt tiền, như một đoạn phim quảng cáo.",
-   "pages": [
-    "ossawine",
-    "jackdaniels"
    ],
-   "near": "softdark",
-   "diff": "Ánh sáng rọi vào món hàng thật. Phần mềm nền tối rọi vào giao diện.",
-   "doubt": "Mới có 2 web mẫu. Ảnh đầu trang Jack Daniel’s bị thông báo cookie che.",
-   "mandatory": [
-    "dark_page",
-    "spotlit_product"
-   ],
-   "common": [
-    "few_elements",
-    "hero_photo",
-    "neutral_ui"
-   ],
-   "blockers": [
-    "product_ui_large",
-    "saturated_blocks"
+   "family": "tech",
+   "checkedOn": [
+    "linear",
+    "raycast",
+    "supabase"
    ]
   },
   {
@@ -342,83 +646,26 @@
    ],
    "blockers": [
     "article_hierarchy"
-   ]
-  },
-  {
-   "id": "dense",
-   "name": "Dày đặc, tiện tra cứu",
-   "en": "Dense utility",
-   "feel": "Thực dụng, nhiều hàng, vào là tìm.",
-   "pages": [
-    "mcmaster",
-    "rockauto",
-    "rakuten"
    ],
-   "near": "raw",
-   "diff": "Dày đặc có ô tìm và danh mục ngay màn đầu. Thô mộc thì không.",
-   "doubt": "",
-   "mandatory": [
-    "search_category_first",
-    "many_links"
-   ],
-   "common": [
-    "dense_words",
-    "small_plain_type"
-   ],
-   "blockers": [
-    "hero_photo"
+   "family": "tech",
+   "checkedOn": [
+    "dji",
+    "appleairpods"
    ]
   }
  ],
  "waiting": [
   {
-   "id": "luxury",
-   "name": "Sang trọng",
-   "pages": [
-    "therow"
-   ],
-   "why": "Muốn tách khỏi Tối giản. Mới chụp được The Row, nhiều hãng lớn chặn công cụ."
+   "name": "Retro thập niên 60-70",
+   "why": "Nhìn mắt không tách được khỏi Vui nhộn: Olipop và Poppi cùng chữ phồng, cùng mảng màu rực. Đã gộp vào Vui nhộn."
   },
   {
-   "id": "soft",
-   "name": "Ấm mềm kiểu gia đình",
-   "pages": [
-    "nestig"
-   ],
-   "why": "Muốn tách khỏi Bán hàng online gọn sạch. Mới có một mẫu."
+   "name": "Bán lẻ hiện đại, ảnh lớn",
+   "why": "Nike, Everlane và On chỉ giống nhau cách xếp trang. Chữ, nút và không khí khác nhau, và chưa tìm được nguồn nào gọi đây là một style."
   },
   {
-   "id": "clinical",
-   "name": "Sạch kiểu phòng thí nghiệm",
-   "pages": [
-    "theordinary"
-   ],
-   "why": "Mới có một mẫu."
-  },
-  {
-   "id": "swiss",
-   "name": "Thụy Sĩ",
-   "pages": [
-    "larsmueller"
-   ],
-   "why": "Nhiều nguồn công nhận, nhưng em mới có một web mẫu và web đó cũng chỉ khớp một phần."
-  },
-  {
-   "id": "heritage",
-   "name": "Cổ điển lâu đời",
-   "pages": [
-    "filson"
-   ],
-   "why": "Filson rất riêng, nhưng hai hãng cùng nhóm trông như cửa hàng bình thường."
-  },
-  {
-   "id": "oldweb",
-   "name": "Hoài niệm web cũ",
-   "pages": [
-    "poolsuite",
-    "spacejam"
-   ],
-   "why": "Chưa có web bán hàng bình thường nào."
+   "name": "Kỹ thuật, bảng thông số",
+   "why": "Hai web mẫu chỉ chung nhau vài dòng chữ nhỏ kiểu mã số. Đây là chi tiết thêm vào style khác."
   }
  ],
  "names": {
@@ -474,6 +721,50 @@
   "glossier": "Glossier",
   "stetson": "Stetson",
   "innocent": "innocent",
-  "away": "Away"
- }
+  "away": "Away",
+  "apc": "A.P.C.",
+  "pentagram": "Pentagram",
+  "ibm": "IBM",
+  "on": "On",
+  "springmulberry": "Spring & Mulberry",
+  "traditionalmedicinals": "Traditional Medicinals",
+  "herbivore": "Herbivore",
+  "magicspoon": "Magic Spoon",
+  "yellowbird": "Yellowbird",
+  "nickfouquet": "Nick Fouquet",
+  "nothing": "Nothing",
+  "feastables": "Feastables"
+ },
+ "families": [
+  {
+   "id": "calm",
+   "name": "Tiết chế",
+   "about": "Bỏ bớt để người xem tập trung."
+  },
+  {
+   "id": "rebel",
+   "name": "Phá luật",
+   "about": "Cố tình đi ngược web gọn gàng."
+  },
+  {
+   "id": "shop",
+   "name": "Cửa hàng",
+   "about": "Bày hàng và bán là chính."
+  },
+  {
+   "id": "material",
+   "name": "Chất liệu",
+   "about": "Kể về nguyên liệu, tay nghề, gốc gác."
+  },
+  {
+   "id": "mood",
+   "name": "Cảm xúc",
+   "about": "Dùng màu, chữ, ánh sáng để tạo không khí."
+  },
+  {
+   "id": "tech",
+   "name": "Công nghệ",
+   "about": "Khoe sản phẩm, tính năng, thông số."
+  }
+ ]
 }

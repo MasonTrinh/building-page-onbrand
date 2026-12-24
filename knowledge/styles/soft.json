@@ -1,0 +1,195 @@
+{
+ "id": "soft",
+ "stands": "weak",
+ "standsWhy": "Nhìn vào phân biệt được với DTC nhờ nền ấm phủ cả trang và chữ tiêu đề mảnh có nét riêng, nhưng bộ khung bên dưới (hàng sản phẩm, bằng chứng, đánh giá) vẫn là của DTC. Chỉ một tài liệu của nhà cung cấp gọi tên nó cho cửa hàng, và mới có 2 mẫu khá khác nhau, nên hợp lý hơn là coi nó như một nhánh ấm của DTC.",
+ "intro": "Kiểu trang ấm và dịu: nền kem, hồng đào thay cho trắng, chữ tiêu đề mảnh có duyên, ảnh đồ vật trong đời sống hằng ngày. Người xem thấy được vỗ về, gần gũi, như bước vào một căn phòng có nắng. Khác DTC ở chỗ DTC thuyết phục bằng độ rõ ràng, còn kiểu này thuyết phục bằng không khí.",
+ "origin": "Tên gọi gần nhất là \"Soft Premium Lifestyle\" của Ecwid: màu dịu, ánh sáng ấm, chất liệu tự nhiên, ảnh có hơi người; Ecwid xếp cả nestig và springandmulberry vào đây [1]. Chưa tìm được nguồn lịch sử thiết kế web nào ghi nơi hay người khởi đầu. Hai xu hướng họ hàng có được ghi lại: \"millennial beige\" với các lớp kem, nâu nhạt từ cuối thập niên 2010, được chính nguồn đó gọi là nhãn đặt sau, không có người sáng lập [2]; và \"soft minimalism\" trong nội thất, được Jane Boddy của Pantone tả là bản tối giản ấm và có hơi người hơn [3]. Nối hai xu hướng này với trang web bán hàng là suy luận của hồ sơ này, không phải lời của nguồn.",
+ "fits": [
+  "Đồ cho bé, đồ gia dụng, nến, vải: người mua chọn bằng cảm giác về căn nhà; Ecwid nêu các ngành này [1].",
+  "Đồ ăn làm quà, sô-cô-la, chăm sóc bản thân: màu ấm và ảnh cận chất liệu gợi vị, gợi chạm.",
+  "Giá tầm trung đến khá cao: vẻ chăm chút đỡ được mức giá mà không lạnh như hàng xa xỉ.",
+  "Trang chủ, trang câu chuyện hãng, trang quà tặng: có chỗ cho không khí."
+ ],
+ "avoid": [
+  "Hàng kỹ thuật, phụ tùng, tra cứu nhanh: không khí êm làm chậm việc tìm.",
+  "Khuyến mãi mạnh, giá rẻ: nhãn đỏ và đồng hồ đếm ngược phá vỡ cảm giác dịu.",
+  "Hãng cần vẻ mạnh, tốc độ hoặc chính xác: màu phấn làm nhẹ thông điệp.",
+  "Trang nhiều chữ nhỏ trên nền phấn: chữ nhạt rất dễ khó đọc."
+ ],
+ "rules": [
+  {
+   "part": "Màu",
+   "rule": "Bỏ nền trắng. Dùng một màu nền ấm nhạt cho gần như cả trang, rồi đổi sang một tông ấm thứ hai ở vài khối. nestig xen #F9F5F2 với #F8ECE5; springmulberry có khoảng 49% điểm ảnh là hồng đào và 0% gần trắng. Thấy ở 2/2 mẫu.",
+   "why": "Đây là dấu hiệu nhìn phát ra ngay so với DTC, nơi nền là trắng hoặc gần trắng.",
+   "example": {
+    "site": "springmulberry",
+    "tile": 2,
+    "at": 0.45,
+    "note": "Cả danh mục, lời khen và khoảng trống đều nằm trên một nền hồng đào."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Chữ dùng một màu đậm nhưng không gắt (đen ấm, xanh đá), thêm 1-2 màu phấn làm điểm nhấn cho khối nhỏ. Màu rực chỉ chiếm 6-8% điểm ảnh, đo trên 2/2 mẫu.",
+   "why": "Đủ tương phản để đọc mà không phá sự êm.",
+   "example": {
+    "site": "springmulberry",
+    "tile": 5,
+    "at": 0.42,
+    "note": "Khối tím nhạt nằm giữa nền hồng đào, chữ xanh đá."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Tiêu đề dùng chữ có chân nét mảnh và có nét riêng, độ đậm 200-300, cỡ 32-40px (nestig) hoặc 63px (springmulberry). Có thể cho một từ nghiêng. Thấy ở 2/2 mẫu; DTC thường dùng nét vừa.",
+   "why": "Nét mảnh, cong tạo cảm giác nhẹ và có bàn tay người.",
+   "example": {
+    "site": "springmulberry",
+    "tile": 3,
+    "at": 0.2,
+    "note": "\"Shop our favorites\" mảnh, riêng \"favorites\" nghiêng."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Dùng tiêu đề và đoạn giới thiệu ngắn đặt giữa trang, rồi 3-6 món xếp thành hàng ngay dưới. Khoảng 45-60% chữ được căn giữa ở 2/2 mẫu.",
+   "why": "Căn giữa cho nhịp chậm, mỗi khối như một trang thiệp.",
+   "example": {
+    "site": "nestig",
+    "tile": 2,
+    "at": 0.66,
+    "note": "Tiêu đề, ba dòng, một nút, rồi ba giai đoạn của chiếc nôi."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Đổi khối bằng cách đổi tông nền nhẹ, bằng đường cong hoặc bằng ảnh, không dùng đường kẻ đen hay khung. Đổi tông nền thấy ở 2/2 mẫu, đường cong chỉ ở nestig.",
+   "why": "Chuyển êm giữ được một không khí liền mạch từ đầu tới cuối.",
+   "example": {
+    "site": "nestig",
+    "tile": 2,
+    "at": 0.74,
+    "note": "Đám mây màu kem lấn sang nền hồng, không có đường kẻ nào."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Mỗi khối chỉ giữ một ý và để nền màu hở rộng quanh tiêu đề. Khối của nestig cao khoảng 600-830px, springmulberry phần lớn 500-1.080px, và cả hai dưới 100 từ mỗi màn hình.",
+   "why": "Nền ấm chỉ có tác dụng khi còn đủ chỗ để thấy nó.",
+   "example": {
+    "site": "springmulberry",
+    "tile": 2,
+    "at": 0.52,
+    "note": "Khoảng hồng đào lớn phía trên và dưới \"What chocolate lovers are saying\"."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Chụp sản phẩm trong cảnh sống thật, ánh sáng ấm, có chất liệu sờ được: gỗ, vải, mây tre, đồ ăn. Có người thì họ đang sống, không tạo dáng quảng cáo. Nền ảnh cùng họ màu với nền trang.",
+   "why": "Hơi người và chất liệu là điều Ecwid dùng để tách kiểu này khỏi vẻ sang lạnh [1].",
+   "example": {
+    "site": "nestig",
+    "tile": 2,
+    "at": 0.35,
+    "note": "Mẹ đọc sách cho con trên ghế sọc, tường hoa lá."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Dùng hai bậc nút: bậc chính màu đậm, bậc phụ màu phấn đặt dưới từng sản phẩm. nestig: xanh đậm và xanh nhạt; springmulberry: xanh đá và tím nhạt. Góc nút chọn một kiểu rồi giữ cả trang: nestig tròn đầu 21/21, springmulberry vuông 24/24, nên góc tròn không phải điều bắt buộc.",
+   "why": "Nút phấn lặp nhiều lần mà trang vẫn êm, nút đậm vẫn nổi lên.",
+   "example": {
+    "site": "springmulberry",
+    "tile": 3,
+    "at": 0.76,
+    "note": "Hàng nút tím nhạt dưới sản phẩm, một nút đậm chốt bên dưới."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Thêm một ít chi tiết như làm tay (hình cắt giấy, nhãn tròn, ảnh xoay nhẹ) ở vài khối, không rải khắp trang. Thấy ở 2/2 mẫu.",
+   "why": "Một chút không hoàn hảo làm trang bớt giống mẫu có sẵn; quá nhiều thì sang kiểu vui nhộn.",
+   "example": {
+    "site": "nestig",
+    "tile": 3,
+    "at": 0.35,
+    "note": "Ngôi sao xanh, cầu vồng nét xanh lá, mảnh cam quanh một khối."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Nếu có chuyển động, chỉ cho hiện dần chậm và nhẹ; không nảy, không trôi nhanh theo cuộn, không lặp mãi. Quy tắc này lấy từ mô tả của xu hướng họ hàng \"millennial beige\", chưa kiểm trên hai mẫu.",
+   "why": "Chuyển động gắt phá cảm giác yên.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Nói về khoảnh khắc và cảm giác trước, tính năng sau, câu ngắn và ấm: \"A little magic, every day\", \"For the moments worth savoring\". Sau đó vẫn nêu lợi ích cụ thể. Thấy ở 2/2 mẫu.",
+   "why": "Người mua nhóm hàng này hình dung cuộc sống của mình trước khi so sánh.",
+   "example": {
+    "site": "nestig",
+    "tile": 3,
+    "at": 0.3,
+    "note": "Tiêu đề \"Toy chaos, organized\" gợi cảnh nhà có trẻ; dòng nhỏ bên dưới mới nói sản phẩm làm được gì."
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Chỉ đổi nền trắng của trang DTC sang be: thiếu chữ có nét riêng và ảnh có hơi người thì vẫn là DTC.",
+  "Đặt chữ trắng mảnh lên ảnh nhiều chi tiết: ở nestig dòng \"A little magic, every day\" nằm đè lên con voi và khó đọc.",
+  "Dùng bốn, năm màu phấn ngang nhau khiến trang giống tiệm kẹo.",
+  "Lấy ảnh hộp quà và nền xanh đậm mùa lễ của springmulberry làm quy tắc."
+ ],
+ "slop": "Bản AI lười là nền be, một font có chân quen thuộc, góc bo tròn khắp nơi, vài nhánh lá và câu \"crafted with care\". Mọi thứ nhạt đều nên không có gì đáng nhớ. Cách tránh: chọn nền từ màu thật của sản phẩm hoặc bao bì, giữ một màu chữ đủ đậm, dùng ảnh có người và chất liệu thật, và chỉ một loại chi tiết trang trí.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Aesthetic Spectrum (Ecwid, tài liệu của nhà cung cấp)",
+   "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
+   "viewed": "2026-12-24",
+   "says": "Mục Soft Premium Lifestyle: màu dịu, ánh sáng ấm, chất liệu tự nhiên, ảnh đời sống; ấm hơn Quiet Luxury; các ngành hay dùng; xếp nestig.com và springandmulberry.com vào nhóm này."
+  },
+  {
+   "n": 2,
+   "title": "Millennial Beige (daisyUI Trends, danh mục xu hướng của nhà cung cấp)",
+   "url": "https://trends.daisyui.com/trend/millennial-beige/",
+   "viewed": "2026-12-24",
+   "says": "Cuối thập niên 2010 đến 2020s; lớp kem, nâu nhạt; chữ tiêu đề có chân; chuyển động chậm, không nảy; tự gọi là nhãn đặt sau, không có người sáng lập."
+  },
+  {
+   "n": 3,
+   "title": "Introducing 'Soft Minimalism' (Livingetc, Olivia Wolfe, 14/12/2025)",
+   "url": "https://www.livingetc.com/ideas/soft-minimalism",
+   "viewed": "2026-12-24",
+   "says": "Bài về nội thất, không phải web: Jane Boddy tả đây là bản tối giản ấm, có hơi người hơn; màu trung tính ấm, dáng cong, vải và chất liệu tự nhiên."
+  }
+ ]
+}

@@ -1,0 +1,232 @@
+{
+ "id": "characters",
+ "stands": "weak",
+ "standsWhy": "Dấu hiệu nhìn thấy khá rõ: nhân vật vẽ riêng đứng ở chỗ trang khác đặt ảnh. Nhưng chỉ duolingo dựa hẳn vào nhân vật; headspace hiện dùng nhiều ảnh người thật và khung trang bán hàng sáng, nên bằng chứng mới là một mẫu mạnh và một mẫu lai.",
+ "intro": "Hãng có một nhóm nhân vật vẽ riêng, và chính họ kể chuyện, giải thích, dẫn mắt người xem trên trang. Người xem thấy thân thiện, bớt sợ những việc khó như học hoặc chăm sóc tinh thần.",
+ "origin": "Linh vật quảng cáo có từ lâu: Michelin Man ra đời năm 1894 [1]. Từ 2017, kiểu người phẳng tay chân dài của Facebook (gọi là Corporate Memphis hoặc Alegria) lan khắp các hãng công nghệ, rồi bị chê là lười và giống nhau [2]. Duolingo đi đường riêng: năm 2018 họ thử hình tròn hơn, sáng hơn cho bản trẻ em rồi đưa vào ứng dụng chính [3], sau đó tạo cả dàn nhân vật dựa trên hình khối của con cú Duo [4]. Headspace làm lại nhận diện năm 2024, giữ nhân vật nhưng thêm nhiều cảm xúc ngoài nụ cười và thêm ảnh chụp [5].",
+ "fits": [
+  "Ứng dụng học, thói quen, sức khỏe tinh thần: nhân vật làm việc khó bớt đáng sợ; Duolingo nói hình vui giúp giảm sợ sai [3].",
+  "Dịch vụ không có món hàng cầm được để chụp: nhân vật cho người xem một thứ để nhìn.",
+  "Hãng chịu nuôi nhân vật lâu dài: linh vật cần đầu tư bền bỉ [1]."
+ ],
+ "avoid": [
+  "Cửa hàng mà khách cần nhìn hàng thật: tranh không thay được ảnh sản phẩm.",
+  "Hãng muốn trông rất nghiêm: có người trong nghề cho rằng linh vật dễ tạo cảm giác trẻ con [1].",
+  "Khi không có họa sĩ hoặc bộ hình riêng: hình kho có sẵn làm hãng giống mọi hãng khác [2]."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Đặt mỗi ý thành một cặp: một cảnh nhân vật lớn và một nhóm chữ ngắn, đổi bên trái phải khi xuống ý sau. Thấy ở 1/2 mẫu (duolingo).",
+   "why": "Cảnh vẽ và chữ giải thích cho nhau, người xem lướt vẫn hiểu.",
+   "example": {
+    "site": "duolingo",
+    "tile": 2,
+    "at": 0.3,
+    "note": "Cảnh kính hiển vi bên trái, chữ bên phải; ý sau đảo lại"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Để các cảnh vẽ cách nhau trên nền trắng, rồi chen một khối màu kín để đổi nhịp. Thấy ở 2/2 mẫu.",
+   "why": "Nền êm làm nhân vật nổi, khối màu báo sang phần khác.",
+   "example": {
+    "site": "duolingo",
+    "tile": 4,
+    "at": 0.5,
+    "note": "Khối xanh đêm cho gói trả tiền giữa trang trắng"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Chọn chữ không chân, đậm, nét tròn hợp với đường cong của nhân vật. duolingo dùng font riêng feather độ đậm 700, cỡ 48-64px; headspace dùng bản Apercu riêng độ đậm 700, cỡ 52-72px.",
+   "why": "Chữ và hình cùng dáng thì trông như một bộ; Headspace cho nét cong của chữ vọng lại nụ cười.",
+   "example": {
+    "site": "duolingo",
+    "tile": 2,
+    "at": 0.62,
+    "note": "Tiêu đề xanh tròn cạnh nhân vật cũng toàn nét tròn"
+   },
+   "basis": "both",
+   "sources": [
+    5
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Giữ nền trắng hoặc rất nhạt và để màu rực nằm trong nhân vật cùng nút chính. Phần gần trắng đo được là 73% (duolingo) và 55% (headspace).",
+   "why": "Khác với Vui nhộn, ở đây hình vẽ mang màu, còn trang thì yên.",
+   "example": {
+    "site": "duolingo",
+    "tile": 1,
+    "at": 0.35,
+    "note": "Cả dàn nhân vật nhiều màu trên nền trắng, một nút xanh"
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Đừng dùng màu linh vật cho chữ nhỏ khi chưa đo. Xanh lá của tiêu đề duolingo trên nền trắng chỉ đạt khoảng 2,1:1, dưới mức 3:1 cho chữ lớn.",
+   "why": "Màu hợp với hình vẽ có thể quá nhạt để đọc.",
+   "example": {
+    "site": "duolingo",
+    "tile": 2,
+    "at": 0.25,
+    "note": "Tiêu đề xanh lá trên trắng: nhìn vui nhưng tương phản thấp"
+   },
+   "basis": "both",
+   "sources": [
+    6
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Chừa trắng quanh mỗi cảnh, đừng đóng nó vào thẻ hoặc dán sát chữ. duolingo có khoảng 40 từ mỗi màn hình; headspace tới 106 từ nên chất nhân vật loãng đi.",
+   "why": "Khoảng trắng giúp thấy ngay dáng của nhân vật.",
+   "example": {
+    "site": "duolingo",
+    "tile": 2,
+    "at": 0.35,
+    "note": "Cảnh vẽ đứng tự do, không khung"
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Vẽ nhân vật bằng rất ít khối hình cơ bản, bo tròn, bỏ chi tiết thừa và phóng đại nét chính. Mọi nhân vật dùng chung một cách vẽ mắt, tay, bóng.",
+   "why": "Ít chi tiết thì nhìn lướt vẫn nhận ra; chung cách vẽ thì ra một gia đình.",
+   "example": {
+    "site": "duolingo",
+    "tile": 1,
+    "at": 0.35,
+    "note": "Người và con cú cùng ghép từ khối tròn, mắt giống nhau"
+   },
+   "basis": "both",
+   "sources": [
+    3,
+    4
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Cho nhân vật làm đúng việc mà đoạn chữ đang nói và có nhiều vẻ mặt, không chỉ cười.",
+   "why": "Nhân vật chỉ đứng cười là đồ trang trí; Headspace chủ ý vẽ cả căng thẳng và buồn.",
+   "example": {
+    "site": "duolingo",
+    "tile": 2,
+    "at": 0.3,
+    "note": "Hai nhân vật làm thí nghiệm với kính hiển vi, cạnh đoạn 'backed by science'"
+   },
+   "basis": "both",
+   "sources": [
+    5
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Bo góc nút và khối theo độ tròn của hình vẽ. duolingo bo nút 12px; headspace dùng nút tròn đầu và khối bo 16-24px.",
+   "why": "Góc nhọn cạnh nhân vật tròn trông như hai trang khác nhau.",
+   "example": {
+    "site": "duolingo",
+    "tile": 1,
+    "at": 0.34,
+    "note": "Nút xanh bo góc, cạnh dưới đậm hơn như phím bấm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Cho nhân vật cử động khi có lý do: khen người dùng làm đúng hoặc giải thích một ý khó. Không để cả dàn cùng nhảy.",
+   "why": "Duolingo dùng cử động để thưởng câu trả lời đúng; vật động luôn kéo mắt nên phải đáng.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    4,
+    5,
+    7
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết ngắn, ấm, như người bạn đang chỉ dẫn; mỗi cảnh một tiêu đề vài từ và một đoạn nhỏ. Thấy ở 2/2 mẫu.",
+   "why": "Nhân vật đã nói phần cảm xúc, chữ chỉ cần nói rõ lợi ích.",
+   "example": {
+    "site": "duolingo",
+    "tile": 1,
+    "at": 0.88,
+    "note": "Tiêu đề ba từ ngắn, bên dưới là một đoạn giải thích"
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Dùng tranh có sẵn trên kho rồi coi đó là nhân vật của hãng.",
+  "Mỗi cảnh một cách vẽ: chỗ có viền, chỗ không, chỗ 3D.",
+  "Đặt nhân vật ở đầu trang rồi bỏ quên ở phần còn lại.",
+  "Để tranh thay luôn ảnh giao diện hoặc bằng chứng mà khách cần xem."
+ ],
+ "slop": "Bản AI lười là người phẳng da tím, tay dài, đầu nhỏ, đang vẫy tay cạnh biểu đồ, đúng kiểu Corporate Memphis đã bị chê [2]. Tranh AI còn hay đổi mặt, đổi số ngón giữa các cảnh. Hãy bắt đầu từ linh vật hoặc hình có thật của khách, viết luật vẽ ngắn rồi mới làm cảnh; khách không có nhân vật thì đừng tự chế, hãy hỏi hoặc chọn style khác.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Where have all the brand mascots gone? (It's Nice That, 2024)",
+   "url": "https://www.itsnicethat.com/features/review-of-the-year-where-have-all-the-brand-mascots-gone-graphic-design-brand-partnership-171224",
+   "viewed": "2026-12-24",
+   "says": "Michelin Man có từ 1894; linh vật cần đầu tư lâu dài, có thể gây cảm giác trẻ con; Duolingo để tính cách Duo lớn dần."
+  },
+  {
+   "n": 2,
+   "title": "Corporate Memphis (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Corporate_Memphis",
+   "viewed": "2026-12-24",
+   "says": "Kiểu người phẳng, tay chân dài, màu rực, phổ biến sau Alegria của Facebook năm 2017; bị chê lười, ít chiều sâu; kho tranh làm nó dễ sao chép."
+  },
+  {
+   "n": 3,
+   "title": "Shape language: Duolingo's art style (Duolingo)",
+   "url": "https://blog.duolingo.com/shape-language-duolingos-art-style/",
+   "viewed": "2026-12-24",
+   "says": "Dùng rất ít khối hình, ít chi tiết nhất đủ hiểu, bo tròn, phóng đại, khoảng trắng bao quanh; từ 2018 chuyển sang hình tròn và sáng hơn."
+  },
+  {
+   "n": 4,
+   "title": "Building character (Duolingo)",
+   "url": "https://blog.duolingo.com/building-character/",
+   "viewed": "2026-12-24",
+   "says": "Dàn nhân vật dựa trên hình khối của Duo, mỗi người một tính cách và một cử động riêng khi người học trả lời đúng."
+  },
+  {
+   "n": 5,
+   "title": "Headspace overhauls visual identity (It's Nice That, 2024)",
+   "url": "https://itsnicethat.com/articles/italic-studio-headspace-graphic-design-project-250424",
+   "viewed": "2026-12-24",
+   "says": "Giữ nhân vật, thêm cảm xúc ngoài nụ cười, thêm ảnh; chữ dựa trên Apercu có nét cong vọng nụ cười; hoạt hình giúp giải thích ý khó."
+  },
+  {
+   "n": 6,
+   "title": "Text Over Images (NN/g)",
+   "url": "https://www.nngroup.com/articles/text-over-images/",
+   "viewed": "2026-12-24",
+   "says": "Chữ trên ảnh cần tương phản ít nhất 4,5:1, chữ lớn 3:1; có thể phủ lớp tối, làm mờ một phần ảnh và phải thử với tấm ảnh xấu nhất."
+  },
+  {
+   "n": 7,
+   "title": "Animation for Attention and Comprehension (NN/g)",
+   "url": "https://www.nngroup.com/articles/animation-usability/",
+   "viewed": "2026-12-24",
+   "says": "Chuyển động phải có mục đích và dùng dè sẻn; thứ động ở rìa mắt kéo sự chú ý; chuyển động gặp lại nhiều lần thành vật cản; hiện mờ dần ít gây phân tâm hơn trượt vị trí."
+  }
+ ]
+}

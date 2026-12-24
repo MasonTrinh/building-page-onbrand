@@ -1,0 +1,179 @@
+{
+ "id": "natural",
+ "stands": "weak",
+ "standsWhy": "Bộ dấu hiệu lá cây, màu xanh, chữ có chân thì nhiều thương hiệu dùng chung thật, có bài phê bình thiết kế nói thẳng là chúng giống nhau. Nhưng trong 2 web mẫu chỉ Traditional Medicinals mang nó ở cả giao diện; Herbivore có giao diện trắng đen, chỉ vài tấm ảnh có lá và hoa, nên che ảnh đi là không còn nhận ra.",
+ "intro": "Style dùng cây lá, nguyên liệu thô và màu lấy từ thiên nhiên để nói rằng sản phẩm đến từ cây cỏ. Người xem thấy dịu, lành và dễ tin. Muốn gọi đúng tên style này thì phải có đủ hai thứ: cây lá nhìn thấy được, và màu thiên nhiên nằm ở nền, chữ hoặc nút chứ không chỉ trong ảnh.",
+ "origin": "Vẽ cây cỏ gắn với y học từ rất sớm: những sách thuốc cổ mô tả cây và công dụng của chúng, rồi kỹ thuật in khắc gỗ ở thế kỷ 15 giúp hình vẽ được chép lại rộng rãi [1]. Bảo tàng V&A ở London giữ tranh cây cỏ từ thế kỷ 15 đến nay, và ghi rằng các nhà thiết kế như William Morris từng dùng chúng làm sách mẫu hoa văn [2]. Trên bao bì gần đây, Dieline năm 2018 thấy hình thiên nhiên chuyển từ giống thật sang kiểu minh họa [3]. Đến 2026, BP&O chê kiểu này đã thành khuôn: lá nét mảnh, xanh nhạt màu, chữ có chân và nhiều khoảng trắng [4]. Chưa tìm được nguồn nào kể riêng lịch sử của style này trên web.",
+ "fits": [
+  "Trà, thảo mộc, thực phẩm hữu cơ: cây chính là nguyên liệu nên đưa cây lên hình là nói thật.",
+  "Mỹ phẩm chiết xuất thực vật: hình cây giải thích ngay sản phẩm làm từ gì.",
+  "Trang giới thiệu nguyên liệu hoặc nguồn trồng: có sẵn cảnh thật để chụp và chuyện thật để kể."
+ ],
+ "avoid": [
+  "Sản phẩm không có gì từ thiên nhiên: lá cây khi đó thành lời hứa sai.",
+  "Hàng cần tỏ ra mạnh và chính xác như thuốc đặc trị, đồ điện tử: cảm giác dịu làm yếu thông điệp.",
+  "Kệ hàng đã đầy đối thủ màu xanh lá: dùng đúng khuôn này thì bị chìm, đây là điều BP&O cảnh báo."
+ ],
+ "rules": [
+  {
+   "part": "Màu",
+   "rule": "Chọn một màu xanh đậm và giao cho nó cả ba việc: màu tiêu đề, màu nút chính, nền chân trang. Traditional Medicinals dùng xanh rgb(14,84,48), chiếm khoảng 17% diện tích trang. Thấy ở 1/2 mẫu; Herbivore dùng trắng đen.",
+   "why": "Màu nằm trong giao diện thì trang vẫn ra chất thiên nhiên cả khi ảnh chưa tải.",
+   "example": {
+    "site": "traditionalmedicinals",
+    "tile": 3,
+    "at": 0.75,
+    "note": "Nền chân trang xanh đậm, cùng màu với chữ tiêu đề ở khối phía trên"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Đặt cây hoặc nguyên liệu thật ngay cạnh sản phẩm, chụp gần, đủ rõ để đọc ra là cây gì. Có ít nhất một ảnh như vậy trong hai màn hình đầu. Thấy ảnh cây ở 2/2 mẫu, nhưng ở Herbivore nó nằm sâu hơn, không ở màn hình đầu.",
+   "why": "Người xem nối được sản phẩm với nguồn gốc mà không cần đọc.",
+   "example": {
+    "site": "traditionalmedicinals",
+    "tile": "first-screen",
+    "at": 0.45,
+    "note": "Nhánh bạc hà thật đứng cạnh hộp trà và cốc trà"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Nếu dùng hình vẽ cây, hãy vẽ riêng cho đúng loài cây của sản phẩm và cho chữ đi cùng hình. Không lấy cành lá có sẵn rải quanh lề.",
+   "why": "BP&O cho rằng thương hiệu được nhớ nhờ có phiên bản thiên nhiên của riêng mình; dùng cành lá chung thì lẫn vào hàng xóm.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    4,
+    5
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Tiêu đề dùng chữ có chân (nét có gạch nhỏ ở đầu), chữ thường dùng loại không chân dễ đọc. Mẫu đo được: tiêu đề 64–81px với chữ thường 18px, và tiêu đề 45–88px với chữ thường 14px. Thấy ở 2/2 mẫu.",
+   "why": "Chữ có chân cho cảm giác mềm và lâu đời, chữ không chân giữ phần thông tin rõ ràng.",
+   "example": {
+    "site": "traditionalmedicinals",
+    "tile": 1,
+    "at": 0.65,
+    "note": "Tiêu đề có chân màu xanh, đoạn mô tả bên dưới không chân"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Dùng khối chia đôi: một nửa là ảnh cây hoặc sản phẩm, nửa kia là tiêu đề, vài dòng chữ và một lối bấm. Thấy ở 2/2 mẫu.",
+   "why": "Ảnh làm chứng cho lời nói ngay bên cạnh nên lời hứa bớt chung chung.",
+   "example": {
+    "site": "herbivore",
+    "tile": 3,
+    "at": 0.47,
+    "note": "Nửa trái là ảnh sản phẩm, nửa phải là tiêu đề, đoạn chữ và một đường dẫn"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Xen kẽ khối nền trắng để bán hàng với khối ảnh hoặc màu tràn hết chiều ngang để kể về cây. Không để hai khối ảnh lớn liền nhau. Thấy ở 2/2 mẫu.",
+   "why": "Mắt có chỗ nghỉ, và mỗi lần gặp thiên nhiên lại thành điểm nhấn.",
+   "example": {
+    "site": "traditionalmedicinals",
+    "tile": 2,
+    "at": 0.6,
+    "note": "Sau dải sản phẩm nền trắng là ảnh hoa tràn ngang"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Mỗi khối chỉ một ý: một tiêu đề và một đoạn 3–4 dòng, xung quanh để trống. Thấy ở 2/2 mẫu, trừ khối 'Feel the Rhythm of Change' của Traditional Medicinals dài 8 dòng. Lưu ý: các mảng trắng rất lớn ở Herbivore là do ảnh chưa tải lúc chụp, không phải chủ ý để học theo.",
+   "why": "Cảm giác thư thái đến từ việc không bị nhồi thông tin.",
+   "example": {
+    "site": "herbivore",
+    "tile": 3,
+    "at": 0.45,
+    "note": "Nửa phải: tiêu đề, một đoạn ngắn, một đường dẫn, quanh đó để trống"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Chọn một kiểu góc rồi giữ nguyên cả trang. Traditional Medicinals bo tròn hẳn cả 15 nút; Herbivore để vuông hết. Hai mẫu trái ngược nhau nên góc bo không phải dấu hiệu nhận ra style này.",
+   "why": "Sự nhất quán mới tạo cảm giác chỉn chu; bo tròn chỉ là lựa chọn khi muốn mềm hơn.",
+   "example": {
+    "site": "traditionalmedicinals",
+    "tile": 1,
+    "at": 0.79,
+    "note": "Hàng nút bo tròn, một nút tô xanh, còn lại chỉ có viền mảnh"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Gọi tên cây và nói nó giúp gì, rồi đặt bằng chứng ở gần: tên chứng nhận hoặc kết quả thử có ghi điều kiện. Traditional Medicinals đặt 5 dấu chứng nhận ở chân trang; Herbivore ghi kết quả kèm chú thích thử trong hai tuần. Thấy ở 2/2 mẫu.",
+   "why": "Chữ 'tự nhiên' đứng một mình thì ai cũng nói được, bằng chứng mới làm người ta tin.",
+   "example": {
+    "site": "traditionalmedicinals",
+    "tile": 3,
+    "at": 0.69,
+    "note": "Hàng dấu chứng nhận trên nền xanh"
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Nhầm với style dược phẩm: hễ con số, tên chất và nền trắng là thứ nổi nhất thì đó là dược phẩm, dù sản phẩm có chiết xuất cây. Khối 100% và 97% của Herbivore đã lấn sang bên đó.",
+  "Nhầm với style ấm mềm đời sống: nền be hay hồng nhạt mà không có cây lá, nguyên liệu thì chưa phải thiên nhiên.",
+  "Nhầm với style thủ công: quả ô liu vẽ tay có mặt cười của Graza là để vui, không phải để chứng minh nguồn gốc cây cỏ.",
+  "Chỉ thả vài ảnh lá vào một giao diện trắng đen rồi gọi là thiên nhiên.",
+  "Nói 'sạch', 'xanh', 'lành' mà không có chứng nhận hay tên nguyên liệu."
+ ],
+ "slop": "Bản làm ẩu là nền be, chữ có chân, vài cành lá nét mảnh có sẵn ở góc, ba biểu tượng chiếc lá kèm chữ 'thuần khiết', 'bền vững', 'tự nhiên'. Thay tên thương hiệu khác vào vẫn đúng. Cách tránh: chọn đúng loài cây của sản phẩm, dùng ảnh thật của cây đó, lấy một màu xanh đủ đậm làm màu chính, và mỗi lời hứa phải kèm một bằng chứng.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Royal College of Physicians of Edinburgh: Botanical illustration",
+   "url": "https://www.rcpe.ac.uk/heritage/botanical-illustration",
+   "viewed": "2026-12-24",
+   "says": "Sách thảo dược nằm trong số văn bản y học sớm nhất; in khắc gỗ ở những năm 1400 giúp hình cây được chép lại và phổ biến."
+  },
+  {
+   "n": 2,
+   "title": "V&A: Collection Selection Boxes, Botanical Illustration",
+   "url": "https://www.vam.ac.uk/info/collection-selection-boxes-botanical-illustration",
+   "viewed": "2026-12-24",
+   "says": "Bộ sưu tập từ thế kỷ 15 đến nay; tranh cây được các nhà thiết kế như William Morris dùng làm sách mẫu."
+  },
+  {
+   "n": 3,
+   "title": "Dieline 2018 Trend Report: Nature Goes Next Level (Natalie Mouradian)",
+   "url": "https://thedieline.com/nature-goes-next-level/",
+   "viewed": "2026-12-24",
+   "says": "Hình thiên nhiên trên bao bì bớt giống thật, nghiêng sang minh họa. Chỉ đọc được phần mở đầu, phần sau phải trả tiền."
+  },
+  {
+   "n": 4,
+   "title": "BP&O: Fibra's Aware packaging grows a botanical identity of its own (Lisa Cain, 2026)",
+   "url": "https://bpando.org/2026/02/11/botanical-but-make-it-bold/",
+   "viewed": "2026-12-24",
+   "says": "Liệt kê khuôn mẫu đã nhàm: lá nét mảnh, xanh nhạt, chữ có chân, nhiều khoảng trắng; khen hình cây vẽ riêng, màu đậm và chữ cắt ngang hình."
+  },
+  {
+   "n": 5,
+   "title": "Dieline: Bare Earth botanical skincare (Chloe Cordover, 2026)",
+   "url": "https://thedieline.com/bare-earth-botanical-skincare-design-good-spark/",
+   "viewed": "2026-12-24",
+   "says": "Ví dụ bao bì có hình cây chi tiết theo lối khắc axit, gợi sách thảo dược xưa."
+  }
+ ]
+}

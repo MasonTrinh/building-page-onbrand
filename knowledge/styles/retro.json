@@ -1,0 +1,179 @@
+{
+ "id": "retro",
+ "stands": "no",
+ "standsWhy": "Không tách được khỏi Vui nhộn bằng mắt: chữ mập mềm và mảng màu đậm của olipop cũng có ở poppi, mà poppi lại nằm bên Vui nhộn. magicspoon dùng font Poppins hiện đại với nền chuyển tím xanh, gần như không có dấu hiệu thập niên 60-70 trên trang; yellowbird chỉ có kiểu chữ mập là gợi thời đó. Nên coi retro là một \"giọng phụ\" của Vui nhộn, không phải một style riêng. Một bài so sánh cũng nói Olipop và Poppi cùng đứng giữa hoài niệm và mới mẻ [6].",
+ "intro": "Retro là mượn chữ, màu và hình của một thập niên cũ, ở đây là 60-70, để món hàng mới có cảm giác quen thuộc. Người xem thấy ấm, vui, như gặp lại đồ ăn vặt hồi nhỏ. Trên ba web mẫu, cảm giác này chủ yếu đến từ bao bì và kiểu chữ, còn khung trang vẫn là trang bán hàng hiện đại.",
+ "origin": "Kiểu chữ mập, chân mềm hay gắn với retro có gốc xa hơn thập niên 70: Cooper Black ra đời năm 1922 và nổi trong văn hóa đại chúng sau bìa đĩa Pet Sounds năm 1966 [1]. Năm 2024, Packaging Dive ghi nhận nhiều hãng đồ ăn thức uống quay về bao bì cũ, nhưng thập niên được nhắc nhiều là 80-90; bài cho rằng bảng màu trầm của Olipop tạo cảm giác retro, còn chữ thì hiện đại [2]. Năm 2026, studio Collins làm lại Olipop, PRINT mô tả hương vị lấy cảm hứng từ cuối thập niên 60 và thập niên 70 [3]. Báo cáo 2027 của Dieline nói chúng ta đang ở \"đỉnh retro\" và bàn tới làn sóng nhìn về thập niên 90 [4]. Vì vậy \"retro\" là tên chung cho nhiều thập niên, không phải một bộ dấu hiệu cố định.",
+ "fits": [
+  "Đồ ăn, nước uống phiên bản mới của món quen (nước ngọt, ngũ cốc): khách đã có sẵn ký ức để gợi lại.",
+  "Hãng lâu năm có kho bao bì cũ thật: hoài niệm có gốc, nhắc khách rằng hãng có lịch sử [2].",
+  "Quán cà phê, âm nhạc, tiệm đồ cũ, quán bar: Tilda gợi ý nhóm này [5]."
+ ],
+ "avoid": [
+  "Hãng mới giả vờ có lịch sử: Dieline gọi đây là tạo \"ảo giác về một lịch sử\" [4], khách dễ thấy không thật.",
+  "Khách thuộc nhiều lứa tuổi: mỗi người nghĩ \"retro\" là một thập niên khác nhau nên dễ trượt [2].",
+  "Trang cần sự chính xác như y tế, tài chính: giọng hoài niệm không giúp khách tin số liệu (đây là suy luận, chưa có nguồn)."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Dựng khung như trang bán hàng thường: ảnh lớn đầu trang, hàng sản phẩm, lý do nên mua, lời khen, chân trang. Chỉ đưa chất retro vào chữ, màu, hình vẽ. Thấy ở 3/3 mẫu.",
+   "why": "Khách vẫn mua được dễ dàng, còn phần hoài niệm nằm ở lớp vỏ.",
+   "example": {
+    "site": "olipop",
+    "tile": 1,
+    "at": 0.75,
+    "note": "Tiêu đề kiểu cũ nhưng bên dưới là hàng lon và nút lọc rất hiện đại"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Đổi nền cả khối khi sang ý mới, dùng ít màu nền và giữ chúng lặp lại. olipop đi từ kem, xanh trời, xanh lá, hồng rồi về kem. Kiểu đổi nền rõ này thấy ở 2/3 mẫu; yellowbird giữ gần như một màu vàng.",
+   "why": "Mỗi khối như một mặt bao bì, dễ nhớ và dễ lướt.",
+   "example": {
+    "site": "olipop",
+    "tile": 4,
+    "at": 0.45,
+    "note": "Khối hồng chuyển thẳng sang khối kem có trái cây"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Tiêu đề dùng chữ có chân, nét mập, góc mềm; chữ thường dùng font không chân đơn giản. olipop: WindsorEF độ đậm 800-900, cỡ 48-70px; yellowbird: Gooper 91px. Thấy ở 2/3 mẫu, magicspoon không có.",
+   "why": "Đây là dấu hiệu gợi thời cũ mạnh nhất trên trang, nhưng poppi cũng dùng nên không đủ để tách style.",
+   "example": {
+    "site": "yellowbird",
+    "tile": 2,
+    "at": 0.77,
+    "note": "Câu khen chữ mập, chân tròn, nét dày mỏng ít chênh"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Nền kem thay cho trắng tinh, chữ xanh đậm hoặc đen thay cho xám, rồi thêm vài màu trầm ấm. olipop dùng chữ xanh đậm rgb(20,67,61) trên nền kem. Chỉ thấy rõ ở 1/3 mẫu.",
+   "why": "Màu hơi trầm tạo cảm giác đồ cũ; kéo quá rực thì thành Vui nhộn.",
+   "example": {
+    "site": "olipop",
+    "tile": 3,
+    "at": 0.45,
+    "note": "Nền kem, tiêu đề xanh đậm, nhãn vàng nhạt"
+   },
+   "basis": "both",
+   "sources": [
+    2,
+    5
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Chừa nền trống quanh tiêu đề và sản phẩm, đừng nhét kín. Các mẫu có 48 đến 69 từ trên mỗi màn hình.",
+   "why": "Chữ mập và màu đậm đã nặng, cần chỗ nghỉ mắt.",
+   "example": {
+    "site": "olipop",
+    "tile": 4,
+    "at": 0.65,
+    "note": "Một tiêu đề, một nút, trái cây dạt ra mép"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Đặt sản phẩm to, chụp rõ, rồi thêm hình vẽ phẳng của nguyên liệu hoặc con vật. Hình vẽ nằm ngay trên bao bì ở 3/3 mẫu.",
+   "why": "Chất retro nằm ở hình vẽ trên bao bì, nên bao bì phải đủ lớn để thấy.",
+   "example": {
+    "site": "olipop",
+    "tile": 2,
+    "at": 0.5,
+    "note": "Năm lon, mỗi lon một hình vẽ và một màu"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Dùng nhãn dán răng cưa hoặc viền lượn cho lời ngắn như \"9g fiber\"; giữ nút mua thật đơn giản. Nhãn kiểu này thấy ở 3/3 mẫu, nhưng poppi và feastables cũng có.",
+   "why": "Nhãn răng cưa nhắc tới tem giá trên hàng tạp hóa mà không làm rối nút chính.",
+   "example": {
+    "site": "olipop",
+    "tile": 3,
+    "at": 0.52,
+    "note": "Nhãn vàng răng cưa đè lên góc ảnh"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Nói về vị ngon và ký ức bằng câu ngắn, ví dụ ý \"món tuổi thơ giao tận cửa\" ở magicspoon. Lời gợi tuổi thơ rõ chỉ thấy ở 1/3 mẫu.",
+   "why": "Lời gợi ký ức giúp khách hiểu vì sao trang trông như vậy.",
+   "example": {
+    "site": "magicspoon",
+    "tile": 1,
+    "at": 0.93,
+    "note": "Tiêu đề nhắc món yêu thích thời nhỏ"
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Gọi mọi trang có chữ mập và màu tươi là retro, trong khi đó là dấu hiệu chung với Vui nhộn.",
+  "Trộn 60-70 với 80-90 trong cùng một trang nên không gợi được thời nào.",
+  "Phủ hạt nhiễu và vết xước lên cả chữ nhỏ làm khó đọc.",
+  "Lấy hộp quà, tuyết của đợt khuyến mãi lễ trên olipop làm dấu hiệu của style."
+ ],
+ "slop": "Bản AI lười thường là nền kem, một font chữ mập kiểu Cooper, dải cầu vồng cam nâu và mặt trời, thay tên hãng nào vào cũng được. Tránh bằng cách lấy hình vẽ, màu và câu chữ từ chính bao bì của khách. Nếu khách không có gốc hoài niệm nào thì đừng thêm; dựng theo Vui nhộn hoặc theo web của khách.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Cooper Black (Wikipedia)",
+   "url": "https://en.wikipedia.org/wiki/Cooper_Black",
+   "viewed": "2026-12-24",
+   "says": "Phát hành năm 1922; nét dày mỏng ít chênh, trông mềm; được biết đến nhiều hơn sau bìa đĩa Pet Sounds (1966)."
+  },
+  {
+   "n": 2,
+   "title": "What's old is new: Food and beverage brands put a modern spin on retro packaging (Packaging Dive, 2024)",
+   "url": "https://www.packagingdive.com/news/retro-packaging-design-brands-nostalgia-pepsi-jello/706413/",
+   "viewed": "2026-12-24",
+   "says": "Các hãng quay về bao bì cũ, nhắc nhiều tới thập niên 80-90; màu trầm của Olipop cho cảm giác retro còn chữ hiện đại; rủi ro là mỗi người hiểu retro theo một thập niên."
+  },
+  {
+   "n": 3,
+   "title": "Collins Redesigns Olipop to Be The Feel Good Soda (PRINT)",
+   "url": "https://www.printmag.com/packaging-design/collins-redesigns-olipop-to-be-the-feel-good-soda/",
+   "viewed": "2026-12-24",
+   "says": "Thiết kế mới lấy cảm hứng cuối thập niên 60 và thập niên 70, hình có viền liền, có nốt pop art."
+  },
+  {
+   "n": 4,
+   "title": "The 2027 DIELINE Trend Report",
+   "url": "https://thedieline.com/dielines-2027-trend-report/",
+   "viewed": "2026-12-24",
+   "says": "Xu hướng 18 nói đang ở đỉnh retro; xu hướng 19 nói về lịch sử giả; xu hướng 1 nói logo chữ phồng có nét retro. Chỉ đọc 100.000 ký tự đầu, phần cuối bài chưa đọc."
+  },
+  {
+   "n": 5,
+   "title": "Popular Web Design Styles (Tilda, blog của bên bán công cụ làm web)",
+   "url": "https://tilda.education/en/web-design-styles",
+   "viewed": "2026-12-24",
+   "says": "Mục Retro: gợi lại thập niên cũ bằng màu đậm hơi trầm, chữ có cá tính, hạt nhiễu, vết cũ, tranh thời xưa, nút có bóng; hợp quán cà phê, âm nhạc, tiệm đồ cũ, quán bar. Bài nhắm tới người lớn lên thập niên 80-90."
+  },
+  {
+   "n": 6,
+   "title": "The pop-off (bài so sánh Poppi và Olipop, Substack cá nhân)",
+   "url": "https://createnewfolder.substack.com/p/the-pop-off",
+   "viewed": "2026-12-24",
+   "says": "Olipop: chữ kiểu cũ, màu phấn, gợi hoài niệm. Poppi: nhiều màu rực và dư dả hơn. Cả hai cùng đứng giữa hoài niệm và mới mẻ."
+  }
+ ]
+}

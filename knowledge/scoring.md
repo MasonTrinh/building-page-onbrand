@@ -1,6 +1,6 @@
-# Scoring method, version 1
+# Scoring method, version 2
 
-Status: 2026-12-24, first version, not approved by the owner.
+Status: 2026-12-24, second version (21 styles, 12 more questions), not approved by the owner.
 
 1. Two scorers look at the same screenshots separately and answer the questions in `signs.json` (yes, partial, no, unknown),
    with a place on the page and a short note. They are not told the style list or anyone's guess.
@@ -8,7 +8,8 @@ Status: 2026-12-24, first version, not approved by the owner.
    Signs under `measured` come from `measure.json`.
 3. Each style in `style-list.vi.json` lists mandatory signs (2 points), common signs (1 point) and blockers (no points).
    Match = points earned / points of the signs that could be checked. Styles are scored independently.
-4. Result: *clear* = every mandatory sign present (0.75 or more), at least half of the common points, no blocker.
+4. Result: *clear* = every mandatory sign present (0.75 or more), at least half of the common points, no blocker,
+   and no unblocked style scoring higher (then it is only *leaning*).
    *Leaning* = every mandatory sign at least partly there, 50% or more, no blocker, and the highest score of the site. Otherwise *no distinct style*.
 
 ## Why these choices
@@ -25,7 +26,12 @@ Status: 2026-12-24, first version, not approved by the owner.
 | Expressive | Its common signs were the same as Playful pop's, so poppi scored higher here | Replaced with display type and mixed image sizes |
 | Editorial | stetson passed on two story blocks at the bottom of the page | Question now asks about most of the main content |
 
+| 14 to 21 styles | innocent was "clear" at 69% while two other styles scored 78 and 79 | A clear match that is not the top score drops to leaning |
+
 ## Limits
+
+- Styles whose knowledge file says `stands: weak` rest on one or two real samples. The app says so next to the result.
+- 12 questions were added after the first run and answered by the same four scorers, separately, from the images.
 
 - Home page, desktop only. Both scorers are the same AI model, so agreement is not proof.
 - A match says how alike a page is, not how good it looks.

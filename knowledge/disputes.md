@@ -14,3 +14,9 @@ Read before reviewing styles, so the same point is not argued twice.
 | 2026-12-24 | Siteinspire tag counts have no evidence | Critic | Rejected: they were read from the site's Styles menu but not saved. Read again and saved, same numbers | `data/sources/siteinspire-styles.txt` |
 | 2026-12-24 | `hardShadow` 0 does not mean a page has none | Critic | Accepted, fix the metric before scoring | It counts panels only and misses the buttons of poppi and neobrutalismdev |
 | 2026-12-24 | "Very few words" is not a sign of minimal | Critic | Accepted, removed | frama has 80 words per screen, above the median of the set |
+| 2026-12-24 | Retro 60s-70s as its own style | Researcher | Rejected, folded into playful pop | olipop and poppi share the same fat lettering and color blocks |
+| 2026-12-24 | Photo-led retail as its own style | Researcher | Rejected again | nike, everlane and on share a layout only |
+| 2026-12-24 | Technical as its own style | Researcher | Rejected, a detail layer | nickfouquet and nothing share only small monospace labels |
+| 2026-12-24 | Luxury, Swiss, heritage, natural, clinical back in the list | Owner asked for more styles | Accepted, shown as "few samples" | One clear sample each in `data/shots` |
+| 2026-12-24 | 214 style rules checked by three critics who did not write them | Critics | 41 fixes by the critics, 8 more here, no rule deleted | `knowledge/styles/`; sources were spot-checked, about 2 per style |
+| 2026-12-24 | luxury, clinical, heritage, natural, characters, experimental may describe one shop | Critics | Accepted, stays "few samples" until more sites are captured | One clear sample each |

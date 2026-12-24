@@ -1,0 +1,190 @@
+{
+ "id": "dtc",
+ "stands": "yes",
+ "standsWhy": "Báo ngành và người trong nghề đều nói các hãng này trông giống nhau, và cả 3 mẫu lặp lại cùng một bộ dấu hiệu nhìn thấy được. Điểm yếu: phần giống nhau nằm ở cách xếp khối nhiều hơn ở nét riêng, nên đây cũng là style dễ thành trang na ná nhau nhất.",
+ "intro": "Kiểu trang của các hãng bán thẳng cho khách qua mạng (DTC, không qua cửa hàng trung gian): nền sáng, chữ to dễ đọc, ảnh người dùng thật với sản phẩm, rồi lần lượt đưa lý do để tin. Người xem thấy hãng thân thiện, rõ ràng, mua không phải đắn đo nhiều.",
+ "origin": "Emmett Shine, người từng dẫn dắt xưởng Gin Lane (giúp ra mắt Harry's và Hims), kể rằng các hãng bán thẳng đời đầu muốn khác cả tập đoàn lớn lẫn kiểu \"hipster\" kẻ ca-rô, ria mép, nên chọn vẻ sạch sẽ và giọng nói dí dỏm [1]. Năm 2020 ông gọi đó là khoảng 10 năm của chữ không chân, hồng millennial, màu tươi, ảnh sáng và \"bàn tay trong mọi bức ảnh\" [1]. Một phần lý do giống nhau là các hãng cùng thuê vài xưởng thiết kế và cùng nhắm khách millennial [1]. Tháng 4/2022, Glossy viết rằng kiểu tối giản na ná nhau của giữa thập niên 2010 (gọi là \"blanding\") đang thoái trào, nhiều hãng chuyển sang màu mè hơn [2]. Ecwid vẫn liệt kê một nhánh mạnh tay hơn, chữ lớn và màu nhấn rực, và xếp getphils vào đó [3].",
+ "fits": [
+  "Hãng có ít sản phẩm, cần giải thích vì sao nên mua (vitamin, nệm, đồ chăm sóc cá nhân): trang có chỗ cho lợi ích, bằng chứng và đánh giá.",
+  "Đồ uống, đồ ăn vặt, thực phẩm bổ sung, dịch vụ đặt mua định kỳ: Ecwid nêu đây là các ngành hay dùng [3].",
+  "Khách mới chưa biết hãng: Retail Dive ghi nhận sự quen mắt giúp người mua thấy yên tâm [1].",
+  "Trang chủ và trang giới thiệu một sản phẩm: chuỗi khối ngắn dẫn dần tới nút mua."
+ ],
+ "avoid": [
+  "Hãng sống nhờ sự khác biệt mạnh hoặc hàng xa xỉ: dễ bị lẫn với hàng loạt hãng khác.",
+  "Cửa hàng hàng nghìn mã hàng: các khối giải thích đẩy đường tìm hàng xuống dưới.",
+  "Khách trẻ thích sự nổi loạn: Shine nói lớp sau đang cố tình làm ngược vẻ sạch sẽ này [1]."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Mở trang bằng một ảnh lớn có người, đặt trên ảnh đúng một tiêu đề, tối đa một câu phụ ngắn và một nút hoặc một lời mời chính. Thấy ở 3/3 mẫu, nhưng casper đang chèn một dải khuyến mãi cuối năm phía trên ảnh.",
+   "why": "Khách mới hiểu ngay hãng bán gì và cho ai.",
+   "example": {
+    "site": "getphils",
+    "tile": "first-screen",
+    "at": 0.5,
+    "note": "Một tiêu đề, một nút \"Shop Now\", ảnh da và nắng chiếm hết chiều ngang."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Dùng ít nhất một khối chia đôi: một nửa là ảnh, nửa kia là tiêu đề ngắn, 1-3 dòng giải thích và một nút hoặc liên kết. Thấy ở 3/3 mẫu.",
+   "why": "Mỗi khối chỉ giải thích một ý nên đọc lướt vẫn hiểu.",
+   "example": {
+    "site": "getphils",
+    "tile": 3,
+    "at": 0.6,
+    "note": "Ảnh lọ serum bên trái, lý do \"ủ được tại nhà\" bên phải."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Trong khoảng 2.500px đầu trang phải có một dải bằng chứng gồm 3-6 ý rất ngắn, thường kèm biểu tượng nét mảnh (dùng thử, bảo hành, giao hàng, chứng nhận). Thấy ở 3/3 mẫu.",
+   "why": "Hãng mới chưa có uy tín nên phải trả lời nỗi lo của khách sớm.",
+   "example": {
+    "site": "casper",
+    "tile": 1,
+    "at": 0.83,
+    "note": "Bốn biểu tượng nét mảnh: 100 đêm dùng thử, bảo hành 10 năm, giao miễn phí, 110.000 đánh giá."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Xen kẽ khối bán hàng với khối tạo lòng tin: ảnh mở đầu, hàng sản phẩm hoặc danh mục, lý do tin, câu chuyện, lời khách khen. Nếu sản phẩm cần hướng dẫn, thêm mục \"cách hoạt động\". Lời khen hoặc số sao có ở 3/3 mẫu.",
+   "why": "Người mua đã quen trình tự này; Retail Dive nói nhiều hãng DTC có mục \"how it works\" [1].",
+   "example": {
+    "site": "ritual",
+    "tile": 4,
+    "at": 0.08,
+    "note": "Lời khen có 5 sao nằm giữa hàng danh mục và phần đội ngũ khoa học."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Tiêu đề chữ thường (không viết hoa toàn bộ), nét vừa: lớn nhất 48-56px, tiêu đề các khối sau 36-44px. Chữ nội dung chủ yếu là chữ không chân (nét trơn, không có gạch ở đầu nét); ritual vẫn dùng chữ có chân cho vài đoạn giải thích và casper dùng chữ có chân cho tiêu đề. Cỡ này đo trên 3/3 mẫu; muốn có nét riêng thì chỉ đổi font tiêu đề hoặc vài từ nhấn.",
+   "why": "Chữ to, trơn dễ đọc và thân thiện; Retail Dive coi chữ không chân là dấu hiệu quen thuộc, nhưng Shine cũng nhắc tới kiểu dùng chữ có chân sành điệu [1].",
+   "example": {
+    "site": "ritual",
+    "tile": 3,
+    "at": 0.36,
+    "note": "Chữ không chân màu xanh đậm, riêng từ \"clear\" chuyển sang chữ nghiêng có chân."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Nền trắng hoặc gần trắng, chọn một màu đậm của hãng cho cả chữ, nút và dải thông báo, thêm một màu tươi dùng ít. Phần màu rực chỉ chiếm 2-13% điểm ảnh ở 3 mẫu.",
+   "why": "Trang giữ được vẻ sạch mà vẫn nhớ được màu của hãng.",
+   "example": {
+    "site": "ritual",
+    "tile": 2,
+    "at": 0.35,
+    "note": "Chữ xanh đậm trên nền trắng, vàng chỉ nằm ở nền ảnh sản phẩm và biểu tượng nhỏ."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Chừa lề hai bên 48-120px trên màn hình rộng 1440px và để nền trống rõ giữa hai khối, không kẻ khung quanh từng khối. Lề là số ước lượng trên ảnh của 3/3 mẫu.",
+   "why": "Khoảng thở làm mỗi thông điệp đứng riêng.",
+   "example": {
+    "site": "ritual",
+    "tile": 3,
+    "at": 0.45,
+    "note": "Khối \"The future of health is clear\" đứng một mình giữa vùng trống lớn."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Chụp người thật hoặc bàn tay đang cầm, dùng sản phẩm, ánh sáng rõ; ảnh sản phẩm trong hàng bán để trên một nền màu phẳng đồng nhất. Bàn tay cầm hoặc dùng hàng xuất hiện ở 3/3 mẫu.",
+   "why": "Khách thấy cỡ và cách dùng; \"bàn tay trong mọi ảnh\" là nét Shine nêu đích danh [1].",
+   "example": {
+    "site": "getphils",
+    "tile": 3,
+    "at": 0.18,
+    "note": "Bàn tay cầm bánh xà phòng trên lưng, thấy ngay cách dùng."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Nút hình viên thuốc (hai đầu tròn hẳn), nền đặc màu hãng hoặc trắng, nút phụ có thể chỉ có viền (getphils), nhãn 1-4 từ. Nút tròn đầu: ritual 9/10, casper 13/13, getphils 9/9. Không cần bóng đổ. Nút kiểu này không đủ để nhận ra style, vì nike cũng dùng.",
+   "why": "Một kiểu nút lặp lại giúp khách luôn biết bấm ở đâu.",
+   "example": {
+    "site": "casper",
+    "tile": 3,
+    "at": 0.15,
+    "note": "Hai nút viên thuốc cùng cỡ, đậm và nhạt để phân chính phụ."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết tiêu đề như một lời hứa ngắn, giọng nói chuyện, rồi chứng minh bằng con số hoặc sự việc cụ thể. Mẫu: \"Zero waste, zero fuss personal care essentials\", \"Over 110,000+ 5-star reviews\".",
+   "why": "Giọng gần gũi, hơi dí dỏm là gốc của kiểu này [1], còn con số khiến lời hứa đáng tin.",
+   "example": {
+    "site": "casper",
+    "tile": 2,
+    "at": 0.83,
+    "note": "Con số đánh giá làm tiêu đề, bên cạnh là lời kể của một y tá trực đêm."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  }
+ ],
+ "mistakes": [
+  "Chép đủ các khối nhưng lời nào cũng chung chung (\"chất lượng cao\", \"tận tâm\"), không có con số hay chi tiết thật.",
+  "Đặt chữ trắng lên vùng ảnh sáng. Trên casper vài khối chỉ còn lớp phủ xám, có thể do ảnh chưa tải lúc chụp, và tiêu đề trắng gần như mất.",
+  "Dùng quá nhiều màu tươi trên nền lớn: lúc đó trang chuyển sang kiểu vui nhộn (pop).",
+  "Lấy màu khuyến mãi cuối năm làm màu của hãng."
+ ],
+ "slop": "Bản AI lười là: ảnh người cười, tiêu đề mơ hồ, ba thẻ biểu tượng giống hệt nhau, nút tròn, một màu tím hoặc xanh ngẫu nhiên. Đổi tên hãng vào vẫn đúng thì là hỏng. Cách tránh: lấy bằng chứng thật của hãng, chọn một nét riêng (kiểu chữ nhấn, cách chụp sản phẩm, con dấu) và lặp lại nó, và để các khối khác nhau về hình dạng.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Is the DTC brand aesthetic bad for business? (Retail Dive, 16/11/2020)",
+   "url": "https://www.retaildive.com/news/is-the-dtc-brand-aesthetic-bad-for-business/588062/",
+   "viewed": "2026-12-24",
+   "says": "Tả nét chung của các hãng DTC: chữ không chân, nền màu tươi, sạch; lời Emmett Shine về gốc gác, giọng dí dỏm, 10 năm millennial pink, bàn tay trong ảnh; mục \"how it works\"; lý do các hãng giống nhau."
+  },
+  {
+   "n": 2,
+   "title": "The fall of 'blanding' (Glossy, Liz Flora, 26/4/2022)",
+   "url": "https://www.glossy.co/beauty/the-fall-of-blanding-dtc-labels-rebrand-to-keep-up-with-the-era-of-maximalism/",
+   "viewed": "2026-12-24",
+   "says": "Nói kiểu tối giản \"blanding\" của giữa thập niên 2010 đang thoái trào; các hãng tả vẻ cũ là rất tối giản, chữ không chân, trắng đen."
+  },
+  {
+   "n": 3,
+   "title": "Aesthetic Spectrum (Ecwid, tài liệu của nhà cung cấp)",
+   "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
+   "viewed": "2026-12-24",
+   "says": "Mục Confident DTC Modern: chữ lớn, màu nhấn rực, khối ghép, thông điệp thẳng; các ngành hay dùng; xếp getphils.com vào nhóm này. Nguồn này giải nghĩa sai chữ DTC nên chỉ dùng phần mô tả và nhãn site."
+  }
+ ]
+}

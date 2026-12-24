@@ -1,0 +1,248 @@
+{
+ "id": "crafted",
+ "stands": "yes",
+ "standsWhy": "Ba web không liên quan nhau, bán ba thứ khác nhau, cùng có nền kem, chữ có chân nhiều cá tính và chi tiết trang trí riêng lặp khắp giao diện; báo cáo của Dieline mô tả từng phần của hướng này (nét làm tay, viền lượn), chưa nguồn nào gọi tên trọn bộ. Haister là ca sát ranh giới: dùng viền răng cưa và hình bóng đen, gần như không có tranh vẽ tay.",
+ "intro": "Style làm cả trang trông như kéo dài từ cái nhãn hộp: hình vẽ riêng, viền trang trí, chữ có cá tính, nền kem. Người xem thấy ấm, vui và có bàn tay người làm. Dấu hiệu quyết định là hình vẽ hoặc trang trí nằm trong chính giao diện, không chỉ trên ảnh chụp bao bì.",
+ "origin": "Hộp cá Bồ Đào Nha là một ví dụ sớm của bao bì minh họa cầu kỳ: có mẫu ghi năm 1937, nét khắc tỉ mỉ, màu rực, chữ đậm [1]. Fishwife ra đời năm 2020 với họa sĩ Daniel Miller xây hình ảnh từ đầu [2]. Graza do studio Gander làm, Dieline giới thiệu đầu năm 2022 [9]; nhóm cố ý vẽ thô như bút dạ trên giấy nhớ rồi quét vào máy, vì bản chỉ có chữ thiếu sự nhẹ nhõm [3]. Dieline giải thích làn sóng chi tiết làm tay gần đây là phản ứng với hình ảnh AI trơn tru và giống nhau [4].",
+ "fits": [
+  "Đồ ăn, đồ uống, gia vị đóng gói: bao bì vốn đã là thứ khách nhìn đầu tiên, trang chỉ việc nối dài.",
+  "Hàng giá cao hơn loại phổ thông một chút, hay mua làm quà: hình vẽ làm món đồ thường trở nên đáng tặng.",
+  "Hãng nhỏ có người sáng lập rõ mặt: giọng thân mật hợp với hình vẽ.",
+  "Trang chủ, trang giới thiệu sản phẩm mới: có chỗ cho hình vẽ."
+ ],
+ "avoid": [
+  "Không có họa sĩ hay bộ hình riêng: thiếu nó là mất cả style.",
+  "Cửa hàng hàng nghìn mã: trang trí làm chậm việc tìm và lọc.",
+  "Tài chính, y tế: vẻ đùa vui làm giảm sự nghiêm túc.",
+  "Trang thanh toán, biểu mẫu dài: nên bớt trang trí để khỏi rối."
+ ],
+ "rules": [
+  {
+   "part": "Màu",
+   "rule": "Nền kem hoặc hồng kem cho phần lớn trang, không dùng trắng tinh làm nền chính. Thấy ở 3/3 mẫu.",
+   "why": "Nền ngả màu giống giấy nhãn và làm hình vẽ dịu mắt.",
+   "example": {
+    "site": "haistergin",
+    "tile": 2,
+    "at": 0.4,
+    "note": "Nền kem chạy suốt quanh khối chữ và khối ảnh"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Lấy 1–3 màu mạnh từ chính bao bì và giao việc cố định, nhất là màu nút. Haister: đỏ cho 8/9 nút. Fishwife: vàng cho 11/14 nút. Graza: xanh chanh cho nút và mảng nền. Thấy ở 3/3 mẫu.",
+   "why": "Màu lặp lại đúng chỗ nối trang với món hàng trên kệ.",
+   "example": {
+    "site": "graza",
+    "tile": 4,
+    "at": 0.72,
+    "note": "Nút xanh chanh cùng tông với nhãn chai ngay phía trên"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Dùng một bộ hình riêng, cùng một nét, xuất hiện ở ít nhất ba chỗ khác nhau trên trang. Graza và Fishwife dùng tranh vẽ, Haister dùng hình bóng đen: có bộ hình riêng ở 3/3 mẫu, tranh vẽ tay ở 2/3.",
+   "why": "Lặp lại một nét vẽ mới thành giọng riêng; một hình lẻ chỉ là đồ trang trí.",
+   "example": {
+    "site": "graza",
+    "tile": 3,
+    "at": 0.36,
+    "note": "Người bê chậu ô liu, cùng nét dày với hai quả ô liu ở trên"
+   },
+   "basis": "both",
+   "sources": [
+    3,
+    5
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Cho bao bì làm nhân vật chính: chiếm chỗ lớn trong khung, đủ lớn để đọc nhãn, đứng giữa hay lệch một bên đều được. Thấy ở 3/3 mẫu.",
+   "why": "Nhãn là nơi chứa nhiều công thiết kế nhất.",
+   "example": {
+    "site": "fishwife",
+    "tile": "first-screen",
+    "at": 0.55,
+    "note": "Hộp quà mở ra, thấy rõ từng nhãn cá. Nền đỏ và ruy băng là mùa lễ, đừng học theo"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Tiêu đề dùng chữ có chân nhiều cá tính, cỡ lớn, và để nó phủ cả trang. Haister 40px, Fishwife 40–60px, Graza 72–120px; họ chữ chính chiếm 80–89% chữ. Thấy ở 3/3 mẫu.",
+   "why": "Kiểu chữ lạ mà ấm giữ được chất riêng cả ở khối không có hình.",
+   "example": {
+    "site": "graza",
+    "tile": 2,
+    "at": 0.56,
+    "note": "Hai dòng chữ hẹp rất lớn"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Chọn một kiểu viền làm dấu riêng và lặp lại: Haister viền răng cưa như tem thư, Graza đường nét đứt, Fishwife đường kẻ đen mảnh. Mỗi trang một kiểu chính. Thấy ở 3/3 mẫu.",
+   "why": "Dieline nhận xét viền lượn cho thương hiệu một hình dáng dễ nhớ mà phần chữ bên trong vẫn rõ; dùng sai chỗ thì thành trẻ con.",
+   "example": {
+    "site": "haistergin",
+    "tile": 1,
+    "at": 0.85,
+    "note": "Ba ô sản phẩm đều có viền răng cưa"
+   },
+   "basis": "both",
+   "sources": [
+    6
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Nút tô màu phẳng, viền mảnh 1px, không đổ bóng mờ. Bo tròn hẳn ở Fishwife và Graza, vuông ở Haister, nên góc không phải dấu hiệu nhận ra. Không có khung đổ bóng mờ ở 3/3 mẫu.",
+   "why": "Mảng màu phẳng có viền giống hình in trên giấy.",
+   "example": {
+    "site": "fishwife",
+    "tile": 4,
+    "at": 0.12,
+    "note": "Nút vàng phẳng, viền đen mảnh"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Dựng lưới thẳng trước, rồi chỉ cho một hai khối kể chuyện được lệch. Lệch rõ ở 1/3 mẫu (Graza); Haister và Fishwife vẫn thẳng hàng.",
+   "why": "Tilda khuyên xếp đúng lưới rồi mới xê dịch; khối mua hàng phải giữ thẳng để dễ dùng.",
+   "example": {
+    "site": "graza",
+    "tile": 5,
+    "at": 0.48,
+    "note": "Các động từ nấu ăn nghiêng nhẹ, còn ảnh bên phải vẫn thẳng"
+   },
+   "basis": "both",
+   "sources": [
+    7
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Đổi nền hoặc khung ở phần lớn các khối, và đánh dấu chỗ chuyển bằng mảng màu, đường kẻ hoặc viền trang trí. Rõ ở 2/3 mẫu (Graza, Fishwife); Haister giữ một nền kem, chỉ đổi khung răng cưa quanh ảnh.",
+   "why": "Trang giống lật từng mặt của một chiếc hộp.",
+   "example": {
+    "site": "fishwife",
+    "tile": 2,
+    "at": 0.36,
+    "note": "Đường kẻ đen chia khối kem phía trên với khối hai cột phía dưới"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Hình vẽ cần chỗ trống quanh nó: mỗi hình đi với một tiêu đề nhỏ và 2–3 dòng chữ. Thấy ở 2/3 mẫu (Graza, Fishwife).",
+   "why": "Trang trí đã nhiều, thiếu chỗ nghỉ là thành rối.",
+   "example": {
+    "site": "graza",
+    "tile": 3,
+    "at": 0.5,
+    "note": "Một hình, một tiêu đề nhỏ, ba dòng chữ, xung quanh để trống"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết như người thật nói chuyện, có một chút đùa gắn với món hàng. Graza viết 'ô liu vui, dầu vui'; Haister kể con cò đen đi đâu cũng về nhà. Thấy ở 3/3 mẫu.",
+   "why": "BP&O khen lời văn Graza vui và cuốn; giọng khô sẽ chọi với hình vẽ.",
+   "example": {
+    "site": "graza",
+    "tile": 3,
+    "at": 0.14,
+    "note": "Tiêu đề nhỏ đùa ngay dưới hai quả ô liu có mặt cười"
+   },
+   "basis": "both",
+   "sources": [
+    5
+   ]
+  }
+ ],
+ "mistakes": [
+  "Nhầm với vui nhộn: vui nhộn dẫn bằng màu chói và chữ phồng to; thủ công dẫn bằng nét vẽ, viền trang trí và nền kem.",
+  "Nhầm với retro thập niên 60-70: logo Graza có hơi hướng thời đó, nhưng nét vẽ tay và chữ máy đánh chữ mới là thứ phủ khắp trang.",
+  "Nhầm với nhân vật minh họa: ở đó một nhân vật dẫn người xem dùng sản phẩm; ở đây hình vẽ kể về món hàng và bao bì.",
+  "Nhầm với di sản: nền kem và chữ cổ chưa đủ, không có năm tháng hay ảnh tư liệu thì không phải di sản.",
+  "Chỉ có hình vẽ trên ảnh bao bì còn giao diện là mẫu bán hàng thường.",
+  "Đặt chữ sáng lên ảnh nhiều chi tiết: danh sách nguyên liệu của Haister trên nền cỏ rất khó đọc.",
+  "Trộn nhiều kiểu viền và nhiều nét vẽ trong một trang."
+ ],
+ "slop": "Bản làm ẩu là nền kem, chữ có chân tròn, vài hình trái cây do AI vẽ mỗi cái một nét, ngôi sao và đường lượn rải đều. Dieline dẫn lời một nhà thiết kế rằng nguy hiểm là cố chế ra sự ngộ nghĩnh bằng cách thêm vài chi tiết lạ. Cách tránh: lấy hình và viền từ bao bì thật của khách, giữ một nét vẽ và một kiểu viền; chưa có hình thì để khung ghi rõ cần họa sĩ, đừng lấp bằng biểu tượng có sẵn.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Hyperallergic: The Enchanting Visuals of Portuguese Fish Tins (Valentina Di Liscia, 2021)",
+   "url": "https://hyperallergic.com/636578/enchanting-visuals-portuguese-fish-tins/",
+   "viewed": "2026-12-24",
+   "says": "Mẫu hộp cá mòi năm 1937 do J. Reis Silva vẽ; nét khắc tỉ mỉ, màu rực, chữ đậm. Chỉ đọc được phần mở, thân bài bị chặn."
+  },
+  {
+   "n": 2,
+   "title": "Dieline: Daniel Miller on Illustrating the World of Fishwife (Charlotte Beach, 2026)",
+   "url": "https://thedieline.com/daniel-miller-cracks-the-tin-open-on-illustrating-the-world-of-fishwife/",
+   "viewed": "2026-12-24",
+   "says": "Họa sĩ gắn với Fishwife từ khi ra đời năm 2020, là việc bao bì đầu tiên của Miller. Phần nói về cách vẽ phải trả tiền, chưa đọc."
+  },
+  {
+   "n": 3,
+   "title": "Eye on Design (AIGA): How to Build an Entire Brand Identity Around a Squeeze Bottle (Rachel del Valle, 2022)",
+   "url": "https://eyeondesign.aiga.org/how-to-build-an-entire-brand-identity-around-a-squeeze-bottle/",
+   "viewed": "2026-12-24",
+   "says": "Hình vẽ như bút dạ trên giấy nhớ rồi quét vào; bản chỉ có chữ thiếu sự nhẹ nhõm."
+  },
+  {
+   "n": 4,
+   "title": "Dieline 2026 Trend Report, mục Analogue Design và By Hand (Chloe Cordover)",
+   "url": "https://thedieline.com/dielines-2026-trend-report/",
+   "viewed": "2026-12-24",
+   "says": "Chi tiết làm tay là dấu của chủ ý và công sức, một phản ứng với hình ảnh AI; chữ viết tay nằm trong bố cục vẫn chỉn chu."
+  },
+  {
+   "n": 5,
+   "title": "BP&O: Graza by Gander (Anna Marar, 2023)",
+   "url": "https://bpando.org/2023/04/06/squeezable-olive-oil-branding-packaging/",
+   "viewed": "2026-12-24",
+   "says": "Hình minh họa ấm, như làm tay, dễ gần; màu rực trên nền xanh đậm; web nhiều thông tin nhưng viết vui và cuốn."
+  },
+  {
+   "n": 6,
+   "title": "Dieline 2027 Trend Report, mục Scalloped Edges và Whimsy",
+   "url": "https://thedieline.com/dielines-2027-trend-report/",
+   "viewed": "2026-12-24",
+   "says": "Viền lượn tạo hình dáng riêng dễ nhận, sai sản phẩm thì trông trẻ con; ngộ nghĩnh phải có lý do bên trong."
+  },
+  {
+   "n": 7,
+   "title": "Tilda Education: Popular Web Design Styles, mục Hand-Drawn",
+   "url": "https://tilda.education/en/web-design-styles",
+   "viewed": "2026-12-24",
+   "says": "Xếp nội dung theo lưới trước rồi xê dịch; chữ viết tay chỉ dùng ít, không dùng cho đoạn dài. Đây là blog của nhà cung cấp công cụ làm web."
+  },
+  {
+   "n": 8,
+   "title": "VICE: Why Food Brands Are All About the Aesthetic Now (Bettina Makalintal, 2021)",
+   "url": "https://www.vice.com/en/article/why-food-brands-are-all-about-the-aesthetic-now/",
+   "viewed": "2026-12-24",
+   "says": "Chobani đổi sang màu đậm và nét dân gian; hình thức vui có thể phản tác dụng nếu hứa quá mức. Đọc để hiểu bối cảnh, không làm căn cứ cho quy tắc nào."
+  },
+  {
+   "n": 9,
+   "title": "Dieline: Gander-Designed Graza Is Olive Oil 'Meant To Be Used' (Rudy Sanchez, 2022)",
+   "url": "https://thedieline.com/gander-designed-graza-is-olive-oil-meant-to-be-used/",
+   "viewed": "2026-12-24",
+   "says": "Bài ngày 18/1/2022: chai bóp xanh ô liu đậm, hình minh họa vui, chữ logo lấy hứng từ Tây Ban Nha, lời văn thoải mái."
+  }
+ ]
+}

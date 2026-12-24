@@ -1,0 +1,228 @@
+{
+ "id": "pop",
+ "stands": "yes",
+ "standsWhy": "Có: ba mẫu bán nước ngọt, miếng dán mụn và sô-cô-la nhưng cùng phủ trang bằng mảng màu rực, chữ dày và nhãn dán, nhìn là nhận ra. Ranh giới với retro thì không có, nên gộp olipop, magicspoon và yellowbird vào đây.",
+ "intro": "Trang được ghép từ những mảng màu rực, chữ dày và hình ngộ nghĩnh, như một kệ kẹo. Người xem thấy vui, nhiều năng lượng và muốn bấm thử. Sản phẩm là nhân vật chính, lời văn nói như bạn bè.",
+ "origin": "Cái tên \"dopamine design\" (thiết kế gây hưng phấn) xuất hiện quanh bao bì sau đại dịch: màu rực, họa tiết mạnh, chữ đậm, gắn với khách trẻ và mạng xã hội [1]. Bài đó do người của một công ty thiết kế bao bì viết và không dẫn nghiên cứu, nên chuyện màu \"kích thích não\" chưa được chứng minh. Ecwid gọi kiểu gần giống là \"Playful Post-Internet\": màu tươi, hình vui, nhãn dán, chữ thoải mái [2]. Với Starface, người sáng lập kể rằng bao bì chăm sóc da khi đó phần lớn trắng và xám, nên màu vàng với mặt cười nổi bật lên [3]. Đến 2027, Dieline ghi nhận cả chiều ngược lại: có người trong nghề muốn bỏ kiểu nhận diện tươi rói, nhiều màu [4].",
+ "fits": [
+  "Đồ ăn vặt, nước uống: màu có thể nói thay hương vị, mỗi vị một màu.",
+  "Mỹ phẩm và đồ dùng cho khách trẻ: Ecwid xếp đồ chơi, chăm sóc da có cá tính, thời trang dễ mua vào nhóm này [2].",
+  "Ngành mà đối thủ đều trắng xám: khác biệt thấy ngay, như Starface [3].",
+  "Trang chủ, trang ra mắt sản phẩm: ít chữ, cần gây chú ý nhanh."
+ ],
+ "avoid": [
+  "Hàng đắt tiền bán bằng sự kín đáo: màu rực và nhãn dán làm món hàng trông rẻ (suy luận, chưa có nguồn).",
+  "Trang nhiều thông tin cần đọc kỹ: ba mẫu chỉ có 30-63 từ mỗi màn hình, nhồi thêm chữ sẽ rối.",
+  "Chuyện buồn hoặc nhạy cảm: giọng đùa phải đổi theo tâm trạng người đọc [5]."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Ghép trang từ các ô lớn, mỗi ô một ý và một màu, khe giữa các ô nhỏ và đều. Thấy ở 3/3 mẫu; poppi và starface chia 3 cột trên máy tính, feastables xếp khối ngang rộng.",
+   "why": "Ô rõ ràng giữ trật tự khi màu rất ồn.",
+   "example": {
+    "site": "poppi",
+    "tile": 2,
+    "at": 0.5,
+    "note": "Các ô sát nhau, mỗi ô một màu, một việc"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Xen ô ảnh sản phẩm với ô chỉ có chữ lớn hoặc hình vẽ; đừng để nhiều ô cùng kiểu đứng liền nhau. Thấy ở 2/3 mẫu (poppi, starface).",
+   "why": "Mắt có chỗ nghỉ và trang không thành danh sách hàng đều đều.",
+   "example": {
+    "site": "poppi",
+    "tile": 1,
+    "at": 0.8,
+    "note": "Ô chơi, ô lon, ô khẩu hiệu nghiêng đứng cạnh nhau"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng một font tiêu đề rất dày hoặc có dáng riêng, chữ thường đi kèm font đơn giản. feastables dùng Kanit độ đậm 900, có chữ tới 300px; starface dùng font tròn dày cỡ 28-36px; poppi dùng chữ có chân mập 60px.",
+   "why": "Chữ gánh một nửa phần cá tính, nên đổi font mặc định vào là trang mất chất.",
+   "example": {
+    "site": "feastables",
+    "tile": 4,
+    "at": 0.2,
+    "note": "Chữ nghiêng, rất dày, có viền, đè lên dòng bơ đậu phộng"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Lấy màu rực làm nền khối, không chỉ làm nút. Phần điểm ảnh màu rực đo được là 46% (starface), 58% (feastables), 81% (poppi).",
+   "why": "Diện tích màu là thứ tách style này khỏi trang bán hàng sáng chỉ có một màu nhấn.",
+   "example": {
+    "site": "starface",
+    "tile": 1,
+    "at": 0.4,
+    "note": "Vàng, xanh lá, hồng, xanh ngọc đều là nền ô"
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Kiểm tương phản từng cặp chữ và nền: chữ thường ít nhất 4,5:1, chữ lớn ít nhất 3:1. Đừng chép chữ vàng nhỏ trên nền hồng ở chân trang poppi, cặp này tính ra chỉ khoảng 3,6:1.",
+   "why": "Hai màu cùng rực đặt cạnh nhau thường khó đọc dù nhìn rất nổi.",
+   "example": {
+    "site": "poppi",
+    "tile": 4,
+    "at": 0.4,
+    "note": "Danh sách liên kết chữ vàng nhỏ trên nền hồng"
+   },
+   "basis": "both",
+   "sources": [
+    6
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Giữ mỗi ô một ý và chừa nền màu trống quanh nó. Các mẫu có 30 đến 63 từ trên mỗi màn hình.",
+   "why": "Khoảng trống ở đây là màu chứ không phải trắng, nhưng vẫn cần có.",
+   "example": {
+    "site": "poppi",
+    "tile": 2,
+    "at": 0.55,
+    "note": "Ô xanh cao chỉ có một câu, dãy logo và một nút"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Chụp sản phẩm to, sáng, trên nền màu rực; thêm đạo cụ như trái cây, ngôi sao. Thấy ở 3/3 mẫu. Chọn màu nền theo một cách: cùng họ màu với vị như poppi, hoặc tương phản mạnh với vỏ hộp như nhiều ô của starface.",
+   "why": "Nền rực làm món hàng nổi; khi màu nền đi theo vị, khách nhận ra từng loại mà chưa cần đọc.",
+   "example": {
+    "site": "poppi",
+    "tile": 2,
+    "at": 0.8,
+    "note": "Lon hồng trên nền hồng với chanh và dâu"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Bo góc ô và cho nút một nét riêng, rồi dùng nút đó trên cả trang. starface bo ô 24-26px, nút trắng vuông viền 1px; poppi dùng nút tròn đầu viền 2px; feastables dùng nút bo 8px viền 4px.",
+   "why": "Mỗi hãng một kiểu nút, nhưng trong một trang thì phải thống nhất.",
+   "example": {
+    "site": "starface",
+    "tile": 1,
+    "at": 0.53,
+    "note": "Nút trắng gắn liền giá, lặp lại ở các ô sản phẩm"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Chỉ cho một thứ chạy trong một màn hình, ví dụ dải chữ. Dải chữ chạy đo thấy ở 2/3 mẫu (poppi, feastables).",
+   "why": "Vật động kéo mắt khỏi nút mua, và gặp lại nhiều lần sẽ thành vật cản.",
+   "example": {
+    "site": "feastables",
+    "tile": 2,
+    "at": 0.8,
+    "note": "Dải tên cửa hàng chạy ngang; ảnh tĩnh chỉ cho thấy vị trí"
+   },
+   "basis": "both",
+   "sources": [
+    7
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết câu rất ngắn, thân mật, có chút đùa, rồi vẫn nói rõ món hàng là gì. starface và phần lớn poppi viết bằng chữ thường, feastables viết phần lớn chữ hoa (83%).",
+   "why": "Giọng nói phải khớp với hình; câu quảng cáo chung chung làm trang trông giả.",
+   "example": {
+    "site": "starface",
+    "tile": 2,
+    "at": 0.38,
+    "note": "Nhân vật Big Yellow tự giới thiệu như nhắn tin"
+   },
+   "basis": "both",
+   "sources": [
+    5,
+    8
+   ]
+  }
+ ],
+ "mistakes": [
+  "Giữ trang trắng rồi chỉ tô màu cho nút.",
+  "Dùng quá nhiều màu mà không gắn màu nào với sản phẩm nào.",
+  "Rải nhãn dán khắp nơi, che cả tên và giá.",
+  "Lấy đồ Giáng sinh trên poppi và feastables làm quy tắc.",
+  "Đùa ở chỗ khách cần thông tin nghiêm túc như thành phần, đổi trả."
+ ],
+ "slop": "Bản AI lười hay dùng nền chuyển tím sang hồng, thẻ trắng bo tròn, biểu tượng cảm xúc và câu kiểu \"Unleash the fun\". Thứ thiếu là lý do: màu không đến từ sản phẩm, hình không phải của hãng. Hãy lấy màu từ từng loại hàng, vẽ hoặc dùng một hình riêng của khách và viết câu mà chỉ hãng đó mới nói.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Dopamine Design: The Psychology of Vibrant Packaging (Plastics Engineering, 2025; tác giả thuộc công ty thiết kế bao bì)",
+   "url": "https://www.plasticsengineering.org/2025/08/dopamine-design-the-psychology-of-vibrant-packaging-008679/",
+   "viewed": "2026-12-24",
+   "says": "Màu rực, họa tiết mạnh, chữ đậm, gắn với sau đại dịch và Gen Z; có nói màu nâng tâm trạng nhưng không dẫn nghiên cứu nào."
+  },
+  {
+   "n": 2,
+   "title": "Aesthetic Spectrum (Ecwid, tài liệu của bên bán nền tảng)",
+   "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
+   "viewed": "2026-12-24",
+   "says": "Playful Post-Internet: màu tươi, hình vui, chữ thoải mái, tranh, nhãn dán; dùng cho đồ chơi, chăm sóc da có cá tính, hãng trẻ."
+  },
+  {
+   "n": 3,
+   "title": "Starface founder interview (MECCA)",
+   "url": "https://www.mecca.com/en-au/mecca-memo/skin/starface-founder-interview/",
+   "viewed": "2026-12-24",
+   "says": "Lúc mới ra, bao bì chăm sóc da phần lớn trắng và xám; Starface là điểm sáng vàng có mặt cười giữa thế giới kiểu y tế."
+  },
+  {
+   "n": 4,
+   "title": "The 2027 DIELINE Trend Report",
+   "url": "https://thedieline.com/dielines-2027-trend-report/",
+   "viewed": "2026-12-24",
+   "says": "Xu hướng 10 dẫn lời Alex Center muốn đi qua thời nhận diện tươi, nhiều màu; xu hướng 5 nói về hình ngộ nghĩnh. Phần cuối bài chưa đọc."
+  },
+  {
+   "n": 5,
+   "title": "The Four Dimensions of Tone of Voice (NN/g)",
+   "url": "https://www.nngroup.com/articles/tone-of-voice-dimensions/",
+   "viewed": "2026-12-24",
+   "says": "Giữ cá tính hãng ổn định nhưng đổi giọng theo tâm trạng người đọc và chủ đề. Đọc bản lưu data/sources/nng-tone.txt."
+  },
+  {
+   "n": 6,
+   "title": "Text Over Images (NN/g)",
+   "url": "https://www.nngroup.com/articles/text-over-images/",
+   "viewed": "2026-12-24",
+   "says": "Chữ trên ảnh cần tương phản ít nhất 4,5:1, chữ lớn 3:1; có thể phủ lớp tối, làm mờ một phần ảnh và phải thử với tấm ảnh xấu nhất."
+  },
+  {
+   "n": 7,
+   "title": "Animation for Attention and Comprehension (NN/g)",
+   "url": "https://www.nngroup.com/articles/animation-usability/",
+   "viewed": "2026-12-24",
+   "says": "Chuyển động phải có mục đích và dùng dè sẻn; thứ động ở rìa mắt kéo sự chú ý; chuyển động gặp lại nhiều lần thành vật cản; hiện mờ dần ít gây phân tâm hơn trượt vị trí."
+  },
+  {
+   "n": 8,
+   "title": "Starface brand worldbuilding (Wix Studio, blog của bên bán công cụ làm web)",
+   "url": "https://www.wix.com/studio/blog/futurewise-starface-brand-worldbuilding",
+   "viewed": "2026-12-24",
+   "says": "Bảng màu vàng tươi, nét Y2K và nhân vật Big Yellow có giọng nói riêng; bài không mô tả bố cục web."
+  }
+ ]
+}

@@ -1,0 +1,211 @@
+{
+ "id": "experimental",
+ "stands": "weak",
+ "standsWhy": "Đây là một thái độ (cố ý phá quy tắc) hơn là một hình dạng chung, nên các trang cùng nhóm ít giống nhau. Vẫn có vài dấu hiệu nhìn thấy như chồng lớp, màu rực phủ kín, chữ làm hình, nhưng thực chất chỉ txtbooks là mẫu rõ; malaproject được chính các bài viết về nó gọi là hoài niệm thập niên 1990.",
+ "intro": "Phá cách là trang cố ý làm sai những điều trang bán hàng thường làm đúng: chữ đè lên ảnh, màu chọi nhau, mỗi đoạn một kiểu. Người xem thấy bất ngờ, buồn cười hoặc hơi choáng, và nhớ rằng có người thật đứng sau trang. Dấu hiệu tách nó khỏi ba style gần nhất: các lớp chồng lên nhau và màu rực phủ mảng lớn, trong khi thô mộc thì trần, thô mộc mới thì ngăn nắp, còn web cũ thì có đồ vật máy tính.",
+ "origin": "Trước khi có trên web, cách làm này đã gây tranh cãi trong thiết kế in. Năm 1993, Steven Heller viết bài \"Cult of the ugly\" trên tạp chí Eye, tả lối xếp chồng những hình không hòa hợp và lấy ấn phẩm Output (1992) của sinh viên Cranbrook làm ví dụ [2]. Năm 2017, NN/g gọi phiên bản trên web là antidesign và tách nó khỏi brutalism: antidesign cố ý xấu, rối, khó dùng [1]. Nhóm TXTbooks, chủ trang mẫu, tự nói về việc \"cố tình xấu một cách tự tin\" [3]. Danh mục phong cách store của Ecwid gộp phá cách với brutalism làm một và nêu chính txtbooks làm ví dụ [6]; hồ sơ này theo cách tách của NN/g.",
+ "fits": [
+  "Nhà in nhỏ, zine (ấn phẩm tự làm), nghệ sĩ, nhóm nhạc, lễ hội: người xem đến để gặp cá tính.",
+  "Trang sự kiện hoặc chiến dịch ngắn ngày cần được bàn tán: NN/g ghi nhận trang gây sốc kéo được sự chú ý [1].",
+  "Sản phẩm giải trí, nơi lang thang trong trang cũng là một phần của cuộc chơi [1]."
+ ],
+ "avoid": [
+  "Store nhiều mặt hàng, khách cần tìm nhanh: NN/g cảnh báo antidesign sẽ phản tác dụng ngoài nhóm khán giả thiết kế, nghệ thuật và sản phẩm giải trí [1].",
+  "Trang thanh toán, tài khoản, hỗ trợ: sự rối làm người ta bỏ cuộc hoặc bấm nhầm (suy luận từ lời khuyên của NN/g).",
+  "Thương hiệu không có cá tính thật để nói: Heller coi cái xấu không có nội dung chỉ là kiểu cách rỗng [2]."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Cho ít nhất một lớp đè lên lớp khác ở chỗ gây chú ý, như chữ đè ảnh hoặc hình trôi trước chữ. Thấy ở 2/2 mẫu: chữ \"New\" rải và đè lên tên sách của txtbooks, bong bóng trôi trước chữ lớn của malaproject.",
+   "why": "Chồng lớp là dấu hiệu dễ thấy nhất tách style này khỏi thô mộc mới, nơi mọi ô nằm yên trong lưới.",
+   "example": {
+    "site": "txtbooks",
+    "tile": 1,
+    "at": 0.8,
+    "note": "Các chữ New màu xanh nằm lệch, đè lên nhau và đè lên tiêu đề trắng"
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Phá ở phần trình diễn, giữ trật tự ở phần mua hàng. txtbooks xếp sản phẩm thành hàng 4 cột, dưới mỗi món đều có tên, giá và nút giống nhau.",
+   "why": "NN/g khuyên đừng phá thứ bậc và điều hướng; khách vẫn phải mua được.",
+   "example": {
+    "site": "txtbooks",
+    "tile": 3,
+    "at": 0.7,
+    "note": "Bốn cuốn zine thẳng hàng, bốn nút Add to Cart cùng màu cùng chỗ"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Đổi hẳn không khí ở mỗi đoạn và cho các đoạn chạm thẳng vào nhau, không chừa dải trắng. txtbooks đi từ hồng sang ảnh đen, trời xanh, xanh ô liu, xanh ngọc, hồng tím rồi vàng. Thấy ở 1/2 mẫu, malaproject chỉ có một màn hình.",
+   "why": "Mỗi đoạn như một tờ rơi khác nhau nên người xem muốn cuộn tiếp.",
+   "example": {
+    "site": "txtbooks",
+    "tile": 4,
+    "at": 0.56,
+    "note": "Đường ranh cứng giữa nền xanh ngọc và nền hồng tím"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng chữ có hình dáng riêng và phóng thật to để chữ thành hình. txtbooks dùng font tự làm, tiêu đề 100-150px trong khi chữ thường 30px; malaproject vẽ chữ thư pháp chiếm khoảng 3/4 bề ngang màn hình.",
+   "why": "Chữ mang cá tính của trang; dùng font phổ biến thì chỉ còn lại màu mè.",
+   "example": {
+    "site": "malaproject",
+    "tile": "first-screen",
+    "at": 0.5,
+    "note": "Bốn chữ thư pháp đỏ là hình ảnh chính, không phải ảnh món ăn"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Phủ màu rực kín mảng lớn và đặt cạnh nhau những màu chọi nhau. Phần điểm ảnh màu rực đo được là 41% ở txtbooks và 61% ở malaproject, trong khi các mẫu của ba style kia đều từ 9% trở xuống.",
+   "why": "Màu ở đây tạo cú sốc và năng lượng, không chỉ để nhấn vài chỗ.",
+   "example": {
+    "site": "txtbooks",
+    "tile": 4,
+    "at": 0.53,
+    "note": "Nút đỏ chữ xanh ngọc nằm trên nền xanh ngọc, ngay cạnh nền hồng tím"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Lấp đầy màn hình bằng màu và hình, gần như không để nền trắng. Điểm ảnh gần trắng chỉ 3% ở txtbooks và 0% ở malaproject. Riêng đoạn cần đọc thì chừa lề, như đoạn Web Update của txtbooks.",
+   "why": "Khoảng trắng sạch làm dịu cú sốc; đoạn đọc dài thì vẫn cần yên.",
+   "example": {
+    "site": "txtbooks",
+    "tile": 5,
+    "at": 0.85,
+    "note": "Đoạn văn dài nằm giữa nền vàng, hai bên chừa lề rộng"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Dùng ảnh có chất tự làm hoặc bị xử lý: chụp nghiêng trên nền đất, lặp cùng một áp phích, ảnh mờ như băng hình. Tránh ảnh studio sạch. Thấy ở 2/2 mẫu, mỗi trang một cách.",
+   "why": "Ảnh quá sạch làm trang thành cửa hàng bình thường mặc áo màu.",
+   "example": {
+    "site": "txtbooks",
+    "tile": 3,
+    "at": 0.6,
+    "note": "Zine chụp nghiêng trên nhựa đường, lá cây, sỏi thay vì nền trắng"
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Khối và nút được phép lệch tông, nhưng nút mua phải có một màu cố định, nổi hơn mọi thứ quanh nó. txtbooks dùng cùng một xanh lá chói cho cả 9 nút mua.",
+   "why": "Khi xung quanh đã ồn, sự lặp lại là thứ duy nhất chỉ đường.",
+   "example": {
+    "site": "txtbooks",
+    "tile": 4,
+    "at": 0.36,
+    "note": "Nút xanh lá giữ nguyên dù nền đoạn này đã đổi sang xanh ngọc"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Nếu có hình hoặc chữ tự chạy quá 5 giây cạnh nội dung khác thì phải có nút dừng hoặc ẩn. Chỉ cho một thứ chuyển động nổi bật tại một thời điểm.",
+   "why": "NN/g nêu chuyển động thừa gây phân tâm là đặc điểm xấu của antidesign; W3C yêu cầu cho người xem dừng được. Vế \"một thứ tại một thời điểm\" là cách áp dụng của hồ sơ này, không phải lời của nguồn.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    1,
+    5
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết như người thật đang nói đùa, sai chính tả có chủ ý ở câu trình diễn, nhưng tên món, giá và nút mua thì viết bình thường. txtbooks: \"Available NOWWWWWW!\" bên cạnh \"Add to Cart\". Thấy ở 1/2 mẫu, malaproject viết lời bình thường bằng hai thứ tiếng.",
+   "why": "Giọng văn chứng minh sự lộn xộn là chủ ý; phần mua hàng vẫn phải rõ.",
+   "example": {
+    "site": "txtbooks",
+    "tile": 2,
+    "at": 0.17,
+    "note": "Nhãn Available NOWWWWWW! đè lên phần dưới của ảnh cuốn sách"
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  }
+ ],
+ "mistakes": [
+  "Rối ở mọi chỗ, kể cả menu và nút mua. txtbooks vui nhưng khu sản phẩm vẫn thẳng hàng.",
+  "Chép dáng vẻ mà không có lý do: đổi tên thương hiệu khác vào mà trang vẫn hợp thì chưa phải cá tính.",
+  "Đổ bóng đặc và xếp ô ngay ngắn: đó là thô mộc mới. Bỏ hết trang trí: đó là thô mộc. Dùng cửa sổ và font điểm ảnh: đó là hoài niệm web cũ.",
+  "Để chữ to tràn ra ngoài trên điện thoại: đo bản điện thoại của txtbooks thấy tràn ngang 890px.",
+  "Đặt chữ màu chói lên ảnh nhiều chi tiết rồi giấu thông tin quan trọng trong đó."
+ ],
+ "slop": "Bản AI lười là nền đen, chữ khổng lồ, chuyển màu tím hồng, vài khối xoay 3 độ và một dòng chữ chạy; nhìn ồn nhưng xếp ngay ngắn và không có câu đùa nào. Cách tránh: bắt đầu từ chất liệu thật của thương hiệu (chữ viết tay, bản in lỗi, câu cửa miệng, ảnh tự chụp), chọn một quy tắc để phá thật mạnh, rồi giữ phần mua hàng bình thường.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Brutalism and Antidesign, Kate Moran, NN/g (5/11/2017)",
+   "url": "https://www.nngroup.com/articles/brutalism-antidesign/",
+   "viewed": "2026-12-24",
+   "says": "Tách hai thứ hay bị gọi chung là brutalism: brutalism (thô, trần trụi, gợi web đầu thập niên 1990 như Craigslist, Drudge Report, link xanh và chữ đơn cách) và antidesign (cố ý xấu, rối, không có thứ bậc, màu gắt, chuyển động gây phân tâm). Khuyên giữ thứ bậc và điều hướng rõ; antidesign chỉ hợp khán giả làm thiết kế, nghệ thuật hoặc sản phẩm giải trí."
+  },
+  {
+   "n": 2,
+   "title": "Cult of the ugly, Steven Heller, tạp chí Eye số 9 (mùa hè 1993)",
+   "url": "https://www.eyemagazine.com/feature/article/cult-of-the-ugly",
+   "viewed": "2026-12-24",
+   "says": "Định nghĩa cái xấu là xếp chồng các hình không hòa hợp khiến thông điệp rối; lấy ấn phẩm Output (1992) của sinh viên Cranbrook làm ví dụ; nhắc ảnh chồng lớp, hình độ phân giải thấp, trộn nhiều kiểu chữ; chấp nhận cái xấu khi nó là tiếng nói của một văn hóa khác, phê phán khi nó chỉ là kiểu cách."
+  },
+  {
+   "n": 3,
+   "title": "'Intentionally Bad in a Confident way': the Work and Play of TXTBooks, Somnath Bhatt, AIGA Eye on Design (14/1/2021)",
+   "url": "https://eyeondesign.aiga.org/intentionally-bad-in-a-confident-way-the-work-and-play-of-txtbooks/",
+   "viewed": "2026-12-24",
+   "says": "Thành viên nhóm nói họ nghĩ nhiều về việc cố tình xấu một cách tự tin, mục tiêu là làm trò đùa ngớ ngẩn và dự án yêu thích với nhiều người. Bài không nói về thiết kế trang web hay chữ của họ."
+  },
+  {
+   "n": 4,
+   "title": "Dripping in nostalgia, restaurant MáLà Project's identity by Jingqi Fan, Ritupriya Basu, The Brand Identity (17/11/2023)",
+   "url": "https://the-brandidentity.com/project/jingqi-fans-brand-for-restaurant-m%C3%A1l%C3%A0-project-dripping-in-nostalgia-hurtles-us-back-to-the-90s",
+   "viewed": "2026-12-24",
+   "says": "Bộ nhận diện của Jingqi Fan đưa người xem về Trung Quốc thập niên 1990; chữ thư pháp do Guo Ming viết. Dùng để biết chữ lớn là thư pháp đặt riêng, và để thấy trang này là hoài niệm chứ không phải antidesign."
+  },
+  {
+   "n": 5,
+   "title": "Understanding SC 2.2.2: Pause, Stop, Hide, W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+   "viewed": "2026-12-24",
+   "says": "Nội dung tự chuyển động, kéo dài quá 5 giây và nằm cạnh nội dung khác thì phải có cách để người xem dừng hoặc ẩn, trừ khi chuyển động là phần thiết yếu."
+  },
+  {
+   "n": 6,
+   "title": "Bảng phong cách store của Ecwid by Lightspeed (blog hãng, chỉ dùng phụ)",
+   "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
+   "viewed": "2026-12-24",
+   "says": "Gộp brutalist, art-driven và experimental vào một nhóm: chữ thành vật thể, bố cục như cắt dán, cố ý lệch; nêu txtbooks.us làm ví dụ; hợp thời trang tiên phong và nhóm nghệ thuật."
+  }
+ ]
+}

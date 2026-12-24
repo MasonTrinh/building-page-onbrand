@@ -1,0 +1,235 @@
+{
+ "id": "oldweb",
+ "stands": "weak",
+ "standsWhy": "Dấu hiệu rất dễ nhận: font điểm ảnh, khung cửa sổ, nền lát họa tiết. Nhưng tên gọi đang gộp ba kiểu khác nhau: trang web thập niên 1990, màn hình máy tính cũ và Y2K bóng loáng; hai mẫu chỉ phủ hai kiểu đầu, và spacejam là trang gốc năm 1996 chứ không phải trang hoài niệm.",
+ "intro": "Hoài niệm web cũ dựng lại đồ vật của máy tính và trang web ngày xưa: cửa sổ có nút đóng, biểu tượng điểm ảnh, nền lặp họa tiết. Người xem thấy như mở lại một món đồ chơi cũ, muốn bấm thử từng thứ. Dấu hiệu tách nó khỏi ba style gần nhất: phải chỉ tay được vào ít nhất một đồ vật của máy tính cũ hoặc trang web cũ; chỉ có vẻ trơ trụi hoặc màu chói thì chưa đủ.",
+ "origin": "Giữa thập niên 1990, phần lớn web do người dùng tự làm; Olia Lialina gọi đó là \"vernacular web\" và tả nó rực rỡ, giàu có, cá nhân, chậm và luôn đang xây dựng [1]. Nền trời sao lát kín, ảnh GIF báo đang xây dựng và nhạc MIDI là những món bà ghi lại từ thời đó [2]. Ngay trong bài năm 2005, bà đã đoán khung trang và biển đang xây dựng sẽ quay lại như mốt hoài cổ [1]. Poolsuite (trước là Poolside FM) làm lại giao diện kiểu Mac thập niên 1990 vào năm 2019, và nhà thiết kế nói mục tiêu là đi xa hơn hoài niệm đơn thuần [3][4]. Y2K là nhánh khác, với chuyển màu, đồ bóng và thiết bị tròn mềm [5].",
+ "fits": [
+  "Nhạc, trò chơi, giải trí, cộng đồng: người xem có thời gian để nghịch, như Poolsuite.",
+  "Hàng thời trang, đồ uống, kem chống nắng nhắm người nhớ thập niên 1990: món đồ cũ kể chuyện thay lời quảng cáo.",
+  "Trang chiến dịch một màn hình, ít nội dung, nơi cả trang là một món đồ để khám phá."
+ ],
+ "avoid": [
+  "Store nhiều sản phẩm: cửa sổ và biểu tượng nhỏ tốn chỗ, khó lọc và so sánh hàng (suy luận từ 2 mẫu đều chỉ có một màn hình).",
+  "Khách lớn tuổi hoặc mắt kém: chữ điểm ảnh 10px của Poolsuite rất nhỏ.",
+  "Dịch vụ cần tin cậy như ngân hàng, y tế: vẻ cũ dễ bị hiểu là không ai chăm sóc (suy luận, chưa có số đo)."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Dựng trang như một màn hình hoặc một tấm bản đồ, không phải trang cuộn nhiều đoạn. poolsuite đặt một cửa sổ giữa màn hình với hàng biểu tượng ở đáy; spacejam xếp 11 hình quanh logo. Cả 2/2 mẫu chỉ cao đúng một màn hình 900px.",
+   "why": "Cấu trúc kiểu đồ vật mới tạo cảm giác quay về máy cũ; font cũ đặt trên trang cuộn hiện đại chỉ là lớp sơn.",
+   "example": {
+    "site": "poolsuite",
+    "tile": "first-screen",
+    "at": 0.5,
+    "note": "Một cửa sổ ở giữa, thanh trên cùng và hàng biểu tượng dưới đáy như màn hình máy tính"
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Giao mỗi nội dung cho một biểu tượng hoặc cửa sổ riêng, thay vì xếp thành các đoạn nối nhau. poolsuite có 9 biểu tượng, spacejam có 11 hình bấm được.",
+   "why": "Người xem khám phá bằng cách mở từng món, giống dùng máy tính cũ.",
+   "example": {
+    "site": "spacejam",
+    "tile": "first-screen",
+    "at": 0.38,
+    "note": "Mỗi hành tinh là một mục của trang, tên mục nằm ngay cạnh hình"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Phải có ít nhất một đồ vật cũ thấy rõ. Kiểu máy tính cũ (poolsuite): thanh tiêu đề có nút đóng, ô chọn, thanh âm lượng, đồng hồ góc màn hình. Kiểu trang web cũ (spacejam, không có cửa sổ nào): nền sao lát kín, hình vẽ làm nút. Nếu làm kiểu máy tính thì khung viền đen mảnh, góc bo nhỏ (hai khung của poolsuite bo 4px và 6px).",
+   "why": "Đây là dấu hiệu quyết định, tách style này khỏi thô mộc và phá cách.",
+   "example": {
+    "site": "poolsuite",
+    "tile": "first-screen",
+    "at": 0.77,
+    "note": "Các nút phát nhạc, ô chọn kênh và thanh âm lượng vẽ kiểu phần mềm cũ"
+   },
+   "basis": "both",
+   "sources": [
+    3,
+    6
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng font điểm ảnh ở đúng cỡ nhỏ của nó, hoặc font mặc định đời cũ như Times. poolsuite dùng 4 font kiểu điểm ảnh cỡ 10-16px; spacejam dùng Times 13px. Đoạn cần đọc lâu thì dùng font dễ đọc hơn.",
+   "why": "Chữ là dấu thời gian rõ nhất, nhưng font điểm ảnh rất mệt mắt khi đọc dài.",
+   "example": {
+    "site": "poolsuite",
+    "tile": "first-screen",
+    "at": 0.7,
+    "note": "Chữ Poolsuite: ON AIR có cạnh răng cưa của điểm ảnh"
+   },
+   "basis": "both",
+   "sources": [
+    6,
+    7
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Chọn một bảng màu hẹp theo một cỗ máy hoặc một thời cụ thể rồi giữ chặt. poolsuite: hồng phấn chiếm khoảng 63% màn hình, kem, đen, một nút xanh nhạt; spacejam: nền gần đen 89%, hình màu tươi, chữ vàng và đỏ.",
+   "why": "Máy cũ hiện được ít màu, nên bảng màu hẹp trông thật hơn bảng cầu vồng.",
+   "example": {
+    "site": "poolsuite",
+    "tile": "first-screen",
+    "at": 0.76,
+    "note": "Chỉ nút phát xanh nhạt và nút thêm nhạc hồng nổi lên giữa các ô kem"
+   },
+   "basis": "both",
+   "sources": [
+    6
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Để nền lộ nhiều quanh một cụm nội dung nhỏ nằm giữa, và lát nền bằng họa tiết lặp. Trên màn hình rộng 1440px, cụm nội dung chỉ chiếm khoảng 42% bề ngang ở poolsuite và 34% ở spacejam; nền là chấm nhỏ và sao lặp.",
+   "why": "Màn hình xưa nhỏ và nền lát là món đặc trưng của web cũ; nền trơn làm mất ngay cảm giác này.",
+   "example": {
+    "site": "spacejam",
+    "tile": "first-screen",
+    "at": 0.85,
+    "note": "Cùng một mảng sao lặp lại đều khắp nền"
+   },
+   "basis": "both",
+   "sources": [
+    2,
+    6
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Hạ chất lượng hình một cách có chủ ý: hiện ảnh qua lưới chấm, vẽ biểu tượng từng điểm ảnh, và dùng một cỡ biểu tượng cho cả trang. Không trộn ảnh chụp sắc nét hiện đại vào.",
+   "why": "Một tấm ảnh nét căng là đủ làm lộ rằng phần còn lại chỉ là hóa trang.",
+   "example": {
+    "site": "poolsuite",
+    "tile": "first-screen",
+    "at": 0.4,
+    "note": "Video thuyền buồm hiện qua lưới chấm đen, mép hình thô"
+   },
+   "basis": "both",
+   "sources": [
+    3,
+    7
+   ]
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Chuyển động nên bắt chước máy cũ, như màn hình khởi động bằng ký tự hoặc độ trễ khi đổi giao diện. Hình tự chạy quá 5 giây cạnh nội dung khác phải dừng được.",
+   "why": "Độ trễ nhỏ làm món đồ cũ có thật hơn; nhấp nháy mãi thì chỉ gây mệt.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    3,
+    8
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Gọi tên mục như đồ vật trong thế giới đó, và giữ vai đến từng chi tiết nhỏ. poolsuite ghi ngày năm 1997, đặt tên tệp St_Maarten.mp4, có Guestbook; spacejam gọi các mục là Jump Station, Lunar Tunes.",
+   "why": "Chi tiết chữ giữ người xem ở lại trong câu chuyện.",
+   "example": {
+    "site": "poolsuite",
+    "tile": "first-screen",
+    "at": 0.02,
+    "note": "Góc phải ghi THU 24 DEC 1997 dù trang được xem năm 2026"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Thêm một ý mới của thương hiệu vào món đồ cũ, đừng chép nguyên một hệ điều hành. poolsuite từng thay nút đóng bằng ly martini và dùng bảng màu riêng thay cho màu máy cũ.",
+   "why": "Nhà thiết kế của Poolsuite nói thử thách là đi xa hơn hoài niệm đơn thuần.",
+   "example": {
+    "site": "poolsuite",
+    "tile": "first-screen",
+    "at": 0.95,
+    "note": "Biểu tượng ly cocktail, kem chống nắng: đồ mùa hè vẽ bằng ngôn ngữ máy cũ"
+   },
+   "basis": "both",
+   "sources": [
+    3,
+    4
+   ]
+  }
+ ],
+ "mistakes": [
+  "Chỉ đổi sang font điểm ảnh còn bố cục vẫn là trang giới thiệu hiện đại.",
+  "Trộn ba thời: cửa sổ kiểu Mac, nền sao của trang cá nhân và crôm bóng Y2K trong cùng một màn hình.",
+  "Nhầm với thô mộc: cả hai gợi thập niên 1990, nhưng thô mộc là trang trống trơn (drudge), còn style này đầy đồ trang trí.",
+  "Nhầm với thô mộc mới: viền đen và cạnh dưới dày của nút poolsuite trông gần giống, nhưng font điểm ảnh và đồ vật phần mềm mới là thứ dẫn dắt.",
+  "Nhầm với phá cách: màu chói và chữ chồng nhau không đủ, phải có đồ vật máy tính hoặc web cũ.",
+  "Giữ luôn điểm yếu của đồ cũ: chữ 10px, chữ đỏ 13px trên nền sao như cuối trang spacejam."
+ ],
+ "slop": "Bản AI lười là nền chuyển màu tím hồng, lưới phát sáng, chữ kiểu trò chơi điện tử và một khung cửa sổ giả bọc quanh ba thẻ giới thiệu; nó gộp mọi thập niên thành một món \"retro\" chung chung. Cách tránh: chọn đúng một cỗ máy hoặc một kiểu trang và một năm cụ thể, tra ảnh thật của nó, rồi cho các đồ vật đó làm việc thật (nút đóng phải đóng được, biểu tượng phải mở ra nội dung).",
+ "sources": [
+  {
+   "n": 1,
+   "title": "A Vernacular Web, Olia Lialina (bài nói tháng 1/2005, bản mở rộng có hình)",
+   "url": "http://art.teleportacia.org/observation/vernacular/",
+   "viewed": "2026-12-24",
+   "says": "Tả web giữa thập niên 1990 là rực rỡ, giàu có, cá nhân, chậm và đang xây dựng; muốn giữ lại nhạc MIDI và ảnh GIF; đoán khung trang và biển đang xây dựng sẽ quay lại như mốt hoài cổ."
+  },
+  {
+   "n": 2,
+   "title": "Olia Lialina & Relics of the Lost Web, Teddy Blanks, Design Observer (1/9/2007)",
+   "url": "https://designobserver.com/olia-lialina-relics-of-the-lost-web",
+   "viewed": "2026-12-24",
+   "says": "Kể các món của web cũ trong nghiên cứu của Lialina: ảnh vũ trụ lát kín nền, ảnh GIF đang xây dựng, dấu đầu dòng lấp lánh, nhạc nền MIDI."
+  },
+  {
+   "n": 3,
+   "title": "Poolside FM, Communication Arts Webpicks",
+   "url": "https://www.commarts.com/webpicks/poolside-fm",
+   "viewed": "2026-12-24",
+   "says": "Nhà thiết kế Niek Dekker nói cảm hứng là hệ điều hành Mac thập niên 1990, thử thách là vượt khỏi hoài niệm đơn thuần; nhắc biểu tượng vẽ tay từng điểm ảnh, họa tiết chấm trong cửa sổ, màn hình khởi động bằng ký tự, độ trễ khi đổi giao diện, nút đóng hình ly martini."
+  },
+  {
+   "n": 4,
+   "title": "Get in loser we're going Poolside, Lucy Bourton, It's Nice That (26/7/2019)",
+   "url": "https://www.itsnicethat.com/articles/poolside-fm-digital-260719",
+   "viewed": "2026-12-24",
+   "says": "Bản làm lại năm 2019 lấy từ máy Mac thập niên 1990 thêm chất mùa hè; đề bài là tưởng tượng một hệ điều hành mới ra mắt nhưng vào năm 1999; có bảng màu riêng, sổ lưu bút. Đây là bản 2019, có thể khác bản đang chạy."
+  },
+  {
+   "n": 5,
+   "title": "Y2K Aesthetic, Consumer Aesthetics Research Institute (CARI)",
+   "url": "https://cari.institute/aesthetics/y2k-aesthetic",
+   "viewed": "2026-12-24",
+   "says": "Một câu mô tả: thời tương lai là quần da bó, phấn mắt bạc, quần áo bóng, chuyển màu và đồ điện tử tròn mềm; trang ghi đầu đến cuối thập niên 1990."
+  },
+  {
+   "n": 6,
+   "title": "Danh sách xu hướng thiết kế của daisyUI (hãng làm thư viện giao diện, chỉ dùng phụ)",
+   "url": "https://trends.daisyui.com/",
+   "viewed": "2026-12-24",
+   "says": "Tách riêng Brutalism, Neubrutalism, Web 1.0 / Webcore (nền lát, nút vát cạnh, link gạch chân, ảnh GIF, bộ đếm), Retro Computing (font điểm ảnh, khung cửa sổ, ít màu) và Y2K (crôm bóng, nhựa trong, chuyển màu kim loại)."
+  },
+  {
+   "n": 7,
+   "title": "Y2K Aesthetic for Web Design, Webflow (blog hãng, chỉ dùng phụ)",
+   "url": "https://webflow.com/blog/y2k-aesthetic",
+   "viewed": "2026-12-24",
+   "says": "Khuyên chỉ dùng font điểm ảnh cho tiêu đề, chữ đọc dùng font dễ đọc; chọn một kiểu biểu tượng và dùng thống nhất; tả Y2K là crôm, màu neon, nút bóng."
+  },
+  {
+   "n": 8,
+   "title": "Understanding SC 2.2.2: Pause, Stop, Hide, W3C",
+   "url": "https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide",
+   "viewed": "2026-12-24",
+   "says": "Nội dung tự chuyển động, kéo dài quá 5 giây và nằm cạnh nội dung khác thì phải có cách để người xem dừng hoặc ẩn, trừ khi chuyển động là phần thiết yếu."
+  }
+ ]
+}

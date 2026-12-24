@@ -1,0 +1,196 @@
+{
+ "id": "editorial",
+ "stands": "yes",
+ "standsWhy": "Ba tạp chí không liên quan nhau đều cho thấy cùng cách tổ chức: ảnh đi với tiêu đề và dòng chú thích, đường kẻ ngang chia mục, cỡ chữ chênh lệch rõ. Nhận ra bằng cách sắp xếp nội dung như báo in, không phải bằng loại chữ, vì Vogue dùng chữ không chân.",
+ "intro": "Kiểu tạp chí mang cách dàn trang của báo in lên web: có mục, tiêu đề, câu dẫn, chú thích, người viết. Người xem thấy như đang được mời đọc chứ không bị mời mua. Bán hàng cũng được, nhưng món hàng phải nằm trong một câu chuyện.",
+ "origin": "Cách dàn trang này lớn lên cùng tạp chí thời trang in. Alexey Brodovitch làm giám đốc mỹ thuật của Harper's Bazaar từ 1934 đến 1958; ông dàn chữ và ảnh trên cả hai trang mở, cắt ảnh táo bạo, đặt ảnh lệch và dùng nhiều khoảng trắng [1]. Cách làm đó về sau thành chuẩn chung của ngành tạp chí [1]. Ở thế hệ gần đây, Jop van Bennekom của Fantastic Man tả thiết kế của mình chỉ là một kiểu chữ rất cổ điển cộng nhiều đường kẻ [3].",
+ "fits": [
+  "Tạp chí, blog, trang nội dung: nhiều bài khác nhau cần thứ bậc rõ, và Tilda cũng xếp nhóm này là hợp nhất [4].",
+  "Thời trang, nội thất, ẩm thực có câu chuyện và ảnh riêng: có đủ chất liệu để kể.",
+  "Trang giới thiệu thương hiệu, trang bộ sưu tập, bài về người làm ra món hàng."
+ ],
+ "avoid": [
+  "Trang thanh toán, tra cứu, bảng giá: người dùng cần làm nhanh, không cần đọc.",
+  "Thương hiệu không có người viết và ảnh riêng: khung tạp chí mà nội dung rỗng thì lộ ngay.",
+  "Cửa hàng cần thấy nhiều món cùng lúc: ảnh lớn và câu dẫn đẩy sản phẩm xuống sâu. Trang kinfolk dài khoảng 14.570 px."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Cho các bài kích thước khác nhau theo độ quan trọng: một bài chính lớn hẳn, vài bài phụ nhỏ hơn đứng cạnh. Không xếp mọi bài thành các ô bằng nhau ngay từ đầu trang.",
+   "why": "Người biên tập nói với người đọc cái gì đáng xem trước bằng kích thước.",
+   "example": {
+    "site": "vogue",
+    "tile": 1,
+    "at": 0.7,
+    "note": "Ba cột: bài nhỏ bên trái, bài chính rộng ở giữa, danh sách tin nhỏ bên phải."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Bố cục",
+   "rule": "Đặt chữ và ảnh lệch nhau có chủ ý, coi cả chiều ngang màn hình như hai trang báo mở. Trên màn hình lớn có thể bắt đầu bằng hai cột không đều: cột trái rộng 2 phần, cột phải rộng 3 phần.",
+   "why": "Trang đôi lệch tạo nhịp đọc; đó là di sản của Brodovitch, và bài của Smashing chuyển nó sang web bằng tỷ lệ này.",
+   "example": {
+    "site": "fantasticman",
+    "tile": 4,
+    "at": 0.45,
+    "note": "Bìa hẹp bên trái, ảnh trang đôi rộng bên phải, bài viết chỉ chiếm nửa trái."
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    2
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Chia trang thành các mục có tên. Mỗi mục mở bằng tên mục và một đường kẻ ngang mảnh, sau đó đổi cách bày: lúc hàng ảnh, lúc một ảnh kín, lúc chỉ chữ (đường kẻ thấy ở 3 trên 3 mẫu).",
+   "why": "Đường kẻ và tên mục làm việc của mục lục, nên không cần khung hay màu nền.",
+   "example": {
+    "site": "kinfolk",
+    "tile": 2,
+    "at": 0.4,
+    "note": "\"Inside Issue Sixty-Two\", đường kẻ dài, \"View All\" bên phải, rồi hàng ảnh."
+   },
+   "basis": "both",
+   "sources": [
+    3
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Tạo chênh lệch cỡ chữ rõ: tiêu đề lớn nhất gấp khoảng 1,8 đến 4 lần chữ đọc (vogue 32 và 18 px, fantasticman 55 và 23 px, kinfolk 60 và 15 px). Độ đậm có thể giữ ở mức thường.",
+   "why": "Thứ bậc bằng cỡ chữ là thứ làm trang trông được biên tập.",
+   "example": {
+    "site": "kinfolk",
+    "tile": 3,
+    "at": 0.05,
+    "note": "Tiêu đề 60 px, chú thích ảnh bên dưới rất nhỏ."
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Chọn một họ chữ có cá tính làm giọng chính và dùng nó khắp nơi. Chữ có chân là phổ biến chứ không bắt buộc: thấy ở 2 trên 3 mẫu, còn vogue dùng chữ không chân.",
+   "why": "Độc giả nhận ra tạp chí qua kiểu chữ trước cả logo.",
+   "example": {
+    "site": "fantasticman",
+    "tile": "first-screen",
+    "at": 0.11,
+    "note": "Tên báo chạy hết chiều ngang, cùng họ chữ với mọi dòng khác trên trang."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Nền trắng, chữ đen, để ảnh mang màu. Nếu cần đổi không khí thì tô nền một mục bằng một màu rất nhạt.",
+   "why": "Trắng và gần trắng chiếm 50–75% diện tích ở 3 trên 3 mẫu; nền trung tính giúp nhiều ảnh khác màu sống chung.",
+   "example": {
+    "site": "kinfolk",
+    "tile": 3,
+    "at": 0.65,
+    "note": "Mục FREE PREVIEW nằm trên nền xanh xám nhạt, các mục khác nền trắng."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Để trống hẳn một bên hoặc quanh một ảnh nhỏ, đừng lấp cho đầy. Trống lệch một bên hay chừa đều quanh khối đều gặp trên mẫu.",
+   "why": "Khoảng trống là công cụ nhấn mạnh mà Brodovitch để lại cho nghề làm báo.",
+   "example": {
+    "site": "fantasticman",
+    "tile": 3,
+    "at": 0.5,
+    "note": "Danh sách tên nằm sát nửa trái, nửa phải để trắng hoàn toàn."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Dùng ảnh có tác giả, có người hoặc nơi chốn, nhiều tỷ lệ khác nhau, góc vuông. Luôn kèm chú thích: chuyên mục, tên, người chụp hoặc người viết.",
+   "why": "Dòng chú thích là dấu hiệu rẻ nhất và chắc nhất của báo chí; ảnh trơ trọi thì thành ảnh quảng cáo.",
+   "example": {
+    "site": "fantasticman",
+    "tile": "first-screen",
+    "at": 0.94,
+    "note": "Góc trái dưới ghi tên người mẫu, số báo và người chụp."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Đường dẫn chủ yếu là tiêu đề bài và chữ nhỏ như \"View All\". Nút thật chỉ dành cho mua báo hoặc đăng ký: nền đen hoặc viền mảnh, góc 0–2 px, không bóng đổ (3 trên 3 mẫu).",
+   "why": "Nhiều nút làm trang thành trang bán hàng.",
+   "example": {
+    "site": "fantasticman",
+    "tile": 5,
+    "at": 0.67,
+    "note": "Nút Add to bag nhỏ, nền đen, góc vuông dưới từng số báo."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết tiêu đề như đặt tên bài, kèm một câu dẫn cụ thể về người hoặc việc. Ví dụ của kinfolk: \"Sheila Hicks. The celebrated textile artist on a life at the loom.\" Ghi tên người viết khi có.",
+   "why": "Câu dẫn cụ thể khiến người ta muốn đọc; khẩu hiệu thì không.",
+   "example": {
+    "site": "kinfolk",
+    "tile": 4,
+    "at": 0.09,
+    "note": "Ba bài, mỗi bài có chuyên mục, tên và một câu dẫn."
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Thay chữ có chân vào một trang bán hàng thường rồi gọi là tạp chí.",
+  "Chữ đặt lên ảnh rối nên không đọc được.",
+  "Bài nào cũng to như nhau, không có bài chính.",
+  "Bắt chước cả quảng cáo và mật độ tin của vogue: đó là nhu cầu kinh doanh của báo, không phải phong cách.",
+  "Trang quá dài mà không có tên mục để người đọc biết mình ở đâu."
+ ],
+ "slop": "Bản AI lười là nền kem, tiêu đề chữ có chân thật to với một từ in nghiêng, dòng chữ nhỏ viết hoa phía trên và số \"01, 02, 03\" vô nghĩa. Nó mặc áo tạp chí nhưng không có bài nào để đọc. Cách tránh: viết ít nhất ba tiêu đề và câu dẫn thật trước khi dàn trang, cho các bài kích thước khác nhau, và chỉ đánh số khi thật sự có số báo hay thứ tự.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "The Art Story: Alexey Brodovitch",
+   "url": "https://www.theartstory.org/artist/brodovitch-alexey/",
+   "viewed": "2026-12-24",
+   "says": "Giám đốc mỹ thuật Harper's Bazaar 1934–1958; dàn chữ và ảnh trên trang đôi, ảnh cắt và lệch tâm, nhiều khoảng trắng; cách làm thành chuẩn chung của ngành."
+  },
+  {
+   "n": 2,
+   "title": "Smashing Magazine: Inspired Design Decisions With Alexey Brodovitch (2019)",
+   "url": "https://smashingmagazine.com/2019/09/inspired-design-decisions-alexey-brodovitch",
+   "viewed": "2026-12-24",
+   "says": "Hướng dẫn đưa bố cục Brodovitch lên web: lưới ghép không đều, hai cột 2fr và 3fr trên màn hình lớn, coi hai nửa màn hình như trang đôi, chữ ôm theo hình."
+  },
+  {
+   "n": 3,
+   "title": "Eye Magazine: The alternative viewpoint (2018)",
+   "url": "https://eyemagazine.com/feature/article/the-alternative-viewpoint",
+   "viewed": "2026-12-24",
+   "says": "Jop van Bennekom tả thiết kế của mình là một kiểu chữ rất cổ điển cùng nhiều đường kẻ; chữ canh giữa và canh đều hai bên là nét riêng của Fantastic Man bản in."
+  },
+  {
+   "n": 4,
+   "title": "Tilda Education: các phong cách thiết kế web",
+   "url": "https://tilda.education/en/web-design-styles",
+   "viewed": "2026-12-24",
+   "says": "Bản lưu data/sources/tilda.txt. Bài của một hãng làm công cụ dựng web, không phải nghiên cứu. Tạp chí: tiêu đề lớn đi với chữ đọc nhỏ, ảnh mạnh, đường kẻ và trích dẫn; hợp tạp chí số, blog, trang tin."
+  }
+ ]
+}

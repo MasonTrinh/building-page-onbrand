@@ -3,6 +3,8 @@ import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import {scoreSite} from './score.mjs';
 
 const PROJECTS_FILE = 'data/projects.json';
+const KNOWLEDGE_DIR = 'knowledge/styles';
+const MAX_SHOT_HEIGHT = 7000;
 const LIBRARY_FILE = 'knowledge/style-list.vi.json';
 const SIGNS_FILE = 'knowledge/signs.json';
 
@@ -10,17 +12,26 @@ export function getAppData() {
   const library = readJson(LIBRARY_FILE);
   const signs = readJson(SIGNS_FILE);
   const projects = readJson(PROJECTS_FILE).map(project => getProject(project, library.keep, signs));
-  const siteIds = new Set([...library.keep, ...library.waiting].flatMap(style => style.pages).concat(projects.map(({id}) => id)));
+  const siteIds = new Set(library.keep.flatMap(style => [...style.pages, ...style.checkedOn]).concat(projects.map(({id}) => id)));
   const sites = Object.fromEntries([...siteIds].map(id => [id, getSite(id, library.names, projects)]));
-  return {version: getDataVersion(), styles: library.keep, waiting: library.waiting, signs, sites, projects};
+  const styles = library.keep.map(style => ({...style, knowledge: getKnowledge(style.id)}));
+  styles.flatMap(({knowledge}) => knowledge?.rules || []).forEach(({example}) => {
+    if (example) sites[example.site] ??= getSite(example.site, library.names, projects);
+  });
+  return {version: getDataVersion(), families: library.families, styles, waiting: library.waiting, signs, sites, projects};
 }
 
 // Changes when any store, capture, answer or style changes.
 export function getDataVersion() {
   const answerFiles = readdirSync('data/answers', {recursive: true}).filter(name => name.endsWith('.json')).map(name => `data/answers/${name}`);
   const shotFiles = readJson(PROJECTS_FILE).map(({id}) => `data/shots/${id}/measure.json`).filter(file => existsSync(file));
-  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles];
+  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles, ...readdirSync(KNOWLEDGE_DIR).map(name => `${KNOWLEDGE_DIR}/${name}`)];
   return `${files.map(file => statSync(file).mtimeMs).reduce((sum, time) => sum + time, 0)}-${files.length}`;
+}
+
+// Changes when the page itself changes, so the open tab can reload once.
+export function getAppVersion() {
+  return ['index.html', 'app.css', 'app.js'].map(name => statSync(`tools/app/${name}`).mtimeMs).join('-');
 }
 
 function readJson(path) {
@@ -32,6 +43,11 @@ function getProject(project, styles, signs) {
   const readers = ['a', 'b'].filter(scorer => existsSync(`data/answers/${project.id}/${scorer}.json`)).length;
   if (readers < 2) return {...project, state: 'reading', readers};
   return {...project, state: 'ready', facts: getFacts(project.id), ...scoreSite(project.id, styles, signs)};
+}
+
+function getKnowledge(styleId) {
+  const file = `${KNOWLEDGE_DIR}/${styleId}.json`;
+  return existsSync(file) ? readJson(file) : null;
 }
 
 function getFacts(id) {
@@ -47,8 +63,9 @@ function getFacts(id) {
 function getSite(id, names, projects) {
   const project = projects.find(item => item.id === id);
   const file = `data/shots/${id}/measure.json`;
-  const {finalUrl, viewedAt} = existsSync(file) ? readJson(file) : {finalUrl: project.url, viewedAt: ''};
-  return {name: names[id] || project?.name || id, url: finalUrl, day: viewedAt.slice(0, 10).split('-').reverse().join('/')};
+  const {finalUrl, viewedAt, viewports} = existsSync(file) ? readJson(file) : {finalUrl: project.url, viewedAt: ''};
+  const shotHeight = viewports ? Math.min(viewports.desktop.pageHeight, MAX_SHOT_HEIGHT) : null;
+  return {name: names[id] || project?.name || id, url: finalUrl, shotHeight, day: viewedAt.slice(0, 10).split('-').reverse().join('/')};
 }
 
 function getDistinctColors(topColors) {

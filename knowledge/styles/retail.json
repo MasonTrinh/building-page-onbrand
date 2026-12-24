@@ -1,0 +1,198 @@
+{
+ "id": "retail",
+ "stands": "no",
+ "standsWhy": "Ba mẫu chỉ chung cách xếp: ảnh lớn, các hàng thẻ lặp lại, giao diện đen trắng; chữ, nút và không khí thì khác hẳn nhau. Không tìm được nguồn thiết kế nào gọi đây là một style, nên nên coi là kiểu bố cục cửa hàng và cho phép kết quả \"không có style rõ\".",
+ "intro": "Đây là cách bày một cửa hàng nhiều sản phẩm: ảnh chiến dịch thật lớn ở trên, rồi các hàng ảnh và hàng sản phẩm lặp xuống dưới, giao diện đen trắng lùi ra sau. Người xem thấy hãng lớn, gọn, dễ lướt; cá tính đến từ ảnh và chữ riêng của từng hãng, không đến từ cách bày.",
+ "origin": "Chưa tìm được nguồn nào ghi nơi sinh, thời điểm hay tên chung của kiểu này; Ecwid chia 7 style cửa hàng và không có mục nào như vậy [1]. Xưởng Instrument kể họ được mời làm lại Nike.com \"hơn một thập kỷ trước\" và gom hệ thống số rời rạc của Nike về một ngôn ngữ hình ảnh chung, nhưng bài không nói gì về ảnh hay chữ [2]. Everlane từng là khách hàng của Emmett Shine, người góp phần tạo ra kiểu DTC [3], nên bản thân mẫu này cũng có gốc khác hai mẫu còn lại. Vì thiếu nguồn, các quy tắc dưới đây chủ yếu là quan sát trên 3 trang.",
+ "fits": [
+  "Hãng thời trang, giày, đồ thể thao có nhiều nhóm hàng: các hàng lặp lại giúp lướt nhanh nhiều nhóm.",
+  "Hãng đã nổi tiếng và có ảnh chiến dịch riêng: không cần giải thích nhiều, ảnh đủ tạo cảm xúc.",
+  "Trang chủ thay chiến dịch theo mùa: chỉ thay ảnh, khung giữ nguyên."
+ ],
+ "avoid": [
+  "Hãng không có ảnh chụp tốt: bỏ ảnh đi thì trang chỉ còn khung trống.",
+  "Hãng mới hoặc sản phẩm cần giải thích: kiểu này gần như không có chỗ cho lý do nên mua.",
+  "Cửa hàng chỉ vài món: các hàng lặp lại sẽ rỗng hoặc trùng nhau.",
+  "Khi khách hỏi \"style của tôi là gì\": đừng trả lời bằng tên này, vì nó không nói được hãng khác ai."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Mở trang bằng một ảnh hoặc video rộng hết màn hình, cao khoảng 680-850px trên màn hình 1440x900, chữ và lời mời mua đặt ngay trên ảnh. Thấy ở 3/3 mẫu.",
+   "why": "Ảnh chiến dịch là thứ duy nhất tạo cảm xúc nên phải được chỗ lớn nhất.",
+   "example": {
+    "site": "on",
+    "tile": "first-screen",
+    "at": 0.5,
+    "note": "Ảnh chạy từ mép này sang mép kia, chữ nằm góc dưới trái."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Bên dưới xếp ít nhất hai hàng thẻ cùng một khuôn (danh mục, hàng mới, câu chuyện), mỗi hàng có tên ngắn ở góc trên trái. Thấy ở 3/3 mẫu.",
+   "why": "Khuôn lặp lại giúp mắt lướt mà không phải học lại cách đọc.",
+   "example": {
+    "site": "nike",
+    "tile": 2,
+    "at": 0.5,
+    "note": "Hàng \"Trending\" rồi tới \"Holiday Gifts\" dùng đúng một khuôn thẻ."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Cho thấy độ rộng của cửa hàng ngay trên trang chủ: Baymard khuyên có mặt ít nhất 40% số loại hàng, bằng ảnh hoặc hình nhỏ.",
+   "why": "Người mới dựa vào trang chủ để đoán cửa hàng bán gì; thiếu thì họ tưởng không có và bỏ đi [4].",
+   "example": {
+    "site": "nike",
+    "tile": 4,
+    "at": 0.63,
+    "note": "Mười sáu hình nhỏ cho các dòng hàng, nằm gọn trong hai hàng."
+   },
+   "basis": "source",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Giao diện dùng một họ chữ không chân, tên hàng sản phẩm và giá để nhỏ (thân chữ đo được 14-16px ở 3/3 mẫu). Tiêu đề trên ảnh dùng chữ riêng của hãng: nike 76px rất đậm, on 50px đậm, everlane 40px viết hoa.",
+   "why": "Chữ nhỏ trung tính nhường chỗ cho ảnh, còn chữ tiêu đề là nơi hiếm hoi giữ được cá tính.",
+   "example": {
+    "site": "nike",
+    "tile": "first-screen",
+    "at": 0.66,
+    "note": "Dòng \"NEVER MISS A DAY\" dày và khít, khác hẳn chữ của menu."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Giao diện chỉ dùng đen, trắng, xám; màu đến từ ảnh. Màu rực chỉ chiếm 1-3% điểm ảnh ở 3/3 mẫu. Có thể thêm một dải màu hãng như everlane.",
+   "why": "Giao diện trung tính hợp với mọi ảnh chiến dịch.",
+   "example": {
+    "site": "on",
+    "tile": 3,
+    "at": 0.5,
+    "note": "Nền trắng, ô xám nhạt, chữ đen; chỉ nhãn \"BESTSELLER\" có màu."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Đặt các thẻ trong một hàng sát nhau (khe 3-24px) nhưng để khoảng trống lớn hơn hẳn giữa hai hàng. Khe ước lượng trên ảnh; khoảng trống lớn giữa các hàng thấy ở 2/3 mẫu (nike, on), còn everlane xếp sát.",
+   "why": "Khe hẹp gom các thẻ thành một nhóm, khoảng trống lớn báo sang nhóm mới.",
+   "example": {
+    "site": "nike",
+    "tile": 3,
+    "at": 0.75,
+    "note": "So khe giữa hai đôi giày với khoảng trắng phía trên \"Shop by Sport\"."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Tách hai loại ảnh: ảnh người mặc, vận động cho chiến dịch; ảnh sản phẩm trên nền xám nhạt giống hệt nhau cho hàng bán. Trong một hàng, mọi ảnh cùng tỉ lệ và cùng góc chụp. Thấy ở 3/3 mẫu.",
+   "why": "Ảnh chiến dịch gây cảm xúc, ảnh nền đều giúp so sánh món này với món kia.",
+   "example": {
+    "site": "on",
+    "tile": 3,
+    "at": 0.52,
+    "note": "Ba đôi giày cùng hướng, cùng cỡ, cùng nền xám."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Ảnh thẻ góc vuông hoặc bo rất nhẹ (0-4px), dưới thẻ sản phẩm chỉ có tên, một dòng phụ nếu cần và giá; để thẻ cuối lộ một phần để báo còn cuộn ngang. Thấy ở 3/3 mẫu, còn nút thì không thống nhất: nike và on dùng nút tròn đầu, everlane chỉ dùng chữ.",
+   "why": "Ít chi tiết thì ảnh nổi lên; thẻ bị cắt là lời nhắc cuộn tiếp.",
+   "example": {
+    "site": "nike",
+    "tile": 3,
+    "at": 0.5,
+    "note": "Tên, loại giày, giá; mép phải lộ thẻ thứ tư."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Nếu ảnh đầu trang tự chuyển: mỗi ảnh ít chữ đứng 5-7 giây, dừng khi rê chuột, ngừng hẳn khi người dùng tự bấm, và không tự chạy trên điện thoại. Đơn giản hơn thì bỏ tự chuyển, xếp các ảnh thành khối tĩnh.",
+   "why": "Chuyển nhanh quá thì không kịp đọc và dễ bấm nhầm [5].",
+   "example": {
+    "site": "nike",
+    "tile": "first-screen",
+    "at": 0.9,
+    "note": "Có nút tạm dừng, hai mũi tên và chấm báo vị trí."
+   },
+   "basis": "source",
+   "sources": [
+    5
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Mỗi ảnh chiến dịch chỉ một câu rất ngắn và một lời mời mua 1-3 từ (\"Shop\", \"Shop women's\"); tên hàng thì gọi thẳng (\"New arrivals\", \"Trending\"). Thấy ở 3/3 mẫu.",
+   "why": "Khách lướt nhanh, chữ chỉ cần chỉ đường.",
+   "example": {
+    "site": "on",
+    "tile": "first-screen",
+    "at": 0.82,
+    "note": "\"Best sellers\", một câu phụ, hai nút."
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Tưởng khung này tự nó là style rồi giao cho AI: kết quả là một cửa hàng không nhận ra của ai.",
+  "Đặt chữ trắng nhỏ lên ảnh sáng: ở nike dòng \"The Propulsive Pegasus 42\" gần như chìm vào nền.",
+  "Trộn ảnh sản phẩm khác nền, khác góc trong cùng một hàng.",
+  "Chỉ trưng một nhóm hàng đang khuyến mãi khiến khách tưởng cửa hàng chỉ bán nhóm đó."
+ ],
+ "slop": "Bản AI lười là ảnh mẫu có sẵn, tiêu đề \"New Collection\", bốn thẻ sản phẩm xám và nút đen, giống hệt một giao diện mẫu chưa sửa. Cách tránh: lấy ảnh thật và chữ tiêu đề thật của hãng trước, rồi mới xếp khung. Nếu che logo mà không đoán được hãng thì phải chọn thêm một style thật để dẫn hướng.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Aesthetic Spectrum (Ecwid, tài liệu của nhà cung cấp)",
+   "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
+   "viewed": "2026-12-24",
+   "says": "Liệt kê 7 style cửa hàng; không có mục nào mô tả kiểu ảnh lớn cộng các hàng lặp lại và giao diện trung tính."
+  },
+  {
+   "n": 2,
+   "title": "Nike Digital Design System (Instrument, xưởng làm dự án)",
+   "url": "https://www.instrument.com/work/nike-digital-design-system",
+   "viewed": "2026-12-24",
+   "says": "Nói xưởng được mời làm lại Nike.com hơn một thập kỷ trước và gom hệ thống số về một ngôn ngữ hình ảnh chung; không nói về ảnh hay chữ."
+  },
+  {
+   "n": 3,
+   "title": "Is the DTC brand aesthetic bad for business? (Retail Dive, 16/11/2020)",
+   "url": "https://www.retaildive.com/news/is-the-dtc-brand-aesthetic-bad-for-business/588062/",
+   "viewed": "2026-12-24",
+   "says": "Nêu Everlane trong số các hãng Emmett Shine từng làm việc cùng."
+  },
+  {
+   "n": 4,
+   "title": "Inferring product catalog from homepage (Baymard)",
+   "url": "https://baymard.com/research-articles/inferring-product-catalog-from-homepage",
+   "viewed": "2026-12-24",
+   "says": "Khách mới dựa vào trang chủ để đoán loại và độ rộng của cửa hàng; nên trưng ít nhất 40% số loại hàng; nên có ảnh hoặc hình nhỏ."
+  },
+  {
+   "n": 5,
+   "title": "Homepage carousel (Baymard)",
+   "url": "https://baymard.com/research-articles/homepage-carousel",
+   "viewed": "2026-12-24",
+   "says": "Ảnh tự chuyển: 5-7 giây cho ảnh ít chữ, dừng khi rê chuột, ngừng khi người dùng tự bấm, không tự chạy trên điện thoại; khối tĩnh là cách thay thế đơn giản và hiệu quả."
+  }
+ ]
+}

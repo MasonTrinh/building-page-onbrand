@@ -1,0 +1,240 @@
+{
+ "id": "softdark",
+ "stands": "yes",
+ "standsWhy": "Có tên gọi riêng và nhiều người viết độc lập mô tả cùng một nhóm dấu hiệu: nền gần đen, chữ xám trắng, giao diện phần mềm phát sáng nhẹ. Tuy vậy khung trang giống bản nền sáng, nên thứ làm nên style là ánh sáng trên nền tối chứ không phải bố cục.",
+ "intro": "Trang gần như đen, chữ trắng và xám, giao diện phần mềm hiện ra từ bóng tối với viền rất mảnh. Người xem thấy tập trung, chính xác, hơi cao cấp và 'dành cho dân trong nghề'.",
+ "origin": "Kiểu này mang tên hãng phần mềm quản lý công việc Linear [1]. Đầu năm 2023, nhà thiết kế Daryl Ginn gọi hiện tượng nhiều web bắt chước trang chủ năm 2022 của Linear là 'the Linear effect', với ba dấu hiệu: nền tối, dải màu mờ, chi tiết phát sáng [2]. LogRocket xem nó là nhánh phát triển từ thiết kế phẳng, thêm nền tối, chữ đậm và kính mờ [1]. Đến 2025, bài cập nhật của họ ghi nhận Linear đã bỏ bớt màu, còn chủ yếu đen trắng [1].",
+ "fits": [
+  "Công cụ cho lập trình viên, nhà thiết kế, người dùng chuyên sâu: linear và raycast đều nói với nhóm này.",
+  "Phần mềm có giao diện tối sẵn: ảnh sản phẩm hòa vào trang thay vì thành một ô đen lạc lõng.",
+  "Trang ra mắt, trang tính năng ngắn: ít chữ nên nền tối không gây mệt."
+ ],
+ "avoid": [
+  "Trang nhiều chữ nhỏ hoặc khách phổ thông: người mắt bình thường thường đọc tốt hơn trên nền sáng, chữ càng nhỏ càng rõ [3].",
+  "Cửa hàng thời trang, đồ ăn, đồ gia đình: không có giao diện phát sáng để làm nhân vật chính.",
+  "Hãng muốn khác biệt trong ngành phần mềm: chính người viết về trend này đã chê các trang trông như nhau [1][2].",
+  "Sản phẩm có giao diện nền trắng: ảnh chụp sẽ chói trên trang đen."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Màn hình đầu chỉ có một câu tiêu đề và cụm 1 đến 2 nút. Canh trái như linear hoặc canh giữa như raycast đều được, nhưng cả nội dung phải bám cùng một mép hoặc một trục.",
+   "why": "Nền tối làm mọi thứ sáng lên đều hút mắt, nên càng ít điểm sáng càng rõ.",
+   "example": {
+    "site": "linear",
+    "tile": "first-screen",
+    "at": 0.4,
+    "note": "Tiêu đề, nút và khung nội dung bám cùng mép trái"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Đi một chiều từ trên xuống: tiêu đề phần, rồi khung giao diện minh họa, lặp lại. Không xếp chữ và hình so le trái phải. Linear dùng đúng nhịp này; raycast đổi kiểu khối nhiều hơn.",
+   "why": "Mắt chỉ có một đường để đi, hợp với tinh thần thẳng và nhanh.",
+   "example": {
+    "site": "linear",
+    "tile": 4,
+    "at": 0.5,
+    "note": "Tiêu đề hai dòng, dưới là một khung chia hai ô"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng một họ chữ không chân, đậm vừa: 500 đến 600 cho phần lớn tiêu đề, chữ thường 15px ở 2 trên 2 trang tối. Cỡ chữ lớn nhất của câu chữ đo được là 72px (linear) và 64px (raycast), tiêu đề phần 24 đến 32px.",
+   "why": "Chữ trắng trên nền đen đã đủ nổi, không cần thật đậm hay thật nhiều cỡ.",
+   "example": {
+    "site": "raycast",
+    "tile": "first-screen",
+    "at": 0.4,
+    "note": "Tiêu đề 64px, đậm 600, chỉ bốn từ"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Viết tiêu đề phần thành hai câu cùng cỡ: câu đầu trắng, câu sau xám. Thấy ở nhiều phần của 2 trên 2 trang tối. Giữ câu xám đủ rõ: xám của linear trên nền gần đen đạt khoảng 6,1:1.",
+   "why": "Tạo hai mức nhấn chỉ bằng độ sáng, không cần thêm màu.",
+   "example": {
+    "site": "linear",
+    "tile": 2,
+    "at": 0.23,
+    "note": "'Build on a shared foundation.' trắng, câu sau xám"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Để nền gần đen chiếm gần trọn trang (điểm ảnh gần đen: linear 89%, raycast 90%), không dùng đen tuyệt đối. Thử pha màu của hãng với độ sáng 1 đến 10%.",
+   "why": "Gần đen có chút sắc hãng dịu hơn đen tuyệt đối và tạo cảm giác thuộc về thương hiệu.",
+   "example": {
+    "site": "linear",
+    "tile": 2,
+    "at": 0.8,
+    "note": "Nền gần đen, khối chỉ khác nền một chút"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Màu",
+   "rule": "Trong mỗi màn hình, dành màu rực cho một nơi: một hình mở đầu, biểu tượng nhỏ trong giao diện, hoặc một dãy thẻ như phần tiện ích của raycast. Nút chính là màu xám trắng, không cần màu nhấn; thấy ở 2 trên 2 trang tối.",
+   "why": "Khi phần còn lại tắt màu, một điểm màu đủ làm người xem nhớ.",
+   "example": {
+    "site": "raycast",
+    "tile": "first-screen",
+    "at": 0.55,
+    "note": "Dải đỏ là mảng màu lớn duy nhất của màn hình đầu, nút vẫn xám trắng"
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Để khoảng tối trống rộng giữa các phần. Linear đặt lề trên và dưới 128px cho các phần tính năng; mức chữ là 63 từ mỗi màn hình ở linear và 105 ở raycast.",
+   "why": "Khoảng tối thay cho đường kẻ và nền xen kẽ để tách các ý.",
+   "example": {
+    "site": "linear",
+    "tile": 5,
+    "at": 0.6,
+    "note": "Vùng tối trống trước 'A platform you can build on'"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Lấy giao diện tối thật của sản phẩm làm hình, cho mép mờ dần vào nền thay vì cắt thành ô vuông rõ. Đặt ít nhất một hình gần đầu trang; raycast mở bằng tranh trừu tượng rồi mới đến giao diện.",
+   "why": "Mép mờ làm sản phẩm như hiện ra từ trang, và người mua vẫn thấy đồ thật.",
+   "example": {
+    "site": "linear",
+    "tile": 1,
+    "at": 0.7,
+    "note": "Cửa sổ phần mềm tan dần vào nền ở phía dưới"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Tách khối bằng viền 1px chỉ sáng hơn nền một chút hoặc nền sáng hơn một bậc. Nếu nheo mắt mà thấy đường kẻ trước nội dung thì viền quá sáng.",
+   "why": "Cấu trúc nên được cảm thấy, không nên đập vào mắt.",
+   "example": {
+    "site": "linear",
+    "tile": 2,
+    "at": 0.65,
+    "note": "Khung ba ô, đường kẻ gần như chìm vào nền"
+   },
+   "basis": "both",
+   "sources": [
+    5,
+    6
+   ]
+  },
+  {
+   "part": "Chuyển động",
+   "rule": "Nếu có chuyển động, chọn một vệt sáng nhẹ chạy theo viền hoặc sau hình sản phẩm, không để mọi khối cùng phát sáng. Phần hiện dần khi cuộn để 100 đến 400 mili giây.",
+   "why": "Ánh sáng chuyển động là dấu hiệu riêng của kiểu này, nhưng nhiều quá thì mất điểm nhìn.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    2,
+    8
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết câu ngắn, chắc, nói việc người dùng làm được, không khoe tính từ. Phần lớn tiêu đề phần kết bằng dấu chấm như một lời khẳng định; thấy ở 2 trên 2 trang tối.",
+   "why": "Giọng gọn khớp với hình ảnh tập trung và chính xác.",
+   "example": {
+    "site": "raycast",
+    "tile": 1,
+    "at": 0.88,
+    "note": "'Take shortcuts, not detours.' kèm một câu xám"
+   },
+   "basis": "samples",
+   "sources": []
+  }
+ ],
+ "mistakes": [
+  "Đảo màu một trang sáng thành đen mà giữ nguyên ảnh giao diện trắng.",
+  "Chữ xám quá tối; chữ mờ dần chỉ hợp với phần trang trí trong ảnh, không hợp với nội dung phải đọc.",
+  "Khối nào cũng có viền phát sáng và dải màu tím.",
+  "Lạm dụng kính mờ (khối trong suốt làm nhòe phía sau) mà không kiểm tương phản chữ; chỉ nên dùng cho vài lớp nổi như thanh menu [7].",
+  "Lấy số đo của Linear làm chuẩn cho mọi hãng, bỏ qua màu và chữ của khách."
+ ],
+ "slop": "Bản lười: nền #000, quầng sáng tím xanh sau tiêu đề, chữ Inter có dải màu, lưới thẻ kính mờ và viền phát sáng khắp nơi. Đó chính là thứ Daryl Ginn chê: nheo mắt thì không phân biệt được các trang [2]. Tránh bằng một hình ảnh riêng của hãng (dải đỏ của raycast), giao diện thật và phần còn lại gần như im lặng. Hỏi trước: khách có lý do gì để dùng nền tối ngoài việc trông 'xịn'?",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Linear design: The SaaS design trend that's boring and bettering UI (LogRocket)",
+   "url": "https://blog.logrocket.com/ux-design/linear-design",
+   "viewed": "2026-12-24",
+   "says": "Blog của một hãng phần mềm, tác giả Daniel Schwarz, bản 6/2025. Gọi tên kiểu 'linear design' theo hãng Linear; liệt kê nền tối, chữ đậm, dải chuyển màu phức tạp, kính mờ, ít màu; khuyên đọc một chiều, không xếp so le, ít nút; khuyên không dùng đen 100%; nói gần như mọi web phần mềm đang giống nhau."
+  },
+  {
+   "n": 2,
+   "title": "The Linear effect (Daryl Ginn, bản tin Rectangle)",
+   "url": "https://rectangle.substack.com/p/the-linear-effect",
+   "viewed": "2026-12-24",
+   "says": "Bài ngày 10/1/2023 của một nhà thiết kế. Ba dấu hiệu của web giống Linear: nền tối, dải màu mờ nhẹ sau hình sản phẩm, chi tiết phát sáng có chuyển động. Nói trang Stripe năm 2020 là trang dẫn xu hướng trước đó. Chê rằng nheo mắt lại thì không phân biệt nổi bốn trang mẫu."
+  },
+  {
+   "n": 3,
+   "title": "Dark Mode vs. Light Mode (NN/g)",
+   "url": "https://www.nngroup.com/articles/dark-mode/",
+   "viewed": "2026-12-24",
+   "says": "Tổng hợp nghiên cứu: người mắt bình thường thường đọc tốt hơn với chữ tối trên nền sáng, chữ càng nhỏ càng rõ; không nên mặc định nền tối cho khách phổ thông; nên cho đổi chế độ."
+  },
+  {
+   "n": 4,
+   "title": "Baymard Institute: SaaS sites cần cho thấy giao diện thật",
+   "url": "https://baymard.com/blog/highlight-saas-ui",
+   "viewed": "2026-12-24",
+   "says": "Nghiên cứu với người dùng: 35% trang bán phần mềm không cho xem giao diện đủ; ảnh chụp thật tốt hơn hình trừu tượng; gợi ý ít nhất 3 ảnh giao diện ở trang chủ, đặt gần đầu trang; ảnh động GIF hiệu quả ngang ảnh tĩnh, đôi khi hơn."
+  },
+  {
+   "n": 5,
+   "title": "Behind the latest design refresh (Linear)",
+   "url": "https://linear.app/now/behind-the-latest-design-refresh",
+   "viewed": "2026-12-24",
+   "says": "Bài của chính Linear về giao diện ứng dụng, không phải về trang quảng bá: 'Structure should be felt not seen' (cấu trúc nên cảm thấy chứ không đập vào mắt); làm mờ thanh bên, giảm số biểu tượng, làm dịu đường kẻ; đổi xám ngả xanh sang xám ấm hơn, quá ấm thì trông đục."
+  },
+  {
+   "n": 6,
+   "title": "How we redesigned the Linear UI (Linear)",
+   "url": "https://linear.app/now/how-we-redesigned-the-linear-ui",
+   "viewed": "2026-12-24",
+   "says": "Bài của chính Linear về giao diện ứng dụng: bớt sắc xanh để trung tính hơn; mỗi bộ màu chỉ khai báo màu nền, màu nhấn và độ tương phản; dùng Inter Display cho tiêu đề, Inter cho chữ thường; các tầng nền khác nhau cho nền, khối, hộp thoại."
+  },
+  {
+   "n": 7,
+   "title": "Glassmorphism: Definition and Best Practices (NN/g)",
+   "url": "https://www.nngroup.com/articles/glassmorphism/",
+   "viewed": "2026-12-24",
+   "says": "Bản lưu ở data/sources/nng-glass.txt. Kính mờ là khối bán trong suốt làm nhòe thứ phía sau; phải kiểm tương phản chữ, làm nhòe nhiều hơn khi nền phức tạp, dùng dè sẻn."
+  },
+  {
+   "n": 8,
+   "title": "Scroll Fading 101 (NN/g)",
+   "url": "https://www.nngroup.com/articles/scroll-fading-101/",
+   "viewed": "2026-12-24",
+   "says": "Hiện dần khi cuộn: thử trong khoảng 100 đến 400 mili giây, không quá 500; mỗi phần chỉ chạy một lần; bỏ trên điện thoại; không kết hợp với việc chiếm quyền cuộn."
+  }
+ ]
+}

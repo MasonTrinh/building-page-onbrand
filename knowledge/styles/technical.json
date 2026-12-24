@@ -1,0 +1,179 @@
+{
+ "id": "technical",
+ "stands": "no",
+ "standsWhy": "Hai trang mẫu không cùng một style: nickfouquet là xưởng mũ thủ công dùng chữ máy đánh chữ như một cuốn sổ lưu trữ, còn nothing là hãng điện tử dùng chữ chấm và ảnh lớn. Chúng chỉ chung lớp chữ nhỏ kiểu nhãn máy, và không trang nào có bảng thông số trong phần đã chụp. Nên hạ xuống thành một 'lớp chi tiết' ghép được vào style khác.",
+ "intro": "Đây là một lớp chi tiết: nhãn chữ đều nét, đánh số, mã, ngày giờ và lưới lộ rõ, gợi cảm giác tài liệu kỹ thuật hoặc sổ kho. Người xem thấy chính xác, có hệ thống, hơi lạnh hoặc hơi hoài niệm tùy kiểu chữ.",
+ "origin": "Chữ đều nét (mọi ký tự rộng bằng nhau) sinh ra vì máy đánh chữ, sau này được dân lập trình dùng tiếp, nên nó vừa gợi giấy tờ cũ vừa gợi mã máy [1]. Có thể thấy hai sắc thái đó ở hai trang mẫu: nickfouquet nghiêng về giấy tờ cũ, nothing nghiêng về máy móc. Trong bán hàng, ecomm.design mô tả hãng túi DSPTCH dùng đen trắng, chữ đều nét và để lộ mã hàng, xem đó là cách gợi bảng thông số [2]. Adobe gọi một kiểu gần đó là 'Hyper Industrial' năm 2026, lấy cảm hứng từ bản vẽ kỹ thuật [3]. Chưa tìm được nguồn lịch sử thiết kế độc lập nào coi đây là một style web riêng.",
+ "fits": [
+  "Đồ có thông số thật đáng khoe: túi kỹ thuật, dụng cụ, thiết bị điện tử; mã và chất liệu ở đây là thông tin, không phải trang trí.",
+  "Thương hiệu kể chuyện quy trình hoặc bộ sưu tập có đánh số, như nickfouquet.",
+  "Khách sành, thích xem kỹ chi tiết."
+ ],
+ "avoid": [
+  "Trang có nhiều đoạn văn dài: chữ đều nét đọc chậm hơn chữ thường [4].",
+  "Đồ cho trẻ em, chăm sóc sức khỏe, đồ ăn: dễ tạo cảm giác lạnh.",
+  "Hãng không có mã, số liệu hay quy trình thật: nhãn sẽ thành đồ giả."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Căn chữ và ảnh theo một lưới cột thấy được, cho phép để trống hẳn một cột. Thấy rõ ở nickfouquet (1 trên 2 mẫu): ba cột ảnh sát nhau, chữ bám mép cột.",
+   "why": "Lưới lộ rõ tạo cảm giác tài liệu được sắp có hệ thống.",
+   "example": {
+    "site": "nickfouquet",
+    "tile": 1,
+    "at": 0.6,
+    "note": "Chữ ở cột một, ảnh ở cột hai, cột ba để trống"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Mở mỗi phần bằng một nhãn ngắn cùng một khuôn, ví dụ '--FEATURED COLLECTION', hoặc đánh số các bước. Nickfouquet làm đều cả trang; nothing dùng dòng nhãn chữ chấm trên tiêu đề ở vài phần.",
+   "why": "Nhãn lặp lại giúp người xem biết đang ở mục nào, như tra sổ.",
+   "example": {
+    "site": "nickfouquet",
+    "tile": 3,
+    "at": 0.08,
+    "note": "Nhãn '--SIGNATURE HATS' mở phần, bên dưới là danh sách đánh số"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Chữ",
+   "rule": "Dùng chữ đều nét, in hoa, cỡ nhỏ cho nhãn, menu, nút và mã; thấy ở 2 trên 2 mẫu. Đoạn đọc dài và tiêu đề nên dùng chữ thường như nothing, vốn chỉ để khoảng 7% chữ là kiểu đều nét.",
+   "why": "Chữ đều nét làm chậm việc đọc, nên hợp với mẩu ngắn hơn đoạn dài.",
+   "example": {
+    "site": "nothing",
+    "tile": 4,
+    "at": 0.3,
+    "note": "Nút 'READ THE INTERVIEW' đều nét, tiêu đề và mô tả thì không"
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Nếu muốn cả trang chỉ một cỡ chữ như nickfouquet (12px, cả tiêu đề), phải bù bằng ảnh lớn và khoảng trống, và kiểm lại độ dễ đọc. Đây là lựa chọn cực đoan, 1 trên 2 mẫu.",
+   "why": "Bỏ chênh lệch cỡ chữ thì thứ tự đọc phải do vị trí và ảnh gánh.",
+   "example": {
+    "site": "nickfouquet",
+    "tile": 2,
+    "at": 0.85,
+    "note": "Tên bộ sưu tập và đoạn mô tả cùng cỡ, ảnh dẫn mắt"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Giữ giao diện đen, trắng, xám; tối đa một màu nhấn cho thông báo hoặc giảm giá. Nothing dùng vàng ở dải thông báo; DSPTCH dùng đỏ cho giá giảm.",
+   "why": "Ít màu gợi giấy tờ kỹ thuật và để màu của sản phẩm nổi lên.",
+   "example": {
+    "site": "nothing",
+    "tile": "first-screen",
+    "at": 0.03,
+    "note": "Dải vàng là màu duy nhất của giao diện, còn lại đen trắng xám"
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Để chữ nhỏ thưa quanh ảnh, không dồn thành khối kín: nothing khoảng 28 từ mỗi màn hình, nickfouquet khoảng 72. Nếu cần bảng thông số dày, đặt nó thành một phần riêng.",
+   "why": "Chữ nhỏ mà dày thì thành khó đọc chứ không thành chính xác.",
+   "example": {
+    "site": "nickfouquet",
+    "tile": 5,
+    "at": 0.3,
+    "note": "Bảng tên, mùa và ngày đứng riêng giữa vùng trống"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Chụp cận chi tiết cấu tạo hoặc quy trình làm: cổng cắm, nút bấm, cuộn chỉ. Thấy ở 2 trên 2 mẫu.",
+   "why": "Lớp chữ kỹ thuật chỉ đáng tin khi ảnh cũng cho thấy cách món đồ được làm ra.",
+   "example": {
+    "site": "nothing",
+    "tile": 2,
+    "at": 0.45,
+    "note": "Cận cảnh nút TALK, cổng cắm và lưới loa"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Dùng góc vuông hoặc bo rất nhỏ, không bóng đổ, liên kết gạch chân. Đo được nút bo 4px và khối bo 8px ở nothing, khối góc vuông ở nickfouquet; cả 2 mẫu không có bóng.",
+   "why": "Khối phẳng và liên kết trần gợi biểu mẫu, nhãn máy.",
+   "example": {
+    "site": "nothing",
+    "tile": 3,
+    "at": 0.4,
+    "note": "Tên sản phẩm gạch chân kèm mũi tên nhỏ, không khung"
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Viết nhãn như ghi sổ: tên, số, mã, ngày, chất liệu. Mỗi mã hay con số phải là thông tin thật mà khách dùng được, như tên vải và mã hàng ở DSPTCH.",
+   "why": "Chi tiết thật tạo niềm tin; mã bịa thì khách trong nghề nhận ra ngay.",
+   "example": {
+    "site": "nickfouquet",
+    "tile": 5,
+    "at": 0.31,
+    "note": "Dòng ghi tên bộ sưu tập, mùa FW26 và ngày"
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  }
+ ],
+ "mistakes": [
+  "Đặt cả đoạn văn dài bằng chữ đều nét cỡ nhỏ.",
+  "Chữ nhãn xám quá nhạt; ở nickfouquet nhiều dòng rất mờ, không nên chép.",
+  "Rắc tọa độ, mã vạch, dấu cộng ở góc mà không có nghĩa.",
+  "Coi chữ đều nét là đủ để gọi tên style: graza, starface và raycast cũng có nhưng trông khác hẳn nhau."
+ ],
+ "slop": "Bản lười: nền đen, chữ đều nét xanh lá, tọa độ giả, 'SYS.01', đường kẻ và dấu cộng khắp nơi. Nhìn có vẻ kỹ thuật nhưng không nói gì về sản phẩm. Tránh bằng cách liệt kê trước các thông số thật của khách rồi mới thiết kế nhãn cho chúng; không có thông số thì bỏ lớp này.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Monospaced Fonts Glance in the Rearview Mirror, Then Look Towards the Future (AIGA Eye on Design)",
+   "url": "https://eyeondesign.aiga.org/monospaced-fonts-glance-in-the-rearview-mirror-then-look-towards-the-future/",
+   "viewed": "2026-12-24",
+   "says": "Angela Riechers, 10/5/2022. Chữ đều nét ra đời do yêu cầu cơ khí của máy đánh chữ, sau được dân lập trình dùng; vừa gợi hoài niệm vừa gợi mã máy."
+  },
+  {
+   "n": 2,
+   "title": "DSPTCH (ecomm.design)",
+   "url": "https://ecomm.design/site/dsptch/",
+   "viewed": "2026-12-24",
+   "says": "Bài phân tích một cửa hàng: đen trắng không màu nhấn, đỏ chỉ cho giá giảm, tiêu đề Trade Gothic Next, chữ thường IBM Plex Mono, để lộ mã hàng trên thẻ; tên vật liệu như Dyneema, X-PAC chỉ đọc qua tóm tắt tìm kiếm. DSPTCH không nằm trong bộ ảnh đã chụp."
+  },
+  {
+   "n": 3,
+   "title": "Hyper Industrial (Adobe Express)",
+   "url": "https://www.adobe.com/express/learn/blog/microtrends-hyper-industrial",
+   "viewed": "2026-12-24",
+   "says": "Blog hãng bán công cụ thiết kế, 29/7/2026, nguồn yếu: lưới, hình học, vạch đo, mũi tên, nhãn, lấy từ bản vẽ kỹ thuật."
+  },
+  {
+   "n": 4,
+   "title": "Monospaced Fonts (Communication Arts)",
+   "url": "https://www.commarts.com/columns/monospaced-fonts",
+   "viewed": "2026-12-24",
+   "says": "Allan Haley, trang không ghi ngày. Bề rộng cố định tạo khoảng cách không đều và cản trở việc đọc; kiểu cứng hơn thì gợi công nghiệp, kiểu máy đánh chữ gợi hoài niệm."
+  }
+ ]
+}

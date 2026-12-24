@@ -1,0 +1,193 @@
+{
+ "id": "luxury",
+ "stands": "weak",
+ "standsWhy": "Nhìn bằng mắt thì \"sang trọng kín đáo\" gần như là tối giản cộng thêm logo chữ hoa thưa và một tấm ảnh kín màn hình; phần lớn cảm giác sang đến từ ảnh, tên tuổi và giá. Bộ mẫu chỉ có một trang đúng kiểu (therow), nên đề xuất coi đây là một nhánh của tối giản cho tới khi có thêm mẫu.",
+ "intro": "Đây là kiểu trang của hàng giá cao không muốn khoe: gần như không bán hàng ngay ở trang chủ, chỉ một hình ảnh mạnh và chữ rất nhỏ. Người xem thấy khoảng cách, sự tự tin và cảm giác \"ai biết thì biết\". Lưu ý: nghiên cứu về trang chủ hàng xa xỉ lại tả một kiểu khác, nền tối hơn trang thường [1], nên \"sang trọng\" không phải một bộ mặt duy nhất.",
+ "origin": "\"Quiet luxury\" là cách ăn mặc và tiêu dùng dùng chất liệu tốt, dáng bền theo thời gian và không lộ logo [3]. Wikipedia lần gốc của nó về giới giàu châu Âu và Mỹ cuối thế kỷ 18, đầu thế kỷ 19, khi họ bỏ lối phô trương cung đình [3]. Jil Sander và Giorgio Armani thập niên 1980–1990 được xem là người đi trước; The Row nằm trong các ví dụ ngày nay [3]. Cụm từ này nổi lên thập niên 2020 cùng phim Succession và mạng xã hội, đến đầu 2024 đã bị xem là hết mốt [3]. Đây là khái niệm thời trang; chưa tìm được nguồn thiết kế nào định nghĩa nó thành một kiểu web với dấu hiệu rõ ràng, ngoài bài của hãng Ecwid [5].",
+ "fits": [
+  "Thời trang, trang sức, nội thất giá rất cao và khách đã biết tên thương hiệu: họ không cần được thuyết phục từ đầu.",
+  "Trang chủ hoặc trang mở bộ sưu tập, nơi mục đích là hình ảnh thương hiệu chứ không phải tìm hàng.",
+  "Thương hiệu bán chủ yếu ở cửa hàng hoặc qua nhân viên riêng: trang web để gợi quan tâm rồi dẫn tới người thật [2]."
+ ],
+ "avoid": [
+  "Thương hiệu mới hoặc giá phổ thông: khách chưa biết bạn là ai thì trang gần như không chữ chỉ gây khó hiểu.",
+  "Trang danh mục và trang sản phẩm: NN/g thấy khách hàng xa xỉ vẫn cần nhiều ảnh, chất liệu, kích thước và ít nhất một khoảng giá [2].",
+  "Trang cần khuyến mãi, đánh giá, so sánh: những thứ đó phá đúng cảm giác mà kiểu này sống nhờ vào."
+ ],
+ "rules": [
+  {
+   "part": "Bố cục",
+   "rule": "Màn hình đầu là một hình duy nhất, rộng hết màn hình, menu nằm ngang đè lên trên. Ở therow ảnh cao 810 px trên màn hình cao 900 px và là ảnh nội dung duy nhất của trang chủ.",
+   "why": "Nghiên cứu 81 trang chủ hàng xa xỉ cũng thấy khu vực chính lớn hoặc kín màn hình và menu ngang là điểm khác trang thường.",
+   "example": {
+    "site": "therow",
+    "tile": "first-screen",
+    "at": 0.4,
+    "note": "Một chân dung chiếm gần hết màn hình, không tiêu đề, không nút."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Trang chủ chỉ có rất ít phần. Therow có đúng hai: ảnh và chân trang, cả trang cao 1.090 px (thấy ở 1 trên 1 mẫu đúng kiểu).",
+   "why": "Bớt thành phần rõ rệt là một trong bốn điểm khác biệt của trang chủ hàng xa xỉ; bỏ bớt cũng nói rằng thương hiệu không cần mời chào.",
+   "example": {
+    "site": "therow",
+    "tile": 1,
+    "at": 0.8,
+    "note": "Hết ảnh là tới ngay chân trang."
+   },
+   "basis": "both",
+   "sources": [
+    1
+   ]
+  },
+  {
+   "part": "Chữ",
+   "rule": "Logo viết hoa, nét mảnh, chữ cách xa nhau, đặt giữa menu. Mọi chữ khác đều nhỏ, cỡ gần bằng nhau: ở therow chữ thường 10 px, chữ lớn nhất trang chỉ 13 px, một họ chữ không chân, độ đậm thường.",
+   "why": "Đây là dấu hiệu nhìn thấy rõ nhất để tách khỏi tối giản, nơi tiêu đề vẫn lên tới 24–47 px. Nhưng nó mới thấy ở một mẫu.",
+   "example": {
+    "site": "therow",
+    "tile": "first-screen",
+    "at": 0.07,
+    "note": "Chữ THE ROW thưa và mảnh, menu hai bên cỡ nhỏ bằng nhau."
+   },
+   "basis": "samples",
+   "sources": []
+  },
+  {
+   "part": "Màu",
+   "rule": "Chọn một trong hai hướng và giữ trọn trang. Hướng kín đáo: trắng, xám, đen, không màu nhấn (therow đo được 0% điểm ảnh màu rực). Hướng cổ điển: nền tối hơn trang bán hàng thường.",
+   "why": "Hai nguồn nói hai kiểu khác nhau: nghiên cứu năm 2013 thấy nền tối, còn mẫu ngày nay và Ecwid nghiêng về trung tính sáng. Trộn cả hai sẽ mất chất.",
+   "example": {
+    "site": "therow",
+    "tile": 1,
+    "at": 0.45,
+    "note": "Cả ảnh lẫn giao diện chỉ có xám, trắng và đen."
+   },
+   "basis": "both",
+   "sources": [
+    1,
+    5
+   ]
+  },
+  {
+   "part": "Khoảng trống",
+   "rule": "Để khoảng trống nằm cả bên trong ảnh: nền trơn quanh chủ thể, không đặt chữ quảng cáo lên đó.",
+   "why": "Người mua và người làm quảng cáo đều gắn khoảng trống rõ rệt với sự cao cấp, do thói quen văn hóa tạo ra.",
+   "example": {
+    "site": "therow",
+    "tile": "first-screen",
+    "at": 0.6,
+    "note": "Hai bên người mẫu là nền xám trơn, để trống hoàn toàn."
+   },
+   "basis": "both",
+   "sources": [
+    4
+   ]
+  },
+  {
+   "part": "Ảnh",
+   "rule": "Trang chủ dùng ảnh tạo không khí, chụp phòng chụp, ánh sáng có chủ ý. Nhưng trang sản phẩm phải có nhiều ảnh, gồm ảnh bên trong và ảnh đang mặc hoặc dùng.",
+   "why": "NN/g thấy khách mất 12 phút qua ba trang web chỉ để tìm ảnh chiếc túi được đeo trên người.",
+   "example": {
+    "site": "therow",
+    "tile": "first-screen",
+    "at": 0.35,
+    "note": "Ảnh đen trắng, một người, nền trơn, ánh sáng mềm."
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Khối và nút",
+   "rule": "Không dùng nút tô màu, khung, bóng đổ ở trang chủ; đường dẫn là chữ trơn. Ở menu, bộ lọc, giỏ hàng thì vẫn làm theo cách quen thuộc.",
+   "why": "Therow có 0 nút và 0 khung đo được, nhưng NN/g nhắc phải giữ phần chức năng dễ dùng, chỉ thử nghiệm ở phần giới thiệu.",
+   "example": {
+    "site": "therow",
+    "tile": 1,
+    "at": 0.86,
+    "note": "Ô nhận thư chỉ có một đường kẻ mảnh và dấu mũi tên."
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Lời văn",
+   "rule": "Gọi tên và dừng: \"Women\", \"Handbags\", \"Galerie\". Không dùng tính từ khoe sang. Tên dòng hàng riêng thì phải giải thích, và nên cho biết ít nhất một khoảng giá.",
+   "why": "Khách cao cấp vẫn cần hiểu mình đang xem gì; NN/g ghi lại cảnh bộ lọc \"Iconic\" của Louis Vuitton toàn tên dòng hàng không ai giải thích.",
+   "example": {
+    "site": "therow",
+    "tile": "first-screen",
+    "at": 0.07,
+    "note": "Menu toàn danh từ ngắn, không lời mời gọi."
+   },
+   "basis": "both",
+   "sources": [
+    2
+   ]
+  },
+  {
+   "part": "Nhịp trang",
+   "rule": "Không chen cửa sổ bật lên, ô hỏi ý kiến hay khung chat tự mở vào lúc khách đang xem hàng. Rà lỗi chính tả, đường dẫn hỏng và tốc độ tải trước khi đăng.",
+   "why": "Một khách của Cartier nói ô hỏi ý kiến khiến họ bớt coi trọng thương hiệu; lỗi nhỏ làm hỏng cảm giác chăm chút.",
+   "example": null,
+   "basis": "source",
+   "sources": [
+    2
+   ]
+  }
+ ],
+ "mistakes": [
+  "Tưởng chỉ cần nền đen, chữ vàng và chữ có chân là sang.",
+  "Làm chữ xám nhạt toàn viết hoa cho phần chính sách: NN/g thấy khách của Tom Ford rất khó đọc [2].",
+  "Giấu giá và thông tin để tỏ ra độc quyền. Khách thường tìm hiểu trên mạng trước khi ra cửa hàng [2].",
+  "Dùng kiểu này cho thương hiệu chưa ai biết: thiếu chữ thành thiếu thông tin.",
+  "Dùng ảnh kho cho hình lớn: kiểu này chỉ có một tấm ảnh, ảnh yếu là cả trang yếu."
+ ],
+ "slop": "Bản AI lười là nền đen hoặc kem, chữ có chân thật to, đường kẻ vàng và các câu như \"Timeless elegance\" hay \"Crafted for the few\". Nó nói về sự sang thay vì cho thấy. Cách tránh: bỏ hết tính từ, dùng một ảnh thật có chủ ý, để chữ nhỏ và ít, rồi dồn công vào trang sản phẩm đủ ảnh và thông số. Nếu bỏ logo đi mà trang trông như mọi trang tối giản khác thì nên gọi nó là tối giản.",
+ "sources": [
+  {
+   "n": 1,
+   "title": "Luxury web atmospherics: an examination of homepage design (Kluge và cộng sự, IJRDM, 2013)",
+   "url": "https://www.emerald.com/insight/content/doi/10.1108/IJRDM-01-2013-0013/full/html",
+   "viewed": "2026-12-24",
+   "says": "Chỉ đọc được phần tóm tắt, chưa đọc toàn văn. Xem 81 trang chủ hàng xa xỉ và hỏi chuyên gia; khác trang thường ở bốn điểm: nền tối hơn, khu vực chính lớn hơn hoặc kín màn hình, menu nằm ngang, ít thành phần hơn hẳn. Thí nghiệm trong phòng lab cho thấy kiểu trang này làm người xem thấy thương hiệu nổi bật và độc đáo hơn."
+  },
+  {
+   "n": 2,
+   "title": "NN/g: Applying Luxury Principles to Ecommerce Design (Kate Moran, 2022)",
+   "url": "https://www.nngroup.com/articles/luxury-principles-ecommerce-design/",
+   "viewed": "2026-12-24",
+   "says": "Quan sát người mua hàng xa xỉ: cần nhiều ảnh, chất liệu, kích thước, khoảng giá; giải thích tên riêng; không làm phiền (chuyện Cartier); chữ xám viết hoa của Tom Ford khó đọc; giữ phần chức năng dễ dùng; để web hỗ trợ quan hệ với nhân viên. Bài không cho danh sách dấu hiệu hình ảnh của \"kiểu sang trọng\"."
+  },
+  {
+   "n": 3,
+   "title": "Wikipedia: Quiet luxury",
+   "url": "https://en.wikipedia.org/wiki/Quiet_luxury",
+   "viewed": "2026-12-24",
+   "says": "Định nghĩa, gốc thế kỷ 18–19, Jil Sander và Armani là người đi trước, The Row là ví dụ, nổi lên thập niên 2020 và bị xem là hết mốt đầu 2024."
+  },
+  {
+   "n": 4,
+   "title": "EurekAlert: thông cáo về nghiên cứu khoảng trắng trong quảng cáo (Pracejus, Olsen, O'Guinn, Journal of Consumer Research, 2006)",
+   "url": "https://eurekalert.org/news-releases/802605",
+   "viewed": "2026-12-24",
+   "says": "Đọc thông cáo, chưa đọc bài gốc. Người làm quảng cáo và người mua đều gắn khoảng trắng rõ rệt với gu tinh tế và sự cao cấp; ý nghĩa này do lịch sử tạo ra (nghệ thuật tối giản, phong trào nghệ thuật doanh nghiệp cuối thập niên 1950), không phải tự nhiên mà có."
+  },
+  {
+   "n": 5,
+   "title": "Ecwid: mục Quiet Luxury Minimalism",
+   "url": "https://docs.ecwid.com/site-themes/dev-launch-site-themes/resources/aesthetic-spectrum",
+   "viewed": "2026-12-24",
+   "says": "Bản lưu data/sources/ecwid-spectrum.txt. Blog của hãng phần mềm bán hàng, nguồn yếu. Họ gộp thẳng sang trọng kín đáo vào tối giản: khoảng trống rộng, màu trung tính dịu, chữ kín đáo."
+  }
+ ]
+}
