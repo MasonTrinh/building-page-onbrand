@@ -46,6 +46,8 @@ export function measurePage() {
     sections: readSections(),
     animatedElements: visible.filter(el => getComputedStyle(el).animationName !== 'none').length,
     marquee: visible.some(el => /marquee|ticker/i.test(`${el.className} ${el.tagName}`)),
+    // A page with broken images is not valid evidence of a style; capture it again.
+    brokenImages: [...document.images].filter(image => image.complete && !image.naturalWidth && isVisible(image)).length,
     horizontalOverflow: document.documentElement.scrollWidth - innerWidth
   };
 

@@ -49,7 +49,8 @@ async function captureSite(browser, site) {
     await expandInnerScroller(page);
     await loadLazyContent(page);
     const hiddenOverlays = await hideOverlays(page);
-    await page.waitForTimeout(600);
+    await page.waitForTimeout(1200);
+    hiddenOverlays.push(...await hideOverlays(page)); // some popups open only after the first scroll
     const {width, height} = VIEWPORTS[viewportName];
     const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
     const shotHeight = Math.min(pageHeight, MAX_SHOT_HEIGHT);
@@ -93,9 +94,14 @@ async function loadLazyContent(page) {
   await page.evaluate(async maxHeight => {
     for (let y = 0; y < Math.min(document.documentElement.scrollHeight, maxHeight); y += 700) {
       window.scrollTo(0, y);
-      await new Promise(resolve => setTimeout(resolve, 120));
+      await new Promise(resolve => setTimeout(resolve, 180));
     }
     window.scrollTo(0, 0);
+    const pending = [...document.images].filter(image => !image.complete);
+    const loaded = Promise.all(pending.map(image => new Promise(resolve => {
+      image.onload = image.onerror = resolve;
+    })));
+    await Promise.race([loaded, new Promise(resolve => setTimeout(resolve, 5000))]);
   }, MAX_SHOT_HEIGHT);
   await page.waitForTimeout(700);
 }
@@ -104,26 +110,41 @@ async function loadLazyContent(page) {
 async function hideOverlays(page) {
   return page.evaluate(() => {
     const hidden = [];
-    const hide = element => {
-      hidden.push((element.id || element.className || element.tagName).toString().slice(0, 60));
-      element.style.setProperty('display', 'none', 'important');
-    };
-    const overlayName = /cookie|consent|onetrust|gdpr|privacy|popup|pop-up|modal|klaviyo|newsletter|overlay|geoloc|country-select|attentive|truste|usercentrics|didomi/i;
-    for (const element of document.querySelectorAll('body *')) {
+    const overlayName = /cookie|consent|onetrust|gdpr|popup|pop-up|modal|klaviyo|newsletter|overlay|backdrop|geoloc|attentive|truste|usercentrics|didomi|shopify-pc|chat/i;
+    const consentText = /cookies?\b|your privacy|tracking technolog/i;
+    for (const element of allElements(document.body)) {
       const style = getComputedStyle(element);
-      if (style.position !== 'fixed' || style.display === 'none' || style.visibility === 'hidden') continue;
+      if (style.display === 'none' || style.visibility === 'hidden') continue;
       const box = element.getBoundingClientRect();
+      if (!box.width || !box.height) continue;
       const share = (box.width * box.height) / (innerWidth * innerHeight);
-      const isTopBar = box.top <= 5 && box.height < 200;
-      const named = overlayName.test(`${element.id} ${element.className} ${element.getAttribute('aria-label') || ''}`);
-      if ((named && !isTopBar) || (share > 0.35 && Number(style.zIndex) > 10)) hide(element);
+      const name = `${element.id} ${element.className} ${element.getAttribute('aria-label') || ''}`;
+      const floats = style.position === 'fixed' || (style.position === 'absolute' && Number(style.zIndex) > 100);
+      const isDialog = element.matches('dialog[open], [role="dialog"], [aria-modal="true"]');
+      if (!floats && !isDialog && !overlayName.test(name)) continue; // reading text is slow, so only suspects are read
+      const asksConsent = share < 1.2 && consentText.test(element.innerText || '') && (element.innerText || '').length < 1500
+        && element.querySelectorAll('button, [role="button"]').length >= 1;
+      const isHeader = element.matches('header, nav') || Boolean(element.querySelector('header, nav'));
+      if (isHeader) continue;
+      if (floats && (overlayName.test(name) || asksConsent || (share > 0.35 && Number(style.zIndex) > 10))) hide(element, name);
+      else if (asksConsent && /cookie|consent/i.test(name)) hide(element, name);
+      else if (isDialog) hide(element, name);
     }
-    for (const dialog of document.querySelectorAll('dialog[open], [role="dialog"], [aria-modal="true"]')) hide(dialog);
     for (const root of [document.documentElement, document.body]) {
       root.style.setProperty('overflow', 'visible', 'important');
       if (getComputedStyle(root).position === 'fixed') root.style.setProperty('position', 'static', 'important');
     }
     return hidden;
+
+    function hide(element, name) {
+      hidden.push(name.trim().slice(0, 60) || element.tagName);
+      element.style.setProperty('display', 'none', 'important');
+    }
+
+    // Consent tools often live in a shadow root, which querySelectorAll does not enter.
+    function allElements(root) {
+      return [...root.querySelectorAll('*')].flatMap(el => el.shadowRoot ? [el, ...allElements(el.shadowRoot)] : [el]);
+    }
   });
 }
 
