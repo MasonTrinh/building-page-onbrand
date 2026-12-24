@@ -10,6 +10,7 @@ import {measurePixels} from './measure-pixels.mjs';
 const MAX_SHOT_HEIGHT = Number(process.env.MAX_SHOT_HEIGHT || 7000); // enough for the section rhythm; very long pages are cut and marked. A review of our own page raises it
 const SITE_TIMEOUT = 120000;
 const MAX_ATTEMPTS = 3;
+const MIN_HIDDEN_TEXT = 5; // texts still invisible after the whole page was scrolled once
 const [sitesFile, outDir, onlyIds] = process.argv.slice(2);
 
 async function main() {
@@ -55,6 +56,7 @@ async function captureSite(browser, site) {
     const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
     const shotHeight = Math.min(pageHeight, MAX_SHOT_HEIGHT);
     await page.screenshot({path: join(siteDir, `${viewportName}-top.jpg`), type: 'jpeg', quality: 82});
+    if (await countHiddenText(page) >= MIN_HIDDEN_TEXT) await stayAtEnd(page);
     const fullShot = await page.screenshot({
       path: join(siteDir, `${viewportName}-full.jpg`), type: 'jpeg', quality: 72,
       fullPage: true, clip: {x: 0, y: 0, width, height: shotHeight}
@@ -104,6 +106,30 @@ async function loadLazyContent(page) {
     await Promise.race([loaded, new Promise(resolve => setTimeout(resolve, 5000))]);
   }, MAX_SHOT_HEIGHT);
   await page.waitForTimeout(700);
+}
+
+// Text that takes up room but is fully transparent.
+async function countHiddenText(page) {
+  return page.evaluate(() => [...document.querySelectorAll('h1,h2,h3,p')].filter(element => {
+    if (!element.innerText.trim() || !element.offsetWidth) return false;
+    for (let node = element; node; node = node.parentElement) if (getComputedStyle(node).opacity < 0.1) return true;
+    return false;
+  }).length);
+}
+
+// Some sites hide every section again when it leaves the screen upwards. Scroll down slowly and shoot from the end,
+// with the floating header put back at the top of the page.
+async function stayAtEnd(page) {
+  await page.evaluate(async maxHeight => {
+    for (let y = 0; y < Math.min(document.documentElement.scrollHeight, maxHeight); y += 350) {
+      window.scrollTo(0, y);
+      await new Promise(resolve => setTimeout(resolve, 450));
+    }
+    document.querySelectorAll('body *').forEach(element => {
+      if (['fixed', 'sticky'].includes(getComputedStyle(element).position)) element.style.setProperty('position', 'absolute', 'important');
+    });
+  }, MAX_SHOT_HEIGHT);
+  await page.waitForTimeout(900);
 }
 
 // Hides cookie bars and popups instead of clicking them, so no consent is given on anyone's behalf.
