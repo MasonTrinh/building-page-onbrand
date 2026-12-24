@@ -24,6 +24,7 @@ function handle(request, response) {
   try {
     if (PAGE_FILES[pathname]) return sendFile(response, ...PAGE_FILES[pathname]);
     if (pathname.startsWith('/img/')) return sendShot(response, pathname);
+    if (pathname.startsWith('/page/')) return sendBuiltPage(response, pathname);
     if (pathname === '/api/data') return sendJson(response, 200, getAppData());
     if (pathname === '/api/version') return sendJson(response, 200, {version: getDataVersion(), appVersion: getAppVersion()});
     return sendJson(response, 404, {error: 'No such address.'});
@@ -39,6 +40,14 @@ function sendShot(response, pathname) {
   const file = `data/shots/${id}/${kind}.jpg`;
   if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No image.'});
   return sendFile(response, file, 'image/jpeg');
+}
+
+// Pages built for a store, kept in the gitignored output/ folder.
+function sendBuiltPage(response, pathname) {
+  const [, id] = pathname.match(/^\/page\/([a-z0-9-]+)$/) || [];
+  const file = `output/${id}/index.html`;
+  if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No page built yet.'});
+  return sendFile(response, file, 'text/html; charset=utf-8');
 }
 
 function sendFile(response, file, type) {
