@@ -55,7 +55,7 @@ function route() {
   else if (view === 'thu-vien') showLibrary();
   else if (view === 'cach-tinh') showMethod();
   else showTable();
-  showTop(view);
+  showTop(view, id);
 }
 
 function showTable() {
@@ -122,8 +122,7 @@ function showProject(project, styleId) {
   const opened = styleById[styleId] ? styleId : best.style;
   main.innerHTML = `<h1>${escapeHtml(site.name)} ${getVerdictTitle(project, style)}<span>Khớp ${best.percent}%${project.verdict ? '' : ', chưa đủ để kết luận'}.</span></h1>
 <div class="window store"><div class="toolbar"><p class="crumb"><a href="#/">Bảng khớp</a><i>›</i>${escapeHtml(site.name)}</p><div class="tabs"><button aria-pressed="true" data-shot="desktop-full">Máy tính</button><button aria-pressed="false" data-shot="mobile-top">Điện thoại</button></div><output></output><a class="pill" href="${site.url}" target="_blank" rel="noopener noreferrer">Mở web thật</a></div>
-<div class="panes"><nav class="stores" aria-label="Store khác">${projects.filter(({state}) => state === 'ready').map(item => `<a href="#/store/${item.id}" ${item === project ? 'aria-current="page"' : ''}>${icon(getLevel(item))}<span>${escapeHtml(sites[item.id].name)}</span></a>`).join('')}</nav>
-<div class="page" tabindex="0" aria-label="Ảnh chụp store"><div><img src="${shotUrl(project.id, 'desktop-full')}" alt="Trang chủ ${escapeHtml(site.name)}"></div></div>
+<div class="panes"><div class="page" tabindex="0" aria-label="Ảnh chụp store"><div><img src="${shotUrl(project.id, 'desktop-full')}" alt="Trang chủ ${escapeHtml(site.name)}"></div></div>
 <div class="results">${project.results.map(result => renderResult(project, result, result.style === opened)).join('')}</div></div></div>
 <section class="split"><h2>Vì sao ra kết luận này.<span>Dựa trên ảnh trang chủ ngày ${site.day}.</span></h2><div>${getReasons(project, best, style)}${getHigherNote(project, best)}${style.knowledge?.stands === 'yes' ? '' : `<p><strong>Style ${style.name} còn ít web mẫu</strong>, nên kết luận này yếu hơn các style khác.</p>`}</div></section>
 <section><h2>Đặt cạnh web mẫu.<span>Style ${style.name}.</span></h2><div class="cells four"><figure class="mine"><img src="${shotUrl(project.id)}" alt=""><figcaption><strong>${escapeHtml(site.name)}</strong></figcaption></figure>${style.pages.filter(id => id !== project.id).slice(0, 3).map(figure).join('')}</div></section>
@@ -210,7 +209,7 @@ function setUpViewer(project) {
     const top = y * image.clientHeight;
     image.insertAdjacentHTML('afterend', `<div class="spot" style="top:${top}px"><b>${escapeHtml(note)}</b></div>`);
     page.scrollTo({top: top - page.clientHeight / 3});
-    if (matchMedia('(max-width:1080px)').matches) page.scrollIntoView({block: 'center'});
+    if (matchMedia('(max-width:1180px)').matches) page.scrollIntoView({block: 'center'});
   });
 }
 
@@ -293,11 +292,32 @@ function showMethod() {
 <section class="split"><h2>Thêm một store</h2><div><p>Anh gửi link cho em trong Claude Code. Em chụp và đọc ảnh, bảng tự hiện từng bước rồi ra số.</p></div></section>`;
 }
 
-function showTop(view) {
+function showTop(view, id) {
+  const isLibrary = ['thu-vien', 'style'].includes(view);
   const link = (href, text, isOn) => `<a href="${href}" ${isOn ? 'aria-current="page"' : ''}>${text}</a>`;
   document.getElementById('top').innerHTML = `<a class="brand" href="#/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 11h8v8h-8z"/><path d="M11 1h8v8h-8zM1 11h8v8H1z" opacity=".35"/></svg>Style Map</a>
-<nav>${link('#/', 'Bảng khớp', !['thu-vien', 'style', 'cach-tinh'].includes(view))}${link('#/thu-vien', 'Thư viện style', ['thu-vien', 'style'].includes(view))}${link('#/cach-tinh', 'Cách tính', view === 'cach-tinh')}</nav><p class="live"><i></i><span id="clock"></span></p>`;
+<nav aria-label="Trang">${link('#/', 'Bảng khớp', !isLibrary && !['store', 'cach-tinh'].includes(view))}${link('#/thu-vien', 'Thư viện style', view === 'thu-vien')}${link('#/cach-tinh', 'Cách tính', view === 'cach-tinh')}</nav>
+<nav class="list" aria-label="${isLibrary ? 'Style' : 'Store'}">${isLibrary ? renderStyleLinks(id, link) : renderStoreLinks(id, link)}</nav><p class="live"><i></i><span id="clock"></span></p>`;
+  showOpenedLink();
   showClock();
+}
+
+// The style list is longer than the screen, so bring the opened one into view.
+function showOpenedLink() {
+  const menu = document.getElementById('top');
+  const opened = menu.querySelector('.list [aria-current]');
+  if (!opened?.offsetParent) return;
+  const box = opened.getBoundingClientRect();
+  if (box.top < 0 || box.bottom > menu.clientHeight - 60) menu.scrollTop += box.top - menu.clientHeight / 2;
+}
+
+function renderStoreLinks(openedId, link) {
+  const ready = projects.filter(({state}) => state === 'ready');
+  return `<h2>Store</h2>${ready.map(project => link(`#/store/${project.id}`, `${icon(getLevel(project))}<span>${escapeHtml(sites[project.id].name)}</span>`, project.id === openedId)).join('')}`;
+}
+
+function renderStyleLinks(openedId, link) {
+  return families.map(family => `<h2>${family.name}</h2>${styles.filter(style => style.family === family.id).map(style => link(`#/style/${style.id}`, `<span>${style.name}</span>`, style.id === openedId)).join('')}`).join('');
 }
 
 function showClock() {
