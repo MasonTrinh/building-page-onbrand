@@ -46,7 +46,7 @@ function toItem({title, handle, product_type: type, tags, published_at: publishe
     price: Math.min(...prices),
     priceTo: Math.max(...prices),
     isAvailable: variants.some(({available}) => available),
-    options: options.map(({name, values}) => ({name, values: values.slice(0, 12)})),
+    options: options.map(({name, values}) => ({name, values: values.slice(0, 60)})),
     images: images.slice(0, 4).map(({src, width, height}) => ({src, size: [width, height]}))
   };
 }
