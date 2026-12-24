@@ -10,6 +10,7 @@ const PAGE_FILES = {
   '/': ['tools/app/index.html', 'text/html; charset=utf-8'],
   '/app.css': ['tools/app/app.css', 'text/css; charset=utf-8'],
   '/product.js': ['tools/app/product.js', 'text/javascript; charset=utf-8'],
+  '/review.js': ['tools/app/review.js', 'text/javascript; charset=utf-8'],
   '/app.js': ['tools/app/app.js', 'text/javascript; charset=utf-8']
 };
 
@@ -26,6 +27,7 @@ function handle(request, response) {
     if (PAGE_FILES[pathname]) return sendFile(response, ...PAGE_FILES[pathname]);
     if (pathname.startsWith('/img/')) return sendShot(response, pathname);
     if (pathname.startsWith('/source/')) return sendSource(response, pathname);
+    if (pathname.startsWith('/review/')) return sendBlindPicture(response, pathname);
     if (pathname.startsWith('/product/')) return sendProduct(response, pathname);
     if (pathname === '/api/data') return sendJson(response, 200, getAppData());
     if (pathname === '/api/version') return sendJson(response, 200, {version: getDataVersion(), appVersion: getAppVersion()});
@@ -48,6 +50,14 @@ function sendShot(response, pathname) {
 function sendSource(response, pathname) {
   const [, id, name] = pathname.match(/^\/source\/([a-z0-9-]+)\/([\w-]+)\.jpg$/) || [];
   const file = `data/sources/${id}/thumbs/${name}.jpg`;
+  if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No image.'});
+  return sendFile(response, file, 'image/jpeg');
+}
+
+// The unnamed crops a reviewer had to sort into real and imitation.
+function sendBlindPicture(response, pathname) {
+  const [, id, round, name] = pathname.match(/^\/review\/([a-z0-9-]+)\/(\d+)\/(\d+)\.jpg$/) || [];
+  const file = `data/review/${id}/${round}/blind/${name}.jpg`;
   if (!id || !existsSync(file)) return sendJson(response, 404, {error: 'No image.'});
   return sendFile(response, file, 'image/jpeg');
 }

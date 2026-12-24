@@ -86,3 +86,33 @@ English, in the brand's own voice, short. Read `text.txt` first and match how th
 2. Open every one of those pictures with the Read tool. The checker does not see ugliness.
 3. Put your page beside `data/shots/<id>/desktop-full.jpg` and list the differences that break the illusion. Fix them. Repeat at least twice.
 4. Try the interaction with the keyboard in a real browser.
+5. When everything above passes, the page is still a draft. Run the review in `knowledge/review.md`: other agents check it, up to three rounds. The maker never writes a verdict on its own page.
+
+If the brand's own site uses a pale colour pair that fails the contrast check, list it in `products/<id>/loyalty-page/brand-pairs.json` as `[["rgb(text)", "rgb(background)"]]` (`"*"` for any background) and name it in the report. Only pairs measured on the real site belong there.
+
+## Mistakes reviewers keep finding
+
+Check these before the first round.
+
+Program:
+- Every reward and every way to earn is on the page. A social network missing from the brand's own footer may be left out; the report says so. Read the footer's link addresses in a browser: icon links have no text, so `text.txt` misses them.
+- "Each counts once" needs its exceptions: orders, reviews, and birthdays (once a year).
+- "3 orders" also says how much each order must be. A review says its minimum length.
+- A friend must be a new customer. State both sides' reward and the limit, and give a visible button that gets the link.
+- "Buy one, get one" says one must be bought. A gift choice names the gifts and shows them.
+- Levels say what they count and that they never drop. No reward is locked to a level unless the program says so.
+- No invented condition: duration of a session, free choice of product, no order needed.
+- "Best value" is compared with every reward, including a percentage on a large order.
+- Never show a point balance to a visitor who has not signed in.
+
+Words:
+- Say what to do on each network: follow, subscribe, like.
+- A heading names the section. It never describes the page's own effect.
+- "You both get something" is empty. Say what each side gets.
+
+Look:
+- Measure letter spacing and size of the real headings before building.
+- Copy the text rendering of the real site too: `-webkit-font-smoothing`, `font-variation-settings` (an `opsz` axis changes the letter spacing), `font-feature-settings`. Without them the right font looks heavier or tighter than the brand. Reviewers saw it on seven pages before it was measured.
+- Never name a font family after a CSS keyword such as `Serif`. Check that a saved font file holds the latin letters.
+- A cut-out picture ends where the object ends: no flat cut, no leftover shadow over text.
+- Text stays off the busy part of a photo at phone width too.

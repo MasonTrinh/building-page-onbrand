@@ -2,6 +2,7 @@
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import {parse} from 'node:path';
 import {scoreSite} from './score.mjs';
+import {getReview} from './review-data.mjs';
 
 const PROJECTS_FILE = 'data/projects.json';
 const PRODUCTS_FILE = 'products/products.json';
@@ -22,6 +23,7 @@ export function getAppData() {
   });
   const products = getProducts(library.keep, signs);
   products.forEach(({id, name, url}) => { sites[id] ??= getSite(id, library.names, [{id, name, url}]); });
+  products.flatMap(({name, review}) => (review?.rounds || []).map(({madeId}) => ({id: madeId, name}))).forEach(({id, name}) => { sites[id] ??= getSite(id, library.names, [{id, name, url: ''}]); });
   return {version: getDataVersion(), products, families: library.families, styles, dropped: library.dropped, signs, sites, projects};
 }
 
@@ -29,14 +31,15 @@ export function getAppData() {
 export function getDataVersion() {
   const answerFiles = readdirSync('data/answers', {recursive: true}).filter(name => name.endsWith('.json')).map(name => `data/answers/${name}`);
   const shotFiles = readJson(PROJECTS_FILE).map(({id}) => `data/shots/${id}/measure.json`).filter(file => existsSync(file));
+  const reviewFiles = existsSync('data/review') ? readdirSync('data/review', {recursive: true}).filter(name => name.endsWith('.json')).map(name => `data/review/${name}`) : [];
   const productFiles = readProducts().flatMap(({id, type}) => [`products/${id}/${type}/page-desktop.jpg`, `products/${id}/${type}/report.json`, `data/shots/${id}/measure.json`]).filter(file => existsSync(file));
-  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles, ...productFiles, ...[PRODUCTS_FILE].filter(file => existsSync(file)), ...readdirSync(KNOWLEDGE_DIR).map(name => `${KNOWLEDGE_DIR}/${name}`)];
+  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...reviewFiles, ...shotFiles, ...productFiles, ...[PRODUCTS_FILE].filter(file => existsSync(file)), ...readdirSync(KNOWLEDGE_DIR).map(name => `${KNOWLEDGE_DIR}/${name}`)];
   return `${files.map(file => statSync(file).mtimeMs).reduce((sum, time) => sum + time, 0)}-${files.length}`;
 }
 
 // Changes when the page itself changes, so the open tab can reload once.
 export function getAppVersion() {
-  return ['index.html', 'app.css', 'app.js', 'product.js'].map(name => statSync(`tools/app/${name}`).mtimeMs).join('-');
+  return ['index.html', 'app.css', 'app.js', 'product.js', 'review.js'].map(name => statSync(`tools/app/${name}`).mtimeMs).join('-');
 }
 
 // What the workshop has made or is making. `number` never changes, so a product can be called by it. These brands are kept apart from the stores being scored.
@@ -47,7 +50,8 @@ function getProducts(styles, signs) {
     isMade: isMade(id, type),
     report: readIfThere(`products/${id}/${type}/report.json`),
     design: readIfThere(`data/answers/${id}/design.json`),
-    pictures: getPictures(id)
+    pictures: getPictures(id),
+    review: getReview(id, styles, signs)
   }));
 }
 
@@ -104,7 +108,7 @@ function getSite(id, names, projects) {
   const project = projects.find(item => item.id === id);
   const file = `data/shots/${id}/measure.json`;
   const {finalUrl, viewedAt, viewports} = existsSync(file) ? readJson(file) : {finalUrl: project.url, viewedAt: ''};
-  const shotHeight = viewports ? Math.min(viewports.desktop.pageHeight, MAX_SHOT_HEIGHT) : null;
+  const shotHeight = !viewports ? null : viewports.desktop.shotCut ? MAX_SHOT_HEIGHT : viewports.desktop.pageHeight;
   return {name: names[id] || project?.name || id, url: finalUrl, shotHeight, day: viewedAt.slice(0, 10).split('-').reverse().join('/')};
 }
 

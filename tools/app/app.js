@@ -61,6 +61,7 @@ function route() {
   else if (view === 'style' && styleById[id]) showStyle(styleById[id]);
   else if (view === 'styles') showLibrary();
   else if (view === 'scoring') showMethod();
+  else if (view === 'review') showReviewMethod();
   else if (view === 'match') showTable();
   else if (view === 'products') showProducts();
   else showStores();
@@ -332,7 +333,7 @@ function showTop(view, id, part) {
   top.innerHTML = `<a class="brand" href="#/"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M1 1h8v8H1zM11 11h8v8h-8z"/><path d="M11 1h8v8h-8zM1 11h8v8H1z" opacity=".4"/></svg><span>Style Map<small>Which store fits which style</small></span></a>
 <label class="search"><svg viewBox="0 0 14 14" aria-hidden="true"><circle cx="6" cy="6" r="4.5"/><path d="m9.5 9.5 3 3"/></svg><input type="text" placeholder="Search" aria-label="Search products, stores and styles"><kbd>/</kbd></label>
 <nav class="menus" aria-label="Products, stores and styles"></nav>
-<nav class="pages" aria-label="Other pages">${renderPageLink('#/match', 'Match table', 'table', view === 'match')}${renderPageLink('#/scoring', 'Scoring', 'method', view === 'scoring')}</nav>
+<nav class="pages" aria-label="Other pages">${renderPageLink('#/match', 'Match table', 'table', view === 'match')}${renderPageLink('#/scoring', 'Scoring', 'method', view === 'scoring')}${renderPageLink('#/review', 'Review', 'review', view === 'review')}</nav>
 <div class="foot"><div class="switch">${[['light', 'Light'], ['dark', 'Dark']].map(([name, text]) => `<button data-theme-name="${name}" aria-pressed="${theme === name}">${text}</button>`).join('')}</div><p class="live"><i></i><span id="clock"></span></p></div>`;
   setUpMenu(view, id, part);
   top.querySelector('.menus').scrollTop = scrolled;
@@ -388,6 +389,7 @@ function renderPageLink(href, text, iconName, isOn, count = '', attributes = '')
     style: '<circle cx="5" cy="5" r="3.5"/><path d="M10.5 6.5h2v6h-6v-2"/>',
     table: '<path d="M1.5 1.5h11v11h-11zM1.5 5.2h11M1.5 8.8h11M5.2 1.5v11M8.8 1.5v11"/>',
     product: '<path d="M7 1.2 12.5 4v6L7 12.8 1.500 10V4zM1.5 4 7 6.8 12.5 4M7 6.8v6"/>',
+    review: '<path d="M1.5 1.5h11v11h-11z"/><path d="m4 7.200 2.200 2.200L10 5"/>',
     method: '<path d="M1.5 3.5h5M9.5 3.5h3M1.5 10.5h3M7.5 10.5h5"/><circle cx="8" cy="3.5" r="1.5"/><circle cx="6" cy="10.5" r="1.5"/>'
   };
   return `<a class="page-link" href="${href}" ${isOn ? 'aria-current="page"' : ''} ${attributes}><svg viewBox="0 0 14 14" aria-hidden="true">${paths[iconName]}</svg>${text}<b>${count}</b></a>`;
