@@ -91,9 +91,9 @@ async function findUnreadableText(page, brandPairs) {
       return {text: element.textContent.trim().slice(0, 40), x: x + scrollX, y: y + scrollY, width, height, color, opacity: +opacity, isLarge: parseFloat(fontSize) >= 24 || (parseFloat(fontSize) >= 18.66 && +fontWeight >= 700), hidden: visibility === 'hidden' || hitTarget || width < 2 || height < 2};
     }).filter(item => !item.hidden);
   });
-  await page.addStyleTag({content: '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}'});
+  const hideText = await page.addStyleTag({content: '*{color:transparent!important;-webkit-text-stroke-color:transparent!important;text-shadow:none!important;caret-color:transparent!important}'});
   const picture = (await page.screenshot({fullPage: true, type: 'jpeg', quality: 90})).toString('base64');
-  await page.locator('style').last().evaluate(element => element.remove());
+  await hideText.evaluate(element => element.remove()); // not "the last style": a logo can carry its own
   return page.evaluate(async ([base64, list, minimum, minimumLarge, brandPairs]) => {
     const image = new Image();
     image.src = `data:image/jpeg;base64,${base64}`;
