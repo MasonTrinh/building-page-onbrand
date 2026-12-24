@@ -1,5 +1,8 @@
 # Style list proposal, round 2, corrected
 
+**Superseded 2026-12-24:** the owner asked for more, finer styles. The current list is the 14 styles in `style-list.vi.json`,
+scored as described in `scoring.md`. The critic has not reviewed the 6 added ones. This file stays as the evidence behind the first 8.
+
 Status: 2026-12-24, reviewed by the critic twice with no must-fix objection left once the round 2 corrections below were made, not approved by the owner. Evidence: home pages in `data/shots/<id>/`
 (screenshots and `measure.json`, viewed 2026-12-24). Sources and the four sieve questions: `style-sources.md`.
 Settled arguments: `disputes.md`.

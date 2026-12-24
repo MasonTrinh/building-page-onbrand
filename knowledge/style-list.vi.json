@@ -1,23 +1,479 @@
 {
  "keep": [
-  {"id":"minimal","name":"Tối giản","en":"Minimal, gồm cả sang trọng","feel":"Yên tĩnh, đắt tiền, để món hàng tự nói.","signs":["Mỗi màn hình chỉ có vài thứ, nhiều chỗ trống","Chữ nhỏ và trơn, không phô trương","Góc vuông, giao diện đen trắng, màu đến từ ảnh"],"pages":["frama","norseprojects","therow"],"partial":["therow"],"near":"editorial","diff":"Tối giản không có chú thích, tên tác giả hay đường kẻ chia bài như Tạp chí.","doubt":"Em gộp “sang trọng” vào đây nhưng mới chụp được một nhà mốt cao cấp là The Row. Các hãng lớn khác chặn công cụ."},
-  {"id":"editorial","name":"Tạp chí","en":"Editorial","feel":"Có gu, có chuyện để đọc, như lật một cuốn báo.","signs":["Tiêu đề, đoạn dẫn, chú thích hoặc tên tác giả xếp thứ bậc rõ","Đường kẻ mảnh chia các khối","Ảnh to nhỏ khác nhau xếp theo cột, chữ tiêu đề có nét riêng"],"pages":["kinfolk","vogue","fantasticman"],"near":"minimal","diff":"Tạp chí dẫn người xem bằng bài và tiêu đề. Tối giản gần như chỉ có ảnh.","doubt":"Cả ba mẫu đều là tạp chí thật. Em chưa xác nhận được cửa hàng nào theo hẳn style này."},
-  {"id":"raw","name":"Thô mộc","en":"Raw brutalism","feel":"Thẳng, gai góc, như cố tình không trang điểm.","signs":["Chữ mặc định của máy hoặc chữ kiểu máy đánh chữ","Danh sách chữ và đường link trần","Gần như không căn chỉnh hay trang trí"],"pages":["drudge","mschf"],"near":"dense","diff":"Dày đặc có ô tìm kiếm và cây danh mục để tra. Thô mộc mở đầu bằng danh sách chữ.","doubt":"Mới có 2 web mẫu rõ, bằng chứng còn mỏng."},
-  {"id":"neo","name":"Thô mộc mới","en":"Neobrutalism","feel":"Tinh nghịch, tự tin, hơi giống giao diện máy tính cũ.","signs":["Các khối của trang có bóng đổ cứng, lệch sang một bên, không nhòe","Các hộp xếp trong lưới ngay ngắn","Hay có viền đen, nhưng riêng viền đen chưa đủ kết luận"],"pages":["oatly","neobrutalismdev","gumroad"],"partial":["neobrutalismdev","gumroad"],"near":"pop","diff":"Vui nhộn cũng có thể viền đậm, hoặc có bóng cứng ở nút. Thô mộc mới dùng bóng cứng cho cả khối dựng nên trang.","doubt":"Chỉ Oatly là mẫu rõ. Gumroad giữ kiểu này chủ yếu trong hình vẽ, còn mẫu kia là bộ linh kiện chứ không phải thương hiệu."},
-  {"id":"dtc","name":"Bán hàng online gọn sạch","en":"Clean DTC","feel":"Thân thiện, đáng tin, dễ mua.","signs":["Ảnh người thật dùng sản phẩm ở đầu trang","Hàng sản phẩm, biểu tượng lợi ích, đánh giá của khách","Khối nửa ảnh nửa chữ, nền sáng với một hai màu của hãng"],"pages":["ritual","casper","getphils"],"near":"pop","diff":"Ở đây nền sáng, màu chỉ để nhấn. Vui nhộn phủ màu rực lên cả mảng lớn.","doubt":"Đây cũng là kiểu AI hay làm theo nhất, nên hồ sơ của nó phải ghi kỹ bản AI slop. Nhận xét này là của em, chưa kiểm bằng số liệu."},
-  {"id":"pop","name":"Vui nhộn","en":"Playful pop","feel":"Trẻ, ồn ào, vui mắt.","signs":["Mảng màu rực làm nền cho cả khối","Hay có tiêu đề chữ mập, có cá tính","Hay có nhãn dán, nhân vật, hình vui"],"pages":["olipop","poppi","starface"],"near":"dtc","diff":"Phần màu rực đo được chiếm 23–81% trang ở nhóm này, còn nhóm gọn sạch chỉ 2–13%.","doubt":""},
-  {"id":"software","name":"Phần mềm","en":"Product software","feel":"Chính xác, hiện đại, nói chuyện với dân công nghệ.","signs":["Một câu lớn và ngắn, kèm một hoặc hai nút","Ảnh giao diện sản phẩm đặt thật to","Viền mảnh, lưới tính năng, nền sáng hoặc tối"],"pages":["linear","attio","notion"],"near":"dtc","diff":"Phần mềm khoe giao diện. Bán hàng online khoe người và món hàng.","doubt":"Nền tối và nền sáng được gộp chung vì cấu trúc giống nhau."},
-  {"id":"dense","name":"Dày đặc, tiện tra cứu","en":"Dense utility","feel":"Thực dụng, nhiều hàng, vào là tìm.","signs":["Ô tìm kiếm ở gần đầu trang","Cây danh mục hoặc lưới rất nhiều món nhỏ ngay màn đầu","Chữ nhỏ"],"pages":["mcmaster","rockauto","rakuten"],"near":"raw","diff":"Dày đặc có ô tìm và danh mục ngay màn đầu. Thô mộc thì không.","doubt":""}
+  {
+   "id": "minimal",
+   "name": "Tối giản",
+   "en": "Minimal, gồm cả sang trọng",
+   "feel": "Yên tĩnh, đắt tiền, để món hàng tự nói.",
+   "pages": [
+    "frama",
+    "norseprojects",
+    "therow"
+   ],
+   "partial": [
+    "therow"
+   ],
+   "near": "editorial",
+   "diff": "Tối giản không có chú thích, tên tác giả hay đường kẻ chia bài như Tạp chí.",
+   "doubt": "Em gộp “sang trọng” vào đây nhưng mới chụp được một nhà mốt cao cấp là The Row. Các hãng lớn khác chặn công cụ.",
+   "mandatory": [
+    "few_elements",
+    "neutral_ui"
+   ],
+   "common": [
+    "small_plain_type",
+    "hero_photo",
+    "square_buttons"
+   ],
+   "blockers": [
+    "saturated_blocks",
+    "stickers_mascot"
+   ]
+  },
+  {
+   "id": "editorial",
+   "name": "Tạp chí",
+   "en": "Editorial",
+   "feel": "Có gu, có chuyện để đọc, như lật một cuốn báo.",
+   "pages": [
+    "kinfolk",
+    "vogue",
+    "fantasticman"
+   ],
+   "near": "minimal",
+   "diff": "Tạp chí dẫn người xem bằng bài và tiêu đề. Tối giản gần như chỉ có ảnh.",
+   "doubt": "Cả ba mẫu đều là tạp chí thật. Em chưa xác nhận được cửa hàng nào theo hẳn style này.",
+   "mandatory": [
+    "article_hierarchy",
+    "display_face"
+   ],
+   "common": [
+    "rules_between",
+    "mixed_image_sizes",
+    "neutral_ui"
+   ],
+   "blockers": [
+    "saturated_blocks",
+    "stickers_mascot"
+   ]
+  },
+  {
+   "id": "raw",
+   "name": "Thô mộc",
+   "en": "Raw brutalism",
+   "feel": "Thẳng, gai góc, như cố tình không trang điểm.",
+   "pages": [
+    "drudge",
+    "mschf"
+   ],
+   "near": "dense",
+   "diff": "Dày đặc có ô tìm kiếm và cây danh mục để tra. Thô mộc mở đầu bằng danh sách chữ.",
+   "doubt": "Mới có 2 web mẫu rõ, bằng chứng còn mỏng.",
+   "mandatory": [
+    "bare_text_lists",
+    "default_type"
+   ],
+   "common": [
+    "neutral_ui",
+    "small_plain_type"
+   ],
+   "blockers": [
+    "search_category_first",
+    "drawings_ornament"
+   ]
+  },
+  {
+   "id": "neo",
+   "name": "Thô mộc mới",
+   "en": "Neobrutalism",
+   "feel": "Tinh nghịch, tự tin, hơi giống giao diện máy tính cũ.",
+   "pages": [
+    "oatly",
+    "neobrutalismdev",
+    "gumroad"
+   ],
+   "partial": [
+    "neobrutalismdev",
+    "gumroad"
+   ],
+   "near": "pop",
+   "diff": "Vui nhộn cũng có thể viền đậm, hoặc có bóng cứng ở nút. Thô mộc mới dùng bóng cứng cho cả khối dựng nên trang.",
+   "doubt": "Chỉ Oatly là mẫu rõ. Gumroad giữ kiểu này chủ yếu trong hình vẽ, còn mẫu kia là bộ linh kiện chứ không phải thương hiệu.",
+   "mandatory": [
+    "hard_shadow",
+    "box_grid"
+   ],
+   "common": [
+    "black_outlines",
+    "fat_headline",
+    "square_buttons"
+   ],
+   "blockers": []
+  },
+  {
+   "id": "dtc",
+   "name": "Bán hàng online gọn sạch",
+   "en": "Clean DTC",
+   "feel": "Thân thiện, đáng tin, dễ mua.",
+   "pages": [
+    "ritual",
+    "casper",
+    "getphils"
+   ],
+   "near": "pop",
+   "diff": "Ở đây nền sáng, màu chỉ để nhấn. Vui nhộn phủ màu rực lên cả mảng lớn.",
+   "doubt": "Đây cũng là kiểu AI hay làm theo nhất, nên hồ sơ của nó phải ghi kỹ bản AI slop. Nhận xét này là của em, chưa kiểm bằng số liệu.",
+   "mandatory": [
+    "product_rows",
+    "benefit_icons",
+    "light_page_accents"
+   ],
+   "common": [
+    "lifestyle_people",
+    "reviews",
+    "split_blocks"
+   ],
+   "blockers": [
+    "saturated_blocks",
+    "dark_page"
+   ]
+  },
+  {
+   "id": "crafted",
+   "name": "Thủ công, có hình vẽ",
+   "en": "Crafted and illustrated",
+   "feel": "Ấm, có bàn tay người làm, như nhãn hàng ở tiệm đồ ngon.",
+   "pages": [
+    "haistergin",
+    "graza",
+    "fishwife"
+   ],
+   "near": "dtc",
+   "diff": "Nền kem, tiêu đề có nét riêng, hình vẽ nằm ngay trên trang. Gọn sạch thì nền trắng, chữ trơn.",
+   "doubt": "Em chưa tìm được nguồn nào gọi đúng tên kiểu này.",
+   "mandatory": [
+    "drawings_ornament",
+    "display_face",
+    "tinted_background"
+   ],
+   "common": [
+    "split_blocks",
+    "product_rows",
+    "benefit_icons"
+   ],
+   "blockers": [
+    "dark_page"
+   ]
+  },
+  {
+   "id": "pop",
+   "name": "Vui nhộn",
+   "en": "Playful pop",
+   "feel": "Trẻ, ồn ào, vui mắt.",
+   "pages": [
+    "olipop",
+    "poppi",
+    "starface"
+   ],
+   "near": "dtc",
+   "diff": "Phần màu rực đo được chiếm 23–81% trang ở nhóm này, còn nhóm gọn sạch chỉ 2–13%.",
+   "doubt": "",
+   "mandatory": [
+    "saturated_blocks"
+   ],
+   "common": [
+    "fat_headline",
+    "stickers_mascot",
+    "black_outlines"
+   ],
+   "blockers": [
+    "hard_shadow",
+    "dark_page"
+   ]
+  },
+  {
+   "id": "characters",
+   "name": "Nhân vật minh họa",
+   "en": "Character illustration",
+   "feel": "Dễ gần, vui, giải thích bằng hình.",
+   "pages": [
+    "duolingo",
+    "headspace"
+   ],
+   "near": "pop",
+   "diff": "Nền sáng, nhân vật vẽ dẫn chuyện. Vui nhộn thì phủ mảng màu rực và khoe món hàng.",
+   "doubt": "Mới có 2 web mẫu, đều là ứng dụng chứ chưa có cửa hàng.",
+   "mandatory": [
+    "illustrated_characters",
+    "light_page_accents"
+   ],
+   "common": [
+    "fat_headline",
+    "split_blocks",
+    "feature_grid"
+   ],
+   "blockers": [
+    "hero_photo"
+   ]
+  },
+  {
+   "id": "experimental",
+   "name": "Phá cách",
+   "en": "Expressive, experimental",
+   "feel": "Lộn xộn có chủ ý, nghệ, không giống ai.",
+   "pages": [
+    "txtbooks",
+    "malaproject"
+   ],
+   "near": "pop",
+   "diff": "Màu chọi nhau, chữ và hình đè lên nhau. Vui nhộn rực nhưng vẫn ngay ngắn.",
+   "doubt": "Mới có 2 web mẫu.",
+   "mandatory": [
+    "clashing_colors",
+    "overlapping"
+   ],
+   "common": [
+    "display_face",
+    "mixed_image_sizes"
+   ],
+   "blockers": [
+    "light_page_accents"
+   ]
+  },
+  {
+   "id": "softlight",
+   "name": "Phần mềm nền sáng",
+   "en": "Light product software",
+   "feel": "Rõ ràng, gọn, đáng tin cho công việc.",
+   "pages": [
+    "attio",
+    "notion",
+    "ramp"
+   ],
+   "near": "softdark",
+   "diff": "Cùng bố cục, nhưng ở đây nền trắng hoặc xám rất nhạt, khung kẻ mảnh, màu dùng dè sẻn.",
+   "doubt": "",
+   "mandatory": [
+    "product_ui_large",
+    "light_page_accents"
+   ],
+   "common": [
+    "large_short_headline",
+    "thin_borders",
+    "feature_grid"
+   ],
+   "blockers": [
+    "dark_page",
+    "product_rows"
+   ]
+  },
+  {
+   "id": "softdark",
+   "name": "Phần mềm nền tối",
+   "en": "Dark product software",
+   "feel": "Sắc, kỹ thuật, như màn hình làm việc ban đêm.",
+   "pages": [
+    "linear",
+    "raycast",
+    "supabase"
+   ],
+   "near": "cinematic",
+   "diff": "Nền tối ở đây để làm nổi giao diện phần mềm. Tối kiểu điện ảnh làm nổi món hàng.",
+   "doubt": "",
+   "mandatory": [
+    "dark_page",
+    "product_ui_large"
+   ],
+   "common": [
+    "large_short_headline",
+    "thin_borders",
+    "feature_grid"
+   ],
+   "blockers": [
+    "product_rows"
+   ]
+  },
+  {
+   "id": "cinematic",
+   "name": "Tối kiểu điện ảnh",
+   "en": "Cinematic dark",
+   "feel": "Kịch tính, đắt tiền, như một đoạn phim quảng cáo.",
+   "pages": [
+    "ossawine",
+    "jackdaniels"
+   ],
+   "near": "softdark",
+   "diff": "Ánh sáng rọi vào món hàng thật. Phần mềm nền tối rọi vào giao diện.",
+   "doubt": "Mới có 2 web mẫu. Ảnh đầu trang Jack Daniel’s bị thông báo cookie che.",
+   "mandatory": [
+    "dark_page",
+    "spotlit_product"
+   ],
+   "common": [
+    "few_elements",
+    "hero_photo",
+    "neutral_ui"
+   ],
+   "blockers": [
+    "product_ui_large",
+    "saturated_blocks"
+   ]
+  },
+  {
+   "id": "showcase",
+   "name": "Trưng bày sản phẩm",
+   "en": "Product showcase",
+   "feel": "Tự tin, món hàng là ngôi sao.",
+   "pages": [
+    "dji",
+    "appleairpods"
+   ],
+   "near": "minimal",
+   "diff": "Món hàng phóng thật to, mỗi khối một món. Tối giản dùng ảnh đời sống và nhiều chỗ trống.",
+   "doubt": "Chưa thấy nguồn nào coi đây là một style. Mới có 2 web mẫu.",
+   "mandatory": [
+    "big_isolated_product",
+    "one_product_sections"
+   ],
+   "common": [
+    "few_elements",
+    "large_short_headline",
+    "neutral_ui"
+   ],
+   "blockers": [
+    "article_hierarchy"
+   ]
+  },
+  {
+   "id": "dense",
+   "name": "Dày đặc, tiện tra cứu",
+   "en": "Dense utility",
+   "feel": "Thực dụng, nhiều hàng, vào là tìm.",
+   "pages": [
+    "mcmaster",
+    "rockauto",
+    "rakuten"
+   ],
+   "near": "raw",
+   "diff": "Dày đặc có ô tìm và danh mục ngay màn đầu. Thô mộc thì không.",
+   "doubt": "",
+   "mandatory": [
+    "search_category_first",
+    "many_links"
+   ],
+   "common": [
+    "dense_words",
+    "small_plain_type"
+   ],
+   "blockers": [
+    "hero_photo"
+   ]
+  }
  ],
  "waiting": [
-  {"id":"crafted","name":"Thủ công, có hình vẽ","pages":["fishwife","haistergin","dinnerladies"],"why":"Nền kem, chữ có nét riêng, nhiều hình vẽ. Em có 5 web giống nhau nhưng chưa tìm được nguồn nào gọi đúng tên kiểu này."},
-  {"id":"swiss","name":"Thụy Sĩ","pages":["larsmueller"],"why":"Nhiều nguồn công nhận, nhưng em mới có một web mẫu và web đó cũng chỉ khớp một phần."},
-  {"id":"cinematic","name":"Tối kiểu điện ảnh","pages":["ossawine"],"why":"Mới có một mẫu rõ."},
-  {"id":"heritage","name":"Cổ điển lâu đời","pages":["filson"],"why":"Filson rất riêng, nhưng hai hãng cùng nhóm trông như cửa hàng bình thường."},
-  {"id":"experimental","name":"Phá cách, thử nghiệm","pages":["malaproject","txtbooks"],"why":"Mới có hai mẫu."},
-  {"id":"showcase","name":"Trưng bày một sản phẩm","pages":["appleairpods","dji"],"why":"Chưa thấy nguồn nào coi đây là một style."},
-  {"id":"oldweb","name":"Hoài niệm web cũ","pages":["poolsuite","spacejam"],"why":"Chưa có web bán hàng bình thường nào."}
+  {
+   "id": "luxury",
+   "name": "Sang trọng",
+   "pages": [
+    "therow"
+   ],
+   "why": "Muốn tách khỏi Tối giản. Mới chụp được The Row, nhiều hãng lớn chặn công cụ."
+  },
+  {
+   "id": "soft",
+   "name": "Ấm mềm kiểu gia đình",
+   "pages": [
+    "nestig"
+   ],
+   "why": "Muốn tách khỏi Bán hàng online gọn sạch. Mới có một mẫu."
+  },
+  {
+   "id": "clinical",
+   "name": "Sạch kiểu phòng thí nghiệm",
+   "pages": [
+    "theordinary"
+   ],
+   "why": "Mới có một mẫu."
+  },
+  {
+   "id": "swiss",
+   "name": "Thụy Sĩ",
+   "pages": [
+    "larsmueller"
+   ],
+   "why": "Nhiều nguồn công nhận, nhưng em mới có một web mẫu và web đó cũng chỉ khớp một phần."
+  },
+  {
+   "id": "heritage",
+   "name": "Cổ điển lâu đời",
+   "pages": [
+    "filson"
+   ],
+   "why": "Filson rất riêng, nhưng hai hãng cùng nhóm trông như cửa hàng bình thường."
+  },
+  {
+   "id": "oldweb",
+   "name": "Hoài niệm web cũ",
+   "pages": [
+    "poolsuite",
+    "spacejam"
+   ],
+   "why": "Chưa có web bán hàng bình thường nào."
+  }
  ],
- "none": {"pages":["nike","everlane","redwing"]},
- "names": {"frama":"Frama","norseprojects":"Norse Projects","therow":"The Row","kinfolk":"Kinfolk","vogue":"Vogue","fantasticman":"Fantastic Man","drudge":"Drudge Report","mschf":"MSCHF","oatly":"Oatly","neobrutalismdev":"neobrutalism.dev","gumroad":"Gumroad","ritual":"Ritual","casper":"Casper","getphils":"Phil’s","olipop":"Olipop","poppi":"Poppi","starface":"Starface","linear":"Linear","attio":"Attio","notion":"Notion","mcmaster":"McMaster-Carr","rockauto":"RockAuto","rakuten":"Rakuten","fishwife":"Fishwife","haistergin":"Haister","dinnerladies":"The Dinner Ladies","larsmueller":"Lars Müller","ossawine":"Ossa Wines","filson":"Filson","malaproject":"Málà Project","txtbooks":"TXTbooks","appleairpods":"Apple AirPods Pro","appleiphone":"Apple iPhone","dji":"DJI","poolsuite":"Poolsuite","spacejam":"Space Jam 1996","nike":"Nike","everlane":"Everlane","redwing":"Red Wing","govuk":"GOV.UK"}
+ "names": {
+  "frama": "Frama",
+  "norseprojects": "Norse Projects",
+  "therow": "The Row",
+  "kinfolk": "Kinfolk",
+  "vogue": "Vogue",
+  "fantasticman": "Fantastic Man",
+  "drudge": "Drudge Report",
+  "mschf": "MSCHF",
+  "oatly": "Oatly",
+  "neobrutalismdev": "neobrutalism.dev",
+  "gumroad": "Gumroad",
+  "ritual": "Ritual",
+  "casper": "Casper",
+  "getphils": "Phil’s",
+  "olipop": "Olipop",
+  "poppi": "Poppi",
+  "starface": "Starface",
+  "linear": "Linear",
+  "attio": "Attio",
+  "notion": "Notion",
+  "mcmaster": "McMaster-Carr",
+  "rockauto": "RockAuto",
+  "rakuten": "Rakuten",
+  "fishwife": "Fishwife",
+  "haistergin": "Haister",
+  "dinnerladies": "The Dinner Ladies",
+  "larsmueller": "Lars Müller",
+  "ossawine": "Ossa Wines",
+  "filson": "Filson",
+  "malaproject": "Málà Project",
+  "txtbooks": "TXTbooks",
+  "appleairpods": "Apple AirPods Pro",
+  "appleiphone": "Apple iPhone",
+  "dji": "DJI",
+  "poolsuite": "Poolsuite",
+  "spacejam": "Space Jam 1996",
+  "nike": "Nike",
+  "everlane": "Everlane",
+  "redwing": "Red Wing",
+  "govuk": "GOV.UK",
+  "ramp": "Ramp",
+  "raycast": "Raycast",
+  "supabase": "Supabase",
+  "duolingo": "Duolingo",
+  "headspace": "Headspace",
+  "graza": "Graza",
+  "jackdaniels": "Jack Daniel’s",
+  "theordinary": "The Ordinary",
+  "nestig": "Nestig",
+  "glossier": "Glossier",
+  "stetson": "Stetson",
+  "innocent": "innocent",
+  "away": "Away"
+ }
 }
