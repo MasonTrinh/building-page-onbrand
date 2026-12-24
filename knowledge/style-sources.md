@@ -1,7 +1,6 @@
-# Style map: draft list of styles
+# Style sources: how others divide styles
 
-Status: DRAFT, 2026-12-24. Not reviewed by the critic and not approved by the owner. Built from the sources below only.
-No candidate has been checked on real screenshots yet, so nothing here may be used for scoring.
+Viewed 2026-12-24. The proposed list, checked against real screenshots, is in `style-list-proposal.md`.
 
 ## Three words that sources mix up
 
@@ -38,7 +37,7 @@ A name stays only if all four answers are yes:
 
 Questions 1 and 2 can be answered from the sources. Questions 3 and 4 need the screenshots.
 
-## Candidates to test on real sites
+## Candidates taken from the sources, before looking at real sites
 
 | Candidate | Named by | Must be separated from |
 |---|---|---|
