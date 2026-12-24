@@ -24,7 +24,7 @@ export function getAppData() {
   const products = getProducts(library.keep, signs);
   products.forEach(({id, name, url}) => { sites[id] ??= getSite(id, library.names, [{id, name, url}]); });
   products.flatMap(({name, review}) => (review?.rounds || []).map(({madeId}) => ({id: madeId, name}))).forEach(({id, name}) => { sites[id] ??= getSite(id, library.names, [{id, name, url: ''}]); });
-  return {version: getDataVersion(), products, families: library.families, styles, dropped: library.dropped, signs, sites, projects};
+  return {version: getDataVersion(), products, reviewerTest: readIfThere('data/review/reviewer-test.json'), families: library.families, styles, dropped: library.dropped, signs, sites, projects};
 }
 
 // Changes when any store, capture, answer or style changes.

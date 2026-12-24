@@ -14,7 +14,7 @@ export function getReview(id, styles, signs) {
     .map(round => getRound({id, round, rules, realBest, answers: answers[round] || []}, styles, signs));
   const latest = rounds.at(-1);
   const decision = getDecision(folder, latest);
-  return {rules, rounds, decision, planted: readIfThere(`${folder}/keys/planted.json`), state: decision ? 'decided' : getState(latest, rounds.length)};
+  return {rules, rounds, decision, state: decision ? 'decided' : getState(latest, rounds.length)};
 }
 
 function getRound({id, round, rules, realBest, answers}, styles, signs) {

@@ -89,17 +89,16 @@ function renderBrandRules({id, review: {rules}}) {
 }
 
 function showReviewMethod() {
-  const tested = products.filter(({review}) => review?.planted);
   main.innerHTML = `${renderHead('Review', 'Người dựng không được tự khen. Trang chỉ “đạt” khi các vai khác đã soi và không còn lỗi.')}
 <section><h2>Sáu vai, mỗi vai một agent riêng</h2><table><thead><tr><th>Vai</th><th>Được xem</th><th>Không được xem</th><th>Phải trả về</th></tr></thead><tbody>${ROLES.map(row => `<tr>${row.map((text, index) => `<td>${index ? text : `<strong>${text}</strong>`}</td>`).join('')}</tr>`).join('')}</tbody></table></section>
 <section class="split"><h2>Khi nào thì đạt</h2><div><ol><li>Không luật nào của hãng bị trượt. Luật đạt một phần vẫn liệt kê cho anh xem.</li><li>Không còn số sai hay thông tin tự bịa.</li><li>Trang dựng ra cùng style với web thật khi chấm bằng cùng bộ câu hỏi.</li></ol><p>Bài thử trộn ảnh chỉ để tìm chỗ lộ, không tính đạt hay trượt. Chữ “points” trên trang loyalty đã đủ lộ nguồn, nên em chỉ đếm khi họ nhận ra nhờ hình thức.</p></div></section>
 <section class="split"><h2>Một vòng chạy thế nào</h2><div><ol><li>Máy soát lỗi kỹ thuật: tràn chữ, chữ khó đọc, nút quá nhỏ. Qua bước này chưa nói gì về đúng brand.</li><li>Máy chụp trang dựng y như chụp web thật, rồi so phông, màu, góc và bóng.</li><li>Các vai chấm làm cùng lúc và không thấy bài của nhau.</li><li>Người dựng sửa, hoặc giữ nguyên nhưng phải đưa ảnh hay số đo.</li><li>Tối đa 3 vòng. Còn cãi nhau thì em quyết, ghi lại ý hai bên và lý do. Trang đó hiện “Duyệt sau tranh cãi”, không hiện “Đạt”. Số sai hay thông tin tự bịa thì phải sửa, không được cho qua.</li></ol></div></section>
-${tested.map(renderPlanted).join('')}
+${reviewerTest ? renderPlanted(reviewerTest) : ''}
 <section><h2>Kết quả từng trang</h2><table><thead><tr><th>Trang</th><th>Kết quả</th><th>Số vòng</th></tr></thead><tbody>${products.filter(({isMade}) => isMade).map(product => `<tr><td><a href="${partUrl(product, 'review')}">${getNumberedName(product)}</a></td><td>${getReviewTag(product)}</td><td>${product.review?.rounds.length || 0}</td></tr>`).join('')}</tbody></table></section>
 <section class="split"><h2>Điểm yếu còn lại</h2><div><ul><li>Mọi vai đều là AI cùng loại, có thể cùng mù một chỗ. Mắt anh vẫn là bước cuối.</li><li>Bộ luật chủ yếu viết từ trang chủ bản máy tính.</li><li>Con số 12 đến 16 luật và 3 vòng là lựa chọn trong quy trình, không có nghiên cứu đứng sau.</li></ul></div></section>`;
 }
 
-function renderPlanted({name, review: {planted}}) {
+function renderPlanted({name, planted}) {
   const caught = planted.filter(({caughtBy}) => caughtBy?.length).length;
   const isChecked = planted.some(({caughtBy}) => caughtBy);
   return `<section><h2>Thử người chấm bằng lỗi cài sẵn</h2><p class="lead">Em làm một bản ${name} có ${planted.length} lỗi cố ý và đưa cho họ như trang bình thường. ${isChecked ? `Bắt được ${caught}/${planted.length}.` : 'Đang chấm.'}</p><table><thead><tr><th>Lỗi cài vào</th><th>Ai bắt được</th></tr></thead><tbody>${planted.map(({text, caughtBy}) => `<tr><td>${escapeHtml(text)}</td><td>${caughtBy?.length ? escapeHtml(caughtBy.join(', ')) : isChecked ? '<strong>Không ai</strong>' : ''}</td></tr>`).join('')}</tbody></table></section>`;

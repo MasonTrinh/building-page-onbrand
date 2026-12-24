@@ -9,7 +9,7 @@ const TILE_HEIGHT = 1400; // rules and answers point to a place as tile + positi
 const FIRST_SCREEN_HEIGHT = 900;
 const CROP_HEIGHT = 900; // a 1440 x 900 window onto the page
 const main = document.getElementById('main');
-let products, families, styles, dropped, signs, sites, projects, styleById, projectById, productById, version;
+let products, families, styles, dropped, signs, sites, projects, styleById, projectById, productById, version, reviewerTest;
 const openMenus = new Set();
 let appVersion = null;
 let sortBy = null;
@@ -27,7 +27,7 @@ async function start() {
 }
 
 async function loadData() {
-  ({products, families, styles, dropped, signs, sites, projects, version} = await callApi('/api/data'));
+  ({products, families, styles, dropped, signs, sites, projects, version, reviewerTest} = await callApi('/api/data'));
   styleById = Object.fromEntries(styles.map(style => [style.id, style]));
   products.sort((one, other) => other.number - one.number);
   productById = Object.fromEntries(products.map(product => [product.id, product]));
