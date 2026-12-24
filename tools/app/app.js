@@ -1,8 +1,7 @@
 const LEVEL = {clear: 'Khớp rõ', leaning: 'Nghiêng về', none: 'Không rõ'};
-const STATE = {new: 'Chưa chụp trang', capturing: 'Đang chụp, thường mất dưới hai phút', captured: 'Đã chụp. Nhắn Claude Code “đọc store mới” để có số', failed: 'Chụp lỗi'};
 const REFRESH_MS = 3000;
 const main = document.getElementById('main');
-let styles, waiting, signs, sites, projects, choices, styleById, projectById, version;
+let styles, waiting, signs, sites, projects, styleById, projectById, version;
 let sortBy = null;
 
 async function start() {
@@ -13,7 +12,7 @@ async function start() {
 }
 
 async function loadData() {
-  ({styles, waiting, signs, sites, projects, choices, version} = await callApi('GET', '/api/data'));
+  ({styles, waiting, signs, sites, projects, version} = await callApi('/api/data'));
   styleById = Object.fromEntries(styles.map(style => [style.id, style]));
   projectById = Object.fromEntries(projects.map(project => [project.id, project]));
 }
@@ -21,12 +20,15 @@ async function loadData() {
 // Keeps the one open tab current, so a report never needs a new tab.
 async function refresh() {
   if (document.hidden) return;
-  const latest = await callApi('GET', '/api/version').catch(() => null);
+  const latest = await callApi('/api/version').catch(() => null);
   document.body.classList.toggle('offline', !latest);
-  const isTyping = document.activeElement?.matches('input[type=text]') && document.activeElement.value;
-  if (!latest || latest.version === version || isTyping) return;
-  await loadData();
-  route();
+  if (!latest) return;
+  if (latest.version !== version) {
+    const isLoaded = await loadData().then(() => true, () => false);
+    if (!isLoaded) return; // a file was being written; the next round tries again
+    route();
+  }
+  showClock();
 }
 
 function route() {
@@ -44,9 +46,8 @@ function showTable() {
   const ready = projects.filter(project => project.state === 'ready');
   const sorted = sortBy ? [...ready].sort((a, b) => getPercent(b, sortBy) - getPercent(a, sortBy)) : ready;
   const pending = projects.filter(project => project.state !== 'ready');
-  main.innerHTML = `<div class="head"><div><h1>Store khớp style nào, bao nhiêu %</h1><p class="soft">Ô càng đậm càng khớp. Ô có viền là style được kết luận cho store đó. Bấm một ô để xem lý do, bấm tên style để xếp store theo style đó.</p></div>
-<form id="add"><input type="text" name="url" placeholder="Dán link store" aria-label="Link store" autocomplete="off"><button class="btn">Thêm store</button></form></div>
-<div class="scroll" tabindex="0" aria-label="Bảng khớp giữa store và style"><table class="matrix"><thead><tr><th>Store</th>${styles.map(({id, name}) => `<th aria-sort="${sortBy === id ? 'descending' : 'none'}"><button data-sort="${id}">${name}</button></th>`).join('')}<th></th></tr></thead>
+  main.innerHTML = `<div class="head"><div><h1>Store khớp style nào, bao nhiêu %</h1><p class="soft">Ô càng đậm càng khớp. Ô có viền là style được kết luận cho store đó. Bấm một ô để xem lý do, bấm tên style để xếp store theo style đó.</p></div></div>
+<div class="scroll" tabindex="0" aria-label="Bảng khớp giữa store và style"><table class="matrix"><thead><tr><th>Store</th>${styles.map(({id, name}) => `<th aria-sort="${sortBy === id ? 'descending' : 'none'}"><button data-sort="${id}">${name}</button></th>`).join('')}</tr></thead>
 <tbody>${pending.map(renderPendingRow).join('')}${sorted.map(renderRow).join('')}</tbody></table></div>`;
   setUpTable();
 }
@@ -58,22 +59,17 @@ function renderRow(project) {
     return `<td class="cell ${isVerdict ? 'on' : ''}"><a href="#/store/${project.id}/${id}" style="--p:${percent}" aria-label="${escapeHtml(sites[project.id].name)}, ${name}: ${percent}%${isVerdict ? `, ${LEVEL[project.verdict.level]}` : ''}">${percent}%</a></td>`;
   }).join('');
   const verdict = project.verdict ? LEVEL[project.verdict.level] : 'Không có style rõ';
-  return `<tr>${renderStoreCell(project, `<a href="#/store/${project.id}">${escapeHtml(sites[project.id].name)}</a>`, verdict)}${cells}${renderRemoveCell(project)}</tr>`;
+  return `<tr>${renderStoreCell(project, `<a href="#/store/${project.id}">${escapeHtml(sites[project.id].name)}</a>`, verdict)}${cells}</tr>`;
 }
 
 function renderPendingRow(project) {
-  const canCapture = ['new', 'failed'].includes(project.state);
-  return `<tr>${renderStoreCell(project, `<strong>${escapeHtml(sites[project.id].name)}</strong>`, '')}<td class="wait" colspan="${styles.length}">${STATE[project.state]}${project.error ? `: ${escapeHtml(project.error)}` : ''}
-${canCapture ? `<button class="btn" data-capture="${project.id}">Chụp trang</button> <span class="soft">Tải khoảng 15 MB, tính theo trung bình các web đã chụp</span>` : ''}</td>${renderRemoveCell(project)}</tr>`;
+  const status = project.state === 'waiting' ? 'Đang chờ chụp trang' : `Đã chụp, đang đọc ảnh: xong ${project.readers}/2 người`;
+  return `<tr>${renderStoreCell(project, `<strong>${escapeHtml(sites[project.id].name)}</strong>`, '')}<td class="wait" colspan="${styles.length}">${status}</td></tr>`;
 }
 
 function renderStoreCell({id, state}, title, note) {
-  const hasShot = ['ready', 'captured'].includes(state);
+  const hasShot = state !== 'waiting';
   return `<th scope="row"><div>${hasShot ? `<img src="${shotUrl(id)}" alt="">` : '<i></i>'}<span>${title}${note ? `<small>${note}</small>` : ''}</span></div></th>`;
-}
-
-function renderRemoveCell({id}) {
-  return `<td><button class="link" data-remove="${id}" aria-label="Gỡ ${escapeHtml(sites[id].name)} khỏi bảng">Gỡ</button></td>`;
 }
 
 function setUpTable() {
@@ -83,47 +79,16 @@ function setUpTable() {
     showTable();
     main.querySelector('.scroll').scrollLeft = left;
   });
-  main.querySelectorAll('[data-capture]').forEach(button => button.onclick = () => change('POST', `/api/stores/${button.dataset.capture}/capture`));
-  main.querySelectorAll('[data-remove]').forEach(button => button.onclick = async () => {
-    const removed = await change('DELETE', `/api/stores/${button.dataset.remove}`);
-    if (removed) showToast(`Đã gỡ ${removed.name || button.dataset.remove}.`, () => change('POST', '/api/stores', {project: removed}));
-  });
-  document.getElementById('add').onsubmit = async event => {
-    event.preventDefault();
-    const input = event.target.elements.url;
-    if (await change('POST', '/api/stores', {url: input.value}, () => { input.value = ''; })) showToast('Đã thêm store.');
-  };
 }
 
-async function change(method, path, body, onSaved) {
-  try {
-    const result = await callApi(method, path, body);
-    onSaved?.();
-    await loadData();
-    route();
-    return result;
-  } catch (error) {
-    showToast(error.message);
-    return null;
-  }
+async function callApi(path) {
+  const response = await fetch(path);
+  if (!response.ok) throw new Error(`${path} ${response.status}`);
+  return response.json();
 }
 
-async function callApi(method, path, body) {
-  const response = await fetch(path, {method, body: body && JSON.stringify(body)}).catch(() => {
-    throw new Error('Không nối được máy chủ. Chạy lại: node tools/server.mjs');
-  });
-  const result = await response.json();
-  if (!response.ok) throw new Error(result.error);
-  return result;
-}
-
-function showToast(text, onUndo) {
-  const toast = document.getElementById('toast');
-  toast.innerHTML = `<span>${escapeHtml(text)}</span>${onUndo ? '<button>Hoàn tác</button>' : ''}`;
-  if (onUndo) toast.querySelector('button').onclick = () => { toast.hidden = true; onUndo(); };
-  toast.hidden = false;
-  clearTimeout(showToast.timer);
-  showToast.timer = setTimeout(() => { toast.hidden = true; }, 8000);
+function showClock() {
+  document.getElementById('clock').textContent = `Cập nhật lúc ${new Date().toLocaleTimeString('vi-VN')}`;
 }
 
 function showProject(project, styleId) {
@@ -224,8 +189,8 @@ function setUpViewer(project) {
 }
 
 function showLibrary() {
-  main.innerHTML = `<div class="head"><div><h1>Thư viện style</h1><p class="soft">${styles.length} style đang dùng trong bảng. Mở một style để xem dấu hiệu, web mẫu và chọn giữ hay bỏ. Lựa chọn được lưu trên máy, em đọc được, anh không cần dán lại.</p></div></div>
-<div class="lib">${styles.map(style => `<a href="#/style/${style.id}"><img src="${shotUrl(style.pages[0])}" alt="Web mẫu ${sites[style.pages[0]].name}"><h2>${style.name}${choices[style.id]?.choice ? ` <span class="soft">(${choices[style.id].choice})</span>` : ''}</h2><p>${style.feel}</p></a>`).join('')}</div>
+  main.innerHTML = `<div class="head"><div><h1>Thư viện style</h1><p class="soft">${styles.length} style đang dùng trong bảng. Mở một style để xem dấu hiệu, web mẫu và style dễ nhầm. Muốn bỏ hay thêm style nào, anh nhắn em.</p></div></div>
+<div class="lib">${styles.map(style => `<a href="#/style/${style.id}"><img src="${shotUrl(style.pages[0])}" alt="Web mẫu ${sites[style.pages[0]].name}"><h2>${style.name}</h2><p>${style.feel}</p></a>`).join('')}</div>
 <section><h2>Chờ thêm web mẫu</h2><p class="soft">Chưa có trong bảng.</p><table><tbody>${waiting.map(style => `<tr><td class="shot"><img src="${shotUrl(style.pages[0])}" alt=""></td><td><strong>${style.name}</strong><br><span class="soft">${style.why}</span></td></tr>`).join('')}</tbody></table></section>`;
 }
 
@@ -237,21 +202,7 @@ function showStyle(style) {
 <div class="shots">${style.pages.map(id => figure(id, style.partial?.includes(id))).join('')}</div>
 <section class="cols"><div><h2>Phải có, 2 điểm mỗi dấu hiệu</h2>${list(style.mandatory)}<h2 style="margin-top:24px">Hay gặp, 1 điểm mỗi dấu hiệu</h2>${list(style.common)}${style.blockers.length ? `<h2 style="margin-top:24px">Nếu có thì không phải style này</h2>${list(style.blockers)}` : ''}</div>
 <div><h2>Dễ nhầm với <a href="#/style/${near.id}">${near.name}</a></h2><p>${style.diff}</p><div class="shots" style="grid-template-columns:1fr 1fr">${[[style, style.pages[0]], [near, near.pages[0]]].map(([item, id]) => `<figure><img src="${shotUrl(id)}" alt=""><figcaption>${item.name}: ${sites[id].name}</figcaption></figure>`).join('')}</div>${style.doubt ? `<h2 style="margin-top:24px">Chỗ còn yếu</h2><p>${style.doubt}</p>` : ''}</div></section>
-${matches.length ? `<section><h2>Năm store khớp nhất với style này</h2><p>${matches.map(project => `<a href="#/store/${project.id}/${style.id}">${escapeHtml(sites[project.id].name)}</a> ${getPercent(project, style.id)}%`).join(', ')}</p></section>` : ''}
-<div class="pick"><strong>Anh chọn</strong>${['Giữ', 'Bỏ', 'Chưa chắc'].map(choice => `<label><input type="radio" name="choice" value="${choice}"><span>${choice}</span></label>`).join('')}<input type="text" placeholder="Lý do, nếu có" aria-label="Lý do"></div>`;
-  const saved = choices[style.id] || {};
-  const why = main.querySelector('.pick input[type=text]');
-  why.value = saved.why || '';
-  main.querySelectorAll('.pick input[type=radio]').forEach(input => input.checked = input.value === saved.choice);
-  main.querySelector('.pick').onchange = async () => {
-    const choice = {choice: main.querySelector('.pick input:checked')?.value || '', why: why.value.trim()};
-    try {
-      choices[style.id] = await callApi('PUT', `/api/choices/${style.id}`, choice);
-      showToast('Đã lưu.');
-    } catch (error) {
-      showToast(error.message);
-    }
-  };
+${matches.length ? `<section><h2>Năm store khớp nhất với style này</h2><p>${matches.map(project => `<a href="#/store/${project.id}/${style.id}">${escapeHtml(sites[project.id].name)}</a> ${getPercent(project, style.id)}%`).join(', ')}</p></section>` : ''}`;
 }
 
 function showMethod() {
@@ -268,12 +219,13 @@ function showMethod() {
 <section><h2>Mốc máy đo</h2><table><thead><tr><th>Dấu hiệu</th><th>Vì sao chọn mốc này</th></tr></thead><tbody>${Object.values(signs.measured).map(({vi, why}) => `<tr><td>${vi}</td><td>${why}</td></tr>`).join('')}</tbody></table></section>
 <section><h2>Thử trên web đã biết style: đúng ${right.length}/${known.length}</h2><p class="soft">Bài thử này dễ hơn thực tế, vì các web này cũng là mẫu dùng để viết dấu hiệu. Sau lần chấm đầu, em còn sửa quy tắc của ba style: Gọn sạch, Phá cách và Tạp chí.</p><table><thead><tr><th>Web</th><th>Em đã xếp</th><th>Máy kết luận</th><th>Khớp</th></tr></thead><tbody>${known.map(project => `<tr><td><a href="#/store/${project.id}">${sites[project.id].name}</a></td><td>${styleById[project.expected].name}</td><td>${project.verdict ? styleById[project.verdict.style].name : 'Không có style rõ'}</td><td class="num">${(project.verdict || project.results[0]).percent}%</td></tr>`).join('')}</tbody></table></section>
 <section><h2>Chưa làm được</h2><ul><li>Mới tính trên trang chủ bản máy tính. Bản điện thoại có ảnh nhưng chưa tính, trang sản phẩm chưa chụp.</li><li>Ảnh chụp ngày 24/12, nhiều store đang chạy sale lễ nên màu đầu trang có thể khác ngày thường.</li><li>Điểm cao nghĩa là giống style, không có nghĩa là đẹp.</li></ul></section>
-<section><h2>Thêm một store</h2><p>Dán link ở trang Bảng khớp rồi bấm “Chụp trang”. Phần nhìn ảnh cần Claude Code: anh nhắn “đọc store mới”, xong thì số tự hiện trong bảng.</p></section>`;
+<section><h2>Thêm một store</h2><p>Anh gửi link cho em trong Claude Code. Em chụp và đọc ảnh, bảng tự hiện từng bước rồi ra số.</p></section>`;
 }
 
 function showTop(view) {
   const link = (href, text, isOn) => `<a href="${href}" ${isOn ? 'aria-current="page"' : ''}>${text}</a>`;
-  document.getElementById('top').innerHTML = `<nav>${link('#/', 'Bảng khớp', !['thu-vien', 'style', 'cach-tinh'].includes(view))}${link('#/thu-vien', 'Thư viện style', ['thu-vien', 'style'].includes(view))}${link('#/cach-tinh', 'Cách tính', view === 'cach-tinh')}</nav><span class="down">Mất kết nối máy chủ</span>`;
+  document.getElementById('top').innerHTML = `<nav>${link('#/', 'Bảng khớp', !['thu-vien', 'style', 'cach-tinh'].includes(view))}${link('#/thu-vien', 'Thư viện style', ['thu-vien', 'style'].includes(view))}${link('#/cach-tinh', 'Cách tính', view === 'cach-tinh')}</nav><span class="live" id="clock"></span><span class="down">Mất kết nối, số có thể đã cũ</span>`;
+  showClock();
 }
 
 function figure(id, isPartial) {

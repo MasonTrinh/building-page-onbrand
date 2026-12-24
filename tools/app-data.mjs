@@ -2,38 +2,35 @@
 import {existsSync, readdirSync, readFileSync, statSync} from 'node:fs';
 import {scoreSite} from './score.mjs';
 
-export const PROJECTS_FILE = 'data/projects.json';
-export const CHOICES_FILE = 'data/style-choices.json';
+const PROJECTS_FILE = 'data/projects.json';
 const LIBRARY_FILE = 'knowledge/style-list.vi.json';
 const SIGNS_FILE = 'knowledge/signs.json';
 
-export function getAppData(captureStates) {
+export function getAppData() {
   const library = readJson(LIBRARY_FILE);
   const signs = readJson(SIGNS_FILE);
-  const projects = readJson(PROJECTS_FILE).map(project => getProject(project, library.keep, signs, captureStates));
+  const projects = readJson(PROJECTS_FILE).map(project => getProject(project, library.keep, signs));
   const siteIds = new Set([...library.keep, ...library.waiting].flatMap(style => style.pages).concat(projects.map(({id}) => id)));
   const sites = Object.fromEntries([...siteIds].map(id => [id, getSite(id, library.names, projects)]));
-  const choices = existsSync(CHOICES_FILE) ? readJson(CHOICES_FILE) : {};
-  return {version: getDataVersion(captureStates), styles: library.keep, waiting: library.waiting, signs, sites, projects, choices};
+  return {version: getDataVersion(), styles: library.keep, waiting: library.waiting, signs, sites, projects};
 }
 
-// Changes when any store, answer or style changes. Style choices are left out: the page that saves them already shows them.
-export function getDataVersion(captureStates) {
+// Changes when any store, capture, answer or style changes.
+export function getDataVersion() {
   const answerFiles = readdirSync('data/answers', {recursive: true}).filter(name => name.endsWith('.json')).map(name => `data/answers/${name}`);
-  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, 'data/shots'];
-  return `${files.map(file => statSync(file).mtimeMs).reduce((sum, time) => sum + time, 0)}-${files.length}-${JSON.stringify([...captureStates])}`;
+  const shotFiles = readJson(PROJECTS_FILE).map(({id}) => `data/shots/${id}/measure.json`).filter(file => existsSync(file));
+  const files = [PROJECTS_FILE, LIBRARY_FILE, SIGNS_FILE, ...answerFiles, ...shotFiles];
+  return `${files.map(file => statSync(file).mtimeMs).reduce((sum, time) => sum + time, 0)}-${files.length}`;
 }
 
-export function readJson(path) {
+function readJson(path) {
   return JSON.parse(readFileSync(path, 'utf8'));
 }
 
-function getProject(project, styles, signs, captureStates) {
-  const capture = captureStates.get(project.id);
-  if (capture) return {...project, state: capture.state, error: capture.error};
-  if (!existsSync(`data/shots/${project.id}/measure.json`)) return {...project, state: 'new'};
-  const isRead = ['a', 'b'].every(scorer => existsSync(`data/answers/${project.id}/${scorer}.json`));
-  if (!isRead) return {...project, state: 'captured'};
+function getProject(project, styles, signs) {
+  if (!existsSync(`data/shots/${project.id}/measure.json`)) return {...project, state: 'waiting'};
+  const readers = ['a', 'b'].filter(scorer => existsSync(`data/answers/${project.id}/${scorer}.json`)).length;
+  if (readers < 2) return {...project, state: 'reading', readers};
   return {...project, state: 'ready', facts: getFacts(project.id), ...scoreSite(project.id, styles, signs)};
 }
 
