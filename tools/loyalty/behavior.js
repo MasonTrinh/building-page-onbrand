@@ -88,8 +88,7 @@ function drawWays() {
     const isDone = Boolean(person && gives && person.done.includes(id));
     $('.did', way).hidden = !isDone;
     const button = $('[data-do]', way);
-    if (button) button.hidden = isDone;
-    way.hidden = Boolean(person && id === 'account' && !isDone);
+    if (button) button.hidden = isDone || Boolean(person && id === 'account');
   });
 }
 
