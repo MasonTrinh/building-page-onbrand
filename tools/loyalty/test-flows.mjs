@@ -46,7 +46,7 @@ async function testWidth(width) {
     const rewards = await page.evaluate(() => REWARDS.map(({id}) => id));
     if (rewards.length) {
       await go('guest'); await pick(rewards[0]); await shot('1guest');
-      await page.locator('#reward [data-account=join]').click(); ok('reward kept', /keep your reward/i.test(await read())); await signIn(); await page.locator('.back').click(); await shot('4after-join'); await page.keyboard.press('Escape');
+      await page.locator('#reward [data-account=join]').click(); ok('reward kept', /keep|back/i.test(await read())); await signIn(); await page.locator('.back').click(); await shot('4after-join'); await page.keyboard.press('Escape');
     }
     let hasFailed = false;
     for (const state of states) {

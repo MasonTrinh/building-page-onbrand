@@ -91,10 +91,12 @@ function drawRewards() {
 function drawWays() {
   EARN.forEach(({id, gives}) => {
     const way = $(`[data-way="${id}"]`);
-    const isDone = Boolean(person && gives && (id === 'account' || person.done.includes(id)));
+    // The empty state has no history, so the account points are not marked done there, and there is nothing to press either.
+    const isAccount = id === 'account' && Boolean(person);
+    const isDone = Boolean(person && gives && (isAccount ? person.history.length : person.done.includes(id)));
     $('.did', way).hidden = !isDone;
     const button = $('[data-do]', way);
-    if (button) button.hidden = isDone;
+    if (button) button.hidden = isDone || isAccount;
   });
 }
 

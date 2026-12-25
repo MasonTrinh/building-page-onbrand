@@ -1,14 +1,16 @@
 // Shared states and dialogs for a loyalty page whose program is not the usual set of points rewards (no points, orders, friends, services).
 // The page gives, before this file:
 //   STORE {url, link, club, code, joinText, signInText, welcome}   welcome: text after joining
-//   STATES {member, new, empty, ...}                               each a person: {name, coupons: [{id, name, code, text, used}], ...}; `guest` needs no entry
+//     optional words: joinTitle, joinLabel, joinButton, keep, back, seen
+//   STATES {member, new, empty, ...}                               each a person: {name, coupons: [{id, name, code, text, used, until}], ...}; `guest` needs no entry
 //   REWARDS [{id, name, text}]                                     may be empty
 //   draw()                       redraws the page for `person` (null for a guest)
-//   check(reward)                {ok, html, action, more}: what the dialog says to a member, the label of its main button, and the link shown when it is not ok
-//   take(reward, option)         changes `person` and returns the coupon {name, code, text}, or null when nothing is listed
+//   check(reward)                {ok, html, action, main, more}: what the dialog says to a member and the label of its main button; when not ok, `main` and `more` replace the two links
+//   take(reward, option)         changes `person` and returns the coupon {name, code, text, note}; the note shows once, not when the code is opened again
 //   options(reward)              optional: [{name, note, pic}] to pick one from
 //   UNIT ['point', 'points']      optional, with person.balance and person.history [[date, what, change]]
-//   opened(reward)               optional: called after the confirm dialog is drawn, for a page's own controls
+//   pictured(picture, reward, coupon)  optional: corrects the copied picture in the dialog, coupon is null before a code exists
+//   guestText(reward)            optional: what a guest reads, instead of the reward's text
 const SHOP = `href="${STORE.url}" target="_blank" rel="noopener"`;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
@@ -46,28 +48,26 @@ function redraw() {
   if (person?.history && $('.history')) drawHistory();
   $$('.name').forEach(part => { part.textContent = person?.name || ''; });
   $$('.coupons').forEach(part => {
-    part.innerHTML = (person?.coupons || []).map(({name, code, used}, index) => `<div><p>${name}<span>${code}${used ? ', used' : ''}</span></p>${used ? '' : `<button type="button" class="under" data-coupon="${index}">Use it</button>`}</div>`).join('') || `<p>${part.dataset.none || 'No codes yet.'}</p>`;
+    part.innerHTML = (person?.coupons || []).map(({name, code, used, until}, index) => `<div><p>${name}<span>${code}${used ? ', used' : until ? `, until ${until}` : ''}</span></p>${used ? '' : `<button type="button" class="under" data-coupon="${index}">Use it</button>`}</div>`).join('') || `<p>${part.dataset.none || 'No codes yet.'}</p>`;
   });
   draw();
 }
 
 function openReward() {
-  if (!person) return fillReward(`<p>${chosen.text}</p>${chosen.guest ? `<p>${chosen.guest}</p>` : ''}`, '<button type="button" class="button full" data-account="join">Join</button><button type="button" class="button" data-account="login">Sign in</button>');
-  const {ok, html, action, more = ''} = check(chosen);
-  if (!ok) return fillReward(html, `<a class="button full" ${SHOP}>Shop</a>${more || '<button type="button" class="button" data-close>Close</button>'}`);
+  if (!person) return fillReward(`<p>${typeof guestText === 'function' ? guestText(chosen) : chosen.text}</p>`, `<button type="button" class="button full" data-account="join">${STORE.joinButton || 'Join'}</button><button type="button" class="button" data-account="login">Sign in</button>`);
+  const {ok, html, action, main = `<a class="button full" ${SHOP}>Shop</a>`, more = ''} = check(chosen);
+  if (!ok) return fillReward(html, `${main}${more || '<button type="button" class="button" data-close>Close</button>'}`);
   const list = typeof options === 'function' && options(chosen);
   const choice = list ? `<fieldset><legend>${chosen.pick || `Pick 1 of ${list.length}`}</legend>${list.map(({name, note, pic}) => `<label><input type="radio" name="option" value="${name.replaceAll('"', '&quot;')}"${picked === name ? ' checked' : ''}>${pic ? `<img src="${pic}" alt="">` : ''}<span>${name}</span><span>${note || ''}</span></label>`).join('')}</fieldset>` : '';
   fillReward(`${html}${choice}`, `<button type="button" class="button full take"${list && !picked ? ' disabled' : ''}>${action}</button><button type="button" class="button" data-close>Not now</button>`);
   $$('[name=option]', rewardDialog).forEach(input => input.addEventListener('change', () => { picked = input.value; drawOption(); $('.take', rewardDialog).disabled = false; }));
   $('.take', rewardDialog).onclick = takeReward;
-  if (typeof opened === 'function') opened(chosen);
 }
 
 // The big picture follows the option that is picked.
 function drawOption(name = picked) {
   const option = name && typeof options === 'function' && options(chosen)?.find(item => name.startsWith(item.name));
-  const image = $('.side img', rewardDialog);
-  if (option?.pic && image) image.src = option.pic;
+  if (option?.pic) $('.side .pic', rewardDialog).innerHTML = `<img src="${option.pic}" alt="">`;
 }
 
 function takeReward() {
@@ -84,26 +84,30 @@ function takeReward() {
       $('.again', rewardDialog).onclick = openReward;
       return;
     }
-    const coupon = {id: chosen.id, used: false, ...take(chosen, picked)};
+    const {note, ...taken} = take(chosen, picked);
+    const coupon = {id: chosen.id, used: false, ...taken};
     picked = '';
     person.coupons.unshift(coupon);
     redraw();
-    showCoupon(coupon, 'It’s yours');
+    showCoupon(coupon, 'It’s yours', note);
   }, 700);
 }
 
 const newCode = () => `${STORE.code}-${7 + person.coupons.length * 13}${'KRTWX'[person.coupons.length % 5]}Q${person.coupons.length + 1}`;
 
 // Also opened from the list of codes, so a code can be found again.
-function showCoupon({id, name, code, text}, title) {
+function showCoupon(coupon, title, note) {
+  const {id, name, code, text} = coupon;
   chosen = REWARDS.find(reward => reward.id === id);
-  fillReward(`<p>${name}</p><p class="code"><span>${code}</span><button type="button" data-copy="${code}">Copy</button></p><p>${text}</p>`, `<a class="button full" ${SHOP}>Shop</a><a class="button" href="#codes" data-close>See your codes</a>`, title);
+  fillReward(`<p>${name}</p><p class="code"><span>${code}</span><button type="button" data-copy="${code}">Copy</button></p><p>${text}</p>${note ? `<p>${note}</p>` : ''}`, `<a class="button full" ${SHOP}>Shop</a><a class="button" href="#codes" data-close>See your codes</a>`, title, coupon);
   drawOption(name);
 }
 
-function fillReward(text, actions, title = chosen.name) {
+function fillReward(text, actions, title = chosen.name, coupon = null) {
   rewardDialog.dataset.id = chosen.id;
   $('.side', rewardDialog).innerHTML = $(`[data-picture="${chosen.id}"]`).outerHTML;
+  $('.side', rewardDialog).inert = true;
+  if (typeof pictured === 'function') pictured($('.side', rewardDialog), chosen, coupon);
   $('.words', rewardDialog).innerHTML = `<h2 id="reward-title" tabindex="-1">${title}</h2>${text}<div class="actions">${actions}</div>`;
   drawOption();
   if (!rewardDialog.open) rewardDialog.showModal();
@@ -115,10 +119,10 @@ function renderSum(rows) {
 }
 
 // The store's own login, not a Joy block. In this design any email works and nothing is sent.
-function openAccount(kind) {
+function openAccount(kind, reason = '') {
   if (rewardDialog.open) { kept = chosen; rewardDialog.close(); }
   const isJoining = kind === 'join';
-  fillAccount(isJoining ? STORE.joinTitle || `Join ${STORE.club}` : 'Welcome back', `<p>${isJoining ? STORE.joinText : STORE.signInText}${kept ? ' We’ll keep your reward open.' : ''}</p><form><label for="account-mail">Email Address</label><input id="account-mail" type="email" required autocomplete="email"><button class="button full">${isJoining ? STORE.joinLabel || 'Join' : 'Sign in'}</button></form><p>Preview: any email works and nothing is sent.</p>`, isJoining ? '<button type="button" class="under" data-account="login">Already have an account? Sign in</button>' : `<button type="button" class="under" data-account="join">New here? ${STORE.joinLabel || 'Join'}</button>`);
+  fillAccount(isJoining ? STORE.joinTitle || `Join ${STORE.club}` : 'Welcome back', `${reason && `<p>${reason}</p>`}<p>${isJoining ? STORE.joinText : STORE.signInText}${kept ? ` ${STORE.keep || 'We’ll keep your reward open.'}` : ''}</p><form><label for="account-mail">Email Address</label><input id="account-mail" type="email" required autocomplete="email"><button class="button full">${isJoining ? STORE.joinLabel || 'Join' : 'Sign in'}</button></form><p>Preview: any email works and nothing is sent.</p>`, isJoining ? '<button type="button" class="under" data-account="login">Already have an account? Sign in</button>' : `<button type="button" class="under" data-account="join">New here? ${STORE.joinLabel || 'Join'}</button>`);
   $('#account-mail').focus();
   $('form', accountDialog).onsubmit = event => {
     event.preventDefault();
@@ -131,7 +135,7 @@ function openAccount(kind) {
 }
 
 function welcome(reward) {
-  fillAccount(`Welcome, ${person.name}`, `<p>${STORE.welcome}</p>`, `${reward ? '<button type="button" class="button full back">Back to your reward</button>' : ''}<button type="button" class="button${reward ? '' : ' full'}" data-close>${reward ? 'Close' : 'See your account'}</button>`);
+  fillAccount(`Welcome, ${person.name}`, `<p>${STORE.welcome}</p>`, `${reward ? `<button type="button" class="button full back">${STORE.back || 'Back to your reward'}</button>` : ''}${reward ? '<button type="button" class="button" data-close>Close</button>' : `<a class="button full" href="#account-block" data-close>${STORE.seen || 'See your account'}</a>`}`);
   $('h2', accountDialog).focus({preventScroll: true});
   if (reward) $('.back', accountDialog).onclick = () => { accountDialog.close(); chosen = reward; openReward(); };
 }
