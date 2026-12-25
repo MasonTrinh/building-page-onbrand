@@ -125,3 +125,19 @@ Look:
 - `test.mjs <id> <folder>`: walks all those paths at 1440, 768 and 390. Run it together with `check-page.mjs`.
 
 Only the behaviour is shared. The idea, layout, type and pictures are made new for each brand.
+
+For a program that is not "earn points, get a discount" (friends, order counts, levels only, free products), use these instead of `behavior.js`:
+
+- `base.css`: reset, forms, tables, dialogs and phone behaviour, with no brand look. The page sets `--ink --paper --grey --line --edge --soft` and all type, layout and colour after it.
+- `flows.js`: joining, signing in, checking a reward, confirming, waiting, failing, the code, and opening a code again. The page gives `STORE`, `STATES`, `REWARDS`, `draw()`, `check()` and `take()`. A new code always comes from `newCode()`.
+- Optional in `flows.js`: `options()` (a choice inside the dialog; `large` is its big picture), `preset()` (the choice is already made on the page), `VOICE()` (the shared sentences in the store's own way of speaking), `STORE.seenAt` (where the welcome dialog leads).
+- `test-flows.mjs <id> <folder>`: walks every path at 1440, 768 and 390 and prints `bad []` when all pass.
+
+Faults reviewers found on many of these pages. Check them before asking for a review:
+
+- A condition (minimum order, "once paid", waiting days, online only) must stand next to every promise, also in the hero, the welcome text and the confirm step.
+- When the program is finished, the hero and the banner must stop asking for more.
+- The made-up history must add up to the balance and explain every used code.
+- Each block shows only the data JOY-BLOCKS.md lists for it. A banner has the name and balance, not the level.
+- A picture that cannot be matched to its product is replaced by a drawn one, never captioned as a fact.
+- `ideas-outside-joy.md` lists only ideas that are not on the page.

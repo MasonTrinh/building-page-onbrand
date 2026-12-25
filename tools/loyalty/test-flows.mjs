@@ -57,7 +57,7 @@ async function testWidth(width) {
         if (!(await page.locator('.take').count())) { await page.keyboard.press('Escape'); ok(`${reward} closes`, await isClosed()); continue; }
         const choice = page.locator('#reward label:has(input[type=radio])');
         const hasChoice = await choice.count();
-        if (hasChoice) { ok(`${reward} needs a choice`, await page.locator('.take').isDisabled()); await choice.nth(1).click(); await shot(`6${state}-${reward}-picked`); }
+        if (hasChoice) { ok(`${reward} needs a choice`, await page.locator('.take').isDisabled() || await page.locator('[name=option]:checked').count() === 1); await choice.nth(1).click(); await shot(`6${state}-${reward}-picked`); }
         if (!hasFailed) {
           hasFailed = true;
           await page.evaluate(() => { document.querySelector('.fail input').checked = true; });

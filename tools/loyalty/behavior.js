@@ -210,7 +210,7 @@ function doWay(id) {
 }
 
 function drawLinkForm(isReady = false) {
-  $('form.link').innerHTML = isReady ? `<label for="guest-link">Your link</label><div class="copyline"><input id="guest-link" readonly value="${STORE.link}/?ref=yourlink"><button type="button" data-copy="${STORE.link}/?ref=yourlink">Copy</button></div>` : '<label for="guest-mail">Your email, to get your link</label><div class="copyline"><input id="guest-mail" type="email" required autocomplete="email"><button>Get link</button></div>';
+  $('form.link').innerHTML = isReady ? `<label for="guest-link">Your link</label><div class="copyline"><input id="guest-link" readonly value="${STORE.link}/?ref=yourlink"><button type="button" data-copy="${STORE.link}/?ref=yourlink">Copy</button></div><p class="unit-note">Preview: this link is made up.</p>` : '<label for="guest-mail">Your email, to get your link</label><div class="copyline"><input id="guest-mail" type="email" required autocomplete="email"><button>Get link</button></div>';
 }
 
 async function copy(text, button) {

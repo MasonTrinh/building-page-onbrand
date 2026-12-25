@@ -7,15 +7,18 @@
 //   draw()                       redraws the page for `person` (null for a guest)
 //   check(reward)                {ok, html, action, main, more}: what the dialog says to a member and the label of its main button; when not ok, `main` and `more` replace the two links
 //   take(reward, option)         changes `person` and returns the coupon {name, code, text, note}; the note shows once, not when the code is opened again
-//   options(reward)              optional: [{name, note, pic}] to pick one from
+//   options(reward)              optional: [{name, note, pic, large}] to pick one from; `large` is the HTML of the large picture
+//   preset(reward)               optional: the option already picked on the page
 //   UNIT ['point', 'points']      optional, with person.balance and person.history [[date, what, change]]
 //   pictured(picture, reward, coupon)  optional: corrects the copied picture in the dialog, coupon is null before a code exists
+//   VOICE(text)                  optional: puts the shared sentences in the store's own way of speaking
 //   guestText(reward)            optional: what a guest reads, instead of the reward's text
 const SHOP = `href="${STORE.url}" target="_blank" rel="noopener"`;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 const rewardDialog = $('#reward');
 const accountDialog = $('#account');
+const voice = text => typeof VOICE === 'function' ? VOICE(text) : text;
 let person = null;
 let chosen = null; // the reward in the dialog
 let kept = null; // the reward a guest wanted before joining
@@ -36,7 +39,7 @@ const amount = number => `${number.toLocaleString('en-US')} ${number === 1 ? UNI
 
 function drawHistory() {
   $$('.balance').forEach(part => { part.textContent = amount(person.balance); });
-  $('.history tbody').innerHTML = person.history.slice(0, showsAllHistory ? undefined : 6).map(([date, what, change]) => `<tr><td>${date}</td><td>${what}</td><td>${change > 0 ? '+' : '−'}${Math.abs(change).toLocaleString('en-US')}</td></tr>`).join('') || `<tr><td>Nothing yet. Each change to your ${UNIT[1]} is listed here.</td></tr>`;
+  $('.history tbody').innerHTML = person.history.slice(0, showsAllHistory ? undefined : 6).map(([date, what, change]) => `<tr><td>${date}</td><td>${what}</td><td>${change > 0 ? '+' : '−'}${Math.abs(change).toLocaleString('en-US')}</td></tr>`).join('') || voice(`<tr><td>Nothing yet. Each change to your ${UNIT[1]} is listed here.</td></tr>`);
   const toggle = $('.all-history');
   toggle.hidden = person.history.length < 7;
   toggle.textContent = showsAllHistory ? 'Show less' : `Show all ${person.history.length}`;
@@ -67,7 +70,7 @@ function openReward() {
 // The big picture follows the option that is picked.
 function drawOption(name = picked) {
   const option = name && typeof options === 'function' && options(chosen)?.find(item => name.startsWith(item.name));
-  if (option?.pic) $('.side .pic', rewardDialog).innerHTML = `<img src="${option.pic}" alt="">`;
+  if (option?.large || option?.pic) $('.side .pic', rewardDialog).innerHTML = option.large || `<img src="${option.pic}" alt="">`;
 }
 
 function takeReward() {
@@ -108,7 +111,7 @@ function fillReward(text, actions, title = chosen.name, coupon = null) {
   $('.side', rewardDialog).innerHTML = $(`[data-picture="${chosen.id}"]`).outerHTML;
   $('.side', rewardDialog).inert = true;
   if (typeof pictured === 'function') pictured($('.side', rewardDialog), chosen, coupon);
-  $('.words', rewardDialog).innerHTML = `<h2 id="reward-title" tabindex="-1">${title}</h2>${text}<div class="actions">${actions}</div>`;
+  $('.words', rewardDialog).innerHTML = voice(`<h2 id="reward-title" tabindex="-1">${title}</h2>${text}<div class="actions">${actions}</div>`);
   drawOption();
   if (!rewardDialog.open) rewardDialog.showModal();
   $('h2', rewardDialog).focus({preventScroll: true});
@@ -135,18 +138,18 @@ function openAccount(kind, reason = '') {
 }
 
 function welcome(reward) {
-  fillAccount(`Welcome, ${person.name}`, `<p>${STORE.welcome}</p>`, `${reward ? `<button type="button" class="button full back">${STORE.back || 'Back to your reward'}</button>` : ''}${reward ? '<button type="button" class="button" data-close>Close</button>' : `<a class="button full" href="#account-block" data-close>${STORE.seen || 'See your account'}</a>`}`);
+  fillAccount(`Welcome, ${person.name}`, `<p>${STORE.welcome}</p>`, `${reward ? `<button type="button" class="button full back">${STORE.back || 'Back to your reward'}</button>` : ''}${reward ? '<button type="button" class="button" data-close>Close</button>' : `<a class="button full" href="${STORE.seenAt || '#account-block'}" data-close>${STORE.seen || 'See your account'}</a>`}`);
   $('h2', accountDialog).focus({preventScroll: true});
   if (reward) $('.back', accountDialog).onclick = () => { accountDialog.close(); chosen = reward; openReward(); };
 }
 
 function fillAccount(title, text, actions) {
-  $('.words', accountDialog).innerHTML = `<h2 id="account-title" tabindex="-1">${title}</h2>${text}<div class="actions">${actions}</div>`;
+  $('.words', accountDialog).innerHTML = voice(`<h2 id="account-title" tabindex="-1">${title}</h2>${text}<div class="actions">${actions}</div>`);
   if (!accountDialog.open) accountDialog.showModal();
 }
 
 function drawLinkForm(isReady = false) {
-  $('form.link').innerHTML = isReady ? `<label for="guest-link">Your link</label><div class="copyline"><input id="guest-link" readonly value="${STORE.link}/?ref=yourlink"><button type="button" data-copy="${STORE.link}/?ref=yourlink">Copy</button></div>` : '<label for="guest-mail">Your email, to get your link</label><div class="copyline"><input id="guest-mail" type="email" required autocomplete="email"><button>Get link</button></div>';
+  $('form.link').innerHTML = voice(isReady ? `<label for="guest-link">Your link</label><div class="copyline"><input id="guest-link" readonly value="${STORE.link}/?ref=yourlink"><button type="button" data-copy="${STORE.link}/?ref=yourlink">Copy</button></div><p class="unit-note">Preview: this link is made up.</p>` : '<label for="guest-mail">Your email, to get your link</label><div class="copyline"><input id="guest-mail" type="email" required autocomplete="email"><button>Get link</button></div>');
 }
 
 async function copy(text, button) {
@@ -172,7 +175,7 @@ document.addEventListener('click', event => {
   const {state, account, reward, coupon, copy: text} = button?.dataset || {};
   if (state) show(state);
   if (account) openAccount(account);
-  if (reward) { chosen = REWARDS.find(({id}) => id === reward); picked = ''; openReward(); }
+  if (reward) { chosen = REWARDS.find(({id}) => id === reward); picked = typeof preset === 'function' ? preset(chosen) : ''; openReward(); }
   if (coupon) showCoupon(person.coupons[coupon], 'Your code');
   if (text) copy(text, button);
   if (event.target.matches('dialog') && !('busy' in event.target.dataset)) event.target.close();
