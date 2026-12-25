@@ -92,8 +92,8 @@ function getNumberedName({number, name}) {
 function getMatchText(product, count = 1) {
   if (product.state !== 'ready') return getPendingStatus(product);
   const best = getBest(product);
-  const others = product.results.filter(({style, blockedBy}) => style !== best.style && !blockedBy.length).slice(0, count - 1);
-  const text = ({style, percent}) => `${styleById[style].name} ${percent}%`;
+  const others = product.results.filter(({style, blockedBy, points}) => style !== best.style && !blockedBy.length && points > 0).slice(0, count - 1);
+  const text = ({style, points}) => `${styleById[style].name} ${showPoints(points)} điểm`;
   return `${product.verdict ? LEVEL[getLevel(product)] : 'Không rõ style, gần nhất là'} <b>${text(best)}</b>${others.length ? `. Sau đó là ${others.map(text).join(', ')}` : ''}`;
 }
 

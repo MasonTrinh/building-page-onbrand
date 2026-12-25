@@ -2,191 +2,285 @@
  "eye": {
   "hero_photo": {
    "label": "First screen is one large photo",
-   "ask": "The first screen is led by one large photograph (or photo pair) covering most of its width."
+   "ask": "The first screen is led by one large photograph (or photo pair) covering most of its width.",
+   "share": 0.661,
+   "points": 1
   },
   "few_elements": {
    "label": "Few items, a lot of empty space",
-   "ask": "Across most of the page each screen holds only a few elements, with large areas left empty on purpose (not content that failed to load)."
+   "ask": "Across most of the page each screen holds only a few elements, with large areas left empty on purpose (not content that failed to load).",
+   "share": 0.378,
+   "points": 2
   },
   "product_rows": {
    "label": "Product rows with a name or price",
-   "ask": "There is at least one row or grid of buyable products, each with a name and usually a price."
+   "ask": "There is at least one row or grid of buyable products, each with a name and usually a price.",
+   "share": 0.648,
+   "points": 1
   },
   "split_blocks": {
    "label": "Blocks half image, half text",
-   "ask": "At least one block puts an image on one side and explanatory text on the other."
+   "ask": "At least one block puts an image on one side and explanatory text on the other.",
+   "share": 0.531,
+   "points": 1
   },
   "benefit_icons": {
    "label": "Row of benefit icons",
-   "ask": "There is a row of small icons or badges, each explaining a benefit or feature in a few words."
+   "ask": "There is a row of small icons or badges, each explaining a benefit or feature in a few words.",
+   "share": 0.255,
+   "points": 2
   },
   "reviews": {
    "label": "Customer or press reviews",
-   "ask": "Star ratings, customer quotes or press quotes are shown."
+   "ask": "Star ratings, customer quotes or press quotes are shown.",
+   "share": 0.347,
+   "points": 2
   },
   "article_hierarchy": {
    "label": "Main content laid out like articles",
-   "ask": "Most of the page's main content is presented as stories: a headline with a short intro, caption, byline, issue or category label. Partial = story blocks exist but only as a side part next to selling products."
+   "ask": "Most of the page's main content is presented as stories: a headline with a short intro, caption, byline, issue or category label. Partial = story blocks exist but only as a side part next to selling products.",
+   "share": 0.173,
+   "points": 3
   },
   "rules_between": {
    "label": "Thin lines between blocks",
-   "ask": "Thin lines separate content blocks or columns in the body of the page (ignore header and footer)."
+   "ask": "Thin lines separate content blocks or columns in the body of the page (ignore header and footer).",
+   "share": 0.316,
+   "points": 2
   },
   "mixed_image_sizes": {
    "label": "Large and small images mixed in columns",
-   "ask": "Images of clearly different sizes are deliberately arranged together in columns, rather than equal cards."
+   "ask": "Images of clearly different sizes are deliberately arranged together in columns, rather than equal cards.",
+   "share": 0.194,
+   "points": 3
   },
   "search_category_first": {
    "label": "Search and categories on the first screen",
-   "ask": "The first screen shows a search box plus a category tree or a grid of many small items as its main content."
+   "ask": "The first screen shows a search box plus a category tree or a grid of many small items as its main content.",
+   "share": 0.077,
+   "points": 4
   },
   "bare_text_lists": {
    "label": "Bare text lists",
-   "ask": "The main content is bare lists of text or links with almost no styling around them."
+   "ask": "The main content is bare lists of text or links with almost no styling around them.",
+   "share": 0.077,
+   "points": 4
   },
   "box_grid": {
    "label": "Outlined boxes in a grid",
-   "ask": "Content sits in visibly outlined boxes packed in an orderly grid."
+   "ask": "Content sits in visibly outlined boxes packed in an orderly grid.",
+   "share": 0.204,
+   "points": 3
   },
   "small_plain_type": {
    "label": "Small, plain type",
-   "ask": "Text is small and plain throughout; there is no oversized or decorative headline (ignore the logo)."
+   "ask": "Text is small and plain throughout; there is no oversized or decorative headline (ignore the logo).",
+   "share": 0.214,
+   "points": 3
   },
   "display_face": {
    "label": "Headlines in a typeface with character",
-   "ask": "Main headlines use a distinctive serif or characterful display face, not a neutral sans."
+   "ask": "Main headlines use a distinctive serif or characterful display face, not a neutral sans.",
+   "share": 0.51,
+   "points": 1
   },
   "fat_headline": {
    "label": "Fat, rounded headlines",
-   "ask": "Headlines are very heavy, rounded or bouncy in shape."
+   "ask": "Headlines are very heavy, rounded or bouncy in shape.",
+   "share": 0.281,
+   "points": 2
   },
   "default_type": {
    "label": "Default or typewriter type",
-   "ask": "Main content uses type that looks like a browser default (Times, Arial) or monospace."
+   "ask": "Main content uses type that looks like a browser default (Times, Arial) or monospace.",
+   "share": 0.143,
+   "points": 3
   },
   "large_short_headline": {
    "label": "Large short headline with one or two buttons",
-   "ask": "The first screen has one large short sentence with one or two buttons directly under it."
+   "ask": "The first screen has one large short sentence with one or two buttons directly under it.",
+   "share": 0.63,
+   "points": 1
   },
   "neutral_ui": {
    "label": "Interface only black, white and neutral",
-   "ask": "Outside photographs, the interface uses only black, white, grey or beige; no brand color on backgrounds, buttons or text."
+   "ask": "Outside photographs, the interface uses only black, white, grey or beige; no brand color on backgrounds, buttons or text.",
+   "share": 0.311,
+   "points": 2
   },
   "light_page_accents": {
    "label": "Light page, color only as accent",
-   "ask": "Most of the page background is white or near white, and brand color appears only in small areas such as buttons, labels or a few panels."
+   "ask": "Most of the page background is white or near white, and brand color appears only in small areas such as buttons, labels or a few panels.",
+   "share": 0.449,
+   "points": 2
   },
   "saturated_blocks": {
    "label": "Vivid color blocks as background",
-   "ask": "Several whole sections or cards have strongly saturated flat color as their background (not a photograph)."
+   "ask": "Several whole sections or cards have strongly saturated flat color as their background (not a photograph).",
+   "share": 0.316,
+   "points": 2
   },
   "tinted_background": {
    "label": "Cream or softly tinted background",
-   "ask": "The main page background is cream, beige, peach or another soft tint instead of white, grey or black."
+   "ask": "The main page background is cream, beige, peach or another soft tint instead of white, grey or black.",
+   "share": 0.204,
+   "points": 3
   },
   "clashing_colors": {
    "label": "Clashing colors",
-   "ask": "Strongly clashing saturated colors sit right next to each other in a way that looks deliberately jarring."
+   "ask": "Strongly clashing saturated colors sit right next to each other in a way that looks deliberately jarring.",
+   "share": 0.224,
+   "points": 3
   },
   "hard_shadow": {
    "label": "Hard shadows on blocks",
-   "ask": "Boxes or cards that build the page (not only buttons) have an offset solid shadow with no blur."
+   "ask": "Boxes or cards that build the page (not only buttons) have an offset solid shadow with no blur.",
+   "share": 0.056,
+   "points": 5
   },
   "black_outlines": {
    "label": "Thick black outlines",
-   "ask": "Cards, panels or buttons repeatedly have a clearly visible dark outline of about 2px or more."
+   "ask": "Cards, panels or buttons repeatedly have a clearly visible dark outline of about 2px or more.",
+   "share": 0.143,
+   "points": 3
   },
   "thin_borders": {
    "label": "Thin frames",
-   "ask": "Panels or feature cards are framed by hairline borders of about 1px."
+   "ask": "Panels or feature cards are framed by hairline borders of about 1px.",
+   "share": 0.245,
+   "points": 3
   },
   "feature_grid": {
    "label": "Grid of features",
-   "ask": "A grid of cards explains features of a service or software (not products for sale)."
+   "ask": "A grid of cards explains features of a service or software (not products for sale).",
+   "share": 0.061,
+   "points": 5
   },
   "lifestyle_people": {
    "label": "Photos of people using the product",
-   "ask": "Photographs show people wearing or using the product in everyday settings."
+   "ask": "Photographs show people wearing or using the product in everyday settings.",
+   "share": 0.551,
+   "points": 1
   },
   "product_ui_large": {
    "label": "Large pictures of the software interface",
-   "ask": "A software interface or code is shown large somewhere on the page."
+   "ask": "A software interface or code is shown large somewhere on the page.",
+   "share": 0.077,
+   "points": 4
   },
   "big_isolated_product": {
    "label": "Very large product on its own",
-   "ask": "At least one physical product is shown very large and alone on a plain or studio background, as the main thing on that screen."
+   "ask": "At least one physical product is shown very large and alone on a plain or studio background, as the main thing on that screen.",
+   "share": 0.388,
+   "points": 2
   },
   "one_product_sections": {
    "label": "Each section covers one product",
-   "ask": "Most sections are each devoted to one product, with its name and only a line or two of text."
+   "ask": "Most sections are each devoted to one product, with its name and only a line or two of text.",
+   "share": 0.189,
+   "points": 3
   },
   "spotlit_product": {
    "label": "Lit product on a dark background",
-   "ask": "Products are photographed or rendered glowing out of a dark or black background, more than once or as the main image."
+   "ask": "Products are photographed or rendered glowing out of a dark or black background, more than once or as the main image.",
+   "share": 0.255,
+   "points": 2
   },
   "illustrated_characters": {
    "label": "Illustrated characters",
-   "ask": "Drawn or 3D cartoon characters appear repeatedly as main imagery (not only on packaging or as the logo)."
+   "ask": "Drawn or 3D cartoon characters appear repeatedly as main imagery (not only on packaging or as the logo).",
+   "share": 0.173,
+   "points": 3
   },
   "drawings_ornament": {
    "label": "Drawings, stamps or ornament",
-   "ask": "Hand-drawn illustrations, stamps, decorative frames or ornament appear in the page itself, not only on packaging."
+   "ask": "Hand-drawn illustrations, stamps, decorative frames or ornament appear in the page itself, not only on packaging.",
+   "share": 0.454,
+   "points": 2
   },
   "stickers_mascot": {
    "label": "Stickers or a mascot",
-   "ask": "Sticker-like badges, starbursts or a brand mascot decorate the page."
+   "ask": "Sticker-like badges, starbursts or a brand mascot decorate the page.",
+   "share": 0.408,
+   "points": 2
   },
   "overlapping": {
    "label": "Type and images overlap",
-   "ask": "Text or images deliberately collide or overlap in a disorderly way (normal text over a photo does not count)."
+   "ask": "Text or images deliberately collide or overlap in a disorderly way (normal text over a photo does not count).",
+   "share": 0.158,
+   "points": 3
   },
   "letterspaced_caps": {
    "label": "Thin, widely spaced capitals",
-   "ask": "The logo, menu or headlines use thin or widely letter-spaced capitals (or a very restrained fine serif) as the main voice."
+   "ask": "The logo, menu or headlines use thin or widely letter-spaced capitals (or a very restrained fine serif) as the main voice.",
+   "share": 0.255,
+   "points": 2
   },
   "column_grid": {
    "label": "Clearly visible column grid",
-   "ask": "Text and images line up to a clearly visible strict column grid, with text flush left and clear size contrast between levels."
+   "ask": "Text and images line up to a clearly visible strict column grid, with text flush left and clear size contrast between levels.",
+   "share": 0.495,
+   "points": 2
   },
   "soft_palette": {
    "label": "Soft, warm colors",
-   "ask": "Several sections use soft pale or pastel warm colors (peach, blush, sage, butter) as background."
+   "ask": "Several sections use soft pale or pastel warm colors (peach, blush, sage, butter) as background.",
+   "share": 0.219,
+   "points": 3
   },
   "nature_cues": {
    "label": "Plants or raw ingredients",
-   "ask": "Plants, leaves, raw ingredients or landscapes are used in the page's photos or drawings to say the product comes from nature."
+   "ask": "Plants, leaves, raw ingredients or landscapes are used in the page's photos or drawings to say the product comes from nature.",
+   "share": 0.158,
+   "points": 3
   },
   "earthy_palette": {
    "label": "Earth, moss green or beige colors",
-   "ask": "The interface itself (backgrounds, buttons, text) uses muted green, clay, brown, sand or beige as its main colors."
+   "ask": "The interface itself (backgrounds, buttons, text) uses muted green, clay, brown, sand or beige as its main colors.",
+   "share": 0.107,
+   "points": 4
   },
   "lab_cues": {
    "label": "Formulas, figures or scientists",
-   "ask": "Ingredient percentages, formula names, scientists, test results or lab glass are shown prominently."
+   "ask": "Ingredient percentages, formula names, scientists, test results or lab glass are shown prominently.",
+   "share": 0.077,
+   "points": 4
   },
   "white_studio": {
    "label": "Products shot on plain white",
-   "ask": "Products are mostly shown on plain white or pale grey with little or no styling."
+   "ask": "Products are mostly shown on plain white or pale grey with little or no styling.",
+   "share": 0.357,
+   "points": 2
   },
   "heritage_cues": {
    "label": "Signs of long history",
-   "ask": "The page shows age or tradition: founding year, 'since 18xx', crest or seal, old photographs, vintage lettering or craft history."
+   "ask": "The page shows age or tradition: founding year, 'since 18xx', crest or seal, old photographs, vintage lettering or craft history.",
+   "share": 0.143,
+   "points": 3
   },
   "retro_lettering": {
    "label": "1960s-70s lettering",
-   "ask": "Headlines or wordmarks set by the page use 1960s-70s style lettering: swollen, groovy or soft fat serif (not counting packaging)."
+   "ask": "Headlines or wordmarks set by the page use 1960s-70s style lettering: swollen, groovy or soft fat serif (not counting packaging).",
+   "share": 0.122,
+   "points": 4
   },
   "retro_ui": {
    "label": "Old computer or old web interface",
-   "ask": "Early web or old computer elements are used: pixel type, window frames, tiled backgrounds, blinking or low-resolution graphics."
+   "ask": "Early web or old computer elements are used: pixel type, window frames, tiled backgrounds, blinking or low-resolution graphics.",
+   "share": 0.092,
+   "points": 4
   },
   "repeated_shelves": {
    "label": "Repeated product rows",
-   "ask": "Two or more product or category rows repeat down the page with the same card layout."
+   "ask": "Two or more product or category rows repeat down the page with the same card layout.",
+   "share": 0.383,
+   "points": 2
   },
   "spec_text": {
    "label": "Technical spec text",
-   "ask": "Small technical text is a visible part of the design: monospace labels, codes, numbering, coordinates, specs or an index."
+   "ask": "Small technical text is a visible part of the design: monospace labels, codes, numbering, coordinates, specs or an index.",
+   "share": 0.163,
+   "points": 3
   }
  },
  "measured": {
@@ -195,28 +289,40 @@
    "path": "pixels.nearBlack",
    "min": 0.5,
    "format": "percent",
-   "why": "More than half means black covers most of the page."
+   "why": "More than half means black covers most of the page.",
+   "share": 0.082,
+   "points": 4
   },
   "dense_words": {
    "label": "Very many words per screen",
    "path": "dom.wordsPerScreen",
    "min": 112.5,
    "format": "words/screen",
-   "why": "The limit is the wordiest quarter of the 94 sites measured."
+   "why": "The limit is the wordiest quarter of the 94 sites measured.",
+   "share": 0.265,
+   "points": 2
   },
   "many_links": {
    "label": "Very many links on the first screen",
    "path": "dom.linksOnFirstScreen",
    "min": 18.25,
    "format": "link",
-   "why": "The limit is the quarter with the most links among the 94 sites measured."
+   "why": "The limit is the quarter with the most links among the 94 sites measured.",
+   "share": 0.449,
+   "points": 2
   },
   "square_buttons": {
    "label": "Square-cornered buttons",
    "path": "squareButtonShare",
    "min": 0.5,
    "format": "percent",
-   "why": "More than half of the buttons have corners of 2px or less."
+   "why": "More than half of the buttons have corners of 2px or less.",
+   "share": 0.422,
+   "points": 2
   }
+ },
+ "pointsFrom": {
+  "stores": 49,
+  "day": "2026-12-25"
  }
 }

@@ -1,21 +1,27 @@
-# Scoring method, version 2
+# Scoring method, version 3
 
-Status: 2026-12-24, second version (21 styles, 12 more questions), not approved by the owner.
+Status: 2026-12-25, third version: points per sign instead of a percentage, asked for by the owner. The exact numbers are not approved yet.
 
 1. Two scorers look at the same screenshots separately and answer the questions in `signs.json` (yes, partial, no, unknown),
    with a place on the page and a short note. They are not told the style list or anyone's guess.
-2. A sign is worth the mean of the two answers: yes 1, partial 0.5, no 0. Unknown is left out of the total.
+2. A sign's value is the mean of the two answers: yes 1, partial 0.5, no 0. Unknown is left out.
    Signs under `measured` come from `measure.json`.
-3. Each style in `style-list.json` lists mandatory signs (2 points), common signs (1 point) and blockers (no points).
-   Match = points earned / points of the signs that could be checked. Styles are scored independently.
-4. Result: *clear* = every mandatory sign present (0.75 or more), at least half of the common points, no blocker,
-   and no unblocked style scoring higher (then it is only *leaning*).
-   *Leaning* = every mandatory sign at least partly there, 50% or more, no blocker, and the highest score of the site. Otherwise *no distinct style*.
+3. Every sign has its own points, stored in `signs.json`: the rarer it is, the more it says. Found on half of the real pages
+   read so far or more: 1 point. Each time it is half as common: 1 point more. `node tools/sign-points.mjs` recounts them; run it
+   only on purpose, because every score moves.
+4. Each style in `style-list.json` lists mandatory signs, common signs and blockers. A sign that is there adds its points, a missing one
+   takes the same points away, a half-seen one does neither. Mandatory signs and blockers count twice. A blocker only takes away.
+   The total can be below zero: the page speaks against that style.
+5. Result: *clear* = every mandatory sign present (0.75 or more), at least half of the common signs, no blocker.
+   *Leaning* = every mandatory sign at least partly there, more than 0 points, no blocker. Either way it must be
+   the style with the most points, blocked styles aside. Otherwise *no distinct style*.
 
 ## Why these choices
 
-- 2 to 1: a page without a mandatory sign is not that style, so it must cost more. The exact ratio is our choice, no source.
-- Blockers give no points: "does not have X" is true of nearly every page and would lift every score.
+- Why not a percentage (version 2): missing signs cost nothing and common signs paid as much as rare ones, so Frama, a light page, was 57% Cinematic dark. It also divided by a different total for each style.
+- Taking points away also keeps styles with a long list of signs from winning on length alone (tested: without it nestig and feastables fell to Crafted).
+- Twice for mandatory: a page without a mandatory sign is not that style, so it must cost more. The exact ratio is our choice, no source.
+- A blocker that is absent gives no points: "does not have X" is true of nearly every page and would lift every score.
 - Measured limits come from the 94 captured pages: top quarter for words and links, more than half for dark area and square buttons.
 
 ## Changed after the first run (so the known-site test is weaker evidence)
@@ -28,14 +34,22 @@ Status: 2026-12-24, second version (21 styles, 12 more questions), not approved 
 
 | 14 to 21 styles | innocent was "clear" at 69% while two other styles scored 78 and 79 | A clear match that is not the top score drops to leaning |
 
+## Version 2 against version 3 (same answers, 49 real pages)
+
+- On the 22 pages that are samples of a style, version 2 concluded the right style on 22 and version 3 on 21. The miss is poppi: Experimental 10, Playful pop 5, because thick black outlines (3 points) are missing there and clashing colors (6) are present.
+- The conclusion changed on 3 of 49: poppi, innocent (Natural to Crafted, 10 against 9) and necessaire (Swiss to Clinical).
+- The gain is separation, not more right answers. The method was chosen after seeing these results, so this is not an independent test.
+
 ## Limits
+
+- Rarity is counted on pages picked as style samples, not on a random set of stores.
 
 - Styles whose knowledge file says `stands: weak` rest on one or two real samples. The app says so next to the result.
 - 12 questions were added after the first run and answered by the same four scorers, separately, from the images.
 
 - Home page, desktop only. Both scorers are the same AI model, so agreement is not proof.
 - A match says how alike a page is, not how good it looks.
-- When two styles have the same percentage, the one whose signs carry more points in total comes first: it asked for more, so its match says more.
+- When two styles have the same points, the one whose signs carry more points in total comes first: it asked for more, so its match says more.
 
 ## When the owner sends a store link
 

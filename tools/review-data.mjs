@@ -60,7 +60,7 @@ function getBestStyle(siteId, styles, signs) {
   if (!['a', 'b'].every(scorer => existsSync(`data/answers/${siteId}/${scorer}.json`))) return null;
   const {verdict, results} = scoreSite(siteId, styles, signs);
   const best = verdict ? results.find(({style}) => style === verdict.style) : results.find(({blockedBy}) => !blockedBy?.length) || results[0]; // results are sorted; a style the page contradicts cannot be its best match
-  return {style: best.style, percent: best.percent};
+  return {style: best.style, points: best.points};
 }
 
 function readIfThere(path) {

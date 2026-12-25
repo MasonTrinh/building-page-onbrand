@@ -58,7 +58,7 @@ function renderDecision(decision) {
 
 function renderRoundResults({review}) {
   const count = (list, wanted) => list.filter(({result}) => result === wanted).length;
-  const name = best => best ? `${styleById[best.style].name} ${best.percent}%` : 'chưa chấm';
+  const name = best => best ? `${styleById[best.style].name} ${showPoints(best.points)} điểm` : 'chưa chấm';
   const rows = [
     ['Người đối chiếu', round => `${count(round.checked, 'pass')} đạt, ${count(round.checked, 'partial')} một phần, ${count(round.checked, 'fail')} trượt`],
     ['Hai người chấm style', round => `${name(round.pageBest)}. Web thật: ${name(round.realBest)}`],
