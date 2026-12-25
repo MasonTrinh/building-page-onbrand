@@ -10,10 +10,15 @@ export const goButtons = (first = 'button full', second = 'button') => `<div cla
 export const pageLinks = goal => [['rewards', 'Rewards'], ['earn', 'Earn'], ['goal', goal], ['levels', 'Levels'], ['refer', 'Refer'], ['faq', 'Questions']].map(([id, name]) => `<a href="#${id}">${name}</a>`).join('');
 export const accountIcons = url => `<nav class="right" aria-label="Account"><a class="search" ${outside(`${url}search`)} aria-label="Search">${icon('search')}</a><button type="button" data-account="login" class="on" data-on="guest" aria-label="Sign in">${icon('user')}</button><a href="#account-block" class="on" data-on="${SIGNED_IN}" aria-label="Your account">${icon('user')}</a><a ${outside(`${url}cart`)} aria-label="Bag">${icon('bag')}</a></nav>`;
 
-export function shell({header, blocks, footer, accountPicture}) {
-  const states = [['guest', 'Guest'], ['member', 'Signed in'], ['new', 'Just joined'], ['empty', 'Empty']].map(([id, name]) => `<button type="button" data-state="${id}">${name}</button>`).join('');
+const STATES = [['guest', 'Guest'], ['member', 'Signed in'], ['new', 'Just joined'], ['empty', 'Empty']];
+const TOOLS = '<button type="button" class="more">+1,000 points</button><label class="fail"><input type="checkbox"> Next reward fails</label>';
+export const FAIL = '<label class="fail"><input type="checkbox"> Next reward fails</label>';
+
+// `states` and `tools` fill the grey preview bar. Pages with flows.js pass their own.
+export function shell({header, blocks, footer, accountPicture, states: list = STATES, tools = TOOLS}) {
+  const states = list.map(([id, name]) => `<button type="button" data-state="${id}">${name}</button>`).join('');
   const close = '<button type="button" class="close" aria-label="Close"></button>';
-  return `<div class="preview"><span>Preview as</span>${states}<button type="button" class="more">+1,000 points</button><label class="fail"><input type="checkbox"> Next reward fails</label></div>
+  return `<div class="preview"><span>Preview as</span>${states}${tools}</div>
 ${header}
 <main>${blocks.join('\n')}</main>
 ${footer}
@@ -49,3 +54,11 @@ export function script({program, store, gifts, own, behavior}) {
   const data = {REWARDS: program.rewards, GIFTS: gifts, EARN: program.earn, TIERS: program.tiers.map(tier => ({...tier, extra: parseInt(tier.perk) || 0})), GOAL: program.goal, STORE: {...store, joinPoints: program.joinPoints}};
   return Object.entries(data).map(([name, value]) => `const ${name} = ${JSON.stringify(value)};\n`).join('') + own + behavior;
 }
+
+export const codes = (title = 'Reward codes', none = '') => `<div id="codes"><h3>${title}</h3><div class="coupons" aria-live="polite"${none && ` data-none="${none}"`}></div></div>`;
+export const history = (title = 'Points history') => `<div class="history"><h3>${title}</h3><table><tbody></tbody></table><button type="button" class="under all-history"></button></div>`;
+// Pictures that only a dialog shows: {reward id: markup}.
+export const pictures = list => `<div hidden>${Object.entries(list).map(([id, html]) => `<div class="pic" data-picture="${id}">${html}</div>`).join('')}</div>`;
+
+// The script of a page with flows.js: constants, the brand's own code, then the shared states and dialogs.
+export const flowScript = ({data, own, flows}) => Object.entries(data).map(([name, value]) => `const ${name} = ${JSON.stringify(value)};\n`).join('') + own + flows;
