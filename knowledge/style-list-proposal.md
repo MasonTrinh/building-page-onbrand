@@ -1,7 +1,7 @@
 # Style list proposal, round 2, corrected
 
-**Superseded 2026-12-24:** the owner asked for more, finer styles. The current list is the 21 styles in `style-list.json`,
-scored as described in `scoring.md`. Knowledge and rules per style: `styles/<id>.json`. Researched and dropped: retro, retail, technical
+**Superseded 2026-12-24:** the owner asked for more, finer styles. The current list is the 18 styles in `style-list.json`,
+scored as described in `scoring.md`. Knowledge and rules per style: `styles/<id>.json`. Researched and dropped: retro, retail, technical, neo, softdark, softlight
 (their files stay as the reason). This file stays as the evidence behind the first 8.
 
 Status: 2026-12-24, reviewed by the critic twice with no must-fix objection left once the round 2 corrections below were made, not approved by the owner. Evidence: home pages in `data/shots/<id>/`

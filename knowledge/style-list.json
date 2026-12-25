@@ -156,34 +156,6 @@
    "aliases": "brutalist"
   },
   {
-   "id": "neo",
-   "name": "Neobrutalism",
-   "feel": "Cheeky, confident, a little like an old computer interface.",
-   "pages": [
-    "oatly",
-    "neobrutalismdev"
-   ],
-   "near": "pop",
-   "diff": "Playful pop can also have thick outlines, or hard shadows on buttons. Neobrutalism puts hard shadows on the blocks that build the page.",
-   "mandatory": [
-    "hard_shadow",
-    "box_grid"
-   ],
-   "common": [
-    "black_outlines",
-    "fat_headline",
-    "square_buttons"
-   ],
-   "blockers": [],
-   "family": "rebel",
-   "checkedOn": [
-    "oatly",
-    "neobrutalismdev",
-    "gumroad"
-   ],
-   "aliases": "neo brutalist"
-  },
-  {
    "id": "experimental",
    "name": "Experimental",
    "feel": "Messy on purpose, arty, like nobody else.",
@@ -519,8 +491,8 @@
     "ossawine",
     "jackdaniels"
    ],
-   "near": "softdark",
-   "diff": "Light falls on a real product. In Dark software it falls on the interface.",
+   "near": "showcase",
+   "diff": "Cinematic dark needs a dark page with light falling on the product. Product showcase needs one very large product per section, on any background.",
    "mandatory": [
     "dark_page",
     "spotlit_product"
@@ -540,68 +512,6 @@
     "jackdaniels"
    ],
    "aliases": "film moody"
-  },
-  {
-   "id": "softlight",
-   "name": "Light software",
-   "feel": "Clear, compact, dependable for work.",
-   "pages": [
-    "attio",
-    "notion",
-    "ramp"
-   ],
-   "near": "softdark",
-   "diff": "Same layout as Dark software, but on white or very pale grey, with thin frames and sparing color.",
-   "mandatory": [
-    "product_ui_large",
-    "light_page_accents"
-   ],
-   "common": [
-    "large_short_headline",
-    "thin_borders",
-    "feature_grid"
-   ],
-   "blockers": [
-    "dark_page",
-    "product_rows"
-   ],
-   "family": "tech",
-   "checkedOn": [
-    "attio",
-    "notion",
-    "ramp"
-   ],
-   "aliases": "saas"
-  },
-  {
-   "id": "softdark",
-   "name": "Dark software",
-   "feel": "Sharp, technical, like a work screen at night.",
-   "pages": [
-    "linear",
-    "raycast"
-   ],
-   "near": "cinematic",
-   "diff": "The dark page makes the software interface stand out. Cinematic dark makes a product stand out.",
-   "mandatory": [
-    "dark_page",
-    "product_ui_large"
-   ],
-   "common": [
-    "large_short_headline",
-    "thin_borders",
-    "feature_grid"
-   ],
-   "blockers": [
-    "product_rows"
-   ],
-   "family": "tech",
-   "checkedOn": [
-    "linear",
-    "raycast",
-    "supabase"
-   ],
-   "aliases": "saas linear dark tech"
   },
   {
    "id": "showcase",
@@ -744,6 +654,18 @@
   {
    "name": "Technical",
    "why": "The two samples share only a few lines of small code-like text. It is a detail to add to another style."
+  },
+  {
+   "name": "Neobrutalism",
+   "why": "No real shop found so far matches it well enough. The closest shops found reach only 54% (Culture Kings, Pizzaslime) and 50% (Big Potato Games). Removed by the owner on 2026-12-25."
+  },
+  {
+   "name": "Dark software",
+   "why": "No real shop found so far matches it. It depends on large pictures of a software interface, which shops rarely have. Removed by the owner on 2026-12-25."
+  },
+  {
+   "name": "Light software",
+   "why": "No real shop found so far matches it, for the same reason as Dark software. Removed by the owner on 2026-12-25."
   }
  ]
 }

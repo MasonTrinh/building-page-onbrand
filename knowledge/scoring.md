@@ -1,6 +1,7 @@
 # Scoring method, version 2
 
-Status: 2026-12-24, second version (21 styles, 12 more questions), not approved by the owner.
+Status: 2026-12-24, second version (12 more questions), not approved by the owner. 21 styles at first; 18 since 2026-12-25,
+when the owner removed the three without a real shop (Neobrutalism, Dark software, Light software).
 
 1. Two scorers look at the same screenshots separately and answer the questions in `signs.json` (yes, partial, no, unknown),
    with a place on the page and a short note. They are not told the style list or anyone's guess.
