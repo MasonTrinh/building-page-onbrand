@@ -13,7 +13,7 @@ function showProducts() {
 function showProduct(product, opened) {
   const part = PRODUCT_PARTS[opened] ? opened : 'overview';
   const render = {overview: renderOverview, match: renderMatchPart, design: renderDesign, pictures: renderPictures, page: renderPagePart, review: renderReview}[part];
-  main.innerHTML = `<header class="report"><h1><span class="number">${product.number}</span>${escapeHtml(product.name)}</h1><a class="open" href="${productUrl(product)}" target="_blank">Mở trang loyalty</a></header>
+  main.innerHTML = `<header class="report"><h1><span class="number">${product.number}</span>${escapeHtml(product.name)}</h1><p class="links"><a class="open plain" href="${safeUrl(product.url)}" target="_blank" rel="noopener noreferrer">Mở store gốc</a><a class="open" href="${productUrl(product)}" target="_blank">Mở trang loyalty</a></p></header>
 <nav class="parts" aria-label="Các phần của báo cáo">${Object.entries(PRODUCT_PARTS).map(([key, text]) => `<a href="${partUrl(product, key)}" ${key === part ? 'aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
 ${render(product)}`;
   if (part === 'match' && product.state === 'ready') setUpViewer(product);
