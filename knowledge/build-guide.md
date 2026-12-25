@@ -116,3 +116,12 @@ Look:
 - Never name a font family after a CSS keyword such as `Serif`. Check that a saved font file holds the latin letters.
 - A cut-out picture ends where the object ends: no flat cut, no leftover shadow over text.
 - Text stays off the busy part of a photo at phone width too.
+
+## Points loyalty pages: shared parts in `tools/loyalty/`
+
+- `program.mjs`: `readProgram(id)` reads `program.txt` into rewards, ways to earn, levels, goal, referral and questions, so no number is typed by hand.
+- `blocks.mjs`: markup of each Joy block with the hooks the behaviour needs. A page may replace any block with its own layout.
+- `behavior.js`: the four states and every path of the reward dialog. The page adds `MEMBER` and `renderPoints()`, the brand's own picture of a number of points.
+- `test.mjs <id> <folder>`: walks all those paths at 1440, 768 and 390. Run it together with `check-page.mjs`.
+
+Only the behaviour is shared. The idea, layout, type and pictures are made new for each brand.
