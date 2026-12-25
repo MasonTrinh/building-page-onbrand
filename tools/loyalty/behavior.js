@@ -85,10 +85,10 @@ function drawRewards() {
 function drawWays() {
   EARN.forEach(({id, gives}) => {
     const way = $(`[data-way="${id}"]`);
-    const isDone = Boolean(person && gives && person.done.includes(id));
+    const isDone = Boolean(person && gives && (id === 'account' || person.done.includes(id)));
     $('.did', way).hidden = !isDone;
     const button = $('[data-do]', way);
-    if (button) button.hidden = isDone || Boolean(person && id === 'account');
+    if (button) button.hidden = isDone;
   });
 }
 
@@ -97,9 +97,9 @@ function openReward() {
   const {cost, text, id} = chosen;
   const gap = person ? cost - person.balance : 0;
   if (!person) return fillReward(`<p>${text}</p><p>${points(cost)}. Your account starts you with ${STORE.joinPoints}.</p>`, '<button type="button" class="button full" data-account="join">Join</button><button type="button" class="button" data-account="login">Sign in</button>');
-  if (gap > 0) return fillReward(`<p>${text}</p>${renderPoints(person.balance, {missing: gap})}${renderSum([['This reward', cost], ['You have', person.balance], ['Still to go', gap]])}<p>Every $1 you spend adds 1 point.${tierOf(person.spent).extra ? ` You are ${tierOf(person.spent).name}, so each order adds ${tierOf(person.spent).extra} more.` : ''}</p>`, `<a class="button full" ${SHOP}>Shop</a><a class="button" href="#earn" data-close>Other ways to earn</a>`);
+  if (gap > 0) return fillReward(`<p>${text}</p>${renderPoints(person.balance, {missing: gap})}${unitNote()}${renderSum([['This reward', cost], ['You have', person.balance], ['Still to go', gap]])}<p>Every $1 you spend adds 1 point.${tierOf(person.spent).extra ? ` You are ${tierOf(person.spent).name}, so each order adds ${tierOf(person.spent).extra} more.` : ''}</p>`, `<a class="button full" ${SHOP}>Shop</a><a class="button" href="#earn" data-close>Other ways to earn</a>`);
   const gifts = `<fieldset><legend>Pick 1 of 3. No minimum order.</legend>${GIFTS.map(({name, price, pic}) => `<label><input type="radio" name="gift" value="${name.replace('"', '&quot;')}"${pickedGift === name ? ' checked' : ''}><img src="${pic}" alt=""><span>${name}</span><span>Sold at $${price}</span></label>`).join('')}</fieldset>`;
-  fillReward(`${id === 'gift' ? gifts : `<p>${text}</p>`}${renderPoints(-gap, {off: cost})}${renderSum([['You have', person.balance], ['This reward', `−${cost.toLocaleString('en-US')}`], ['You keep', person.balance - cost]])}`, `<button type="button" class="button full take"${id === 'gift' && !pickedGift ? ' disabled' : ''}>Redeem <i>•</i> ${points(cost)}</button><button type="button" class="button" data-close>Not now</button>`);
+  fillReward(`${id === 'gift' ? gifts : `<p>${text}</p>`}${id === 'session' ? '<p>Preview: how the session is booked is not decided yet.</p>' : ''}${renderPoints(-gap, {off: cost})}${unitNote()}${renderSum([['You have', person.balance], ['This reward', `−${cost.toLocaleString('en-US')}`], ['You keep', person.balance - cost]])}`, `<button type="button" class="button full take"${id === 'gift' && !pickedGift ? ' disabled' : ''}>Redeem for ${points(cost)}</button><button type="button" class="button" data-close>Not now</button>`);
   $$('[name=gift]', rewardDialog).forEach(input => input.addEventListener('change', () => { pickedGift = input.value; drawGift(); $('.take', rewardDialog).disabled = false; }));
   $('.take', rewardDialog).onclick = takeReward;
 }
@@ -224,7 +224,16 @@ function say(text) {
 }
 
 // How many points one mark of the brand's drawing stands for, so a big balance never needs more than `most` marks.
-function unitFor(total, base, most) { return base * Math.max(1, Math.ceil(total / (base * most))); }
+let lastUnit = 0;
+function unitFor(total, base, most) {
+  lastUnit = base * Math.max(1, Math.ceil(total / (base * most)));
+  return lastUnit;
+}
+
+// Pages with a drawing set MARK = {name, points}. The note shows when a dialog has to use another scale than the account.
+function unitNote() {
+  return typeof MARK === 'undefined' || lastUnit === MARK.points ? '' : `<p class="unit-note">Here one ${MARK.name} is ${lastUnit} points.</p>`;
+}
 
 function tierOf(spent) { return TIERS.findLast(tier => spent >= tier.from); }
 
