@@ -194,10 +194,10 @@
    "near": "pop",
    "diff": "Colors clash and type and images overlap. Playful pop is loud but still tidy.",
    "mandatory": [
-    "clashing_colors",
     "overlapping"
    ],
    "common": [
+    "clashing_colors",
     "display_face",
     "mixed_image_sizes"
    ],
@@ -468,11 +468,12 @@
    "common": [
     "fat_headline",
     "stickers_mascot",
-    "black_outlines"
+    "clashing_colors"
    ],
    "blockers": [
     "hard_shadow",
-    "dark_page"
+    "dark_page",
+    "overlapping"
    ],
    "family": "mood",
    "checkedOn": [

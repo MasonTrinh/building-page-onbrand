@@ -36,9 +36,18 @@ Status: 2026-12-25, third version: points per sign instead of a percentage, aske
 
 ## Version 2 against version 3 (same answers, 49 real pages)
 
-- On the 22 pages that are samples of a style, version 2 concluded the right style on 22 and version 3 on 21. The miss is poppi: Experimental 10, Playful pop 5, because thick black outlines (3 points) are missing there and clashing colors (6) are present.
+- On the 22 pages that are samples of a style, version 2 concluded the right style on 22 and version 3 first on 21. The miss was poppi, fixed below: Experimental 10, Playful pop 5, because thick black outlines (3 points) are missing there and clashing colors (6) are present.
 - The conclusion changed on 3 of 49: poppi, innocent (Natural to Crafted, 10 against 9) and necessaire (Swiss to Clinical).
 - The gain is separation, not more right answers. The method was chosen after seeing these results, so this is not an independent test.
+
+## Playful pop against Experimental (2026-12-25, the owner left this decision to us)
+
+- Problem: poppi came out Experimental. On the images it sits next to starface: loud colors, but in tidy tiles. txtbooks is the one with type thrown over images.
+- Clashing colors cannot tell the two apart: fully present on 5 of 7 Playful pop pages (half on the other 2). Thick outlines are fully present on only 2 of those 7.
+- NN/g calls antidesign messy and without hierarchy (https://www.nngroup.com/articles/brutalism-antidesign/), so disorder is the dividing sign.
+- Change: overlap alone is mandatory for Experimental and now blocks Playful pop; clashing colors is common for both; thick outlines leave Playful pop.
+- Result: 22 of 22 sample pages right, and poppi is the only conclusion of 49 that changed (Playful pop 11, Experimental 7). The rule was changed after seeing poppi, so this is not an independent test.
+- bigpotato (not in the report) is now a tie, Neobrutalism 4 and Experimental 4.
 
 ## Limits
 
