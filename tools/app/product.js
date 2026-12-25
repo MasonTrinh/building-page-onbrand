@@ -4,17 +4,27 @@ const PROGRAM = {real: 'Hãng đã có chương trình thật', proposed: 'Chư�
 const SITE_PAGES = {home: 'Ảnh trên trang chủ', collection: 'Ảnh ở trang danh sách sản phẩm', story: 'Ảnh ở trang câu chuyện hãng', loyalty: 'Ảnh ở trang loyalty hoặc giới thiệu bạn', membership: 'Ảnh ở trang thành viên'};
 
 function showProducts() {
+  const shown = products.filter(hasReport);
+  const making = products.filter(product => !hasReport(product));
   const made = products.filter(({isMade}) => isMade);
-  const making = products.filter(({isMade}) => !isMade);
-  main.innerHTML = `${renderHead('Products', `${making.length ? `Đang làm ${getNumberedName(making.at(-1))}. ${making.length > 1 ? `Chờ làm ${making.length - 1} brand. ` : ''}` : ''}${made.length} brand đã làm xong, mới nhất ở trên.`)}
-<div class="wall three">${made.map(product => `<a href="${partUrl(product)}"><div class="shot"><img src="${productUrl(product)}/picture" alt="" loading="lazy"></div><div class="cap"><h2>${getNumberedName(product)}</h2><p>${getMatchText(product)}</p>${getReviewTag(product)}</div></a>`).join('')}</div>`;
+  main.innerHTML = `${renderHead('Products', `${making.length ? `Đang làm ${getNumberedName(making.at(-1))}. ${making.length > 1 ? `Chờ làm ${making.length - 1} brand. ` : ''}` : ''}${shown.length} brand đã phân tích, ${made.length ? `${made.length} brand đã có trang loyalty` : 'chưa brand nào có trang loyalty'}.`)}
+<div class="wall three">${shown.map(product => `<a href="${partUrl(product)}">${product.isMade ? `<div class="shot"><img src="${productUrl(product)}/picture" alt="" loading="lazy"></div>` : renderShot(product.id)}<div class="cap"><h2>${getNumberedName(product)}</h2><p>${getMatchText(product)}</p>${product.isMade ? getReviewTag(product) : ''}</div></a>`).join('')}</div>`;
+}
+
+// The analysis of a brand stands on its own; the loyalty page and its review only show once there is a page.
+function hasReport({isMade, state}) {
+  return isMade || state === 'ready';
+}
+
+function getParts({isMade}) {
+  return Object.entries(PRODUCT_PARTS).filter(([key]) => isMade || !['page', 'review'].includes(key));
 }
 
 function showProduct(product, opened) {
-  const part = PRODUCT_PARTS[opened] ? opened : 'overview';
+  const part = getParts(product).some(([key]) => key === opened) ? opened : 'overview';
   const render = {overview: renderOverview, match: renderMatchPart, design: renderDesign, pictures: renderPictures, page: renderPagePart, review: renderReview}[part];
-  main.innerHTML = `<header class="report"><h1><span class="number">${product.number}</span>${escapeHtml(product.name)}</h1><p class="links"><a class="open plain" href="${safeUrl(product.url)}" target="_blank" rel="noopener noreferrer">Mở store gốc</a><a class="open" href="${productUrl(product)}" target="_blank">Mở trang loyalty</a></p></header>
-<nav class="parts" aria-label="Các phần của báo cáo">${Object.entries(PRODUCT_PARTS).map(([key, text]) => `<a href="${partUrl(product, key)}" ${key === part ? 'aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
+  main.innerHTML = `<header class="report"><h1><span class="number">${product.number}</span>${escapeHtml(product.name)}</h1><p class="links"><a class="open plain" href="${safeUrl(product.url)}" target="_blank" rel="noopener noreferrer">Mở store gốc</a>${product.isMade ? `<a class="open" href="${productUrl(product)}" target="_blank">Mở trang loyalty</a>` : ''}</p></header>
+<nav class="parts" aria-label="Các phần của báo cáo">${getParts(product).map(([key, text]) => `<a href="${partUrl(product, key)}" ${key === part ? 'aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
 ${render(product)}`;
   if (part === 'match' && product.state === 'ready') setUpViewer(product);
   if (part === 'pictures') setUpPictures();
@@ -24,12 +34,12 @@ function renderOverview(product) {
   const {report, design, pictures} = product;
   const row = (part, title, text) => `<a href="${partUrl(product, part)}"><h3>${title}</h3><p>${text}</p></a>`;
   return `<div class="wall overview"><figure>${renderShot(product.id, 'Trang chủ của hãng')}<figcaption>Web thật của hãng, chụp ngày ${sites[product.id].day}</figcaption></figure>
-<figure><div class="shot"><img src="${productUrl(product)}/picture" alt="Trang loyalty đã làm"></div><figcaption>Trang loyalty đã làm</figcaption></figure></div>
+${product.isMade ? `<figure><div class="shot"><img src="${productUrl(product)}/picture" alt="Trang loyalty đã làm"></div><figcaption>Trang loyalty đã làm</figcaption></figure>` : `<figure><div class="shot"><img src="${shotUrl(product.id, 'mobile-top')}" alt="Trang chủ trên điện thoại"></div><figcaption>Bản điện thoại</figcaption></figure>`}</div>
 <div class="findings">${row('match', 'Khớp style nào', getMatchText(product, 3))}
 ${design ? row('design', 'Thiết kế của web', escapeHtml(design.summary)) : ''}
 ${row('pictures', 'Ảnh đã chụp', `2 ảnh chụp trang chủ, ${pictures.length} ảnh lấy từ web.`)}
 ${report ? row('page', 'Trang loyalty', `${escapeHtml(report.idea)}<br><span class="soft">${PROGRAM[report.program]}.</span>`) : ''}
-${row('review', 'Kiểm duyệt', getReviewTag(product))}</div>`;
+${product.isMade ? row('review', 'Kiểm duyệt', getReviewTag(product)) : ''}</div>`;
 }
 
 function renderMatchPart(product) {
@@ -75,12 +85,12 @@ function setUpPictures() {
 
 // One line per brand, newest first. A brand whose page is not finished says so. The opened brand shows the parts of its report below its name.
 function renderProductLinks(list, openedId, part = 'overview') {
-  const nextNumber = Math.min(...list.filter(({isMade}) => !isMade).map(({number}) => number));
+  const nextNumber = Math.min(...list.filter(product => !hasReport(product)).map(({number}) => number));
   return list.map(product => {
     const name = `<span class="number">${product.number}</span>${escapeHtml(product.name)}`;
-    if (!product.isMade) return `<p class="making">${name}<b>${product.number === nextNumber ? 'đang làm' : 'chờ'}</b></p>`;
+    if (!hasReport(product)) return `<p class="making">${name}<b>${product.number === nextNumber ? 'đang làm' : 'chờ'}</b></p>`;
     const isOpened = product.id === openedId;
-    const parts = isOpened ? `<div class="sub">${Object.entries(PRODUCT_PARTS).map(([key, text]) => renderLink(partUrl(product, key), text, key === part)).join('')}</div>` : '';
+    const parts = isOpened ? `<div class="sub">${getParts(product).map(([key, text]) => renderLink(partUrl(product, key), text, key === part)).join('')}</div>` : '';
     return `<a href="${partUrl(product)}" class="${isOpened ? 'opened' : ''}">${name}</a>${parts}`;
   }).join('');
 }

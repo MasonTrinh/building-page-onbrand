@@ -56,7 +56,7 @@ async function refresh() {
 function route() {
   const [view, id, styleId] = location.hash.slice(2).split('/');
   const project = projectById[id];
-  if (view === 'product' && productById[id]?.isMade) showProduct(productById[id], styleId);
+  if (view === 'product' && productById[id] && hasReport(productById[id])) showProduct(productById[id], styleId);
   else if (view === 'store' && project?.state === 'ready') showProject(project, styleId);
   else if (view === 'style' && styleById[id]) showStyle(styleById[id]);
   else if (view === 'styles') showLibrary();
@@ -416,7 +416,7 @@ function openCurrentMenu() {
 function renderFound(query) {
   const stores = projects.filter(({id}) => toPlain(sites[id].name).includes(query));
   const found = styles.filter(({name, aliases}) => toPlain(`${name} ${aliases}`).includes(query));
-  const made = products.filter(({isMade, name, number}) => isMade && (toPlain(name).includes(query) || String(number) === query));
+  const made = products.filter(product => hasReport(product) && (toPlain(product.name).includes(query) || String(product.number) === query));
   if (!stores.length && !found.length && !made.length) return '<p>Nothing found.</p>';
   return `${made.length ? `<h2>Products</h2>${renderProductLinks(made)}` : ''}${stores.length ? `<h2>Stores</h2>${renderStoreLinks(stores)}` : ''}${found.length ? `<h2>Styles</h2>${found.map(style => renderLink(`#/style/${style.id}`, style.name)).join('')}` : ''}`;
 }
