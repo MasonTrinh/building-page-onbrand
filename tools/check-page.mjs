@@ -1,5 +1,5 @@
 // Checks a built loyalty page in a real browser and takes the screenshots used to review it.
-// node tools/check-page.mjs <brand-id> [id...]     needs `node tools/server.mjs` running
+// node tools/check-page.mjs <brand-id>[/type] [id...] (type is loyalty-page when left out)     needs `node tools/server.mjs` running
 // Writes products/<id>/loyalty-page/: page-desktop.jpg, page-mobile.jpg, desktop-1..n.jpg and mobile-1..n.jpg (slices for reading)
 import {existsSync, readFileSync, readdirSync, rmSync} from 'node:fs';
 import {join} from 'node:path';
@@ -32,7 +32,7 @@ async function checkPage(browser, id, width) {
   page.on('request', request => {
     if (!/^(data:|blob:|http:\/\/localhost:4100\/)/.test(request.url())) problems.push(`loads from outside: ${request.url().slice(0, 100)}`);
   });
-  await page.goto(`http://localhost:4100/product/${id}/loyalty-page`);
+  await page.goto(`http://localhost:4100/product/${getProductPath(id)}`);
   await page.evaluate(() => document.fonts.ready);
   await page.waitForTimeout(500);
   problems.push(...await page.evaluate(findLayoutProblems));
@@ -73,7 +73,7 @@ function findLayoutProblems() {
 }
 
 function readBrandPairs(id) {
-  const file = new URL(`../products/${id}/loyalty-page/brand-pairs.json`, import.meta.url);
+  const file = new URL(`../products/${getProductPath(id)}/brand-pairs.json`, import.meta.url);
   return existsSync(file) ? JSON.parse(readFileSync(file, 'utf8')) : [];
 }
 
@@ -133,7 +133,7 @@ async function findUnreadableText(page, brandPairs) {
 }
 
 async function savePictures(page, id, width) {
-  const dir = `products/${id}/loyalty-page`;
+  const dir = `products/${getProductPath(id)}`;
   const name = PICTURE_NAME[width];
   await page.screenshot({path: join(dir, `page-${name}.jpg`), type: 'jpeg', quality: 80, fullPage: true});
   const pageHeight = await page.evaluate(() => document.documentElement.scrollHeight);
@@ -143,6 +143,10 @@ async function savePictures(page, id, width) {
     await page.screenshot({path: join(dir, `${name}-${index + 1}.jpg`), type: 'jpeg', quality: 78, fullPage: true,
       clip: {x: 0, y: index * sliceHeight, width, height: Math.min(sliceHeight, pageHeight - index * sliceHeight)}});
   }
+}
+
+function getProductPath(id) {
+  return id.includes('/') ? id : `${id}/loyalty-page`;
 }
 
 main();
