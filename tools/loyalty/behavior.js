@@ -48,6 +48,8 @@ function draw() {
 function drawAccount() {
   $$('.name').forEach(part => { part.textContent = person.name; });
   $$('.balance').forEach(part => { part.textContent = points(person.balance); });
+  const first = REWARDS[0];
+  $$('.first-reward').forEach(part => { part.textContent = person.balance < first.cost ? `Your first reward is at ${points(first.cost)}.` : 'You have a reward in reach.'; });
   const tier = tierOf(person.spent);
   const next = TIERS[TIERS.indexOf(tier) + 1];
   $('.mine').innerHTML = renderPoints(person.balance);
@@ -97,7 +99,7 @@ function openReward() {
   const gap = person ? cost - person.balance : 0;
   if (!person) return fillReward(`<p>${text}</p><p>${points(cost)}. Your account starts you with ${STORE.joinPoints}.</p>`, '<button type="button" class="button full" data-account="join">Join</button><button type="button" class="button" data-account="login">Sign in</button>');
   if (gap > 0) return fillReward(`<p>${text}</p>${renderPoints(person.balance, {missing: gap})}${renderSum([['This reward', cost], ['You have', person.balance], ['Still to go', gap]])}<p>Every $1 you spend adds 1 point.${tierOf(person.spent).extra ? ` You are ${tierOf(person.spent).name}, so each order adds ${tierOf(person.spent).extra} more.` : ''}</p>`, `<a class="button full" ${SHOP}>Shop</a><a class="button" href="#earn" data-close>Other ways to earn</a>`);
-  const gifts = `<fieldset><legend>Pick 1 of 3. No minimum order.</legend>${GIFTS.map(({name, price}) => `<label><input type="radio" name="gift" value="${name.replace('"', '&quot;')}"${pickedGift === name ? ' checked' : ''}><span>${name}</span><span>Sold at $${price}</span></label>`).join('')}</fieldset>`;
+  const gifts = `<fieldset><legend>Pick 1 of 3. No minimum order.</legend>${GIFTS.map(({name, price, pic}) => `<label><input type="radio" name="gift" value="${name.replace('"', '&quot;')}"${pickedGift === name ? ' checked' : ''}><img src="${pic}" alt=""><span>${name}</span><span>Sold at $${price}</span></label>`).join('')}</fieldset>`;
   fillReward(`${id === 'gift' ? gifts : `<p>${text}</p>`}${renderPoints(-gap, {off: cost})}${renderSum([['You have', person.balance], ['This reward', `−${cost.toLocaleString('en-US')}`], ['You keep', person.balance - cost]])}`, `<button type="button" class="button full take"${id === 'gift' && !pickedGift ? ' disabled' : ''}>Redeem <i>•</i> ${points(cost)}</button><button type="button" class="button" data-close>Not now</button>`);
   $$('[name=gift]', rewardDialog).forEach(input => input.addEventListener('change', () => { pickedGift = input.value; drawGift(); $('.take', rewardDialog).disabled = false; }));
   $('.take', rewardDialog).onclick = takeReward;
@@ -221,6 +223,9 @@ function say(text) {
   clearTimeout(say.timer);
   say.timer = setTimeout(() => toast.classList.remove('up'), 3500);
 }
+
+// How many points one mark of the brand's drawing stands for, so a big balance never needs more than `most` marks.
+function unitFor(total, base, most) { return base * Math.max(1, Math.ceil(total / (base * most))); }
 
 function tierOf(spent) { return TIERS.findLast(tier => spent >= tier.from); }
 
