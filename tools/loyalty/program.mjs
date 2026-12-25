@@ -66,10 +66,10 @@ function writeFaq({rewards, referral, joinPoints}) {
   const first = rewards[0];
   return [
     ['What is a point worth?', `${off.map(([cost, dollars], index) => index ? `${cost} take $${dollars} off` : `${cost} points take $${dollars} off an order`).join(', ').replace(/, (?=[^,]*$)/, ' and ')}. Those need an order of at least $1. Every other reward shows its own price in points.`],
-    ['When do I reach my first reward?', `At ${first.cost} points, for ${first.name.toLowerCase()}. An account gives you ${joinPoints} and the newsletter 50.`],
+    ['When do I reach my first reward?', `At ${first.cost} points, for ${first.name.toLowerCase()}. An account gives you ${joinPoints} and the newsletter 50${joinPoints + 50 < first.cost ? `, so ${first.cost - joinPoints - 50} more come from orders or the other ways to earn` : ''}.`],
     ['Where do I use my code?', 'In the online store. It does not expire.'],
     ['How often can I redeem?', 'As often as you like, as long as you have the points.'],
-    ['What if I return an order?', 'The points from a refunded order are taken back.'],
+    ['What if my order is refunded?', 'Its points are taken back.'],
     ['Can I move down a level?', 'No. Your spending counts for life, starting from December 22, 2026. There is no yearly reset.'],
     ['Who can I refer?', `Friends with no orders yet. They get $${referral.friend} off one order with no minimum, and their code does not expire. You get ${referral.member} points for each friend who orders, with no limit on the number of friends.`],
     ['Do subscription orders earn points?', 'Yes, 1 for every $1, when the order is placed with an account.']

@@ -24,7 +24,7 @@ ${footer}
 
 export function dashboard({title = '<span class="balance"></span>', note = ''} = {}) {
   return `<section class="account on" data-on="${SIGNED_IN}" data-joy-block="accountDashboard" id="account-block"><div class="top"><div><h2>${title}</h2>${note && `<p class="caps">${note}</p>`}</div><div class="mine"></div></div>
-  <div class="three"><div><h3 class="now"></h3><div class="meter" role="img"><i></i></div><p class="next"></p></div><div><h3>Reward codes</h3><div class="coupons" aria-live="polite"></div></div><div><h3>Points history</h3><table><tbody></tbody></table></div></div></section>`;
+  <div class="three"><div><h3 class="now"></h3><div class="meter" role="img"><i></i></div><p class="next"></p></div><div><h3>Reward codes</h3><div class="coupons" aria-live="polite"></div></div><div><h3>Points history</h3><table><tbody></tbody></table><button type="button" class="under all-history"></button></div></div></section>`;
 }
 
 // `picture(reward)` returns the inside of the reward's picture: an <img> or the brand's own drawing.

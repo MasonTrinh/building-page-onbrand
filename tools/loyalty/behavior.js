@@ -45,6 +45,8 @@ function draw() {
   if (typeof decorate === 'function') decorate();
 }
 
+let showsAllHistory = false;
+
 function drawAccount() {
   $$('.name').forEach(part => { part.textContent = person.name; });
   $$('.balance').forEach(part => { part.textContent = points(person.balance); });
@@ -58,7 +60,11 @@ function drawAccount() {
   $('.meter').setAttribute('aria-label', next ? `$${person.spent} spent of $${next.from}, for ${next.name}` : `$${person.spent} spent, the highest level`);
   $('.account .next').textContent = `$${person.spent} spent. ${next ? `$${next.from - person.spent} more to ${next.name}.` : ''}`;
   $('.coupons').innerHTML = person.coupons.map(({name, code, used}, index) => `<div><p>${name}<span>${used ? `${code}, used` : code || 'Redeemed'}</span></p>${used ? '' : `<button type="button" class="under" data-coupon="${index}">${code ? 'Use it' : 'Details'}</button>`}</div>`).join('') || '<p>No codes yet.</p>';
-  $('.account tbody').innerHTML = person.history.map(([date, what, change]) => `<tr><td>${date}</td><td>${what}</td><td>${change > 0 ? '+' : '−'}${Math.abs(change).toLocaleString('en-US')}</td></tr>`).join('') || '<tr><td>Nothing yet. Each change to your points is listed here.</td></tr>';
+  $('.account tbody').innerHTML = person.history.slice(0, showsAllHistory ? undefined : 6).map(([date, what, change]) => `<tr><td>${date}</td><td>${what}</td><td>${change > 0 ? '+' : '−'}${Math.abs(change).toLocaleString('en-US')}</td></tr>`).join('') || '<tr><td>Nothing yet. Each change to your points is listed here.</td></tr>';
+  const toggle = $('.all-history');
+  toggle.hidden = person.history.length < 7;
+  toggle.textContent = showsAllHistory ? 'Show less' : `Show all ${person.history.length}`;
+  toggle.setAttribute('aria-expanded', showsAllHistory);
   $('.friends').innerHTML = person.friends.map(([who, what, got]) => `<p><span>${who}</span><span>${what}</span><span>${got}</span></p>`).join('') || '<p><span>No referrals yet. Friends who use your link are listed here.</span></p>';
 }
 
@@ -126,7 +132,7 @@ function takeReward() {
       return;
     }
     const {id, cost, name} = chosen;
-    const coupon = {id, name: id === 'gift' ? pickedGift : name, code: id === 'session' ? '' : `${STORE.code}-${cost}${'KRTWX'[person.coupons.length % 5]}`, used: false};
+    const coupon = {id, name: id === 'gift' ? pickedGift : name, code: id === 'session' ? '' : `${STORE.code}-${cost}${'KRTWX'[person.coupons.length % 5]}${person.coupons.length + 1}`, used: false};
     pickedGift = '';
     person.balance -= cost;
     person.history.unshift([TODAY, coupon.name, -cost]);
@@ -237,6 +243,7 @@ function unitNote() {
 
 function tierOf(spent) { return TIERS.findLast(tier => spent >= tier.from); }
 
+$('.all-history').addEventListener('click', () => { showsAllHistory = !showsAllHistory; drawAccount(); });
 // Only for the preview: enough points to try the expensive rewards.
 $('.more').addEventListener('click', () => { person.balance += 1000; person.history.unshift([TODAY, 'Preview points', 1000]); draw(); });
 document.addEventListener('click', event => {
