@@ -63,6 +63,9 @@ async function testWidth(width) {
     await go('guest'); await open('order'); await press('[data-enter=login]'); await page.locator('#account-mail').fill('a@example.com'); await page.locator('#account form button').click(); await page.locator('#way[open]').waitFor(); await shot('9order');
     for (const way of ['order', 'subscription', 'review', 'first'].filter(way => gives[way])) { if (!(await page.locator('#way[open]').count())) await open(way); ok(`${way} link`, await page.locator('#way .actions a[target=_blank]').count() === 1); await page.keyboard.press('Escape'); }
     await go('empty'); await open('birthday'); await page.keyboard.press('Escape');
+    // The whole card opens the dialog, for ways that are done too.
+    await go('member');
+    for (const way of Object.keys(gives)) { await page.locator(`[data-way="${way}"]`).click({position: {x: 8, y: 8}}); ok(`${way} opens from its card`, await page.locator('#way[open]').count() === 1); await page.keyboard.press('Escape'); }
     ok('no sideways scroll', await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
   } catch (error) { bad.push(`${width} ${error.message.slice(0, 260)}`); }
 }

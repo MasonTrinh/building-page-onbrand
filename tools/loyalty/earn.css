@@ -7,3 +7,4 @@
 #way button:disabled{opacity:.7;cursor:default}
 @media(max-width:760px){.way-gives b{font-size:68px}#way:has(.way-gives) .close{color:var(--way-ink,inherit)}}
 [data-earn]:not(.cover){white-space:nowrap}
+[data-way]{cursor:pointer}@media(hover:hover){[data-way]:hover :is(.under,.line,.act)[data-earn]{text-decoration-line:underline;text-decoration-thickness:2px;text-underline-offset:4px}}

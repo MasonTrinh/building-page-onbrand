@@ -208,3 +208,15 @@ accountDialog.addEventListener('close', () => { kept = null; });
 addEventListener('hashchange', () => { const state = location.hash.slice(1); if (state === 'guest' || state in STATES) show(state); });
 
 show(location.hash.slice(1) in STATES ? location.hash.slice(1) : 'guest');
+
+// In the earn block a gift opens from anywhere on its card, not only from its button.
+document.addEventListener('click', event => {
+  if (event.target.closest('a, button, summary, input, label') || String(getSelection())) return;
+  const block = event.target.closest('[data-joy-block=earn]');
+  let card = event.target;
+  while (block && card !== block && !$('button[data-reward], button[data-coupon]', card)) card = card.parentElement;
+  if (!block || card === block) return;
+  const button = $('button[data-reward], button[data-coupon]', card);
+  button.focus({preventScroll: true});
+  button.click();
+});

@@ -2,7 +2,7 @@
 // Goes before the page's own script and behavior.js. Needs from them: EARN [{id, name, text, gives, unit, act}], person, draw(), points(), openAccount(), renderSum(), SHOP, TODAY, REWARDS.
 // Each way is an element [data-way=id] with a `.did` mark. Its button is [data-earn=id]; prepareWays() makes one out of an older [data-do] button or shop link.
 // Optional from the page: WAY_BUTTONS [class of the main button, class of the second], WAY_LEVEL(spent) {name, extra}, wayAdded() after points are added.
-// A way with its own rules may carry `rule` (the sentence), `rows` (a function that returns the lines of the sum) and `info: true` (nothing to do in the dialog, only the shop).
+// A way with its own rules may carry `rule` (the sentence), `rows` (a function that returns the lines of the sum) and `info: true` (nothing to do in the dialog, only the shop), `note` (a line under the sum) and `guest` (what a guest reads instead of "Join first").
 const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MONTH_DAYS = [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 let typed = {}; // what was in the form when a try failed
@@ -13,11 +13,11 @@ const wayDialog = document.querySelector('#way');
 function openWay(id) {
   if (!person && id === 'account') return openAccount('join');
   const way = EARN.find(item => item.id === id);
-  if (!person) return fillWay(way, wayTitle(way), `<p>${wayRule(way)}</p>${wayExample(way)}<p>${{order: 'Join first, so your order is linked to your account.', subscription: 'Join first, so your order is linked to your account.', birthday: 'Join first, then add your date.'}[id] || 'Join first, so the points have an account to go to.'}</p>`, `${wayButton('Join', 'data-enter="join"')}${wayButton('Sign in', 'data-enter="login"', 1)}`);
+  if (!person) return fillWay(way, wayTitle(way), `<p>${wayRule(way)}</p>${wayExample(way)}${way.note ? `<p>${way.note}</p>` : ''}<p>${way.guest || {order: 'Join first, so your order is linked to your account.', subscription: 'Join first, so your order is linked to your account.', birthday: 'Join first, then add your date.'}[id] || 'Join first, so the points have an account to go to.'}</p>`, `${wayButton('Join', 'data-enter="join"')}${wayButton('Sign in', 'data-enter="login"', 1)}`);
   if (id === 'birthday') return person.birthday ? showBirthday(way) : askBirthday(way);
   if (isWayDone(id)) return fillWay(way, wayTitle(way), `<p>${wayRule(way)}</p>${id === 'account' && !person.history.length ? '<p>You have your account.</p><p class="unit-note">Preview: this state shows an account with no points yet.</p>' : '<p>Done. These points are in your history.</p>'}`, `${wayLink('See your account', '#account-block')}${wayClose()}`);
   if (id === 'newsletter') return askEmail(way);
-  if (id === 'order' || id === 'subscription' || way.info) return fillWay(way, wayTitle(way), `<p>${wayRule(way)}</p>${wayExample(way)}`, `<a class="${wayClasses()[0]}" ${SHOP}>Shop</a>${wayClose()}`);
+  if (id === 'order' || id === 'subscription' || way.info) return fillWay(way, wayTitle(way), `<p>${wayRule(way)}</p>${wayExample(way)}${way.note ? `<p>${way.note}</p>` : ''}`, `<a class="${wayClasses()[0]}" ${SHOP}>Shop</a>${wayClose()}`);
   if (id === 'review') return fillWay(way, wayTitle(way), `<p>${wayRule(way)}</p><p>Open the product you want to review and write at least 10 characters. Each review adds ${points(way.gives)}.</p>`, `<a class="${wayClasses()[0]}" ${SHOP}>Find your product</a>${wayClose()}`);
   const note = id === 'survey' ? 'Preview: the survey is not ready yet, so this counts as done at once.' : 'Preview: no page opens, this counts as done at once.';
   fillWay(way, wayTitle(way), `<p>${wayRule(way)}</p><p class="unit-note">${note}</p>`, `${wayButton(id === 'survey' ? 'Start the survey' : wayTitle(way), 'data-finish')}${wayClose('Not now')}`);
@@ -99,7 +99,7 @@ function fillWay(way, title, text, actions) {
   $('h2', wayDialog).focus({preventScroll: true});
 }
 
-const isWayDone = id => Boolean(person && (id === 'account' || person.done.includes(id)));
+const isWayDone = id => Boolean(person && (id === 'account' || person.done?.includes(id)));
 const wayTitle = ({id, name}) => ({birthday: 'Your birthday', instagram: 'Follow on Instagram', youtube: 'Subscribe on YouTube', tiktok: 'Follow on TikTok', pinterest: 'Follow on Pinterest', facebook: 'Like on Facebook'})[id] || name;
 const drawAll = () => typeof redraw === 'function' ? redraw() : draw(); // pages with flows.js draw the history in redraw()
 const waySpeak = text => typeof VOICE === 'function' ? VOICE(text) : text;
@@ -140,11 +140,13 @@ function drawWays() {
     const button = $('[data-earn]', way);
     // The empty state has no history, so the account points are not marked done there.
     const isDone = isWayDone(id) && !(id === 'account' && !person.history.length);
-    if ($('.did', way)) $('.did', way).hidden = !isDone;
     way.classList.toggle('done', isDone);
-    if (!button.classList.contains('cover')) button.hidden = isWayDone(id);
+    // A mark right beside the button becomes the button's own label, so a finished way still opens.
+    const did = $('.did', way);
+    const isBeside = did && [did.nextElementSibling, did.previousElementSibling].includes(button) && getComputedStyle(did).position !== 'absolute';
+    if (did) did.hidden = !isDone || isBeside;
     button.dataset.label ||= button.innerHTML;
-    button.innerHTML = id === 'birthday' && person?.birthday ? birthdayText() : isWayDone(id) ? 'Details' : button.dataset.label;
+    button.innerHTML = id === 'birthday' && person?.birthday ? birthdayText() : isDone && isBeside ? 'Done' : isWayDone(id) ? 'Details' : button.dataset.label;
     button.setAttribute('aria-label', `${button.textContent}: ${name}`);
   });
 }
@@ -179,7 +181,12 @@ document.addEventListener('close', event => {
 document.addEventListener('click', event => {
   const {earn, enter} = event.target.closest('button')?.dataset || {};
   if (enter) { const {id} = wayDialog.dataset; wayDialog.close(); openAccount(enter); wantedWay = id; }
-  if (earn) { if (accountDialog.open) accountDialog.close(); openWay(earn); }
+  if (earn) { if (accountDialog.open) accountDialog.close(); return openWay(earn); }
+  // The whole card is a target, not only its button.
+  const card = event.target.closest('[data-way]');
+  if (!card || event.target.closest('a, button, summary, input, label') || String(getSelection())) return;
+  $('[data-earn]', card).focus({preventScroll: true});
+  openWay(card.dataset.way);
 });
 wayDialog.addEventListener('cancel', event => { if ('busy' in wayDialog.dataset) event.preventDefault(); });
 wayDialog.addEventListener('keydown', event => { if (event.key === 'Escape' && 'busy' in wayDialog.dataset) event.preventDefault(); });

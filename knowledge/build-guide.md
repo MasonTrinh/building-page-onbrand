@@ -148,6 +148,8 @@ Owner's rule (2026-12-28): a way to earn opens a dialog, because it can need som
 
 - `earn.js` and `earn.css` (in `tools/loyalty/`) hold that dialog. `earn.js` goes before the page's own script; the head of the file lists what it needs from the page. It works with `behavior.js` and with `flows.js`.
 - Mark each way with `data-way=<id>` and a `.did` part. Give it a button `[data-earn=<id>]`, or let `earn.js` turn the older link or button into one. Add the class `cover` when the whole card is the button.
+- The whole card opens the dialog, not only its button, and a finished way still opens (its button says Done or Details). Shops where only orders give points use the same dialog, with `rule`, `rows`, `note` and `guest`.
+- A list of twelve text rows looks the same for every brand. Draw the ways from what the store itself shows: Medik8 uses its lit product pictures with the hexagon stamp, Nécessaire its textures.
 - `--way` and `--way-ink` colour the panel behind the number. A `.pic` inside the way replaces the number with the picture.
 - Birthday: month and day, no points before the day itself, the saved date stays visible on the page. Whether Joy needs the year is not known.
 - `test-earn.mjs <id> <folder>` walks every way for a guest, a new member and a member at 1440, 768 and 390.
