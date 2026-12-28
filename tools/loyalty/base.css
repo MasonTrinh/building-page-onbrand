@@ -4,6 +4,8 @@
 html{scroll-behavior:smooth;scroll-padding-top:16px}body{background:var(--paper);color:var(--ink);-webkit-font-smoothing:antialiased;overflow-x:clip}
 img,svg{display:block;max-width:100%}a{color:inherit;text-decoration:none}ul,ol{list-style:none}button,input{font:inherit;letter-spacing:inherit;color:inherit;background:none;border:0;border-radius:0}button{cursor:pointer}i{font-style:normal}
 :focus-visible{outline:2px solid currentColor;outline-offset:3px}:is(h1,h2,h3,h4):focus-visible{outline:0}
+/* A filled button has light text, so its ring is dark inside a white band: seen on light and on dark. */
+.button:focus-visible{outline:2px solid #111;outline-offset:2px;box-shadow:0 0 0 6px #fff}
 section{padding:96px var(--edge) 0}
 .button{display:inline-block;min-width:130px;padding:13px 20px;border:1px solid var(--ink);line-height:20px;text-align:center;white-space:nowrap;transition:background .2s,color .2s}.full,.button:hover{background:var(--ink);color:var(--paper)}.full:hover{background:var(--paper);color:var(--ink)}.button:disabled{background:var(--line);border-color:var(--line);color:var(--grey);cursor:default}.button[aria-disabled=true]{opacity:.8}
 .buttons{display:flex;gap:10px;margin-top:24px}.under{display:inline-block;padding:12px 0;line-height:20px;text-decoration:underline;text-underline-offset:4px}.under:hover{text-decoration-thickness:2px}.tag{padding:4px 9px;font-size:13px;line-height:17px;white-space:nowrap}.tag:empty{display:none}

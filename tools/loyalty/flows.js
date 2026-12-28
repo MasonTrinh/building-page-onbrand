@@ -21,7 +21,7 @@ const accountDialog = $('#account');
 const voice = text => typeof VOICE === 'function' ? VOICE(text) : text;
 let person = null;
 let chosen = null; // the reward in the dialog
-let kept = null; // the reward a guest wanted before joining
+let kept = null; // the reward a guest wanted before joining, or {open(), keep, back} for anything else the page wants to return to
 let picked = ''; // the option, survives a failed try
 
 function show(state) {
@@ -125,7 +125,7 @@ function renderSum(rows) {
 function openAccount(kind, reason = '') {
   if (rewardDialog.open) { kept = chosen; rewardDialog.close(); }
   const isJoining = kind === 'join';
-  fillAccount(isJoining ? STORE.joinTitle || `Join ${STORE.club}` : 'Welcome back', `${reason && `<p>${reason}</p>`}<p>${isJoining ? STORE.joinText : STORE.signInText}${kept ? ` ${STORE.keep || 'We’ll keep your reward open.'}` : ''}</p><form><label for="account-mail">Email Address</label><input id="account-mail" type="email" required autocomplete="email"><button class="button full">${isJoining ? STORE.joinLabel || 'Join' : 'Sign in'}</button></form><p>Preview: any email works and nothing is sent.</p>`, isJoining ? '<button type="button" class="under" data-account="login">Already have an account? Sign in</button>' : `<button type="button" class="under" data-account="join">New here? ${STORE.joinLabel || 'Join'}</button>`);
+  fillAccount(isJoining ? STORE.joinTitle || `Join ${STORE.club}` : 'Welcome back', `${reason && `<p>${reason}</p>`}<p>${isJoining ? STORE.joinText : STORE.signInText}${kept ? ` ${(kept.open && kept.keep) || STORE.keep || 'We’ll keep your reward open.'}` : ''}</p><form><label for="account-mail">Email Address</label><input id="account-mail" type="email" required autocomplete="email"><button class="button full">${isJoining ? STORE.joinLabel || 'Join' : 'Sign in'}</button></form><p>Preview: any email works and nothing is sent.</p>`, isJoining ? '<button type="button" class="under" data-account="login">Already have an account? Sign in</button>' : `<button type="button" class="under" data-account="join">New here? ${STORE.joinLabel || 'Join'}</button>`);
   $('#account-mail').focus();
   $('form', accountDialog).onsubmit = event => {
     event.preventDefault();
@@ -133,14 +133,20 @@ function openAccount(kind, reason = '') {
     show(isJoining ? 'new' in STATES ? 'new' : 'empty' : 'member');
     if (isJoining) return welcome(reward);
     accountDialog.close();
-    if (reward) { chosen = reward; openReward(); } else scrollTo({top: 0});
+    if (reward) reopen(reward); else scrollTo({top: 0});
   };
 }
 
 function welcome(reward) {
-  fillAccount(`Welcome, ${person.name}`, `<p>${STORE.welcome}</p>`, `${reward ? `<button type="button" class="button full back">${STORE.back || 'Back to your reward'}</button>` : ''}${reward ? '<button type="button" class="button" data-close>Close</button>' : `<a class="button full" href="${STORE.seenAt || '#account-block'}" data-close>${STORE.seen || 'See your account'}</a>`}`);
+  fillAccount(`Welcome, ${person.name}`, `<p>${STORE.welcome}</p>`, `${reward ? `<button type="button" class="button full back">${(reward.open && reward.back) || STORE.back || 'Back to your reward'}</button>` : ''}${reward ? '<button type="button" class="button" data-close>Close</button>' : `<a class="button full" href="${STORE.seenAt || '#account-block'}" data-close>${STORE.seen || 'See your account'}</a>`}`);
   $('h2', accountDialog).focus({preventScroll: true});
-  if (reward) $('.back', accountDialog).onclick = () => { accountDialog.close(); chosen = reward; openReward(); };
+  if (reward) $('.back', accountDialog).onclick = () => { accountDialog.close(); reopen(reward); };
+}
+
+function reopen(wanted) {
+  if (wanted.open) return wanted.open();
+  chosen = wanted;
+  openReward();
 }
 
 function fillAccount(title, text, actions) {
