@@ -88,18 +88,6 @@ function drawRewards() {
   $('.count').textContent = `${shown} ${shown === 1 ? 'reward' : 'rewards'}`;
 }
 
-function drawWays() {
-  EARN.forEach(({id, gives}) => {
-    const way = $(`[data-way="${id}"]`);
-    // The empty state has no history, so the account points are not marked done there, and there is nothing to press either.
-    const isAccount = id === 'account' && Boolean(person);
-    const isDone = Boolean(person && gives && (isAccount ? person.history.length : person.done.includes(id)));
-    $('.did', way).hidden = !isDone;
-    const button = $('[data-do]', way);
-    if (button) button.hidden = isDone || isAccount;
-  });
-}
-
 // Everything that can happen to a reward, in one dialog.
 function openReward() {
   const {cost, text, id} = chosen;
@@ -195,20 +183,6 @@ function fillAccount(title, text, actions) {
   if (!accountDialog.open) accountDialog.showModal();
 }
 
-// A guest is asked to join. For a member the preview counts the action as done at once.
-function doWay(id) {
-  if (!person) return openAccount('join');
-  const {name, gives} = EARN.find(way => way.id === id);
-  person.done.push(id);
-  person.balance += gives;
-  person.history.unshift([TODAY, name, gives]);
-  draw();
-  const heading = $(`[data-way="${id}"] :is(h3, h4)`);
-  heading.tabIndex = -1;
-  heading.focus({preventScroll: true});
-  say(`Preview: counted as done. ${points(gives)} added.`);
-}
-
 function drawLinkForm(isReady = false) {
   $('form.link').innerHTML = isReady ? `<label for="guest-link">Your link</label><div class="copyline"><input id="guest-link" readonly value="${STORE.link}/?ref=yourlink"><button type="button" data-copy="${STORE.link}/?ref=yourlink">Copy</button></div><p class="unit-note">Preview: this link is made up.</p>` : '<label for="guest-mail">Your email, to get your link</label><div class="copyline"><input id="guest-mail" type="email" required autocomplete="email"><button>Get link</button></div>';
 }
@@ -250,14 +224,13 @@ $('.all-history').addEventListener('click', () => { showsAllHistory = !showsAllH
 $('.more').addEventListener('click', () => { person.balance += 1000; person.history.unshift([TODAY, 'Preview points', 1000]); draw(); });
 document.addEventListener('click', event => {
   const button = event.target.closest('button');
-  const {state, account, reward, tab: nextTab, coupon, copy: text, do: way} = button?.dataset || {};
+  const {state, account, reward, tab: nextTab, coupon, copy: text} = button?.dataset || {};
   if (state) show(state);
   if (account) openAccount(account);
   if (reward) { chosen = REWARDS.find(({id}) => id === reward); pickedGift = ''; openReward(); }
   if (nextTab) { tab = nextTab; drawRewards(); }
   if (coupon) showCoupon(person.coupons[coupon], 'Your code');
   if (text) copy(text, button);
-  if (way) doWay(way);
   if (event.target.matches('dialog') && !('busy' in event.target.dataset)) event.target.close();
   const closer = event.target.closest('.close, [data-close]');
   if (closer) {

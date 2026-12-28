@@ -43,7 +43,7 @@ async function testWidth(width) {
     await page.locator('.back').click(); await shot('4short'); ok('short', new RegExp(`Still to go\\s*${first.cost - join}\\b`, 'i').test(await read()));
     await page.locator('#reward .actions .button:last-child').click(); await page.waitForTimeout(150);
     ok('ways to earn', await isClosed() && await page.evaluate(() => document.activeElement === document.querySelector('#earn h2')));
-    await page.locator('[data-do=newsletter]').click(); ok('newsletter', (await balance()).startsWith(`${join + news} `) && await page.locator('[data-way=newsletter] .did').isVisible());
+    await page.locator('[data-earn=newsletter]').click(); await page.locator('#way .actions button').first().click(); await page.waitForFunction(() => /added/i.test(document.querySelector('#way h2').textContent)); await page.locator('#way .close').click(); ok('newsletter', (await balance()).startsWith(`${join + news} `) && await page.locator('[data-way=newsletter] .did').isVisible());
 
     // A member signs in, fails once, then redeems.
     await go('guest'); await pick(take.id); await page.locator('#reward [data-account=login]').click(); await mail('#account-mail'); await page.keyboard.press('Enter'); await shot('5confirm');

@@ -1,0 +1,9 @@
+/* The dialog of a way to earn. Colours and type come from the page: --way and --way-ink colour the panel behind the number. */
+#way .side{position:relative}#way .side:has(.way-gives){background:var(--way,var(--soft,#f4f4f4));color:var(--way-ink,inherit)}
+#way form label{display:block}#way .date{display:grid;grid-template-columns:1.6fr 1fr;gap:10px}#way .date label{font-size:15px;line-height:20px}
+#way select,#way form input{display:block;width:100%;min-height:48px;margin-top:6px;padding:10px 12px;border:1px solid currentColor;border-radius:0;background-color:transparent;color:inherit;font:inherit;font-size:16px;text-transform:none}
+#way select{appearance:none;padding-right:36px;background:linear-gradient(45deg,#0000 50%,currentColor 0) right 18px center/7px 7px no-repeat,linear-gradient(-45deg,#0000 50%,currentColor 0) right 12px center/7px 7px no-repeat}#way option{color:#111;background:#fff}
+.way-gives{position:absolute;inset:0;display:grid;place-content:center;text-align:center}.way-gives b{display:block;font-size:112px;line-height:1;font-weight:inherit}.way-date{font-size:32px;line-height:38px}
+#way button:disabled{opacity:.7;cursor:default}
+@media(max-width:760px){.way-gives b{font-size:68px}#way:has(.way-gives) .close{color:var(--way-ink,inherit)}}
+[data-earn]:not(.cover){white-space:nowrap}

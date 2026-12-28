@@ -141,3 +141,13 @@ Faults reviewers found on many of these pages. Check them before asking for a re
 - Each block shows only the data JOY-BLOCKS.md lists for it. A banner has the name and balance, not the level.
 - A picture that cannot be matched to its product is replaced by a drawn one, never captioned as a fact.
 - `ideas-outside-joy.md` lists only ideas that are not on the page.
+
+## Ways to earn open a dialog
+
+Owner's rule (2026-12-28): a way to earn opens a dialog, because it can need something from the customer, such as a birthday.
+
+- `earn.js` and `earn.css` (in `tools/loyalty/`) hold that dialog. `earn.js` goes before the page's own script; the head of the file lists what it needs from the page. It works with `behavior.js` and with `flows.js`.
+- Mark each way with `data-way=<id>` and a `.did` part. Give it a button `[data-earn=<id>]`, or let `earn.js` turn the older link or button into one. Add the class `cover` when the whole card is the button.
+- `--way` and `--way-ink` colour the panel behind the number. A `.pic` inside the way replaces the number with the picture.
+- Birthday: month and day, no points before the day itself, the saved date stays visible on the page. Whether Joy needs the year is not known.
+- `test-earn.mjs <id> <folder>` walks every way for a guest, a new member and a member at 1440, 768 and 390.

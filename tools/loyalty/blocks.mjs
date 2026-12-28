@@ -11,8 +11,8 @@ export const pageLinks = goal => [['rewards', 'Rewards'], ['earn', 'Earn'], ['go
 export const accountIcons = url => `<nav class="right" aria-label="Account"><a class="search" ${outside(`${url}search`)} aria-label="Search">${icon('search')}</a><button type="button" data-account="login" class="on" data-on="guest" aria-label="Sign in">${icon('user')}</button><a href="#account-block" class="on" data-on="${SIGNED_IN}" aria-label="Your account">${icon('user')}</a><a ${outside(`${url}cart`)} aria-label="Bag">${icon('bag')}</a></nav>`;
 
 const STATES = [['guest', 'Guest'], ['member', 'Signed in'], ['new', 'Just joined'], ['empty', 'Empty']];
-const TOOLS = '<button type="button" class="more">+1,000 points</button><label class="fail"><input type="checkbox"> Next reward fails</label>';
-export const FAIL = '<label class="fail"><input type="checkbox"> Next reward fails</label>';
+const TOOLS = '<button type="button" class="more">+1,000 points</button><label class="fail"><input type="checkbox"> Next step fails</label>';
+export const FAIL = '<label class="fail"><input type="checkbox"> Next step fails</label>';
 
 // `states` and `tools` fill the grey preview bar. Pages with flows.js pass their own.
 export function shell({header, blocks, footer, accountPicture, states: list = STATES, tools = TOOLS}) {
