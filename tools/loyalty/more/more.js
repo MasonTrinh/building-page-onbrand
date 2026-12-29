@@ -13,6 +13,15 @@ const DIALOGS = {
 
 $$('.frame').forEach(host => host.attachShadow({mode: 'open'}).append($('#frame-css').content.cloneNode(true), $(`#${host.dataset.part}`).content.cloneNode(true)));
 show(new URLSearchParams(location.search).get('state') || 'member');
+const goalPick = $('.pick-goal select');
+goalPick.value = new URLSearchParams(location.search).get('goal') || '';
+goalPick.onchange = () => { showGoal(goalPick.value); $('#milestones').scrollIntoView(); };
+showGoal(goalPick.value);
+
+// One milestone block, one type at a time.
+function showGoal(type) {
+  $$('.goal-type').forEach(goal => { goal.hidden = goal.dataset.goal !== type; });
+}
 
 function show(state) {
   document.body.dataset.state = state;

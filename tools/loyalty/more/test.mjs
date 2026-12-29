@@ -7,6 +7,7 @@ const BLOCKS = ['faq', 'hero', 'inlineBanner', 'linkAccounts', 'milestones', 're
 const ids = process.argv.length > 2 ? process.argv.slice(2) : readdirSync(PRODUCTS).filter(id => existsSync(`${PRODUCTS}${id}/more-blocks/index.html`));
 const queue = [...ids];
 const faults = [];
+let goals = 0;
 const browser = await launchBrowser();
 
 await Promise.all([1, 2, 3].map(async () => {
@@ -21,14 +22,20 @@ await Promise.all([1, 2, 3].map(async () => {
       await page.evaluate(() => document.fonts.ready);
       for (const state of ['member', 'new', 'guest']) {
         await page.click(`.preview [data-state=${state}]`);
-        (await page.evaluate(look, BLOCKS)).forEach(fault => faults.push(`${id} ${width} ${state} ${fault}`));
+        // Every milestone type the store shows, one after the other in the same block.
+        for (const goal of await page.$$eval('.pick-goal option', options => options.map(({value}) => value))) {
+          await page.selectOption('.pick-goal select', goal);
+          goals += 1;
+          (await page.evaluate(look, BLOCKS)).forEach(fault => faults.push(`${id} ${width} ${state} ${goal} ${fault}`));
+        }
+        await page.selectOption('.pick-goal select', '');
       }
     }
     await useIt(page).catch(error => faults.push(`${id} use: ${error.message.split('\n')[0]}`));
   }
 }));
 await browser.close();
-console.log([...faults, `${ids.length} pages, 3 widths, 3 states, ${faults.length} faults`].join('\n'));
+console.log([...faults, `${ids.length} pages, 3 widths, 3 states, ${goals} milestone views, ${faults.length} faults`].join('\n'));
 
 // Runs in the page: blocks, broken pictures, words outside their box or over other words, contrast of words on a plain ground, small touch targets.
 function look(blocks) {
@@ -36,15 +43,16 @@ function look(blocks) {
   const seen = element => element.getClientRects().length && getComputedStyle(element).visibility !== 'hidden';
   const have = [...document.querySelectorAll('[data-joy-block]')].map(block => block.dataset.joyBlock).sort().join();
   if (have !== blocks.join()) found.push(`blocks: ${have}`);
+  if (document.querySelectorAll('.goal-type:not([hidden])').length !== 1) found.push('not one milestone type on screen');
   const text = document.querySelector('main').innerText + [...document.querySelectorAll('main input')].filter(seen).map(input => input.value).join();
   const state = document.body.dataset.state;
   if (state === 'guest' && /maya|noor|theo\b/i.test(text)) found.push('a guest sees the member');
   if (state === 'new' && /noor|320|first order placed/i.test(text)) found.push('someone new sees the progress of the member');
-  if (state !== 'member' && document.querySelectorAll('.reached').length > (state === 'new' ? 1 : 0)) found.push('steps are done before any order');
+  if (state !== 'member' && document.querySelectorAll('li.reached').length > (state === 'new' ? 1 : 0)) found.push('steps are done before any order');
   if (location.pathname.includes('/shopifyhardware/') && /shopify/i.test(document.body.innerText)) found.push('the word Shopify');
   if (document.documentElement.scrollWidth > innerWidth) found.push(`scrolls sideways by ${document.documentElement.scrollWidth - innerWidth}`);
   document.querySelectorAll('main img').forEach(image => { if (image.complete && !image.naturalWidth) found.push('broken picture'); });
-  const words = [...document.querySelectorAll('main :is(h1,h2,h3,p,dt,dd,b,time,label,summary,strong,.button)')].filter(element => seen(element) && element.innerText.trim());
+  const words = [...document.querySelectorAll('main :is(h1,h2,h3,p,dt,dd,b,time,label,summary,strong,.button)')].filter(element => seen(element) && element.innerText.trim() && !element.closest('.part'));
   const boxes = words.map(element => {
     const range = document.createRange();
     range.selectNodeContents(element);

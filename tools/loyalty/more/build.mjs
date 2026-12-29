@@ -3,6 +3,7 @@
 // `store.blocks` is the order: [block, layout, tone]. Layouts are in more.css. Every number comes from program.txt, or `refer.example` is true.
 import {readFileSync} from 'node:fs';
 import {openKit} from '../../page-kit.mjs';
+import {goalPicker, renderGoalTypes} from './goals.mjs';
 import {readQr} from './qr.mjs';
 
 const WORDS = {invite: 'Invite a friend', back: 'See rewards'};
@@ -31,8 +32,9 @@ function hero({pics, copy: {hero: [title, guest, member]}, words}) {
 }
 
 // Joy: name, steps, reward of each step. Signed in: progress. A step is [label, reward, drawing]; the drawing is optional.
-function milestones({pics, copy: {milestones: [title, text]}, goal: {steps, done, begin = 0, now, none}}) {
-  return `${photo(pics.goal, 'goal')}<div class="words">${head(title, text)}<ol class="steps" style="--count:${steps.length}">${steps.map(([label, reward, mark], index) => `<li${index < done ? ` data-reached="${index < begin ? 'member new' : 'member'}"` : ''}><i>${mark || `<b>${index + 1}</b>`}</i><div><h3>${label}</h3>${reward ? `<p>${reward}</p>` : ''}</div></li>`).join('')}</ol>${on('member', `<p class="now">${now}</p>`)}${on('new', `<p class="now">${none}</p>`)}</div>`;
+function milestones(store) {
+  const {pics, copy: {milestones: [title, text]}, goal: {steps, done, begin = 0, now, none}} = store;
+  return `${photo(pics.goal, 'goal')}<div class="words"><div class="goal-type" data-goal="">${head(title, text)}<ol class="steps" style="--count:${steps.length}">${steps.map(([label, reward, mark], index) => `<li${index < done ? ` data-reached="${index < begin ? 'member new' : 'member'}"` : ''}><i>${mark || `<b>${index + 1}</b>`}</i><div><h3>${label}</h3>${reward ? `<p>${reward}</p>` : ''}</div></li>`).join('')}</ol>${on('member', `<p class="now">${now}</p>`)}${on('new', `<p class="now">${none}</p>`)}</div>${renderGoalTypes(store)}</div>`;
 }
 
 // Joy: what the friend gets, what the member gets, 1 picture, email field to get the link, copy link, share buttons.
@@ -82,8 +84,9 @@ function friendsList(each) {
   return {total: '2 friends have ordered', list: [['Noor', 'First order placed', each, 'Dec 12'], ['Theo', 'First order placed', each, 'Dec 3'], ['Iris', 'No order yet', '', 'Nov 28']]};
 }
 
-function previewBar({refer}) {
-  return `<div class="preview"><span>Preview as</span>${[['member', 'Signed in'], ['new', 'Just joined'], ['guest', 'Guest']].map(([id, name]) => `<button data-state="${id}">${name}</button>`).join('')}<a href="loyalty-page">Loyalty page</a>${refer.example ? '<em>Referral rewards are examples: this program has none yet</em>' : ''}</div>`;
+function previewBar(store) {
+  const {refer} = store;
+  return `<div class="preview"><span>Preview as</span>${[['member', 'Signed in'], ['new', 'Just joined'], ['guest', 'Guest']].map(([id, name]) => `<button data-state="${id}">${name}</button>`).join('')}${goalPicker(store)}<a href="loyalty-page">Loyalty page</a>${refer.example ? '<em>Referral rewards are examples: this program has none yet</em>' : ''}</div>`;
 }
 
 const on = (states, html) => `<span class="on" data-on="${states}">${html}</span>`;

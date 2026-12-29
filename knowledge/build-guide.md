@@ -180,3 +180,15 @@ A loyalty page uses only the blocks its story needs. `products/<id>/more-blocks/
 - A program without milestones shows the real marks it has. A program without referral shows example values, with `example: true`, and the preview bar says so.
 - Three states: signed in, just joined, guest. A guest never sees the member's friends, balance or progress. Someone who just joined sees only the points the account gives.
 - Check with `node tools/loyalty/more/test.mjs`, then look at every page: the test did not see a sidebar over the title, or yellow ink turned green on teal.
+
+### Milestones of every type
+
+Joy has nine types (help.joy.so, "Set up a milestone", read 2026-12-29): orders, products, amount spent, earned points, reviews, referrals, inactivity, subscription cycles, and mixed. `tools/loyalty/more/goals.mjs` draws all of them, and several goals at once, from one template. Pick one in the preview bar, or open `more-blocks?goal=reviews`.
+
+- What can be counted, up to 6: one mark each, with the reward under the mark that gives it.
+- Higher counts, money and points: one mark for each reward, filled up to the member's share.
+- Inactivity: no progress. Say how long, and what waits.
+- Mixed: in order. Only the current step fills; the next one waits.
+- Several at once: one line for each goal, and the rule under it is the progress.
+
+A store gives only its drawing and its words. The type, the steps and the rewards are data, so a merchant can change them in settings.
