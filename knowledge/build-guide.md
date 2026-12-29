@@ -183,12 +183,16 @@ A loyalty page uses only the blocks its story needs. `products/<id>/more-blocks/
 
 ### Milestones of every type
 
-Joy has nine types (help.joy.so, "Set up a milestone", read 2026-12-29): orders, products, amount spent, earned points, reviews, referrals, inactivity, subscription cycles, and mixed. `tools/loyalty/more/goals.mjs` draws all of them, and several goals at once, from one template. Pick one in the preview bar, or open `more-blocks?goal=reviews`.
+Joy has nine types (help.joy.so, "Set up a milestone", read 2026-12-29): orders, products, amount spent, earned points, reviews, referrals, inactivity, subscription cycles, and mixed. `tools/loyalty/more/goals.mjs` draws all of them, from one template. A store usually runs several programs, so the block shows several together: the store's own first, then examples of other types. Never design the block for one program only. To look at one type, pick it in the preview bar or open `more-blocks?goal=reviews`; `?goal=all` shows every type together.
 
 - What can be counted, up to 6: one mark each, with the reward under the mark that gives it.
 - Higher counts, money and points: one mark for each reward, filled up to the member's share.
 - Inactivity: no progress. Say how long, and what waits.
 - Mixed: in order. Only the current step fills; the next one waits.
-- Several at once: one line for each goal, and the rule under it is the progress.
+- Several programs together, `programs: [layout, title]` in the store's build file. Each program keeps its name, what counts, its steps, its rewards and the member's progress.
+  - `stack`: one under the other, all steps in sight. For small marks and lines.
+  - `grid`: two beside each other. Not for a wide typeface: the labels under five marks get cut.
+  - `open`: lines that open, with the progress on the closed line. For large marks and for a block with a photo.
+- A bare number or amount fills from left to right. Filled from the bottom it looks crossed out.
 
 A store gives only its drawing and its words. The type, the steps and the rewards are data, so a merchant can change them in settings.

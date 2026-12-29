@@ -48,7 +48,9 @@ function look(blocks) {
   const state = document.body.dataset.state;
   if (state === 'guest' && /maya|noor|theo\b/i.test(text)) found.push('a guest sees the member');
   if (state === 'new' && /noor|320|first order placed/i.test(text)) found.push('someone new sees the progress of the member');
-  if (state !== 'member' && document.querySelectorAll('li.reached').length > (state === 'new' ? 1 : 0)) found.push('steps are done before any order');
+  if (state !== 'member' && document.querySelectorAll('.goal-type:not([hidden]) li.reached').length > (state === 'new' ? 1 : 0)) found.push('steps are done before any order');
+  const picked = document.querySelector('.pick-goal select').value;
+  if (!picked && document.querySelectorAll('.goal-type:not([hidden]) .program').length < 5) found.push('fewer than 5 programs together');
   if (location.pathname.includes('/shopifyhardware/') && /shopify/i.test(document.body.innerText)) found.push('the word Shopify');
   if (document.documentElement.scrollWidth > innerWidth) found.push(`scrolls sideways by ${document.documentElement.scrollWidth - innerWidth}`);
   document.querySelectorAll('main img').forEach(image => { if (image.complete && !image.naturalWidth) found.push('broken picture'); });
@@ -113,4 +115,6 @@ async function useIt(page) {
   await page.click('#referralManagement [data-copy]');
   await page.click('#referral [data-share=Email]');
   await page.click('#faq details:nth-child(2) summary');
+  const line = page.locator('#milestones details.program:visible').nth(1);
+  if (await line.count()) { await line.locator('summary').click(); if (!await line.locator('.steps').isVisible()) throw new Error('a program does not open'); }
 }

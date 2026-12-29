@@ -3,7 +3,7 @@
 // `store.blocks` is the order: [block, layout, tone]. Layouts are in more.css. Every number comes from program.txt, or `refer.example` is true.
 import {readFileSync} from 'node:fs';
 import {openKit} from '../../page-kit.mjs';
-import {goalPicker, renderGoalTypes} from './goals.mjs';
+import {goalPicker, renderMilestones} from './goals.mjs';
 import {readQr} from './qr.mjs';
 
 const WORDS = {invite: 'Invite a friend', back: 'See rewards'};
@@ -31,10 +31,9 @@ function hero({pics, copy: {hero: [title, guest, member]}, words}) {
   return `${photo(pics.hero, 'hero')}<div class="words"><h1>${title}</h1>${on('guest', `<p>${guest}</p>${joinButtons(words)}`)}${on('member', `<p>${member}</p>`)}${on('new', `<p>Welcome, Maya. ${guest}</p>`)}${on('member new', `<div class="buttons"><a class="button full" href="#referral">${words.invite}</a><a class="button" href="loyalty-page">${words.back}</a></div>`)}</div>`;
 }
 
-// Joy: name, steps, reward of each step. Signed in: progress. A step is [label, reward, drawing]; the drawing is optional.
+// Joy: name, steps, reward of each step. Signed in: progress. A store can run several programs; goals.mjs draws them together.
 function milestones(store) {
-  const {pics, copy: {milestones: [title, text]}, goal: {steps, done, begin = 0, now, none}} = store;
-  return `${photo(pics.goal, 'goal')}<div class="words"><div class="goal-type" data-goal="">${head(title, text)}<ol class="steps" style="--count:${steps.length}">${steps.map(([label, reward, mark], index) => `<li${index < done ? ` data-reached="${index < begin ? 'member new' : 'member'}"` : ''}><i>${mark || `<b>${index + 1}</b>`}</i><div><h3>${label}</h3>${reward ? `<p>${reward}</p>` : ''}</div></li>`).join('')}</ol>${on('member', `<p class="now">${now}</p>`)}${on('new', `<p class="now">${none}</p>`)}</div>${renderGoalTypes(store)}</div>`;
+  return `${photo(store.pics.goal, 'goal')}<div class="words">${renderMilestones(store)}</div>`;
 }
 
 // Joy: what the friend gets, what the member gets, 1 picture, email field to get the link, copy link, share buttons.
@@ -86,7 +85,7 @@ function friendsList(each) {
 
 function previewBar(store) {
   const {refer} = store;
-  return `<div class="preview"><span>Preview as</span>${[['member', 'Signed in'], ['new', 'Just joined'], ['guest', 'Guest']].map(([id, name]) => `<button data-state="${id}">${name}</button>`).join('')}${goalPicker(store)}<a href="loyalty-page">Loyalty page</a>${refer.example ? '<em>Referral rewards are examples: this program has none yet</em>' : ''}</div>`;
+  return `<div class="preview"><span>Preview as</span>${[['member', 'Signed in'], ['new', 'Just joined'], ['guest', 'Guest']].map(([id, name]) => `<button data-state="${id}">${name}</button>`).join('')}${goalPicker(store)}<a href="loyalty-page">Loyalty page</a><em>${`Milestones: ${store.goalCounts === 'other' ? 'the first is made of the rewards of' : 'the first is the real program of'} this store, the others are examples`}</em>${refer.example ? '<em>Referral rewards are examples: this program has none yet</em>' : ''}</div>`;
 }
 
 const on = (states, html) => `<span class="on" data-on="${states}">${html}</span>`;

@@ -5,27 +5,58 @@ const MOST_MARKS = 6;
 
 const TYPES = [
   ['orders', 'Number of orders'], ['products', 'Number of products'], ['spent', 'Amount spent'], ['points', 'Earned points'], ['reviews', 'Number of reviews'],
-  ['referrals', 'Number of referrals'], ['quiet', 'Inactivity'], ['cycles', 'Subscription cycles'], ['mixed', 'Mixed, in order'], ['several', 'Several at once']
+  ['referrals', 'Number of referrals'], ['quiet', 'Inactivity'], ['cycles', 'Subscription cycles'], ['mixed', 'Mixed, in order']
 ];
 
-// The block for each type, hidden until the preview bar picks it. `layout` and `steps` are the store's own.
-export function renderGoalTypes(store) {
+// What the block can show. "" is how a store runs: several programs together, its own first. The rest is for looking at one type.
+export function renderMilestones(store) {
   const examples = getExamples(store);
-  return TYPES.filter(([type]) => examples[type]).map(([type]) => `<div class="goal-type" data-goal="${type}" hidden>${renderGoal(type, examples[type], store, examples)}</div>`).join('');
+  const own = ownProgram(store);
+  const types = TYPES.filter(([type]) => examples[type]).map(([type]) => type);
+  const together = [own, ...pickExamples(store).map(type => toProgram(type, examples[type], store))];
+  const views = {
+    '': renderPrograms(together, store),
+    all: renderPrograms(types.map(type => toProgram(type, examples[type], store)), store),
+    own: renderAlone(own),
+    ...Object.fromEntries(types.map(type => [type, renderAlone(toProgram(type, examples[type], store))]))
+  };
+  return Object.entries(views).map(([view, html]) => `<div class="goal-type" data-goal="${view}"${view ? ' hidden' : ''}>${html}</div>`).join('');
 }
 
 export function goalPicker(store) {
   const examples = getExamples(store);
-  return `<label class="pick-goal">Milestone type <select><option value="">This store</option>${TYPES.filter(([type]) => examples[type]).map(([type, name]) => `<option value="${type}">${name}</option>`).join('')}</select></label>`;
+  const types = TYPES.filter(([type]) => examples[type]);
+  return `<label class="pick-goal">Milestones <select><option value="">${pickExamples(store).length + 1} programs</option><option value="all">${types.length} programs, every type</option><option value="own">Only the store’s own</option>${types.map(([type, name]) => `<option value="${type}">Only: ${name}</option>`).join('')}</select></label>`;
 }
 
-function renderGoal(type, goal, store, examples) {
-  const {title, text} = goal;
-  const heading = `<header><h2>${title}</h2><p>${text}</p></header>`;
-  if (type === 'several') return heading + renderSeveral(goal.of.map(name => examples[name]));
-  if (type === 'quiet') return `${heading}<ol class="steps quiet">${goal.steps.map(([label, reward]) => `<li><div><h3>${label}</h3><p>${reward}</p></div></li>`).join('')}</ol>`;
+// "stack": one program under the other, all steps in sight. "grid": two beside each other. "open": lines that open, the first is open.
+function renderPrograms(programs, {programs: [layout, title, text = 'Each one counts on its own.']}) {
+  const items = programs.map(({title: name, about, steps, now, none}, index) => {
+    const progress = `${on('member', now)}${on('new', none)}${on('guest', about)}`;
+    return layout === 'open'
+      ? `<details class="program"${index ? '' : ' open'}><summary><span class="name">${name}</span><span class="next">${progress}</span><i></i></summary><p class="about">${on('member new', about)}</p>${steps}</details>`
+      : `<article class="program"><div class="what"><h3 class="name">${name}</h3><p class="about">${about}</p><p class="next">${on('member', now)}${on('new', none)}</p></div>${steps}</article>`;
+  });
+  return `<header><h2>${title}</h2><p>${text}</p></header><div class="programs" data-programs="${layout}">${items.join('')}</div>`;
+}
+
+function renderAlone({title, about, steps, now, none}) {
+  return `<header><h2>${title}</h2><p>${about}</p></header>${steps}${now ? `${on('member', `<p class="now">${now}</p>`)}${on('new', `<p class="now">${none}</p>`)}` : ''}`;
+}
+
+// The store's real program, as build.mjs of the store gives it.
+function ownProgram({copy: {milestones: [title, about]}, goal: {steps, done, begin = 0, now, none}}) {
+  return {title, about, now, none, steps: `<ol class="steps own" style="--count:${steps.length}">${steps.map(([label, reward, mark], index) => `<li${index < done ? ` data-reached="${index < begin ? 'member new' : 'member'}"` : ''}><div class="mark"><i>${mark || `<b>${index + 1}</b>`}</i></div><div><h3>${label}</h3>${reward ? `<p>${reward}</p>` : ''}</div></li>`).join('')}</ol>`};
+}
+
+// Four examples beside the store's own program. What its own program counts already is not counted twice.
+const pickExamples = ({goalCounts = 'orders'}) => ['orders', 'spent', 'reviews', 'referrals', 'mixed'].filter(type => type !== goalCounts).slice(goalCounts === 'other' ? 1 : 0);
+
+function toProgram(type, goal, store) {
+  const {title, text: about, now, none} = goal;
+  if (type === 'quiet') return {title, about, now: '', none: '', steps: `<ol class="steps quiet">${goal.steps.map(([label, reward]) => `<li><div><h3>${label}</h3><p>${reward}</p></div></li>`).join('')}</ol>`};
   const steps = type === 'mixed' ? mixedSteps(goal) : countedSteps(goal, store);
-  return `${heading}<ol class="steps${steps.length > 3 ? ' many' : ''}" style="--count:${steps.length};--phone-count:${steps.length > 3 ? 3 : steps.length}">${steps.map((step, index) => renderStep(step, index, store)).join('')}</ol>${on('member', `<p class="now">${goal.now}</p>`)}${on('new', `<p class="now">${goal.none}</p>`)}`;
+  return {title, about, now, none, steps: `<ol class="steps${steps.length > 3 ? ' many' : ''}" style="--count:${steps.length};--phone-count:${steps.length > 3 ? 3 : steps.length}">${steps.map((step, index) => renderStep(step, index, store)).join('')}</ol>`};
 }
 
 function countedSteps({steps, have, unit, isMoney}, store) {
@@ -55,14 +86,6 @@ function renderStep({mark, isLong, label, reward, isReached, share}, index, stor
   return `<li${isReached ? ' data-reached="member"' : ''}${share ? ` data-share style="--share:${share.toFixed(2)}"` : ''}><div class="mark">${drawing}${part}</div><div>${label ? `<h3>${label}</h3>` : ''}${reward ? `<p>${reward}</p>` : ''}</div></li>`;
 }
 
-// One line for each goal: what it is, how far, the next reward. The rule under it is the progress.
-function renderSeveral(goals) {
-  return `<ul class="several">${goals.map(({title, steps, have, unit, now}) => {
-    const next = steps.find(({at}) => at > have);
-    return `<li style="--share:${(have / next.at).toFixed(2)}"><h3>${title}</h3><p>${on('member', now.split('. ')[0] + '.')}${on('new guest', `First reward at ${amount(unit, steps[0].at)}.`)}</p><b>${on('member', next.reward)}${on('new guest', steps[0].reward)}</b></li>`;
-  }).join('')}</ul>`;
-}
-
 function getExamples({card, refer, money = '$', bigSpender}) {
   const pointsName = card.unit;
   const small = pointsName && refer.each.includes(pointsName) || /^\d/.test(refer.each) && pointsName ? refer.each : `Free shipping`;
@@ -81,12 +104,11 @@ function getExamples({card, refer, money = '$', bigSpender}) {
     spent: counted('What You Spent', 'Added up over your orders.', [money, money], spending, true),
     points: pointsName ? counted(`${capital(pointsName)} You Earned`, `A little extra, on top of the ${pointsName} themselves.`, [pointsName, pointsName], earning, true) : null,
     reviews: counted('Your Reviews', 'A reward for your 1st, 3rd and 5th review.', ['review', 'reviews'], [1, 3, 5, 2]),
-    referrals: counted('Friends You Brought', 'A friend counts after a first order.', ['friend', 'friends'], [1, 3, 6, 2]),
+    referrals: counted('Friends You Brought', 'A friend counts after a first order.', ['friend', 'friends'], [1, 3, 5, 2]),
     quiet: {title: 'It’s Been a While', text: 'For when you have not ordered in some time.', steps: [['3 months away', `${first} to come back to.`]]},
     cycles: counted('Your Subscription', 'Paid deliveries in a row. A pause keeps your count.', ['delivery', 'deliveries'], [3, 6, 12, 4]),
     mixed: {title: 'One Step at a Time', text: 'Three things, in this order. Each one opens the next.', now: '1 of 2 reviews. One more opens step 3.', none: 'Start with your first order.', steps: [
-      {label: 'Place 1 order', reward: first, have: 1, of: 1}, {label: 'Write 2 reviews', reward: second, have: 1, of: 2}, {label: 'Bring 1 friend', reward: third, have: 0, of: 1}]},
-    several: {title: 'Your Goals', text: 'Each one counts on its own.', of: ['orders', 'spent', 'reviews', 'referrals']}
+      {label: 'Place 1 order', reward: first, have: 1, of: 1}, {label: 'Write 2 reviews', reward: second, have: 1, of: 2}, {label: 'Bring 1 friend', reward: third, have: 0, of: 1}]}
   };
 }
 
