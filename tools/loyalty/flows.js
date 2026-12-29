@@ -50,9 +50,7 @@ function drawHistory() {
 function redraw() {
   if (person?.history && $('.history')) drawHistory();
   $$('.name').forEach(part => { part.textContent = person?.name || ''; });
-  $$('.coupons').forEach(part => {
-    part.innerHTML = (person?.coupons || []).map(({name, code, used, until}, index) => `<div><p>${name}<span>${code}${used ? ', used' : until ? `, until ${until}` : ''}</span></p>${used ? '' : `<button type="button" class="under" data-coupon="${index}">Use it</button>`}</div>`).join('') || `<p>${part.dataset.none || 'No codes yet.'}</p>`;
-  });
+  if (typeof drawMyRewards === 'function') drawMyRewards(person?.coupons || []);
   draw();
 }
 
@@ -102,7 +100,7 @@ const newCode = () => `${STORE.code}-${7 + person.coupons.length * 13}${'KRTWX'[
 function showCoupon(coupon, title, note) {
   const {id, name, code, text} = coupon;
   chosen = REWARDS.find(reward => reward.id === id);
-  fillReward(`<p>${name}</p><p class="code"><span>${code}</span><button type="button" data-copy="${code}">Copy</button></p><p>${text}</p>${note ? `<p>${note}</p>` : ''}`, `<a class="button full" ${SHOP}>Shop</a><a class="button" href="#codes" data-close>See your codes</a>`, title, coupon);
+  fillReward(`<p>${name}</p><p class="code"><span>${code}</span><button type="button" data-copy="${code}">Copy</button></p><p>${text}</p>${note ? `<p>${note}</p>` : ''}`, `<a class="button full" ${SHOP}>Shop</a><a class="button" href="#my-rewards" data-close>See my rewards</a>`, title, coupon);
   drawOption(name);
 }
 

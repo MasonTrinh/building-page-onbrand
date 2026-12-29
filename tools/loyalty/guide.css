@@ -1,0 +1,23 @@
+/* How it works and My rewards. The page's own CSS comes after and sets the look:
+   --hiw-mark (size of a step's picture) --hiw-gap --hiw-title (size of a step's title) --mr-back (card) --mr-line (its border) --mr-round (its corners) */
+.hiw,.mr{--g-line:color-mix(in srgb,currentColor 20%,#0000);padding-inline:var(--edge,40px)}
+.hiw h2,.mr h2{text-align:left;text-wrap:balance}.hiw-head p{margin-top:10px;max-width:46ch}.hiw ol{display:grid;gap:var(--hiw-gap,32px)}.hiw li{display:grid;gap:20px;align-content:start}.hiw h3{font-size:var(--hiw-title,22px);line-height:1.25}.hiw li p{margin-top:6px;max-width:34ch;text-wrap:pretty}
+.hiw-mark{position:relative;width:var(--hiw-mark,auto)}.hiw-figure{display:block;font-weight:inherit;font-size:64px;line-height:1}
+.hiw-across .hiw-in>ol{grid-template-columns:repeat(var(--steps),minmax(0,1fr));margin-top:36px}
+.hiw-down .hiw-in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:32px 48px}.hiw-down ol,.hiw-split ol{gap:0}.hiw-down li,.hiw-split li{grid-template-columns:var(--hiw-mark,96px) minmax(0,1fr);gap:24px;align-items:center;padding:22px 0;border-top:1px solid var(--g-line)}.hiw-down li:last-child,.hiw-split li:last-child{border-bottom:1px solid var(--g-line)}
+.hiw-split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:64px;align-items:center}.hiw-photo{width:100%;height:100%;max-height:620px;object-fit:cover}.hiw-split ol{margin-top:28px}
+
+.mr-list{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,400px),1fr));gap:16px;margin-top:28px;list-style:none}
+.mr-list li{display:flex;align-items:center;gap:18px;min-height:128px;padding:14px;background:var(--mr-back,#0000);border:1px solid var(--mr-line,var(--g-line));border-radius:var(--mr-round,0)}.mr-list.mr-none li{min-height:88px;padding:20px 22px;justify-content:space-between;flex-wrap:wrap;grid-column:1/-1}
+.mr-pic{flex:none;width:100px;height:100px;overflow:hidden;border-radius:calc(var(--mr-round,0px)*.6)}
+/* No slider in the small picture. */
+.mr-pic input{display:none!important}
+/* The picture is laid out at its normal size and shown small, so the words on it keep their place. */
+.mr-pic>*{display:grid;container-type:size;zoom:.3333;position:relative!important;inset:auto!important;width:300px!important;height:300px!important;max-width:none;aspect-ratio:auto!important;margin:0!important;border-radius:0!important}
+.mr-words{flex:1;min-width:0;display:grid;gap:2px;overflow-wrap:anywhere}.mr-words b{font-size:17px;line-height:22px;font-weight:inherit;text-wrap:balance}.mr-state{font-size:14px;line-height:19px}.mr-code{font-size:15px;line-height:21px;letter-spacing:.4px;opacity:.78}
+.mr-open{flex:none;min-height:44px;padding:12px 6px;display:inline-flex;align-items:center;background:none;border:0;color:inherit;font:inherit;text-decoration:underline;text-underline-offset:4px;cursor:pointer}.mr-open:hover{text-decoration-thickness:2px}
+.mr .used .mr-pic{filter:grayscale(1);opacity:.5}.mr .used .mr-words{opacity:.72}.mr .used .mr-code{text-decoration:line-through;opacity:1}
+/* Without the codes the account block has two parts. */
+@media(min-width:761px){.three.pair{grid-template-columns:minmax(0,1fr) minmax(0,1.6fr)}.three.pair>:last-child{grid-column:auto}}
+@media(max-width:1000px){.hiw-split{gap:36px}.hiw-down .hiw-in{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hiw-across .hiw-in>ol{grid-template-columns:minmax(0,1fr);gap:0;margin-top:20px}.hiw-across li{grid-template-columns:var(--hiw-small,96px) minmax(0,1fr);align-items:center;gap:18px;padding:14px 0}.hiw-across .hiw-mark{width:100%}.hiw-split{grid-template-columns:minmax(0,1fr)}.hiw-photo{height:300px}.hiw-figure{font-size:48px}.mr-list{gap:10px;margin-top:20px}.mr-list li{gap:14px;padding:10px;min-height:104px}.mr-pic{width:80px;height:80px}.mr-pic>*{zoom:.2667}}

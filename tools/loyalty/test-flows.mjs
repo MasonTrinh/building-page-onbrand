@@ -68,7 +68,7 @@ async function testWidth(width) {
         }
         await page.locator('.take').click(); await page.waitForSelector('.code'); await shot(`8${state}-${reward}-done`);
         const code = await page.locator('.code span').innerText();
-        await page.locator('#reward .actions .button:last-child').click(); ok(`${reward} code is listed`, (await page.locator('.coupons:visible').first().textContent()).includes(code));
+        await page.locator('#reward .actions .button:last-child').click(); ok(`${reward} code is listed`, (await page.locator('.mr-list').first().textContent()).includes(code));
         await page.locator('[data-coupon]:visible').first().click(); ok('code opens again', (await read()).includes(code)); await page.locator('#reward .close').click();
       }
     }

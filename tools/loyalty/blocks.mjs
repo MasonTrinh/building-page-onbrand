@@ -29,7 +29,7 @@ ${footer}
 
 export function dashboard({title = '<span class="balance"></span>', note = ''} = {}) {
   return `<section class="account on" data-on="${SIGNED_IN}" data-joy-block="accountDashboard" id="account-block"><div class="top"><div><h2>${title}</h2>${note && `<p class="caps">${note}</p>`}</div><div class="mine"></div></div>
-  <div class="three"><div><h3 class="now"></h3><div class="meter" role="img"><i></i></div><p class="next"></p></div><div><h3>Reward codes</h3><div class="coupons" aria-live="polite"></div></div><div><h3>Points history</h3><table><tbody></tbody></table><button type="button" class="under all-history"></button></div></div></section>`;
+  <div class="three pair"><div><h3 class="now"></h3><div class="meter" role="img"><i></i></div><p class="next"></p></div><div><h3>Points history</h3><table><tbody></tbody></table><button type="button" class="under all-history"></button></div></div></section>`;
 }
 
 // `picture(reward)` returns the inside of the reward's picture: an <img> or the brand's own drawing.
@@ -55,7 +55,6 @@ export function script({program, store, gifts, own, behavior}) {
   return Object.entries(data).map(([name, value]) => `const ${name} = ${JSON.stringify(value)};\n`).join('') + own + behavior;
 }
 
-export const codes = (title = 'Reward codes', none = '') => `<div id="codes"><h3>${title}</h3><div class="coupons" aria-live="polite"${none && ` data-none="${none}"`}></div></div>`;
 export const history = (title = 'Points history') => `<div class="history"><h3>${title}</h3><table><tbody></tbody></table><button type="button" class="under all-history"></button></div>`;
 // Pictures that only a dialog shows: {reward id: markup}.
 export const pictures = list => `<div hidden>${Object.entries(list).map(([id, html]) => `<div class="pic" data-picture="${id}">${html}</div>`).join('')}</div>`;

@@ -158,3 +158,11 @@ Owner's rule (2026-12-28): a way to earn opens a dialog, because it can need som
 - `--way` and `--way-ink` colour the panel behind the number. A `.pic` inside the way replaces the number with the picture.
 - Birthday: month and day, no points before the day itself, the saved date stays visible on the page. Whether Joy needs the year is not known.
 - `test-earn.mjs <id> <folder>` walks every way for a guest, a new member and a member at 1440, 768 and 390.
+
+## Two blocks every page has: How it works and My rewards
+
+- **How it works** is seen by everyone, before the rewards. Three steps in the shop's own drawings or figures, each number from `program.txt`. The title says "How it works", so a visitor who scans finds it.
+- **My rewards** is seen by members, right after the account block, on every shop whose program gives codes. One repeated card: the picture the reward already has, status, name, code, one button. What can still be used comes first. With nothing in it, it says so and links to the rewards. The account block does not list the codes a second time.
+- A shop whose perks apply by themselves (McMaster, The Row) has no My rewards: there is nothing to keep.
+- Code: `guide.mjs` (markup), `mine.js` (fills My rewards), `guide.css`. A brand sets its look in `page.css`. A page with an unusual picture gives `rewardPicture(id, name)`.
+- Check: `node tools/loyalty/test-guide.mjs [shop ...]`.

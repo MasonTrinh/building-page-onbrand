@@ -52,7 +52,7 @@ async function testWidth(width) {
     await page.locator('.again').click(); await page.locator('.take').click(); ok('busy', await page.locator('.take').getAttribute('aria-disabled') === 'true');
     await page.keyboard.press('Escape'); await page.keyboard.press('Escape'); ok('busy stays open', !(await isClosed()));
     await page.waitForSelector('.code'); await shot('7done'); ok('points left', (await read()).includes(`${nice(has - take.cost)} point`));
-    await page.locator('#reward .actions .button:last-child').click(); ok('code is listed', (await page.locator('.coupons').textContent()).includes(take.name));
+    await page.locator('#reward .actions .button:last-child').click(); ok('code is listed', (await page.locator('.mr-list').textContent()).includes(take.name));
     await page.locator('[data-coupon]').nth(1).click(); ok('older code opens', (await read()).includes(old)); await page.locator('#reward .close').click();
 
     // The gift needs a choice; the choice survives a failed try.

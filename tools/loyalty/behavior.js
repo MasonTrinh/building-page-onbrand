@@ -59,7 +59,7 @@ function drawAccount() {
   $('.meter i').style.width = `${next ? person.spent / next.from * 100 : 100}%`;
   $('.meter').setAttribute('aria-label', next ? `$${person.spent} spent of $${next.from}, for ${next.name}` : `$${person.spent} spent, the highest level`);
   $('.account .next').textContent = `$${person.spent} spent. ${next ? `$${next.from - person.spent} more to ${next.name}.` : ''}`;
-  $('.coupons').innerHTML = person.coupons.map(({name, code, used}, index) => `<div><p>${name}<span>${used ? `${code}, used` : code || 'Redeemed'}</span></p>${used ? '' : `<button type="button" class="under" data-coupon="${index}">${code ? 'Use it' : 'Details'}</button>`}</div>`).join('') || '<p>No codes yet.</p>';
+  drawMyRewards(person.coupons);
   $('.account tbody').innerHTML = person.history.slice(0, showsAllHistory ? undefined : 6).map(([date, what, change]) => `<tr><td>${date}</td><td>${what}</td><td>${change > 0 ? '+' : '−'}${Math.abs(change).toLocaleString('en-US')}</td></tr>`).join('') || '<tr><td>Nothing yet. Each change to your points is listed here.</td></tr>';
   const toggle = $('.all-history');
   toggle.hidden = person.history.length < 7;
@@ -136,7 +136,7 @@ function takeReward() {
 function showCoupon({id, name, code}, title) {
   chosen = REWARDS.find(reward => reward.id === id);
   const how = code ? `<p class="code"><span>${code}</span><button type="button" data-copy="${code}">Copy</button></p><p>Enter this code in the online store. It does not expire.</p>` : '<p>One-on-one session with our team.</p><p>Preview: how the session is booked is not decided yet.</p>';
-  fillReward(`<p>${name}</p>${id === 'session' ? '' : `<p>${id === 'gift' ? 'No minimum order.' : chosen.text}</p>`}${how}<p>You have ${points(person.balance)} left.</p>`, `${code ? `<a class="button full" ${SHOP}>Shop</a>` : ''}<a class="button" href="#account-block" data-close>${code ? 'See your codes' : 'See your account'}</a>`, title);
+  fillReward(`<p>${name}</p>${id === 'session' ? '' : `<p>${id === 'gift' ? 'No minimum order.' : chosen.text}</p>`}${how}<p>You have ${points(person.balance)} left.</p>`, `${code ? `<a class="button full" ${SHOP}>Shop</a>` : ''}<a class="button" href="#my-rewards" data-close>See my rewards</a>`, title);
   drawGift(name);
 }
 
