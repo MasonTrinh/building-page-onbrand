@@ -170,3 +170,13 @@ Owner's rule (2026-12-28): a way to earn opens a dialog, because it can need som
 ## Choosing layouts
 
 Twelve points pages were once built with the same order of blocks, and most had rewards four in a row and levels in three columns. Do not start from the last page made. Start from `knowledge/layouts.md`.
+
+## The second page: the blocks the loyalty page leaves out
+
+A loyalty page uses only the blocks its story needs. `products/<id>/more-blocks/` shows the other eight in the same brand: hero, milestones, referral, referral management, wallet pass, link accounts, FAQ, bottom banner.
+
+- `products/<id>/more-blocks/build.mjs` holds only what is the store's own: order, layouts, colours, pictures, words, drawings. `tools/loyalty/more/` holds the shared markup, the layouts and the script.
+- Header, footer, fonts and questions come from the built loyalty page, so build that first. Its preview bar gets a "More blocks" link on the next build.
+- A program without milestones shows the real marks it has. A program without referral shows example values, with `example: true`, and the preview bar says so.
+- Three states: signed in, just joined, guest. A guest never sees the member's friends, balance or progress. Someone who just joined sees only the points the account gives.
+- Check with `node tools/loyalty/more/test.mjs`, then look at every page: the test did not see a sidebar over the title, or yellow ink turned green on teal.

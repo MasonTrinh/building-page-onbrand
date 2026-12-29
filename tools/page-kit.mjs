@@ -18,7 +18,7 @@ export function openKit(brandId, productType = 'loyalty-page') {
       : `<img src="data:image/png;base64,${readFileSync(join(sourceDir, 'logo.png')).toString('base64')}" alt="${alt}">`,
     image: (file, options) => embedImage(join(sourceDir, file), join(outputDir, 'img'), options),
     fontFace: (family, file, options) => embedFont(family, join(sourceDir, file), options),
-    write: page => writePage(join(outputDir, 'index.html'), page)
+    write: page => writePage(join(outputDir, 'index.html'), productType === 'loyalty-page' ? linkMoreBlocks(page, join(outputDir, '../more-blocks/index.html')) : page)
   };
 }
 
@@ -38,6 +38,11 @@ function embedFont(family, file, {weight = 400, style = 'normal'} = {}) {
   const body = readFileSync(file);
   const format = {wOF2: 'woff2', wOFF: 'woff', OTTO: 'opentype'}[body.subarray(0, 4).toString('latin1')] || 'truetype';
   return `@font-face{font-family:"${family}";font-weight:${weight};font-style:${style};font-display:block;src:url(data:font/${format};base64,${body.toString('base64')}) format("${format}")}`;
+}
+
+// The preview bar of a loyalty page leads to the store's second page, when there is one.
+function linkMoreBlocks(page, secondPage) {
+  return existsSync(secondPage) ? {...page, body: page.body.replace(/(<div class="preview"[^>]*>[\s\S]*?)<\/div>/, '$1<a href="more-blocks" style="color:inherit;text-decoration:underline;text-underline-offset:4px;white-space:nowrap">More blocks</a></div>')} : page;
 }
 
 export function writePage(file, {title, css, body, script = '', lang = 'en'}) {

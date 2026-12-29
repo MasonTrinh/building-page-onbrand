@@ -23,7 +23,7 @@ function getParts({isMade}) {
 function showProduct(product, opened) {
   const part = getParts(product).some(([key]) => key === opened) ? opened : 'overview';
   const render = {overview: renderOverview, match: renderMatchPart, design: renderDesign, pictures: renderPictures, page: renderPagePart, review: renderReview}[part];
-  main.innerHTML = `<header class="report"><h1><span class="number">${product.number}</span>${escapeHtml(product.name)}</h1><p class="links"><a class="open plain" href="${safeUrl(product.url)}" target="_blank" rel="noopener noreferrer">Mở store gốc</a>${product.isMade ? `<a class="open" href="${productUrl(product)}" target="_blank">Mở trang loyalty</a>` : ''}</p></header>
+  main.innerHTML = `<header class="report"><h1><span class="number">${product.number}</span>${escapeHtml(product.name)}</h1><p class="links"><a class="open plain" href="${safeUrl(product.url)}" target="_blank" rel="noopener noreferrer">Mở store gốc</a>${product.isMade ? `<a class="open" href="${productUrl(product)}" target="_blank">Mở trang loyalty</a>` : ''}${product.hasMoreBlocks ? `<a class="open plain" href="/product/${product.id}/more-blocks" target="_blank">Mở 8 khối còn lại</a>` : ''}</p></header>
 <nav class="parts" aria-label="Các phần của báo cáo">${getParts(product).map(([key, text]) => `<a href="${partUrl(product, key)}" ${key === part ? 'aria-current="page"' : ''}>${text}</a>`).join('')}</nav>
 ${render(product)}`;
   if (part === 'match' && product.state === 'ready') setUpViewer(product);

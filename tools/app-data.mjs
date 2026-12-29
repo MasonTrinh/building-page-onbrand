@@ -48,6 +48,7 @@ function getProducts(styles, signs) {
     ...getProject({id, name, type, url}, styles, signs),
     number,
     isMade: isMade(id, type),
+    hasMoreBlocks: existsSync(`products/${id}/more-blocks/index.html`),
     report: readIfThere(`products/${id}/${type}/report.json`),
     design: readIfThere(`data/answers/${id}/design.json`),
     pictures: getPictures(id),
