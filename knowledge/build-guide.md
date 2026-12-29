@@ -166,3 +166,7 @@ Owner's rule (2026-12-28): a way to earn opens a dialog, because it can need som
 - A shop whose perks apply by themselves (McMaster, The Row) has no My rewards: there is nothing to keep.
 - Code: `guide.mjs` (markup), `mine.js` (fills My rewards), `guide.css`. A brand sets its look in `page.css`. A page with an unusual picture gives `rewardPicture(id, name)`.
 - Check: `node tools/loyalty/test-guide.mjs [shop ...]`.
+
+## Choosing layouts
+
+Twelve points pages were once built with the same order of blocks, and most had rewards four in a row and levels in three columns. Do not start from the last page made. Start from `knowledge/layouts.md`.

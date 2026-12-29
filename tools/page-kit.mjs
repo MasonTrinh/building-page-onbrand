@@ -40,7 +40,7 @@ function embedFont(family, file, {weight = 400, style = 'normal'} = {}) {
   return `@font-face{font-family:"${family}";font-weight:${weight};font-style:${style};font-display:block;src:url(data:font/${format};base64,${body.toString('base64')}) format("${format}")}`;
 }
 
-function writePage(file, {title, css, body, script = '', lang = 'en'}) {
+export function writePage(file, {title, css, body, script = '', lang = 'en'}) {
   writeFileSync(file, `<!doctype html>
 <html lang="${lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
 <title>${title}</title><style>${css}</style></head>
