@@ -30,8 +30,8 @@ function start() {
 }
 
 function loadStore() {
-  const {css, shop} = STORES.find(({id}) => id === view.store);
-  frame.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}${BLOCK_CSS}</style></head><body><div class="bar"><div class="logo">${shop.logo}</div></div><main></main><footer>Unofficial concept — not affiliated with ${shop.name}</footer><dialog></dialog><script>const SHOP = ${JSON.stringify(shop).replaceAll('</', '<\\/')};\n${BLOCK_JS}<\/script></body></html>`;
+  const {css, skin, shop} = STORES.find(({id}) => id === view.store);
+  frame.srcdoc = `<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>${css}</style><style id="blocks">${BLOCK_CSS}${skin}</style></head><body><div class="bar"><div class="logo">${shop.logo}</div></div><main></main><footer>Unofficial concept — not affiliated with ${shop.name}</footer><dialog></dialog><script>const SHOP = ${JSON.stringify(shop).replaceAll('</', '<\\/')};\n${BLOCK_JS}<\/script></body></html>`;
 }
 
 function drawNav(openBlock) {

@@ -23,7 +23,7 @@ await Promise.all([1160, 1440, 390].map(async width => {
       for (const fault of found) report(width, `${store} ${member ? 'member' : 'guest'}${few ? ' few' : ''}`, fault);
     }
     // The frame is made as tall as the page for a picture, so heights set from the screen are fixed first.
-    if (folder) await inner.evaluate(tall => { const style = document.querySelector('style'); style.textContent = style.textContent.replace(/([\d.]+)vh\b/g, (_, share) => `${share * tall / 100}px`); document.body.offsetHeight; return document.fonts.ready.then(() => true); }, width === 390 ? 844 : 900);
+    if (folder) await inner.evaluate(tall => { const style = document.querySelector('#blocks'); style.textContent = style.textContent.replace(/([\d.]+)vh\b/g, (_, share) => `${share * tall / 100}px`); document.body.offsetHeight; return document.fonts.ready.then(() => true); }, width === 390 ? 844 : 900);
     if (folder) for (const {id, blocks} of PAGES) {
       await inner.evaluate(next => draw(next), {blocks, member: true, few: false});
       const height = await inner.evaluate(() => document.documentElement.scrollHeight);
@@ -49,6 +49,8 @@ function findFaults() {
     if (!box.width) continue;
     const slides = getComputedStyle(el.closest('.items') || el).overflowX === 'auto';
     if (!slides && (box.right > innerWidth + 1 || box.left < -1)) faults.push(`${name(el)} sticks out: ${el.innerText.slice(0, 30)}`);
+    const picture = el.closest('.drawn')?.getBoundingClientRect();
+    if (picture) { const words = textBox(el); if (words.left < picture.left - 1 || words.right > picture.right + 1 || words.bottom > picture.bottom + 1) faults.push(`${name(el)} words leave the picture: ${el.innerText.replace(/\s+/g, ' ')}`); continue; }
     if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth) faults.push(`${name(el)} text wider than its box: ${el.innerText.slice(0, 30)}`);
   }
   const texts = [...document.querySelectorAll('main :is(h1,h2,h3,p,dt,dd,small,.button,.link)')].filter(el => el.innerText?.trim() && !el.closest('.hush'));
