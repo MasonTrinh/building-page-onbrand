@@ -196,3 +196,13 @@ Joy has nine types (help.joy.so, "Set up a milestone", read 2026-12-29): orders,
 - A bare number or amount fills from left to right. Filled from the bottom it looks crossed out.
 
 A store gives only its drawing and its words. The type, the steps and the rewards are data, so a merchant can change them in settings.
+
+## The three blocks only a member uses
+
+`products/<id>/member-blocks/` shows My rewards, activity history and the account dashboard. `tools/loyalty/member/` holds the layouts (`member.css`), the behaviour (`member.js`), the words in English and long German (`words.js`) and the check (`test.mjs`). Fonts and colours come from the store's more-blocks page.
+
+- My rewards: `list`, `shelf`, `first`. History: `ledger`, `months`. Dashboard: `columns`, `tabs`; it reuses the first two.
+- The value of a reward, or the points of a row, is the largest text there. One main button for each reward; code, sending and revoking wait behind "Details".
+- Not usable yet is said in words, never by fading.
+- A reward without a picture shows its value on a colour. If that colour is the ground itself, ink and paper change places.
+- Draw every layout in every store with long German text at 1440, 768 and 360 px before trusting it: `node tools/loyalty/member/test.mjs`.
