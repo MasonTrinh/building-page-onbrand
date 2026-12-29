@@ -1,7 +1,7 @@
 # Layouts for a loyalty page
 
 Try them: `node products/layouts/library/build.mjs`, then http://localhost:4100/product/layouts/library (needs the private `products/` folder).
-The list, with when to use each one, is `tools/loyalty/layouts/list.mjs`: 10 blocks, 37 layouts, 4 whole pages.
+The list, with when to use each one, is `tools/loyalty/layouts/list.mjs`: 10 blocks, 42 layouts, 4 whole pages.
 
 ## How it stays simple
 
@@ -40,3 +40,20 @@ Decide how much from the store's site, not from taste: look at its whole home pa
 2. Change single blocks where the store's pictures or data ask for it. No photo that survives a wide crop: do not use hero `full`.
 3. Two stores shown side by side should not have the same page and the same reward layout.
 4. After adding or changing a layout run `node tools/loyalty/layouts/test.mjs`, then look at the pictures. The test does not judge beauty.
+
+## Ways to earn
+
+Ten layouts, all from one repeated card: name, points, unit, done or not, and an optional picture. Settings can produce every one of them, and a click always opens the dialog.
+
+| Layout | Use it when |
+|---|---|
+| `covers` | The brand has many good photos. A way without a photo shows the brand's colour |
+| `stamps` | The brand has a shape of its own: a skull, a plate, a knit diamond. Done fills the stamp |
+| `pick` | A quiet list on the left, photo and details of the way under the pointer on the right. On phones it is a plain list |
+| `receipt` | Text only, one narrow column |
+| `flow` | Strong type and short names. Not for long names |
+| `rows`, `cells`, `index`, `side`, `swipe` | Plain lists and numbers |
+
+- White text on a photo needs a shade that starts high enough to sit behind the points, not only behind the name.
+- Test with a number like 12500 and a long name: a merchant can type both.
+- Points below 16px and units below 13px are too small to read in `flow` on a phone.

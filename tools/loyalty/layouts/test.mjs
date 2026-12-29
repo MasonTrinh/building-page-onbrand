@@ -16,8 +16,10 @@ await Promise.all([1160, 1440, 390].map(async width => {
     await page.waitForTimeout(500);
     const inner = page.frames()[1];
     await inner.evaluate(() => document.fonts.ready);
-    for (const member of [true, false]) for (const few of [false, true]) for (let turn = 0; turn < 5; turn++) {
+    for (const member of [true, false]) for (const few of [false, true]) for (let turn = 0; turn < 10; turn++) {
       const blocks = Object.fromEntries(BLOCKS.map(({id, layouts}) => [id, layouts[turn % layouts.length][0]]));
+      // The last turns have a large number of points and a long name, as a merchant can type.
+      if (turn === 5) await inner.evaluate(() => Object.assign(SHOP.program.earn[1], {gives: 12500, unit: '', name: 'Place your first subscription order'}));
       const found = await inner.evaluate(async ([next, check]) => { draw(next); await Promise.all([...document.images].map(image => image.decode().catch(() => {}))); return new Function(`return (${check})()`)(); }, [{blocks, member, few}, findFaults.toString()]);
       checked += BLOCKS.length;
       for (const fault of found) report(width, `${store} ${member ? 'member' : 'guest'}${few ? ' few' : ''}`, fault);
@@ -44,7 +46,7 @@ function findFaults() {
   if (document.documentElement.scrollWidth > innerWidth) faults.push('page scrolls sideways');
   for (const image of document.images) if (image.closest('section') && !image.naturalWidth) faults.push(`${name(image)} picture missing`);
   for (const el of document.querySelectorAll('main :is(h1,h2,h3,p,b,span,button,dd,dt,summary)')) {
-    if (el.closest('.hush') || !el.innerText?.trim()) continue;
+    if (el.closest('.hush') || !el.innerText?.trim() || getComputedStyle(el).visibility === 'hidden') continue;
     const box = el.getBoundingClientRect();
     if (!box.width) continue;
     const slides = getComputedStyle(el.closest('.items') || el).overflowX === 'auto';
@@ -53,7 +55,7 @@ function findFaults() {
     if (picture) { const words = textBox(el); if (words.left < picture.left - 1 || words.right > picture.right + 1 || words.bottom > picture.bottom + 1) faults.push(`${name(el)} words leave the picture: ${el.innerText.replace(/\s+/g, ' ')}`); continue; }
     if (el.scrollWidth > el.clientWidth + 2 && el.clientWidth) faults.push(`${name(el)} text wider than its box: ${el.innerText.slice(0, 30)}`);
   }
-  const texts = [...document.querySelectorAll('main :is(h1,h2,h3,p,dt,dd,small,.button,.link)')].filter(el => el.innerText?.trim() && !el.closest('.hush'));
+  const texts = [...document.querySelectorAll('main :is(h1,h2,h3,p,dt,dd,small,.button,.link)')].filter(el => el.innerText?.trim() && !el.closest('.hush') && getComputedStyle(el).visibility !== 'hidden');
   for (const section of document.querySelectorAll('main section')) {
     const boxes = texts.filter(el => section.contains(el)).map(el => { return [el, textBox(el)]; });
     for (let a = 0; a < boxes.length; a++) for (let b = a + 1; b < boxes.length; b++) {

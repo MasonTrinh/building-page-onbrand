@@ -29,7 +29,12 @@ export const BLOCKS = [
     ['cells', 'Ô có số điểm to', 'Khi muốn khoe số điểm.'],
     ['index', 'Tên thật to, từng dòng', 'Kiểu poster. Hợp khi có ít hơn 8 cách.'],
     ['side', 'Tên khối bên trái, danh sách bên phải', 'Kiểu tạp chí, thoáng.'],
-    ['swipe', 'Vuốt ngang', 'Ngắn nhất.']]},
+    ['swipe', 'Vuốt ngang', 'Ngắn nhất.'],
+    ['covers', 'Ô ảnh, chữ nằm trên ảnh', 'Khi hãng có nhiều ảnh đẹp. Cách nào thiếu ảnh thì hiện nền màu.'],
+    ['stamps', 'Thẻ đóng dấu', 'Làm xong là được đóng dấu. Hình con dấu theo hãng.'],
+    ['pick', 'Rê vào tên, chi tiết hiện bên cạnh', 'Ít chữ trên màn hình mà vẫn đủ thông tin.'],
+    ['receipt', 'Tờ hoá đơn', 'Một cột hẹp ở giữa, đọc từ trên xuống.'],
+    ['flow', 'Chữ to chảy thành đoạn', 'Khi hãng mạnh về chữ, tên ngắn.']]},
   {id: 'milestones', name: 'Milestones', layouts: [
     ['track', 'Đường đi có các chặng', 'Rõ nhất về tiến độ.'],
     ['photo', 'Ảnh bên cạnh', 'Khi muốn mốc này nổi bật.'],
@@ -51,8 +56,8 @@ export const BLOCKS = [
 
 // Four whole pages. Each one changes the order of the blocks as well as their layouts.
 export const PAGES = [
-  {id: 'rewards', name: 'Quà lên trước', why: 'Mở trang là thấy quà.', blocks: {hero: 'split', accountDashboard: 'line', redeemProgram: 'feature', howItWorks: 'columns', myRewards: 'cards', earn: 'rows', tiers: 'photos', referral: 'banner', milestones: 'line', faq: 'side'}},
-  {id: 'list', name: 'Danh sách', why: 'Chữ, dòng kẻ mảnh, nhiều khoảng trống.', blocks: {hero: 'under', accountDashboard: 'split', howItWorks: 'lines', earn: 'side', redeemProgram: 'menu', myRewards: 'side', tiers: 'table', milestones: 'track', referral: 'pair', faq: 'side'}},
-  {id: 'poster', name: 'Poster', why: 'Chữ rất to, ảnh tràn, quà vuốt ngang.', blocks: {hero: 'full', howItWorks: 'sentence', accountDashboard: 'big', redeemProgram: 'swipe', earn: 'index', referral: 'banner', tiers: 'lines', milestones: 'photo', myRewards: 'rows', faq: 'fold'}},
+  {id: 'rewards', name: 'Quà lên trước', why: 'Mở trang là thấy quà.', blocks: {hero: 'split', accountDashboard: 'line', redeemProgram: 'feature', howItWorks: 'columns', myRewards: 'cards', earn: 'covers', tiers: 'photos', referral: 'banner', milestones: 'line', faq: 'side'}},
+  {id: 'list', name: 'Danh sách', why: 'Chữ, dòng kẻ mảnh, nhiều khoảng trống.', blocks: {hero: 'under', accountDashboard: 'split', howItWorks: 'lines', earn: 'pick', redeemProgram: 'menu', myRewards: 'side', tiers: 'table', milestones: 'track', referral: 'pair', faq: 'side'}},
+  {id: 'poster', name: 'Poster', why: 'Chữ rất to, ảnh tràn, quà vuốt ngang.', blocks: {hero: 'full', howItWorks: 'sentence', accountDashboard: 'big', redeemProgram: 'swipe', earn: 'stamps', referral: 'banner', tiers: 'lines', milestones: 'photo', myRewards: 'rows', faq: 'fold'}},
   {id: 'journey', name: 'Hành trình', why: 'Hạng và mốc lên đầu, quà xếp theo mốc điểm.', blocks: {hero: 'poster', tiers: 'path', accountDashboard: 'split', milestones: 'photo', howItWorks: 'photo', redeemProgram: 'steps', myRewards: 'cards', earn: 'cells', referral: 'photo', faq: 'open'}}
 ];

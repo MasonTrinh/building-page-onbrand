@@ -50,10 +50,11 @@ function redeemProgram({rewards}) {
 
 function earn({earn: ways}) {
   const shown = state.few ? ways.slice(0, 5) : ways;
-  return `${head('Ways to earn')}<ul class="items">${shown.map(({id, name, gives, unit}) => {
+  return `${head('Ways to earn')}<ul class="items">${shown.map(({id, name, gives, unit, text, act}) => {
     const done = state.member && ['account', 'newsletter', 'instagram'].includes(id);
-    return `<li class="${done ? 'used' : ''}"><button class="cover" data-open="way" data-id="${id}" aria-label="${name}"></button><h3>${name}</h3><p class="gives"><b>+${gives}</b> <span>${unit || 'points'}</span></p>${state.member ? `<p class="state">${done ? 'Done' : ''}</p>` : ''}</li>`;
-  }).join('')}</ul>`;
+    const file = SHOP.pictures.ways[id];
+    return `<li class="${done ? 'used' : ''}" style="--digits:${String(gives).length}">${file ? `<div class="photo"><img src="${file}" alt=""></div>` : ''}<button class="cover" data-open="way" data-id="${id}" aria-label="${name}"></button><h3${state.blocks.earn === 'flow' ? ` role="button" tabindex="0" data-open="way" data-id="${id}"` : ''}>${name}</h3><p class="gives"><b>+${gives}</b> <span class="${unit ? 'unit' : 'points'}">${unit || 'points'}</span></p>${state.member ? `<p class="state">${done ? 'Done' : ''}</p>` : ''}<div class="more" data-gives="+${gives}" aria-hidden="true"><p>${text}</p><span class="button full">${done ? 'Done' : state.member ? act || 'Add date' : 'Join to earn'}</span></div></li>`;
+  }).join(' ')}</ul>`;
 }
 
 function milestones({goal}) {
@@ -97,6 +98,10 @@ document.addEventListener('click', event => {
   const [title, text, action, reward] = DIALOGS[button.dataset.open](button.dataset.id);
   dialog.innerHTML = `<button class="close" data-close aria-label="Close"></button>${reward ? picture(reward) : ''}<div class="text"><h2>${title}</h2><p>${text}</p><button class="button full" data-close>${action}</button></div>`;
   dialog.showModal();
+});
+
+document.addEventListener('keydown', event => {
+  if (['Enter', ' '].includes(event.key) && event.target.matches('[role=button]')) { event.preventDefault(); event.target.click(); }
 });
 
 function head(title, note = '') {
