@@ -116,8 +116,8 @@ Look:
 - Never name a font family after a CSS keyword such as `Serif`. Check that a saved font file holds the latin letters.
 - A cut-out picture ends where the object ends: no flat cut, no leftover shadow over text.
 - Text stays off the busy part of a photo at phone width too.
-- No empty middle: small content pushed to both edges of a wide screen (words on the left, a card or questions far on the right) reads as two unrelated pieces. Before placing a block, open the brand's own page of the same kind at the owner's screen width (about 1880 px) and copy how it places that block. Two columns are only for a side that fills its half, such as a large photo.
-- Lining up columns between blocks does not excuse a gap inside a block. Look at each block alone at 1880 px, not only at 1440. (Gymshark, 30 December 2026: the wallet card and the FAQ were lined up with the block above and left gaps of about 800 px; their real loyalty page puts both kinds in the middle.)
+- Every block runs from the left page margin to the right one, on the same two lines as the blocks above and below. The content fills that width: no small pieces pushed to both edges with an empty middle, and no narrow column alone in the middle of a wide page. Small content gets a full-width sheet or photo with its parts side by side in it; a list of short questions goes in two columns.
+- Look at each block alone at the owner's screen width (about 1880 px), not only at 1440, and measure its left and right edges. (Gymshark, 30 December 2026: the wallet and FAQ first left a gap of about 800 px, then sat in a narrow centred column; the owner wanted neither, but both margins lined up.)
 
 ## Points loyalty pages: shared parts in `tools/loyalty/`
 
