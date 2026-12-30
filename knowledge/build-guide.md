@@ -206,3 +206,15 @@ A store gives only its drawing and its words. The type, the steps and the reward
 - Not usable yet is said in words, never by fading.
 - A reward without a picture shows its value on a colour. If that colour is the ground itself, ink and paper change places.
 - Draw every layout in every store with long German text at 1440, 768 and 360 px before trusting it: `node tools/loyalty/member/test.mjs`.
+
+## The second frame of a loyalty page
+
+`products/<id>/loyalty-page-next/` is the finished page in a new frame; the first version stays. `tools/loyalty/next/` holds the frame, `products/loyalty-next/stores.mjs` what each store says and shows.
+
+- The first screen answers one question. A guest: what do I get, in money or a gift. A member: what can I use now, and how far is the next reward. Never open with "1 point for every $1".
+- The main button on the first screen does that thing: join, use the reward, or subscribe when that is the shortest way.
+- How it works shows the shortest real way to the first reward, with the store's own numbers. A member does not see it.
+- The order of the blocks follows the visitor and the trade: bought again (products, next reward), bought for taste (levels), bought rarely (friends).
+- There is always a way to real products, with the points each one gives.
+- Long lists start short. What a member has already done goes last.
+- Check: `node tools/loyalty/next/test.mjs <id...>`, one store for each command so they run side by side.
